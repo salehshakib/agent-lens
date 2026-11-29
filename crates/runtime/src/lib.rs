@@ -7,6 +7,7 @@ mod streams;
 mod supervisor;
 
 pub use agent_lens_platform::{LaunchSpec, ProcessIdentity};
+pub use agent_lens_storage::WriterStatus;
 pub use client::{Client, CommandError, Controller, Runtime};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -85,6 +86,7 @@ pub enum Failure {
 pub struct Projection {
     pub sequence: u64,
     pub stage: Stage,
+    pub storage: Option<WriterStatus>,
     pub identity: Option<ProcessIdentity>,
     pub streams: StreamSummary,
     pub deliveries: Vec<Delivery>,

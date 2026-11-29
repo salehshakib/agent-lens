@@ -45,10 +45,10 @@ R0 proves the desktop shell, platform boundary, and development loop. The milest
 
 **Storage and reproducible build loop.** Own `crates/storage`, app startup wiring, and build configuration after R0A and R0B confirm the shell/runtime integration.
 
-- [ ] Identify OS-local data and config locations and the app-level schema. Set up versioned migrations for settings, approved roots, profiles, navigation anchors, derived catalog and ledger metadata. Keep provider transcripts and credentials in provider homes. Keep draft and attachment contents in runtime memory unless a later explicit decision authorizes persistence.
-- [ ] Give runtime one bounded storage writer. Carry transaction boundaries and source generation identity through the cache contract. Show an explicit recovery state for incompatible schema, busy or inaccessible storage, and recoverable cache damage. Never treat a write failure as an acknowledged send.
-- [ ] Record the fast local iteration path, profiling configuration, and reproducible release profile. Keep fixture and diagnostic tools out of production builds unless an explicit build feature enables them. Measure incremental compile/link time before adding cached linker or profile complexity.
-- [ ] Document the sanitized fixture loader and headless capture conventions for downstream phases. Record fixture source revision, platform, dimensions, deterministic time, and stable keys with each baseline. Pin the workspace lockfile and add build, format, lint, and dependency-direction checks.
+- [x] Identify OS-local data and config locations and the app-level schema. Set up versioned migrations for settings, approved roots, profiles, navigation anchors, derived catalog and ledger metadata. Keep provider transcripts and credentials in provider homes. Keep draft and attachment contents in runtime memory unless a later explicit decision authorizes persistence.
+- [x] Give runtime one bounded storage writer. Carry transaction boundaries and source generation identity through the cache contract. Show an explicit recovery state for incompatible schema, busy or inaccessible storage, and recoverable cache damage. Never treat a write failure as an acknowledged send.
+- [x] Record the fast local iteration path, profiling configuration, and reproducible release profile. Keep fixture and diagnostic tools out of production builds unless an explicit build feature enables them. Measure incremental compile/link time before adding cached linker or profile complexity.
+- [x] Document the sanitized fixture loader and headless capture conventions for downstream phases. Record fixture source revision, platform, dimensions, deterministic time, and stable keys with each baseline. Pin the workspace lockfile and add build, format, lint, and dependency-direction checks.
 
 **Verify.** Run formatting, linting, and locked debug and release builds on available targets. Restart a fixture session through clean startup, an older schema, and a simulated interrupted migration on disposable app data. Confirm that retained preferences and view anchors survive, the derived cache can be rebuilt, the release build omits developer fixture entrypoints, and a fixed fixture produces the same semantic tree on two runs.
 
@@ -61,5 +61,7 @@ R0 proves the desktop shell, platform boundary, and development loop. The milest
 - User gate: none
 - Effort: high — schema, migrations, recovery states and build profiles
 - Done when: every checklist box is checked with file:line in `docs/evidence/r0c/README.md`, checks pass, the Verify steps are recorded, and the R1 handoff list is published.
+
+[Windows evidence and R1 handoff](../../evidence/r0c/README.md)
 
 **Handoff.** Publish the approved toolkit choice, reproducible Windows build, OS compatibility record, platform process capability evidence, storage schema boundary, and fixture commands for R1. See [tech stack and build profiles](../13-tech-stack.md).
