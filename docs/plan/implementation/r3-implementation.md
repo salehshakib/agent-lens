@@ -15,6 +15,16 @@ R3 extends conversation-scoped launch and observation to standalone Codex work. 
 
 **Verify.** Replay legacy/current rollout and supported `exec --json`/exact `exec resume --json` shapes with duplicate and mismatched thread IDs. In a disposable authorized project, verify one fresh and one exact resume, both permission modes and each transition across resume, profile/cwd binding, and friendly active-writer recovery. Use real observed effective permission evidence where possible.
 
+**Codex work order.**
+- Branch and worktree: `r3/phase-a` · `../agent-lens-wt-r3a`
+- Depends on: R2 merged (composer, reconciliation, ownership contract)
+- Owns: the Codex adapter `exec` transport and its normalized start/resume actions; must not edit: `features/*`, the Claude transport
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: one fresh and one exact resume with the live Codex CLI in a disposable authorized project, both permission modes; Codex builds the harness and replay fixtures
+- User gate: none
+- Effort: high — CLI transport, writer contention and process control
+- Done when: every checklist box is checked with file:line in `docs/evidence/r3a/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R3B
 
 **Owned and external Stop.** Own platform capability discovery and exact control actions once R3A establishes the owned worker and verified thread identity.
@@ -26,6 +36,16 @@ R3 extends conversation-scoped launch and observation to standalone Codex work. 
 
 **Verify.** In a disposable Windows session, exercise an owned worker and a verified dedicated external worker alongside an unrelated process. Verify denied or stale candidates, reused process identifiers, shared and ambiguous workers, natural completion races and descendant cleanup. Confirm the sibling stays live and the UI gives the precise unavailable reason. Record external routes as blocked until all identity/scope and control checks pass.
 
+**Codex work order.**
+- Branch and worktree: `r3/phase-b` · `../agent-lens-wt-r3b`
+- Depends on: R3A merged (owned worker and verified thread identity)
+- Owns: platform capability discovery and exact Stop control actions; must not edit: the R3A `exec` transport
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: the disposable Windows session with an owned worker, a dedicated external worker and an unrelated process; Restart Manager and process identity checks on the real machine
+- User gate: user decides the open question on separately labeled external Force stop
+- Effort: high — process control and Windows identity checks
+- Done when: every checklist box is checked with file:line in `docs/evidence/r3b/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R3C
 
 **Richer chat through official app-server.** Own versioned transport proof and capability integration using R3A's one-turn baseline.
@@ -35,6 +55,16 @@ R3 extends conversation-scoped launch and observation to standalone Codex work. 
 - [ ] Compare profile scope, persisted history, writer conflicts, permission mode parity, durable evidence, and transport error handling to the `exec` route. Publish the minimum evidence required for each exposed capability.
 
 **Verify.** Capture approved, scrubbed versioned app-server examples in disposable profiles and replay two turns with shared-ID mismatches, one successful interrupt, and an approval only if supported. Confirm a separate connection cannot claim an external worker via identity alone. Compare equivalent output and permission behavior against `exec` and document any core parity gap.
+
+**Codex work order.**
+- Branch and worktree: `r3/phase-c` · `../agent-lens-wt-r3c`
+- Depends on: R3A merged (one-turn baseline)
+- Owns: app-server transport proof and capability integration; must not edit: the R3A `exec` route
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: live official app-server probes (`initialize`, thread and turn, interrupt, approvals) and capture of scrubbed examples in disposable profiles
+- User gate: none
+- Effort: high — new protocol transport, approvals and connection binding
+- Done when: every checklist box is checked with file:line in `docs/evidence/r3c/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R3D
 
@@ -46,3 +76,13 @@ R3 extends conversation-scoped launch and observation to standalone Codex work. 
 - [ ] Run the independent daily Codex workflow with the existing All projects tree, exact Continue, agent drill-down, Background tasks, queue and Files/Usage. Record unsupported actions and the official handoff where applicable.
 
 **Verify.** With two authorized disposable homes, verify independent sign-in, status, sign-out and immediate switching for new work while the existing owner stays scoped. Check observed model/effort, Fresh/Follow up, mixed background visibility and single notification, scoped stop eligibility, and explicit recovery after network or lock errors.
+
+**Codex work order.**
+- Branch and worktree: `r3/phase-d` · `../agent-lens-wt-r3d`
+- Depends on: R2J, R3A and R3C merged
+- Owns: Codex model settings, official auth wiring and profile isolation; must not edit: the R3A and R3C transports
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: official Codex sign-in, status and sign-out on two disposable `CODEX_HOME` directories, plus the independent daily Codex workflow check
+- User gate: user performs the interactive official sign-in and sign-out and approves the disposable homes
+- Effort: high — auth, accounts and profile-scoped state
+- Done when: every checklist box is checked with file:line in `docs/evidence/r3d/README.md`, checks pass, and the Verify steps are recorded.

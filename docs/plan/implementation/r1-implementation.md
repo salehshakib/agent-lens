@@ -22,7 +22,7 @@ R1 ports the extension's M1 observation workflows to desktop. It depends on R0's
 - Prefetch: none expected; Claude runs `cargo fetch` before launch
 - Claude does outside the sandbox: git only (live source checks use disposable roots from fixtures)
 - User gate: none
-- Effort: high â€” multi-crate runtime, file watching, parsing and redaction
+- Effort: high — multi-crate runtime, file watching, parsing and redaction
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1a/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R1B
@@ -42,7 +42,7 @@ R1 ports the extension's M1 observation workflows to desktop. It depends on R0's
 - Prefetch: none expected; Claude runs `cargo fetch` before launch
 - Claude does outside the sandbox: the authorized disposable Git Bash launcher example (if practical); git
 - User gate: none
-- Effort: high â€” ancestry, delegation matching and file provenance logic
+- Effort: high — ancestry, delegation matching and file provenance logic
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1b/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R1U
@@ -83,7 +83,7 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 - Prefetch: fonts or UI crates only if the plan names them; otherwise none expected; Claude runs `cargo fetch` before launch
 - Claude does outside the sandbox: reading public reference READMEs, docs and release builds; Windows 11 PNG capture if the sandbox cannot render; git
 - User gate: user approves R1U before R1C starts
-- Effort: medium â€” UI and docs, no runtime logic
+- Effort: medium — UI and docs, no runtime logic
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1u/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R1C
@@ -104,7 +104,7 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 - Prefetch: none expected; Claude runs `cargo fetch` before launch
 - Claude does outside the sandbox: Windows native file/diff open and screen-reader checks; startup profiling on a real catalog; git
 - User gate: none
-- Effort: high â€” large multi-surface UI over shared projections
+- Effort: high — large multi-surface UI over shared projections
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1c/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R1D
@@ -126,8 +126,8 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 - Prefetch: a chart crate only if the plan needs one; otherwise none expected; Claude runs `cargo fetch` before launch
 - Claude does outside the sandbox: live `claude -p "/usage"` in a signed-in disposable Claude home; status-line relay install/chain/remove on a temporary profile; git
 - User gate: none
-- Effort: high â€” accounts, quota data and CLI transport
-- Split: step 1 ledger and token counting plus the Usage view (items 1â€“2), step 2 quota alerts, Refresh limits worker and status-line relay (items 3â€“5)
+- Effort: high — accounts, quota data and CLI transport
+- Split: step 1 ledger and token counting plus the Usage view (items 1–2), step 2 quota alerts, Refresh limits worker and status-line relay (items 3–5)
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1d/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R1E
@@ -150,5 +150,5 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 - Prefetch: none expected; Claude runs `cargo fetch` before launch
 - Claude does outside the sandbox: a scoped terminal official-status check; signed-out and Unknown state checks with real homes; git
 - User gate: none
-- Effort: medium â€” projections over existing evidence, small UI
+- Effort: medium — projections over existing evidence, small UI
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1e/README.md`, checks pass, and the Verify steps are recorded.

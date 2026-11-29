@@ -36,6 +36,8 @@ OpenCode (Rune) is the reference for native rendering, workspace organization, a
 | [R4 — Desktop distribution](implementation/r4-implementation.md) | Package and verify installs and updates for supported desktop platforms. |
 | [R5 — Gemini CLI and run statistics](implementation/r5-implementation.md) | Add Gemini CLI through the adapter contract, then deliver local run statistics. |
 
+Each phase ends with a Codex work order block. Use the [Codex work order template](implementation/codex-work-order.md) when launching it.
+
 ## Migration and decisions
 
 - [Feature-parity matrix](feature-parity.md) maps extension work and planned workflows to Rust phases.
