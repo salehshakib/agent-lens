@@ -1,5 +1,7 @@
 # M2 agent drill-down report
 
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
 1. **Interface design (plan item 2)**
    1. Apply the approved interface design to the spawning block and popup using VS Code theme tokens and native controls.
 2. **Delegation and recorded activity (plan item 3)**

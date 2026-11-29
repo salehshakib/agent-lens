@@ -1,5 +1,7 @@
 # M2 compatibility record
 
+> Historical extension compatibility record. Its observed CLI behavior informs the [desktop runtime plan](17-chat-runtime.md). See the [extension archive](archive/extension/README.md).
+
 [M2 implementation](m2-implementation.md) · [Plan index](README.md)
 
 The coordinator ran the Phase A harness on Windows with the installed Claude Code 2.1.330 native executable, a disposable repository and 24 Haiku turns. `lib.mjs` located the npm `claude.cmd` on PATH and resolved its adjacent package's `bin/claude.exe`. The harness spawned it directly with an argument array and a cwd containing spaces. `mcp-bridge.mjs` implemented the stdio permission tool. The full `scrubbed/REPORT.md`, JSONL and scenario summaries remain in the coordinator's temporary `m2-spike` directory outside the repository.
