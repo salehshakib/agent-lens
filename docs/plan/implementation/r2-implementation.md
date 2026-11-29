@@ -2,7 +2,7 @@
 
 [← R1](r1-implementation.md) · [Plan index](../README.md) · [R3 →](r3-implementation.md)
 
-R2 makes Agent Lens the primary chat surface for the user's daily Claude Code workflow. Its input is the R1 catalog, common reducer, desktop views, and profile model. Each phase has one implementation owner. Review the [recorded M2 compatibility evidence](../m2-compatibility.md) before probing the installed CLI. Mark each result by executable, version, OS and verified action. A flag in help establishes a candidate route.
+R2 makes Agent Lens the primary chat surface for the user's daily Claude Code workflow. Its input is the R1 catalog, common reducer, desktop views, and profile model. Each phase has one implementation owner. Review the [recorded M2 compatibility evidence](../cli-evidence.md) before probing the installed CLI. Mark each result by executable, version, OS and verified action. A flag in help establishes a candidate route.
 
 ## R2A
 
@@ -59,7 +59,8 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Use `/codex follow` to inspect the exact verified linked run from the current Claude conversation, including external `codex-first` launches. Offer `/codex start` through a verified official launch or an explicit scoped official handoff. Verify project, profile, launch provenance and exact thread before linking, and explain an unavailable in-app launch when evidence is missing.
 - [ ] Keep the nested popup read-only and route to the separate [Agent map](../08-ui.md) for controls verified in [R2F](#r2f). For a pending approval, return to its actionable request in the owning conversation.
 
-**Verify.** Drive root Claude → Claude child → nested Claude child, root Claude → marked Codex run → Codex child → deeper Codex descendant, and pending/unavailable routes. Check a long popup, late matched result, Back, Escape, keyboard and focus restoration. In an authorized disposable launcher flow compare the emitted marker and verified rollout before using Follow. Record the route and version if connected Start proves eligible. [Historical drill-down plan](../m2-agent-drilldown-plan.md)
+- [ ] Popup keyboard and approval rules: Escape closes an open menu inside the popup first, then the popup, and never interrupts the active turn while the popup is open. If an approval arrives for the conversation while the popup is open, show a non-modal "Approval waiting in chat" notice in the popup header with a button that closes the popup and focuses the approval card.
+**Verify.** Drive root Claude → Claude child → nested Claude child, root Claude → marked Codex run → Codex child → deeper Codex descendant, and pending/unavailable routes. Check a long popup, late matched result, Back, Escape, keyboard and focus restoration. In an authorized disposable launcher flow compare the emitted marker and verified rollout before using Follow. Record the route and version if connected Start proves eligible. [Historical drill-down plan](https://github.com/salehshakib/agent-lens/tree/extension-final/docs/plan/m2-agent-drilldown-plan.md)
 
 ## R2E
 

@@ -54,4 +54,4 @@ The baseline is `21e5e80` on `main`. **Merged** means the extension phase or lis
 | **M4** Gemini CLI discovery, isolated scope, normalized history/usage and optional verified controls | [R5A](implementation/r5-implementation.md#r5a), [R5B](implementation/r5-implementation.md#r5b). |
 | **Later** Local run statistics, bounded counts and drilldowns, optional scoped signal notifications | [R1E](implementation/r1-implementation.md#r1e) signal notifications, [R5C](implementation/r5-implementation.md#r5c) Stats and backfill. |
 
-Source status and detailed acceptance are recorded in the [extension archive](archive/extension/README.md). Current product behavior is specified in the [desktop plan](README.md).
+The extension-era plans and reports live at tag `extension-final` ([browse](https://github.com/salehshakib/agent-lens/tree/extension-final/docs/plan)). Current product behavior is specified in the [desktop plan](README.md).
