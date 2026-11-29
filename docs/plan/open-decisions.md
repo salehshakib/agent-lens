@@ -2,7 +2,14 @@
 
 [Plan index](README.md) · [Architecture](07-architecture.md) · [Migration](migration.md)
 
-The recommendations below guide the plan. Each choice stays open pending the user's decision. The product name, native desktop direction, Windows 11 x64 priority, and existing agent workflows are already set.
+The recommendations below guide the plan. D1–D3 were decided by the user on 2026-11-29; D4–D7 stay open pending the user's decision. The product name, native desktop direction, Windows 11 x64 priority, and existing agent workflows are already set.
+
+| Decision | Status (2026-11-29) |
+| --- | --- |
+| D1 Desktop GUI framework | **Decided: Rune.** R0A still runs the proof; a hard blocker found there is reported back before switching. |
+| D2 Repository layout | **Decided: same repo** (`salehshakib/agent-lens`), Cargo workspace alongside the TypeScript baseline. |
+| D3 Extension lifecycle | **Decided: archive the extension.** No new extension feature work. Baseline tagged `extension-final` (`21e5e80`, v0.1.6). Phase G's uncommitted work is checkpointed, unmerged, on branch `m2/phase-g` as a reference for [R2G](implementation/r2-implementation.md#r2g). |
+| D4–D7 | Open |
 
 ## D1 — Desktop GUI framework
 

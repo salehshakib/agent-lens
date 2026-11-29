@@ -4,6 +4,8 @@ A local VS Code extension for observing coding agents. The Activity Bar reports 
 
 **Build plan:** [docs/plan](docs/plan/README.md)
 
+> **Status (2026-11-29):** the VS Code extension below is archived (last state: tag `extension-final`, v0.1.6). Agent Lens is being rebuilt as a native Rust desktop app on the Rune UI framework — see the [plan](docs/plan/README.md) and [open decisions](docs/plan/open-decisions.md). The extension instructions stay for reference.
+
 ## Build and install
 
 Use Node 22 and VS Code Desktop 1.147.0 or newer on Windows.
