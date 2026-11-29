@@ -8,7 +8,7 @@ The recommendations below guide the plan. D1–D3 were decided by the user on 20
 | --- | --- |
 | D1 Desktop GUI framework | **Decided: Rune.** R0A still runs the proof; a hard blocker found there is reported back before switching. |
 | D2 Repository layout | **Decided: same repo** (`salehshakib/agent-lens`), Cargo workspace alongside the TypeScript baseline. |
-| D3 Extension lifecycle | **Decided: archive the extension.** No new extension feature work. Baseline tagged `extension-final` (`21e5e80`, v0.1.6). Phase G's uncommitted work is checkpointed, unmerged, on branch `m2/phase-g` as a reference for [R2G](implementation/r2-implementation.md#r2g). |
+| D3 Extension lifecycle | **Decided: archive the extension.** No new extension feature work. Baseline tagged `extension-final` (`21e5e80`, v0.1.6). Phase G's uncommitted work is checkpointed, unmerged, at tag `archive/m2-phase-g` (former branch `m2/phase-g`) as a reference for [R2G](implementation/r2-implementation.md#r2g). |
 | D4–D7 | Open |
 
 ## D1 — Desktop GUI framework
