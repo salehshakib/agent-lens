@@ -1,5 +1,7 @@
 # M2 Phase E report
 
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
 ## Checklist
 
 - 5.1 Keyboard: partly. `src/webview/panel/chat-keys.ts` (`resolveKey`, `PromptHistory`) wired in `composer.ts`. Done: Enter, Shift+Enter, Esc order (menu, then interrupt), Up/Down history at the boundary with the draft stashed, IME ignored, Ctrl+O fold toggle (`chat.ts` `toggleFolds`), platform shortcuts pass through. Shift+Tab mode cycle: done (follow-up). `default, acceptEdits, plan, auto` via a typed `set_permission_mode` request (`chat.ts` `permissionModeFrame`, `stream.ts` `beginModeChange`, `session.ts` `cycleMode`). The shown mode is only what the CLI reports (init, response, `system/status`); an error keeps the old mode and shows its message. Gated on version, owned initialized channel and no active turn. Announced through a status region in `composer.ts`. Evidence is in `m2-compatibility.md`. Limit: the stream initializes inside the first turn, so the control appears after the first turn, not before it.

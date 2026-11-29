@@ -1,6 +1,8 @@
 # M1 implementation checklist
 
-The license and Marketplace icon moved to [M2 Phase J](m2-implementation.md#phase-j--accounts-and-daily-flow-verification) and are recorded as done in M2 through the parallel packaging PR. The release package and the deferred [M1 manual exit checks](15-milestones.md#m1--view-everything) are verified in the same phase.
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
+The license and Marketplace icon moved to [M2 Phase J](m2-implementation.md#phase-j--accounts-and-daily-flow-verification) and are recorded as done in M2 through the parallel packaging PR. The release package and the deferred [M1 manual exit checks](archive/extension/milestones.md#m1--view-everything) are verified in the same phase.
 
 ## Phase A · Extension and sources
 

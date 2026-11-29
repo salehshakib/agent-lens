@@ -1,5 +1,7 @@
 # Phase F report: approvals, input and scoped Stop
 
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
 Branch `m2/phase-f`. Not committed.
 
 ## Checklist

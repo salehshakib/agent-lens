@@ -1,5 +1,7 @@
 # M2 Agent Lens chat drill-down plan
 
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
 Plan only · `m2/agent-drilldown` · baseline `5b64bea`
 
 ## Checklist from the user's request

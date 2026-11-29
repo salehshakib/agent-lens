@@ -1,5 +1,7 @@
 # M2 Phase C work report
 
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
 The Windows follow-up supplied the Claude Code 2.1.330 command and settings evidence used below. Typecheck, build and all 177 tests passed for the updated extension. The implementation was verified here with deterministic fixtures. Extension Development Host confirmation of the new UI and terminal handoff is still pending. [Scrubbed compatibility record](m2-compatibility.md#phase-c-windows-follow-up)
 
 ## Follow-up checklist

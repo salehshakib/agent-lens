@@ -1,5 +1,7 @@
 # M2 Phase D report
 
+> Historical TypeScript extension record. See the [desktop plan](README.md) for current implementation and the [extension archive](archive/extension/README.md) for related records.
+
 1. **4.1 · Reconciliation**
    1. Match provisional and recorded rows by exact provider identity and verified scope.
    2. Deduplicate prompts, replies, tool calls and results, task events and usage across stdout, replay, append and rewrite.

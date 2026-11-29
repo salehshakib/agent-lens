@@ -1,0 +1,62 @@
+# R1 implementation — Observe Claude Code and Codex
+
+[← R0](r0-implementation.md) · [Plan index](../README.md) · [R2 →](r2-implementation.md)
+
+R1 ports the extension's M1 observation workflows to desktop. It depends on R0's selected shell and local runtime boundaries. The external histories remain readable while later phases add execution controls.
+
+## R1A
+
+**Source discovery and ingestion.** Own the runtime source scheduler and both observation adapters.
+
+- [ ] Resolve default user homes, configured profile homes, and observation-only roots. Validate canonical local paths and approved file classes before any read. Preserve scope across aliases, stale indexes, and disappearing roots.
+- [ ] Enumerate Claude main/child JSONL, task metadata and presence evidence and Codex current/legacy rollouts, advisory index and writer markers. If archive discovery is approved, qualify the Codex `archived_sessions` path as a separate observation source. Record version/coverage and identify external work from verified evidence. Build a recent-first catalog with lazy historical payload loading.
+- [ ] Pair scoped watch hints with polling. Coalesce bursts, reconcile old-folder resumes, midnight rollover, inaccessible/replaced metadata and missed events. Track bytes and file generation. Reassemble complete UTF-8 lines, strip CRLF/BOM, bound records, and invalidate derived data on truncate or rewrite.
+- [ ] Decode provider records to the shared envelope. Capture exact launcher startup evidence and app-visible lifecycle fields, drop private classes, and apply redaction before projections leave the runtime. Keep bounded diagnostics for unknown and malformed records.
+
+**Verify.** Replay existing sanitized [Claude](../02-claude-code-data.md) and [Codex](../03-codex-data.md) fixture shapes through a disposable source root. Append an incomplete Unicode line in pieces and recreate a rollout at the same path. Simulate a lost watch event and a denied directory. Confirm one catalog entry per session, byte accuracy, expected recovery, and no reads outside the approved source.
+
+## R1B
+
+**Session model, ancestry, and file evidence.** Own the common reducers and lookup actions using R1A's validated source envelopes and generation events.
+
+- [ ] Derive canonical project, session, lane, turn, and row IDs. Preserve Claude prompt branches, native call/result links, Codex item/turn order, late results, and bounded output references. Keep unmatched and conflicting evidence explicit.
+- [ ] Resolve Claude subagents, Codex descendants and Claude-to-Codex delegation from exact structured evidence or the launcher marker `AGENT_LENS_CODEX_SESSION=<UUID>`. Verify cwd, launch interval, and exact resumed turn. Reject cycles, stale candidates, and broad searches across temporary roots.
+- [ ] Index read/edit provenance, association to agent and tool call, represented vs applied changes, and historical diff completeness. Provide verified Open file and Open recorded diff actions. Limit current file reads to approved paths and keep the recorded patch tied to old evidence after the file changes.
+
+**Verify.** Replay exact, late, and conflicting child relationships and mixed Claude/Codex file activity. Use the authorized disposable Git Bash launcher example from [delegation](../05-subagents-and-files.md) to verify exact startup attribution when practical. Inspect one nested Codex run, current-file Open, and historical diff. Alter the working file and ensure the recorded patch and attribution stay intact.
+
+## R1C
+
+**Desktop observation surfaces.** Own `features/projects`, `features/transcript`, and the observation portions of `features/inspection` using R1B's read models.
+
+- [ ] Open All projects with Live, Today, and Earlier rows, paginated historical loading, nested child lanes, source coverage, profile filtering, and exact session links. Provide a concrete unavailable reason when a row's source cannot be materialized.
+- [ ] Add Timeline, Files, Agent map, Usage entry point, observed Background tasks, and a native status summary. Use shared projections for views, stable row/list keys, bounded detail pages, keyboard reachability, and explicit latest-follow/Jump to latest behavior.
+- [ ] Show ordered calls, eligible expanded content and agent detail in native overlays. Provide Open transcript, file and recorded diff opening, and read-only Stop agent until the exact scope has a verified control. Apply private-display projection to every surface, including notices and copied content.
+- [ ] Share theme, focus, high-contrast, and narrow-window behavior through the desktop shell and native UI primitives.
+
+**Verify.** Use headless `--tree` and `--script` to page Earlier, open a child transcript, expand evidence, and restore focus. Check native file and diff actions, theme, narrow layout, and screen-reader navigation on Windows. Profile warm catalog startup, active append latency, paging and scroll under the [architecture budgets](../07-architecture.md#parsing-merging-and-resource-budgets). Record timings for large replays and busy watchers.
+
+## R1D
+
+**Usage, context, and limits.** Own the ledger, quota workers, and `features/usage` using R1B's scopes and R1C's view entrypoint.
+
+- [ ] Count provider-reported token categories using the source-specific rules. Deduplicate repeated responses, copied records, parent/child evidence, Codex cumulative vs per-turn observations, and replays after generation change. Backfill bounded historical aggregates by date, project, profile, provider, model, and lane as applicable.
+- [ ] Present daily and scoped totals, an accessible chart and data table, model/effort provenance, context fill and capacity, and 5-hour/weekly limits with reset, provenance, age and unavailable states. Treat windows independently and keep tokens, context, and percentages as the displayed units.
+- [ ] Add opt-in quota notifications for eligible active profiles using the thresholds and deduplication rules in the [limits design](../06-usage-and-limits.md#account-quotas-and-status-line-relay). Link each notification to its exact Usage scope.
+- [ ] Port Claude local Refresh limits to its own worker using `claude -p "/usage"` passed by argv to the verified native executable. The Phase E Windows probe on 2.1.330 observed zero model turns and decoded `usage_report.rate_limits.limits` for both windows. Prefer the verified structured shape and retain the recorded text fallback. Reverify the installed Rust app's signed-in route before enabling it. Gate scheduling and explicit refresh on a configured home and eligible CLI and keep a failed refresh from displacing a prior eligible sample. [Historical probe results](../m2-phase-e-report.md#55-findings)
+- [ ] Offer the consented Claude status-line relay as a fallback using allowlisted snapshot data, atomic writes, chaining, and reversible install. Preserve prior provider settings and behavior, detect concurrent edits or precedence conflicts, and remember declined consent. Keep quota samples scoped to the verified account/profile, provider bucket and window.
+
+**Verify.** Match both providers' token totals, date rolls, skipped unknowns, and quota windows to hand counts in a replay. Verify one opt-in quota alert for a jump across both thresholds, suppression for stale data and a new eligible alert after reset. In an authorized signed-in disposable Claude home compare the official `/usage` windows and reset times, confirm absence of a model turn, record the actual output frame, and exercise a failed refresh with a prior sample. Install, chain, and remove the fallback against a temporary profile. Confirm the existing status output and settings are restored and two homes stay separate. [Counting and quota rules](../06-usage-and-limits.md)
+
+## R1E
+
+**Signals, parent navigation, and read-only profiles.** Own the shared projections and actions in the shell after R1B–D provide the evidence, navigation, and ledger.
+
+- [ ] Derive Possible loop per lane, the three Done without checks outcomes for completed root turn trees, and High/Critical context levels. Preserve polling and confirmed edit/check distinctions, reset on compaction, expose configurable thresholds/ignore settings, and keep optional context alerts off by default.
+- [ ] Project warning labels, grouped repeated rows, evidence links, Signals and Has warnings filters, and generation-safe counts for Stats. Provide exact Open parent from session header, Timeline lane header, Agent map and sidebar with a multi-launch chooser, highlight/focus, and Back.
+- [ ] Add local profile settings, active and unassigned scope, saved-home metadata, read-only Accounts state, last check and Unknown reason. Offer user-initiated official status in a scoped terminal. Keep verified-probe enablement in [R2J](r2-implementation.md#r2j).
+- [ ] Keep observed model and effort tied to their evidence source, with a missing state when unrecorded. Include stable profile labels on session rows, usage and model views, and Agent map.
+
+**Verify.** Use mixed parent/child and profile fixtures to verify loop threshold and reset, changed polling output, each checks outcome, ignored docs edits, context threshold/compaction, and one alert per applicable epoch. Verify parent navigation for each lane relation and multiple launches, and verify Back restores the precise row and filters. Inspect a simulated signed-out status, an unverified Unknown state, and an unassigned session scope. [Run signals](../04-session-model.md#run-signals)
+
+**Handoff.** Record timings, offline replay evidence, any authorized disposable CLI checks, and remaining coverage with reasons. R2 consumes the catalog, projections, ledger, and profile IDs.
