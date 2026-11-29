@@ -6,7 +6,7 @@
 
 `/codex follow` opens a verified linked run at the exact launch turn and can return to the spawning row. The same thread can be launched more than once. Keep every launch edge and its own origin, profile and turn. Match the startup UUID, canonical project and launch interval against the rollout before nesting it. An unverifiable run remains browseable in **All projects** with its ordinary coverage state. [Delegation evidence](05-subagents-and-files.md)
 
-`/codex start` needs proof that an official launch or official terminal handoff can preserve the chosen project, profile, selected access and exact startup evidence in the current conversation. Keep Start unavailable until that path passes verification in the Rust app. R3 adds independent start, follow-up and controlled chat below. [Slash commands](16-slash-commands.md) · [Recorded extension capability](m2-compatibility.md#phase-c-windows-follow-up)
+`/codex start` needs proof that an official launch or official terminal handoff can preserve the chosen project, profile, selected access and exact startup evidence in the current conversation. Keep Start unavailable until that path passes verification in the Rust app. R3 adds independent start, follow-up and controlled chat below. [Slash commands](16-slash-commands.md) · [Recorded extension capability](cli-evidence.md)
 
 ## Start a new run
 

@@ -23,6 +23,7 @@ OpenCode (Rune) is the reference for native rendering, workspace organization, a
 15. [Milestones and verification](15-milestones.md)
 16. [Slash commands and inline cards](16-slash-commands.md)
 17. [Chat runtime, ownership, and controls](17-chat-runtime.md)
+18. [CLI evidence](cli-evidence.md)
 
 ## Implementation plans
 
@@ -35,9 +36,11 @@ OpenCode (Rune) is the reference for native rendering, workspace organization, a
 | [R4 — Desktop distribution](implementation/r4-implementation.md) | Package and verify installs and updates for supported desktop platforms. |
 | [R5 — Gemini CLI and run statistics](implementation/r5-implementation.md) | Add Gemini CLI through the adapter contract, then deliver local run statistics. |
 
+Each phase ends with a Codex work order block. Use the [Codex work order template](implementation/codex-work-order.md) when launching it.
+
 ## Migration and decisions
 
 - [Feature-parity matrix](feature-parity.md) maps extension work and planned workflows to Rust phases.
 - [Migration plan](migration.md) covers reuse, rewrites, and current TypeScript work.
 - [Open decisions](open-decisions.md) records recommendations that need the user's decision.
-- [Extension archive](archive/extension/README.md) indexes the original implementation plans, reports, and compatibility evidence.
+- [Extension-era plans](https://github.com/salehshakib/agent-lens/tree/extension-final/docs/plan) (M1, M2, drill-down plan and reports) live at the `extension-final` tag. Their still-needed CLI facts are in [CLI evidence](cli-evidence.md).

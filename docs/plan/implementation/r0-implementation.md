@@ -31,6 +31,16 @@ R0 proves the desktop shell, platform boundary, and development loop. The milest
 
 **Verify.** Use a local harmless worker that echoes typed argv and emits partial JSONL, floods stderr, and starts its own disposable child. Include a cwd with spaces and non-ASCII text, a slow reader, and an unrelated sibling process. Verify that only the owned worker/child are cleaned up, the unrelated sibling stays live, and the window handles input while the streams back up. Record platform gaps and keep the corresponding controls unavailable.
 
+**Codex work order.**
+- Branch and worktree: `r0/phase-b` · `../agent-lens-wt-r0b`
+- Depends on: R0A (shell, headless fixture mode)
+- Owns: `crates/runtime`, `crates/platform`, the R0B verify worker example, and the minimal wakeup wiring in `apps/desktop` and `crates/ui`; must not edit: `crates/storage`, R0A fixture output
+- Prefetch: Tokio (`process`, `macros`), `windows` Job Object features; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: git; Job Object or process checks the sandbox blocks (Codex builds the harness and reports `NEEDS_CLAUDE`)
+- User gate: none
+- Effort: high — process containment, stream framing and shutdown semantics
+- Done when: every checklist box is checked with file:line in `docs/evidence/r0b/README.md`, checks pass, and the Verify steps are recorded with platform gaps labelled.
+
 ## R0C
 
 **Storage and reproducible build loop.** Own `crates/storage`, app startup wiring, and build configuration after R0A and R0B confirm the shell/runtime integration.
@@ -41,5 +51,15 @@ R0 proves the desktop shell, platform boundary, and development loop. The milest
 - [ ] Document the sanitized fixture loader and headless capture conventions for downstream phases. Record fixture source revision, platform, dimensions, deterministic time, and stable keys with each baseline. Pin the workspace lockfile and add build, format, lint, and dependency-direction checks.
 
 **Verify.** Run formatting, linting, and locked debug and release builds on available targets. Restart a fixture session through clean startup, an older schema, and a simulated interrupted migration on disposable app data. Confirm that retained preferences and view anchors survive, the derived cache can be rebuilt, the release build omits developer fixture entrypoints, and a fixed fixture produces the same semantic tree on two runs.
+
+**Codex work order.**
+- Branch and worktree: `r0/phase-c` · `../agent-lens-wt-r0c`
+- Depends on: R0A, R0B
+- Owns: `crates/storage`, app startup wiring in `apps/desktop`, workspace build configuration and check scripts; must not edit: `crates/platform` process code, `crates/ui` components
+- Prefetch: the SQLite binding and migration crates chosen in [tech stack](../13-tech-stack.md); Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: git; release build timing if the sandbox skews it
+- User gate: none
+- Effort: high — schema, migrations, recovery states and build profiles
+- Done when: every checklist box is checked with file:line in `docs/evidence/r0c/README.md`, checks pass, the Verify steps are recorded, and the R1 handoff list is published.
 
 **Handoff.** Publish the approved toolkit choice, reproducible Windows build, OS compatibility record, platform process capability evidence, storage schema boundary, and fixture commands for R1. See [tech stack and build profiles](../13-tech-stack.md).
