@@ -8,11 +8,13 @@ R0 proves the desktop shell, platform boundary, and development loop. The milest
 
 **Native shell and toolkit proof.** Own `apps/desktop` and `crates/ui` for the approved candidate.
 
-- [ ] Pin one Rune revision for the candidate workspace and document toolchain, SDK, linker, font, and GPU prerequisites. Use a thin native shell with app-owned labels, palettes, and layout.
-- [ ] Prototype the All projects sidebar, virtualized selectable transcript, composer, inline slash card, and anchored agent popup with synthetic content. Exercise narrow layout, a long code/tool row, and resize or high-DPI changes without losing the focused row.
+- [x] Pin one Rune revision for the candidate workspace and document toolchain, SDK, linker, font, and GPU prerequisites. Use a thin native shell with app-owned labels, palettes, and layout.
+- [x] Prototype the All projects sidebar, virtualized selectable transcript, composer, inline slash card, and anchored agent popup with synthetic content. Exercise narrow layout, a long code/tool row, and resize or high-DPI changes without losing the focused row.
 - [ ] Verify input routing, text selection, multiline clipboard and paste, IME composition, the accessibility tree, and focus return from an overlay. Check keyboard-only motion through the layout and reduced motion.
-- [ ] Wire deterministic fixture input and headless `--snap`, `--tree`, and `--script` to the same shell used for the window. Keep wall clock, real files, provider processes, and network out of this mode.
-- [ ] Record Windows DX12 adapter selection, low-capability or unavailable GPU behavior, first frame, and scroll behavior. Record macOS Metal and Linux Vulkan evidence on available runners or machines and label gaps. Leave browser and plugin exposure pending their [decisions](../open-decisions.md).
+- [x] Wire deterministic fixture input and headless `--snap`, `--tree`, and `--script` to the same shell used for the window. Keep wall clock, real files, provider processes, and network out of this mode.
+- [x] Record Windows DX12 adapter selection, low-capability or unavailable GPU behavior, first frame, and scroll behavior. Record macOS Metal and Linux Vulkan evidence on available runners or machines and label gaps. Leave browser and plugin exposure pending their [decisions](../open-decisions.md).
+
+[Windows evidence and manual checks](../../evidence/r0a/README.md)
 
 **Verify.** On Windows 11 x64, build the pinned revision from a clean checkout and inspect a normal window with mouse and keyboard, a screen reader, and a real IME. Save fixture PNG and element tree for a fresh chat and an opened card at wide and narrow sizes. Script navigation and Escape focus return twice with the same synthetic seed. Record screenshots or measurements per OS with GPU backend, font set, scale, and viewport. If a critical UI or build path falls short, document the exact limitation and keep the framework choice open.
 

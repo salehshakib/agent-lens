@@ -4,3 +4,4 @@ dist/
 *.vsix
 test/fixtures/.phase-a-*/
 test/fixtures/.phase-b-*/
+/target/

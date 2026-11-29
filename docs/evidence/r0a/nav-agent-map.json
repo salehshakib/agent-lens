@@ -1,0 +1,2820 @@
+{
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      420.0,
+      760.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          420.0,
+          760.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              108.0,
+              60.0,
+              300.0,
+              204.5
+            ],
+            "children": [
+              {
+                "bounds": [
+                  122.0,
+                  82.0,
+                  82.2,
+                  20.0
+                ],
+                "level": 2,
+                "name": "Agent map",
+                "role": "heading"
+              },
+              {
+                "actions": [
+                  "click",
+                  "focus"
+                ],
+                "bounds": [
+                  337.1,
+                  74.0,
+                  56.9,
+                  36.0
+                ],
+                "key": "close-agent-map",
+                "name": "Close Agent map",
+                "role": "button"
+              },
+              {
+                "bounds": [
+                  122.0,
+                  122.0,
+                  272.0,
+                  16.3
+                ],
+                "name": "Main session",
+                "role": "label"
+              },
+              {
+                "bounds": [
+                  142.0,
+                  156.3,
+                  242.0,
+                  16.3
+                ],
+                "name": "Export review",
+                "role": "label"
+              },
+              {
+                "bounds": [
+                  142.0,
+                  177.5,
+                  242.0,
+                  15.0
+                ],
+                "name": "Running · 820 tokens",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "actions": [
+                  "click",
+                  "focus"
+                ],
+                "bounds": [
+                  122.0,
+                  214.5,
+                  272.0,
+                  36.0
+                ],
+                "key": "stop-agent",
+                "name": "Stop agent",
+                "role": "button",
+                "states": [
+                  "focused"
+                ]
+              }
+            ],
+            "key": "agent-map",
+            "name": "Agent map",
+            "role": "dialog",
+            "states": [
+              "modal"
+            ]
+          }
+        ],
+        "key": "lens",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Agent Lens",
+    "role": "window"
+  },
+  "anim_t": 1.4999999999999996,
+  "animating": true,
+  "dark_system": true,
+  "elements": [
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#141719ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "lens",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "chat",
+      "label": "Chat",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "main",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "chat-header",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        68.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        15.0,
+        299.23,
+        38.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "expanded": false,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "projects-trigger",
+      "label": "Projects",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/projects-trigger",
+      "radius": 6.0,
+      "rect": [
+        12.0,
+        16.0,
+        71.92,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/projects-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        23.0,
+        25.88,
+        49.92,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Projects",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        95.92,
+        15.0,
+        121.53,
+        38.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "level": 1,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        95.92,
+        15.0,
+        121.53,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Export reliability",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 16.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a1a9adff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        95.92,
+        38.0,
+        121.53,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Workbench",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "expanded": true,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "agents-trigger",
+      "label": "Agent map",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/agents-trigger",
+      "radius": 6.0,
+      "rect": [
+        319.23,
+        16.0,
+        88.77,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/agents-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        330.23,
+        25.88,
+        66.77,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Agent map",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#343c42ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#1",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        68.0,
+        420.0,
+        1.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "transcript",
+      "label": "Chat transcript",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        69.0,
+        420.0,
+        542.5
+      ],
+      "role": "region",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        -10615.5,
+        420.0,
+        11227.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "target": [
+        0.0,
+        69.0,
+        420.0,
+        11227.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "transcript-rows",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -406.5,
+        380.0,
+        1002.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        85.0,
+        380.0,
+        11195.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-150",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-150",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -406.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10278.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-150/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -396.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10288.0,
+        380.0,
+        15.0
+      ],
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-150/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -377.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10307.0,
+        380.0,
+        22.0
+      ],
+      "text": "Check retry behavior for export sample 76.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-151",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-151",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -345.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10339.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-151/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -335.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10349.0,
+        380.0,
+        15.0
+      ],
+      "text": "Agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-151/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -316.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10368.0,
+        380.0,
+        22.0
+      ],
+      "text": "The sample completes within the configured retry limit.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-152",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-152",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -284.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10400.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-152/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -274.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10410.0,
+        380.0,
+        15.0
+      ],
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-152/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -255.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10429.0,
+        380.0,
+        22.0
+      ],
+      "text": "Check retry behavior for export sample 77.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-153",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-153",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -223.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10461.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-153/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -213.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10471.0,
+        380.0,
+        15.0
+      ],
+      "text": "Agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-153/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -194.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10490.0,
+        380.0,
+        22.0
+      ],
+      "text": "The sample completes within the configured retry limit.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-154",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-154",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -162.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10522.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-154/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -152.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10532.0,
+        380.0,
+        15.0
+      ],
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-154/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -133.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10551.0,
+        380.0,
+        22.0
+      ],
+      "text": "Check retry behavior for export sample 78.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-155",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-155",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -101.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10583.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-155/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -91.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10593.0,
+        380.0,
+        15.0
+      ],
+      "text": "Agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-155/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -72.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10612.0,
+        380.0,
+        22.0
+      ],
+      "text": "The sample completes within the configured retry limit.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-156",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-156",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -40.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10644.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-156/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -30.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10654.0,
+        380.0,
+        15.0
+      ],
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-156/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        -11.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10673.0,
+        380.0,
+        22.0
+      ],
+      "text": "Check retry behavior for export sample 79.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-157",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-157",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        20.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10705.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-157/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        30.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10715.0,
+        380.0,
+        15.0
+      ],
+      "text": "Agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-157/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        49.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10734.0,
+        380.0,
+        22.0
+      ],
+      "text": "The sample completes within the configured retry limit.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-158",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-158",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        81.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10766.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-158/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        91.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10776.0,
+        380.0,
+        15.0
+      ],
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-158/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        110.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10795.0,
+        380.0,
+        22.0
+      ],
+      "text": "Check retry behavior for export sample 80.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-history-159",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-159",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        142.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10827.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-159/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        152.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10837.0,
+        380.0,
+        15.0
+      ],
+      "text": "Agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-history-159/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        171.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10856.0,
+        380.0,
+        22.0
+      ],
+      "text": "The sample completes within the configured retry limit.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-request",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-request",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        203.5,
+        380.0,
+        61.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10888.0,
+        380.0,
+        61.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-request/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        213.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10898.0,
+        380.0,
+        15.0
+      ],
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-request/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        232.5,
+        380.0,
+        22.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10917.0,
+        380.0,
+        22.0
+      ],
+      "text": "Check how the export handles a timeout.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-tool",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        264.5,
+        380.0,
+        248.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10949.0,
+        380.0,
+        248.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#1b1e22ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool/#0",
+      "radius": 9.0,
+      "rect": [
+        20.0,
+        274.5,
+        380.0,
+        228.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10959.0,
+        380.0,
+        228.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        274.5,
+        380.0,
+        33.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10959.0,
+        380.0,
+        33.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        283.5,
+        113.38,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        32.0,
+        10968.0,
+        113.38,
+        15.0
+      ],
+      "text": "Read export/retry.rs",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a1a9adff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool/#0/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        333.47,
+        283.5,
+        54.53,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        333.47,
+        10968.0,
+        54.53,
+        15.0
+      ],
+      "text": "Complete",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        307.5,
+        380.0,
+        195.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        10992.0,
+        380.0,
+        195.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "tool-output",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-tool/#0/#1/tool-output",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        319.5,
+        356.0,
+        171.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        32.0,
+        11004.0,
+        356.0,
+        171.0
+      ],
+      "text": "fn retry_delay(attempt: u32) -> Duration {\n    let base = Duration::from_millis(250);\n    let backoff = base.saturating_mul(2_u32.saturating_pow(attempt));\n    backoff.min(Duration::from_secs(8))\n}\n\nchecked: immediate success, timeout, bounded retry, cancelled export",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 19.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "export-summary",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-summary",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        512.5,
+        380.0,
+        83.0
+      ],
+      "role": "article",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        11197.0,
+        380.0,
+        83.0
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-summary/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        522.5,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        11207.0,
+        380.0,
+        15.0
+      ],
+      "text": "Agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/transcript-rows/export-summary/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        541.5,
+        380.0,
+        44.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "target": [
+        20.0,
+        11226.0,
+        380.0,
+        44.0
+      ],
+      "text": "The retry delay is capped at eight seconds. A cancelled export exits before the next retry.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        611.5,
+        420.0,
+        148.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        611.5,
+        380.0,
+        132.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "composer-area",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        611.5,
+        380.0,
+        109.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "composer-box",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box",
+      "radius": 12.0,
+      "rect": [
+        20.0,
+        611.5,
+        380.0,
+        109.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "scroll",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/scroll",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        623.5,
+        356.0,
+        37.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "composer",
+      "label": "Message",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/scroll/composer",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        623.5,
+        356.0,
+        18.75
+      ],
+      "role": "textbox",
+      "scale": 1.0,
+      "text": "",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 18.75,
+        "size": 15.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        673.0,
+        356.0,
+        36.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "expanded": false,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "slash-trigger",
+      "label": "Commands",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/slash-trigger",
+      "radius": 6.0,
+      "rect": [
+        32.0,
+        673.0,
+        100.22,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/slash-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        43.0,
+        682.88,
+        78.22,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "/ Commands",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "send",
+      "label": "Send",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 0.550000011920929,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/send",
+      "radius": 6.0,
+      "rect": [
+        334.44,
+        673.0,
+        53.56,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 0.550000011920929,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/send/#0",
+      "radius": 0.0,
+      "rect": [
+        345.44,
+        682.88,
+        31.56,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Send",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a1a9adff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": true,
+      "key": "context-status",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/context-status",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        729.0,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Context  8,420 / 32,000 tokens",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#1b1e22ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "agent-map",
+      "label": "Agent map",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map",
+      "radius": 10.0,
+      "rect": [
+        108.0,
+        60.0,
+        300.0,
+        204.5
+      ],
+      "role": "dialog",
+      "scale": 1.0,
+      "shadows": [
+        {
+          "blur": 30.0,
+          "color": "#00000080",
+          "inset": false,
+          "spread": 0.0,
+          "x": 0.0,
+          "y": 8.0
+        }
+      ]
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#0",
+      "radius": 0.0,
+      "rect": [
+        122.0,
+        74.0,
+        272.0,
+        36.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        122.0,
+        82.0,
+        82.17,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Agent map",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 16.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "close-agent-map",
+      "label": "Close Agent map",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#0/close-agent-map",
+      "radius": 6.0,
+      "rect": [
+        337.11,
+        74.0,
+        56.89,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#0/close-agent-map/#0",
+      "radius": 0.0,
+      "rect": [
+        348.11,
+        83.88,
+        34.89,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Close",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1",
+      "radius": 0.0,
+      "rect": [
+        122.0,
+        122.0,
+        272.0,
+        80.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        122.0,
+        122.0,
+        272.0,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Main session",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        122.0,
+        146.25,
+        272.0,
+        56.25
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a0e2c666",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        122.0,
+        146.25,
+        1.0,
+        56.25
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1/#1/#1",
+      "radius": 6.0,
+      "rect": [
+        132.0,
+        146.25,
+        262.0,
+        56.25
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1/#1/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        142.0,
+        156.25,
+        242.0,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Export review",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a0e2c6ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/#1/#1/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        142.0,
+        177.5,
+        242.0,
+        15.0
+      ],
+      "role": "status",
+      "scale": 1.0,
+      "text": "Running · 820 tokens",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#252a2fff",
+      "focusVisible": true,
+      "focusable": true,
+      "focused": true,
+      "inert": false,
+      "key": "stop-agent",
+      "label": "Stop agent",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/stop-agent",
+      "radius": 6.0,
+      "rect": [
+        122.0,
+        214.5,
+        272.0,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "moving": true,
+      "opacity": 0.9409999847412109,
+      "path": "lens/agent-map/stop-agent/#0",
+      "radius": 0.0,
+      "rect": [
+        224.67,
+        224.38,
+        66.67,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Stop agent",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    }
+  ],
+  "reduced_motion": false,
+  "scale": 1.0,
+  "t": 1.5,
+  "time_scale": 1.0,
+  "title": "Agent Lens",
+  "viewport": [
+    420.0,
+    760.0
+  ],
+  "warnings": []
+}

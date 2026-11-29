@@ -1,0 +1,13 @@
+[
+  { "t": 0.12, "type": "tap", "key": "session-export" },
+  { "t": 0.55, "type": "mark", "name": "latest" },
+  { "t": 0.65, "type": "scroll", "key": "transcript", "dy": 870, "dur": 0.35 },
+  { "t": 1.25, "type": "mark", "name": "older" },
+  { "t": 1.35, "type": "scroll", "key": "transcript", "dy": -870, "dur": 0.35 },
+  { "t": 2.10, "type": "key", "name": "Tab", "shift": true },
+  { "t": 2.30, "type": "key", "name": "a", "cmd": true },
+  { "t": 2.40, "type": "key", "name": "c", "cmd": true },
+  { "t": 2.50, "type": "mark", "name": "before-resize" },
+  { "t": 2.60, "type": "resize", "dw": -700, "dh": 0, "dur": 0.45 },
+  { "t": 3.45, "type": "mark", "name": "after-resize" }
+]

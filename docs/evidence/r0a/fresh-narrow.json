@@ -1,0 +1,1088 @@
+{
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      420.0,
+      760.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          420.0,
+          760.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              420.0,
+              760.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  420.0,
+                  68.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      12.0,
+                      16.0,
+                      71.9,
+                      36.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "projects-trigger",
+                    "name": "Projects",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      95.9,
+                      15.0,
+                      71.5,
+                      20.0
+                    ],
+                    "level": 1,
+                    "name": "New chat",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      95.9,
+                      38.0,
+                      71.5,
+                      15.0
+                    ],
+                    "name": "Workbench",
+                    "role": "label"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      319.3,
+                      16.0,
+                      88.8,
+                      36.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "agents-trigger",
+                    "name": "Agent map",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  }
+                ],
+                "key": "chat-header",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  69.0,
+                  420.0,
+                  542.5
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      91.6,
+                      311.9,
+                      236.9,
+                      31.3
+                    ],
+                    "level": 2,
+                    "name": "Start a conversation",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      97.6,
+                      351.1,
+                      224.9,
+                      17.5
+                    ],
+                    "name": "Type / to browse chat commands.",
+                    "role": "label"
+                  }
+                ],
+                "key": "transcript",
+                "name": "Chat transcript",
+                "role": "region"
+              },
+              {
+                "bounds": [
+                  20.0,
+                  611.5,
+                  380.0,
+                  109.5
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      20.0,
+                      611.5,
+                      380.0,
+                      109.5
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-up",
+                          "scroll-down",
+                          "set-scroll-offset"
+                        ],
+                        "bounds": [
+                          32.0,
+                          623.5,
+                          356.0,
+                          37.5
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus",
+                              "set-value",
+                              "replace-selected-text",
+                              "set-text-selection",
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              32.0,
+                              623.5,
+                              356.0,
+                              18.8
+                            ],
+                            "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+                            "key": "composer",
+                            "name": "Message",
+                            "placeholder": "Message or / for commands",
+                            "role": "multiline-text-input",
+                            "states": [
+                              "focused"
+                            ],
+                            "value": ""
+                          }
+                        ],
+                        "key": "scroll",
+                        "role": "scroll-view",
+                        "scroll": [
+                          0.0,
+                          0.0,
+                          0.0
+                        ],
+                        "states": [
+                          "clips"
+                        ]
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "expand"
+                        ],
+                        "bounds": [
+                          32.0,
+                          673.0,
+                          100.2,
+                          36.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              43.0,
+                              682.9,
+                              78.2,
+                              16.3
+                            ],
+                            "name": "/ Commands",
+                            "role": "label"
+                          }
+                        ],
+                        "key": "slash-trigger",
+                        "name": "Commands",
+                        "role": "button",
+                        "states": [
+                          "collapsed"
+                        ]
+                      },
+                      {
+                        "bounds": [
+                          334.4,
+                          673.0,
+                          53.6,
+                          36.0
+                        ],
+                        "key": "send",
+                        "name": "Send",
+                        "role": "button",
+                        "states": [
+                          "disabled"
+                        ]
+                      }
+                    ],
+                    "key": "composer-box",
+                    "role": "group"
+                  }
+                ],
+                "key": "composer-area",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  20.0,
+                  729.0,
+                  380.0,
+                  15.0
+                ],
+                "key": "context-status",
+                "name": "Context  0 / 32,000 tokens",
+                "role": "label"
+              }
+            ],
+            "key": "chat",
+            "name": "Chat",
+            "role": "main"
+          }
+        ],
+        "key": "lens",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Agent Lens",
+    "role": "window"
+  },
+  "anim_t": 0.0,
+  "animating": false,
+  "dark_system": true,
+  "elements": [
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#141719ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "lens",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "chat",
+      "label": "Chat",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "main",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "chat-header",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        68.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        15.0,
+        299.23,
+        38.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "expanded": false,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "projects-trigger",
+      "label": "Projects",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/projects-trigger",
+      "radius": 6.0,
+      "rect": [
+        12.0,
+        16.0,
+        71.92,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/projects-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        23.0,
+        25.88,
+        49.92,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Projects",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        95.92,
+        15.0,
+        71.52,
+        38.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 1,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        95.92,
+        15.0,
+        71.52,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "New chat",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 16.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a1a9adff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/#0/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        95.92,
+        38.0,
+        71.52,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Workbench",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "expanded": false,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "agents-trigger",
+      "label": "Agent map",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/agents-trigger",
+      "radius": 6.0,
+      "rect": [
+        319.23,
+        16.0,
+        88.77,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/chat-header/agents-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        330.23,
+        25.88,
+        66.77,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Agent map",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#343c42ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#1",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        68.0,
+        420.0,
+        1.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "transcript",
+      "label": "Chat transcript",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        69.0,
+        420.0,
+        542.5
+      ],
+      "role": "region",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0",
+      "radius": 0.0,
+      "rect": [
+        71.55,
+        311.88,
+        276.92,
+        56.75
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        91.55,
+        311.88,
+        236.92,
+        31.25
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Start a conversation",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 31.25,
+        "size": 25.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a1a9adff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/transcript/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        97.56,
+        351.13,
+        224.88,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Type / to browse chat commands.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        611.5,
+        420.0,
+        148.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        611.5,
+        380.0,
+        132.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "composer-area",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        611.5,
+        380.0,
+        109.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "composer-box",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box",
+      "radius": 12.0,
+      "rect": [
+        20.0,
+        611.5,
+        380.0,
+        109.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "scroll",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/scroll",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        623.5,
+        356.0,
+        37.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "caret": [
+        32.0,
+        622.5,
+        1.5,
+        20.0
+      ],
+      "color": "#edf0eeff",
+      "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+      "fill": "#00000000",
+      "focusVisible": true,
+      "focusable": true,
+      "focused": true,
+      "inert": false,
+      "key": "composer",
+      "label": "Message",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/scroll/composer",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        623.5,
+        356.0,
+        18.75
+      ],
+      "role": "textbox",
+      "scale": 1.0,
+      "selection": [
+        0,
+        0
+      ],
+      "text": "",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 18.75,
+        "size": 15.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        673.0,
+        356.0,
+        36.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "expanded": false,
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "slash-trigger",
+      "label": "Commands",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/slash-trigger",
+      "radius": 6.0,
+      "rect": [
+        32.0,
+        673.0,
+        100.22,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/slash-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        43.0,
+        682.88,
+        78.22,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "/ Commands",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#343c42ff",
+      "fill": "#252a2fff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "send",
+      "label": "Send",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 0.550000011920929,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/send",
+      "radius": 6.0,
+      "rect": [
+        334.44,
+        673.0,
+        53.56,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0eeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 0.550000011920929,
+      "path": "lens/#0/chat/#3/#0/composer-area/composer-box/#1/send/#0",
+      "radius": 0.0,
+      "rect": [
+        345.44,
+        682.88,
+        31.56,
+        16.25
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Send",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.25,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a1a9adff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "context-status",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "lens/#0/chat/#3/#0/context-status",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        729.0,
+        380.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Context  0 / 32,000 tokens",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    }
+  ],
+  "imeArea": [
+    32.0,
+    623.0,
+    2.0,
+    20.0
+  ],
+  "reduced_motion": false,
+  "scale": 1.0,
+  "t": 0.0,
+  "time_scale": 1.0,
+  "title": "Agent Lens",
+  "viewport": [
+    420.0,
+    760.0
+  ],
+  "warnings": []
+}
