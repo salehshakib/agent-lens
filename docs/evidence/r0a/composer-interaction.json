@@ -1,0 +1,19 @@
+[
+  { "t": 0.15, "type": "ime", "preedit": "nihon", "cursor": [5, 5] },
+  { "t": 0.25, "type": "key", "name": "Enter" },
+  { "t": 0.40, "type": "mark", "name": "preedit" },
+  { "t": 0.50, "type": "ime", "commit": "nihon" },
+  { "t": 0.60, "type": "key", "name": "a", "cmd": true },
+  { "t": 0.70, "paste": "First line\nSecond line" },
+  { "t": 0.80, "type": "mark", "name": "pasted" },
+  { "t": 0.90, "type": "key", "name": "Enter" },
+  { "t": 1.10, "type": "type", "text": "/" },
+  { "t": 1.25, "type": "key", "name": "Down" },
+  { "t": 1.40, "type": "mark", "name": "command-focused" },
+  { "t": 1.50, "type": "key", "name": "Escape" },
+  { "t": 1.65, "type": "mark", "name": "command-returned" },
+  { "t": 1.75, "type": "type", "text": "files" },
+  { "t": 2.05, "type": "key", "name": "Down" },
+  { "t": 2.20, "type": "key", "name": "Enter" },
+  { "t": 2.45, "type": "mark", "name": "inline-card" }
+]

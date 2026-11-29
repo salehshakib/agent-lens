@@ -1,0 +1,152 @@
+> cargo fmt --all -- --check
+exit 0
+> cargo clippy --offline --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.87s
+exit 0
+> cargo build --offline --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.78s
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 1120x760 --scale 1 --theme dark --snap docs/evidence/r0a/fresh-wide.png --tree docs/evidence/r0a/fresh-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 1 frames at 60 fps, gpu init 658.1 ms, first frame 180.92 ms, frame cpu mean 180.918 ms p50 180.918 p95 180.918 max 180.918, 214 instances
+rune: frame cpu p99 180.918 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 44, glyphs 179
+exit 0
+> target/debug/agent-lens.exe --scene slash-card --size 1120x760 --scale 1 --theme dark --snap docs/evidence/r0a/slash-card-wide.png --tree docs/evidence/r0a/slash-card-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 1 frames at 60 fps, gpu init 592.8 ms, first frame 162.23 ms, frame cpu mean 162.230 ms p50 162.230 p95 162.230 max 162.230, 230 instances
+rune: frame cpu p99 162.230 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 54, glyphs 192
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --snap docs/evidence/r0a/fresh-narrow.png --tree docs/evidence/r0a/fresh-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 1 frames at 60 fps, gpu init 775.7 ms, first frame 202.67 ms, frame cpu mean 202.670 ms p50 202.670 p95 202.670 max 202.670, 142 instances
+rune: frame cpu p99 202.670 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 29, glyphs 110
+exit 0
+> target/debug/agent-lens.exe --scene slash-card --size 420x760 --scale 1 --theme dark --snap docs/evidence/r0a/slash-card-narrow.png --tree docs/evidence/r0a/slash-card-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 1 frames at 60 fps, gpu init 827.6 ms, first frame 196.54 ms, frame cpu mean 196.541 ms p50 196.541 p95 196.541 max 196.541, 158 instances
+rune: frame cpu p99 196.541 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 39, glyphs 123
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/navigation.json --at mark:drawer --tree docs/evidence/r0a/nav-drawer.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 28 frames at 60 fps, gpu init 771.0 ms, first frame 208.23 ms, frame cpu mean 3.554 ms p50 2.690 p95 19.004 max 208.232, 222 instances
+rune: frame cpu p99 208.232 ms, over budget 1 of 27 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 7 (cpu p50 4.136 p95 19.004 ms), at-rest frames 20 (the window draws none; forced cpu p50 2.620 p95 3.988 ms), layout nodes 48, glyphs 183
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/navigation.json --at mark:agent-map --tree docs/evidence/r0a/nav-agent-map.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 91 frames at 60 fps, gpu init 864.6 ms, first frame 197.73 ms, frame cpu mean 7.025 ms p50 5.759 p95 13.146 max 197.727, 658 instances
+rune: frame cpu p99 62.577 ms, over budget 2 of 90 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 70 (cpu p50 6.664 p95 13.146 ms), at-rest frames 20 (the window draws none; forced cpu p50 2.712 p95 3.970 ms), layout nodes 85, glyphs 613
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/navigation.json --at mark:stopped --tree docs/evidence/r0a/nav-stopped.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 112 frames at 60 fps, gpu init 798.5 ms, first frame 203.56 ms, frame cpu mean 6.553 ms p50 5.627 p95 12.459 max 203.563, 660 instances
+rune: frame cpu p99 58.062 ms, over budget 3 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 91 (cpu p50 6.209 p95 12.488 ms), at-rest frames 20 (the window draws none; forced cpu p50 2.353 p95 3.179 ms), layout nodes 85, glyphs 613
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/navigation.json --at mark:returned --tree docs/evidence/r0a/nav-run-1.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 157 frames at 60 fps, gpu init 851.3 ms, first frame 196.60 ms, frame cpu mean 5.754 ms p50 4.662 p95 9.345 max 196.599, 585 instances
+rune: frame cpu p99 19.739 ms, over budget 2 of 156 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 113 (cpu p50 5.548 p95 9.539 ms), at-rest frames 43 (the window draws none; forced cpu p50 3.018 p95 4.531 ms), layout nodes 71, glyphs 551
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/navigation.json --at mark:returned --tree docs/evidence/r0a/nav-run-2.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 157 frames at 60 fps, gpu init 814.0 ms, first frame 231.58 ms, frame cpu mean 5.865 ms p50 4.666 p95 9.890 max 231.581, 585 instances
+rune: frame cpu p99 20.309 ms, over budget 2 of 156 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 113 (cpu p50 5.513 p95 10.512 ms), at-rest frames 43 (the window draws none; forced cpu p50 3.131 p95 4.714 ms), layout nodes 71, glyphs 551
+exit 0
+> target/debug/agent-lens.exe --scene reduced-motion --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/navigation.json --at mark:returned --tree docs/evidence/r0a/nav-reduced-motion.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 157 frames at 60 fps, gpu init 791.9 ms, first frame 211.97 ms, frame cpu mean 4.736 ms p50 3.815 p95 8.345 max 211.974, 585 instances
+rune: frame cpu p99 16.376 ms, over budget 1 of 156 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 4.671 p95 13.127 ms), at-rest frames 103 (the window draws none; forced cpu p50 3.438 p95 5.587 ms), layout nodes 71, glyphs 551
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 1120x760 --scale 1 --theme dark --script docs/evidence/r0a/transcript-interaction.json --at mark:latest --tree docs/evidence/r0a/transcript-latest.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 34 frames at 60 fps, gpu init 754.6 ms, first frame 195.91 ms, frame cpu mean 7.049 ms p50 5.692 p95 9.084 max 195.913, 797 instances
+rune: frame cpu p99 195.913 ms, over budget 1 of 33 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 22 (cpu p50 6.887 p95 9.084 ms), at-rest frames 11 (the window draws none; forced cpu p50 2.955 p95 4.802 ms), layout nodes 89, glyphs 756
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 1120x760 --scale 1 --theme dark --script docs/evidence/r0a/transcript-interaction.json --at mark:older --tree docs/evidence/r0a/transcript-older.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 76 frames at 60 fps, gpu init 605.8 ms, first frame 167.37 ms, frame cpu mean 6.004 ms p50 5.579 p95 8.960 max 167.373, 594 instances
+rune: frame cpu p99 55.633 ms, over budget 1 of 75 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 43 (cpu p50 5.984 p95 9.714 ms), at-rest frames 32 (the window draws none; forced cpu p50 3.447 p95 5.279 ms), layout nodes 109, glyphs 558
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 1120x760 --scale 1 --theme dark --script docs/evidence/r0a/transcript-interaction.json --at mark:before-resize --tree docs/evidence/r0a/transcript-before-resize.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 151 frames at 60 fps, gpu init 606.3 ms, first frame 165.96 ms, frame cpu mean 6.713 ms p50 6.143 p95 10.798 max 165.961, 717 instances
+rune: frame cpu p99 49.662 ms, over budget 1 of 150 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 43 (cpu p50 8.544 p95 13.366 ms), at-rest frames 107 (the window draws none; forced cpu p50 5.439 p95 8.508 ms), layout nodes 89, glyphs 672
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 1120x760 --scale 1 --theme dark --script docs/evidence/r0a/transcript-interaction.json --at mark:after-resize --tree docs/evidence/r0a/transcript-after-resize.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 208 frames at 60 fps, gpu init 769.2 ms, first frame 221.53 ms, frame cpu mean 6.874 ms p50 6.576 p95 10.305 max 221.529, 594 instances
+rune: frame cpu p99 15.181 ms, over budget 1 of 207 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 69 (cpu p50 8.466 p95 12.249 ms), at-rest frames 138 (the window draws none; forced cpu p50 5.664 p95 8.984 ms), layout nodes 71, glyphs 551
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/composer-interaction.json --at mark:preedit --tree docs/evidence/r0a/composer-preedit.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 25 frames at 60 fps, gpu init 820.2 ms, first frame 195.87 ms, frame cpu mean 3.081 ms p50 2.836 p95 8.088 max 195.868, 127 instances
+rune: frame cpu p99 195.868 ms, over budget 0 of 24 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 24 (the window draws none; forced cpu p50 2.836 p95 4.724 ms), layout nodes 29, glyphs 115
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/composer-interaction.json --at mark:pasted --tree docs/evidence/r0a/composer-pasted.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 49 frames at 60 fps, gpu init 783.3 ms, first frame 210.77 ms, frame cpu mean 3.472 ms p50 3.174 p95 8.516 max 210.766, 140 instances
+rune: frame cpu p99 210.766 ms, over budget 0 of 48 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 19 (cpu p50 3.299 p95 4.391 ms), at-rest frames 29 (the window draws none; forced cpu p50 2.989 p95 5.029 ms), layout nodes 29, glyphs 129
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/composer-interaction.json --at mark:command-focused --tree docs/evidence/r0a/composer-command-focused.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 85 frames at 60 fps, gpu init 826.8 ms, first frame 229.48 ms, frame cpu mean 3.460 ms p50 3.041 p95 5.676 max 229.476, 144 instances
+rune: frame cpu p99 13.774 ms, over budget 0 of 84 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 55 (cpu p50 3.334 p95 5.669 ms), at-rest frames 29 (the window draws none; forced cpu p50 2.729 p95 5.641 ms), layout nodes 34, glyphs 128
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/composer-interaction.json --at mark:command-returned --tree docs/evidence/r0a/composer-command-returned.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 777.3 ms, first frame 199.42 ms, frame cpu mean 3.365 ms p50 2.774 p95 6.031 max 199.422, 135 instances
+rune: frame cpu p99 17.284 ms, over budget 1 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 70 (cpu p50 3.077 p95 6.031 ms), at-rest frames 29 (the window draws none; forced cpu p50 2.424 p95 4.311 ms), layout nodes 30, glyphs 122
+exit 0
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --script docs/evidence/r0a/composer-interaction.json --at mark:inline-card --tree docs/evidence/r0a/composer-inline-card.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 148 frames at 60 fps, gpu init 738.3 ms, first frame 170.63 ms, frame cpu mean 3.329 ms p50 2.901 p95 5.124 max 170.626, 219 instances
+rune: frame cpu p99 16.039 ms, over budget 0 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 118 (cpu p50 3.197 p95 5.097 ms), at-rest frames 29 (the window draws none; forced cpu p50 2.334 p95 4.632 ms), layout nodes 42, glyphs 178
+exit 0
+> target/debug/agent-lens.exe --native --trace docs/evidence/r0a/native-first-frame.jsonl --frames 1
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU driving the primary display
+rune: a surface draws with wgpu Dx12 on AMD Radeon(TM) Graphics
+exit 0
+WGPU_ADAPTER_NAME=Microsoft Basic Render Driver
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --snap docs/evidence/r0a/warp-fresh-narrow.png
+rune: GPU "Microsoft Basic Render Driver" (wgpu; Dx12, Cpu): WGPU_ADAPTER_NAME
+rune: 1 frames at 60 fps, gpu init 115.1 ms, first frame 234.70 ms, frame cpu mean 234.698 ms p50 234.698 p95 234.698 max 234.698, 142 instances
+rune: frame cpu p99 234.698 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 29, glyphs 110
+exit 0
+WGPU_ADAPTER_NAME=Agent Lens R0A unavailable adapter
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --snap target/r0a-no-adapter.png
+rune: no GPU: no GPU adapter matches WGPU_ADAPTER_NAME="Agent Lens R0A unavailable adapter"
+no GPU adapter matches WGPU_ADAPTER_NAME="Agent Lens R0A unavailable adapter"
+exit 2
+Verified byte-identical replay trees (SHA-256 7E723D83601BA15995BDF64F19E10C0BE4A87A4F8F0B82147CAE24251044C254)
+Verified keyboard focus enters the projects drawer
+Verified keyboard navigation opens the Export reliability session
+Verified keyboard focus reaches Stop agent
+Verified Stop agent changes the synthetic status
+Verified Escape dismisses Agent map and returns focus to its trigger
+Verified same focus return with reduced motion
+Verified scrolling loads a different virtual range
+Verified focus and multiline selection survive the width change
+Verified synthetic IME preedit receives Return before composer submission
+Verified injected multiline paste preserves its newline
+Verified Down moves focus to the slash option
+Verified Escape returns focus to the composer and retains the draft
+Verified Enter opens the Files card inline

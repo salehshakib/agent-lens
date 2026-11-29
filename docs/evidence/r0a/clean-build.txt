@@ -1,0 +1,194 @@
+Target directory was absent before the build.
+> cargo build --offline --locked --target-dir target/r0a-clean
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling windows-link v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling libm v0.2.16
+   Compiling cfg_aliases v0.2.2
+   Compiling autocfg v1.5.1
+   Compiling smallvec v1.16.6
+   Compiling once_cell v1.21.4
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling hashbrown v0.17.2
+   Compiling windows-threading v0.2.1
+   Compiling shlex v2.0.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling arrayvec v0.7.9
+   Compiling memchr v2.8.3
+   Compiling thiserror v2.0.21
+   Compiling equivalent v1.0.3
+   Compiling writeable v0.6.4
+   Compiling num-traits v0.2.19
+   Compiling log v0.4.35
+   Compiling zerocopy v0.8.66
+   Compiling rustversion v1.0.23
+   Compiling rustc-hash v1.1.0
+   Compiling indexmap v2.14.2
+   Compiling cc v1.12.0
+   Compiling serde_core v1.0.229
+   Compiling simd-adler32 v0.3.10
+   Compiling litemap v0.8.3
+   Compiling naga v30.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling windows-sys v0.61.2
+   Compiling raw-window-handle v0.6.2
+   Compiling static_assertions v1.1.0
+   Compiling adler2 v2.0.1
+   Compiling parking_lot_core v0.9.12
+   Compiling zmij v1.0.23
+   Compiling crc32fast v1.5.6
+   Compiling bit-vec v0.9.1
+   Compiling unicode-width v0.2.3
+   Compiling utf_types v1.0.0
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling constant_time_eq v0.6.2
+   Compiling utf8_iter v1.1.0
+   Compiling bit-set v0.10.0
+   Compiling codespan-reporting v0.13.1
+   Compiling portable-atomic v1.15.0
+   Compiling scopeguard v1.2.0
+   Compiling allocator-api2 v0.2.22
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.16.1
+   Compiling lock_api v0.4.14
+   Compiling miniz_oxide v0.9.1
+   Compiling wgpu-hal v30.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling icu_properties_data v2.4.0
+   Compiling blake3 v1.8.8
+   Compiling icu_locale_fallback_data v2.4.0
+   Compiling itoa v1.0.19
+   Compiling presser v0.3.1
+   Compiling object v0.39.1
+   Compiling flate2 v1.1.11
+   Compiling parking_lot v0.12.5
+   Compiling ordered-float v5.5.1
+   Compiling synstructure v0.14.0
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling libloading v0.8.9
+   Compiling rustc-hash v2.1.3
+   Compiling pxfm v0.1.30
+   Compiling icu_segmenter_data v2.4.0
+   Compiling range-alloc v0.1.5
+   Compiling weezl v0.1.12
+   Compiling rune-motion v0.1.0 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling byteorder-lite v0.1.0
+   Compiling quick-error v2.0.1
+   Compiling color_quant v1.1.0
+   Compiling profiling v1.0.18
+   Compiling icu_normalizer_data v2.4.0
+   Compiling renderdoc-sys v1.1.0
+   Compiling cpufeatures v0.3.1
+   Compiling zune-core v0.5.3
+   Compiling image-webp v0.2.4
+   Compiling gif v0.14.2
+   Compiling zune-jpeg v0.5.15
+   Compiling bytemuck_derive v1.12.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling zerofrom v0.1.8
+   Compiling thiserror-impl v2.0.21
+   Compiling yoke v0.8.4
+   Compiling zerocopy-derive v0.8.66
+   Compiling bytemuck v1.25.2
+   Compiling moxcms v0.8.1
+   Compiling rune-core v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling zerotrie v0.2.5
+   Compiling png v0.18.1
+   Compiling font-types v0.12.7
+   Compiling windows-core v0.62.2
+   Compiling zerovec v0.11.9
+   Compiling windows-future v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling read-fonts v0.41.0
+   Compiling naga-types v30.0.2
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling wgpu-types v30.0.2
+   Compiling windows v0.62.2
+   Compiling wgpu-core v30.0.2
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling litrs v1.1.0
+   Compiling wgpu v30.0.2
+   Compiling version_check v0.9.5
+   Compiling linebender_resource_handle v0.1.1
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling document-features v0.2.12
+   Compiling icu_provider v2.4.0
+   Compiling parlance v0.1.1
+   Compiling memmap2 v0.9.12
+   Compiling image v0.25.10
+   Compiling icu_properties v2.4.0
+   Compiling icu_locale_fallback v2.4.0
+   Compiling ar_archive_writer v0.5.5
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_segmenter v2.4.0
+   Compiling slotmap v1.1.1
+   Compiling libc v0.2.191
+   Compiling parley_emoji v0.12.0
+   Compiling psm v0.1.32
+   Compiling stacker v0.1.25
+   Compiling parley_data v0.12.0
+   Compiling arrayref v0.3.9
+   Compiling yazi v0.2.2
+   Compiling strict-num v0.1.1
+   Compiling rune-gpu v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling unicode-segmentation v1.13.3
+   Compiling zeno v0.3.3
+   Compiling uuid v1.29.3
+   Compiling accesskit v0.25.2
+   Compiling rune-tiny-skia-path v0.11.4 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling half v2.7.1
+   Compiling rune-image v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling windows-targets v0.52.6
+   Compiling winit v0.30.13 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling pin-project-lite v0.2.18
+   Compiling pollster v1.0.3
+   Compiling zeroize v1.9.2
+   Compiling error-code v3.4.0
+   Compiling tracing-core v0.1.36
+   Compiling clipboard-win v5.4.3
+   Compiling taffy v0.15.1
+   Compiling windows-sys v0.52.0
+   Compiling tracing v0.1.44
+   Compiling accesskit_consumer v0.39.2
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling cursor-icon v1.2.0
+   Compiling skrifa v0.44.0
+   Compiling harfrust v0.12.0
+   Compiling smol_str v0.2.2
+   Compiling dpi v0.1.2
+   Compiling rune-taffy v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling arboard v3.7.0
+   Compiling windows-registry v0.6.1
+   Compiling swash v0.2.10
+   Compiling wgpu-naga-bridge v30.0.2
+   Compiling gpu-allocator v0.28.0
+   Compiling fontique v0.12.0
+   Compiling accesskit_windows v0.35.2 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling rune-spell v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling parley_engine v0.12.0 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling parley v0.12.0
+   Compiling rune-text v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling wgpu-core-deps-windows-linux-android v30.0.2
+   Compiling rune-edit v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling rune-staging v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling rune-media v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 55s
+exit 0
+Cargo.lock SHA-256 AB5706134BDF23DCFCDA461C158BC6953FECAEC3BC11D0E85ECA92B8CF4C06A4

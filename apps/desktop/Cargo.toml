@@ -1,0 +1,10 @@
+[package]
+name = "agent-lens"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+agent-lens-ui.workspace = true
+rune.workspace = true
