@@ -22,8 +22,8 @@ OpenCode (Rune) is the reference for native rendering, workspace organization, a
 14. [Security and privacy](14-security.md)
 15. [Milestones and verification](15-milestones.md)
 16. [Slash commands and inline cards](16-slash-commands.md)
-18. [CLI evidence](cli-evidence.md)
 17. [Chat runtime, ownership, and controls](17-chat-runtime.md)
+18. [CLI evidence](cli-evidence.md)
 
 ## Implementation plans
 
