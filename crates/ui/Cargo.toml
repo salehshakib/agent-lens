@@ -6,4 +6,5 @@ license.workspace = true
 publish = false
 
 [dependencies]
+agent-lens-runtime.workspace = true
 rune.workspace = true

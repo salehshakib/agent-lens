@@ -22,10 +22,12 @@ R0 proves the desktop shell, platform boundary, and development loop. The milest
 
 **Runtime and platform process boundary.** Own `crates/runtime` and `crates/platform` after the candidate shell establishes the UI integration shape.
 
-- [ ] Start the proposed async runtime outside the UI thread. Prototype command intake, a bounded projection channel, UI wakeups, and a way to request a fresh snapshot after a sequence gap. Represent startup, running, draining, exited, and failed states explicitly.
-- [ ] Keep spawn policy in platform code. Resolve the installed native executable from an approved local path, set a validated cwd and profile-specific environment, and pass typed arguments. Separate stdin, stdout, and stderr. Frame bounded UTF-8 JSONL, handle CRLF, and keep reader and writer progress independent.
-- [ ] On Windows, prototype launch and retained process identity, descendant containment with a Job Object, and graceful request before escalation for an explicitly owned child. Prove which operations work with the verified install layout. Specify equivalent process group ownership and signal checks on macOS/Linux with independent gates.
-- [ ] Define how shutdown drains exited workers and how an app/window shutdown request handles active work. Preserve uncertain send and terminal outcome metadata on failure. A new app process reacquires observation through discovery and takes control only through independently verified ownership.
+- [x] Start the proposed async runtime outside the UI thread. Prototype command intake, a bounded projection channel, UI wakeups, and a way to request a fresh snapshot after a sequence gap. Represent startup, running, draining, exited, and failed states explicitly.
+- [x] Keep spawn policy in platform code. Resolve the installed native executable from an approved local path, set a validated cwd and profile-specific environment, and pass typed arguments. Separate stdin, stdout, and stderr. Frame bounded UTF-8 JSONL, handle CRLF, and keep reader and writer progress independent.
+- [x] On Windows, prototype launch and retained process identity, descendant containment with a Job Object, and graceful request before escalation for an explicitly owned child. Prove which operations work with the verified install layout. Specify equivalent process group ownership and signal checks on macOS/Linux with independent gates.
+- [x] Define how shutdown drains exited workers and how an app/window shutdown request handles active work. Preserve uncertain send and terminal outcome metadata on failure. A new app process reacquires observation through discovery and takes control only through independently verified ownership.
+
+[Windows evidence and platform gates](../../evidence/r0b/README.md)
 
 **Verify.** Use a local harmless worker that echoes typed argv and emits partial JSONL, floods stderr, and starts its own disposable child. Include a cwd with spaces and non-ASCII text, a slow reader, and an unrelated sibling process. Verify that only the owned worker/child are cleaned up, the unrelated sibling stays live, and the window handles input while the streams back up. Record platform gaps and keep the corresponding controls unavailable.
 
