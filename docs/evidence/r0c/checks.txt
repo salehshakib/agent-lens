@@ -1,0 +1,596 @@
+Agent Lens R0C verification
+Initial Cargo.lock SHA-256 0AD587732D94300D90AADD7F4CB95EDB147D597F5699DD2D9DEFB9EDC48BFAF3
+
+> cargo fmt --all -- --check
+exit 0
+
+> cargo clippy --workspace --all-targets --offline -- -D warnings
+    Checking hashbrown v0.17.2
+    Checking windows-strings v0.5.1
+    Checking windows-result v0.4.1
+    Checking windows-sys v0.61.2
+    Checking windows-threading v0.2.1
+    Checking libm v0.2.16
+    Checking stable_deref_trait v1.2.1
+    Checking equivalent v1.0.3
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+    Checking writeable v0.6.4
+    Checking arrayvec v0.7.9
+    Checking log v0.4.35
+    Checking serde_core v1.0.229
+    Checking simd-adler32 v0.3.10
+    Checking rustc-hash v1.1.0
+    Checking litemap v0.8.3
+    Checking unicode-width v0.2.3
+    Checking bit-vec v0.9.1
+    Checking static_assertions v1.1.0
+    Checking adler2 v2.0.1
+    Checking raw-window-handle v0.6.2
+    Checking utf_types v1.0.0
+    Checking allocator-api2 v0.2.22
+    Checking unicode-ident v1.0.27
+    Checking bit-set v0.10.0
+    Checking codespan-reporting v0.13.1
+    Checking scopeguard v1.2.0
+    Checking crc32fast v1.5.6
+    Checking indexmap v2.14.2
+    Checking lock_api v0.4.14
+    Checking utf8_iter v1.1.0
+    Checking parking_lot_core v0.9.12
+    Checking miniz_oxide v0.9.1
+    Checking hashbrown v0.16.1
+    Checking presser v0.3.1
+    Checking portable-atomic v1.15.0
+    Checking miniz_oxide v0.8.9
+    Checking parking_lot v0.12.5
+    Checking fdeflate v0.3.7
+    Checking num-traits v0.2.19
+    Checking libloading v0.8.9
+    Checking flate2 v1.1.11
+   Compiling memchr v2.8.3
+    Checking color_quant v1.1.0
+    Checking rustc-hash v2.1.3
+    Checking zune-core v0.5.3
+    Checking renderdoc-sys v1.1.0
+    Checking profiling v1.0.18
+    Checking quick-error v2.0.1
+    Checking byteorder-lite v0.1.0
+    Checking rune-motion v0.1.0 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking range-alloc v0.1.5
+    Checking pxfm v0.1.30
+    Checking weezl v0.1.12
+    Checking png v0.18.1
+    Checking zune-jpeg v0.5.15
+    Checking image-webp v0.2.4
+    Checking ordered-float v5.5.1
+    Checking gif v0.14.2
+   Compiling object v0.39.1
+    Checking icu_locale_fallback_data v2.4.0
+    Checking serde_json v1.0.154
+    Checking serde v1.0.229
+    Checking icu_properties_data v2.4.0
+    Checking icu_segmenter_data v2.4.0
+    Checking icu_normalizer_data v2.4.0
+    Checking constant_time_eq v0.6.2
+    Checking parlance v0.1.1
+    Checking cpufeatures v0.3.1
+    Checking memmap2 v0.9.12
+    Checking linebender_resource_handle v0.1.1
+    Checking blake3 v1.8.8
+    Checking hashlink v0.12.2
+    Checking parley_emoji v0.12.0
+    Checking windows_x86_64_msvc v0.52.6
+    Checking zeno v0.3.3
+    Checking uuid v1.29.3
+    Checking unicode-segmentation v1.13.3
+    Checking arrayref v0.3.9
+    Checking rusqlite v0.43.0
+    Checking strict-num v0.1.1
+    Checking yazi v0.2.2
+   Compiling cfg-if v1.0.5
+    Checking accesskit v0.25.2
+    Checking windows-targets v0.52.6
+   Compiling synstructure v0.14.0
+    Checking slotmap v1.1.1
+    Checking libc v0.2.191
+    Checking zeroize v1.9.2
+    Checking error-code v3.4.0
+    Checking tracing-core v0.1.36
+    Checking pollster v1.0.3
+    Checking moxcms v0.8.1
+    Checking taffy v0.15.1
+    Checking clipboard-win v5.4.3
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking accesskit_consumer v0.39.2
+    Checking windows-sys v0.52.0
+    Checking dpi v0.1.2
+    Checking tracing v0.1.44
+    Checking smol_str v0.2.2
+    Checking rune-core v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling windows-implement v0.60.2
+   Compiling windows-interface v0.59.3
+   Compiling zerocopy-derive v0.8.66
+    Checking dirs-sys v0.5.0
+    Checking mio v1.2.5
+    Checking directories v6.0.0
+    Checking agent-lens-storage v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\storage)
+    Checking cursor-icon v1.2.0
+    Checking windows-registry v0.6.1
+    Checking tempfile v3.27.0
+    Checking windows-core v0.62.2
+   Compiling ar_archive_writer v0.5.5
+   Compiling bytemuck_derive v1.12.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+    Checking windows-numerics v0.3.1
+    Checking windows-future v0.3.2
+    Checking windows-collections v0.3.2
+    Checking zerocopy v0.8.66
+   Compiling psm v0.1.32
+    Checking tokio v1.54.1
+    Checking windows v0.62.2
+    Checking bytemuck v1.25.2
+    Checking thiserror v2.0.21
+    Checking zerofrom v0.1.8
+    Checking naga-types v30.0.2
+    Checking font-types v0.12.7
+    Checking image v0.25.10
+    Checking rune-tiny-skia-path v0.11.4 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking yoke v0.8.4
+    Checking wgpu-types v30.0.2
+    Checking stacker v0.1.25
+    Checking winit v0.30.13 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking read-fonts v0.41.0
+    Checking rune-taffy v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking tinystr v0.8.5
+    Checking potential_utf v0.1.6
+    Checking icu_collections v2.4.0
+    Checking icu_locale_core v2.4.0
+    Checking agent-lens-platform v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\platform)
+    Checking rune-image v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking arboard v3.7.0
+    Checking agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\runtime)
+    Checking icu_provider v2.4.0
+    Checking icu_properties v2.4.0
+    Checking icu_locale_fallback v2.4.0
+    Checking icu_normalizer v2.4.0
+    Checking icu_segmenter v2.4.0
+    Checking half v2.7.1
+    Checking naga v30.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking parley_data v0.12.0
+    Checking skrifa v0.44.0
+    Checking harfrust v0.12.0
+    Checking swash v0.2.10
+    Checking wgpu-naga-bridge v30.0.2
+    Checking gpu-allocator v0.28.0
+    Checking fontique v0.12.0
+    Checking accesskit_windows v0.35.2 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-spell v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking wgpu-hal v30.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking parley_engine v0.12.0 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking parley v0.12.0
+    Checking rune-text v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking wgpu-core-deps-windows-linux-android v30.0.2
+    Checking wgpu-core v30.0.2
+    Checking rune-edit v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking wgpu v30.0.2
+    Checking rune-staging v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-gpu v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-media v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\ui)
+    Checking agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 16s
+exit 0
+
+> cargo test --workspace --offline
+   Compiling agent-lens-storage v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\storage)
+   Compiling fastrand v2.5.0
+   Compiling agent-lens-platform v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\platform)
+   Compiling getrandom v0.4.3
+   Compiling tempfile v3.27.0
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\runtime)
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.96s
+     Running unittests src\main.rs (target\debug\deps\agent_lens-2e96dadcda4c372b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-66f82185a02a0bbf.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-267753aa0d7b18e7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_storage-c53f2d51d05f65b1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-9dd96c9df9e80ec4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
+
+> cargo build --workspace --offline --locked
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.25s
+exit 0
+
+> cargo build --workspace --offline --locked --release
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling windows-link v0.2.1
+   Compiling foldhash v0.2.0
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling smallvec v1.16.6
+   Compiling libm v0.2.16
+   Compiling autocfg v1.5.1
+   Compiling hashbrown v0.17.2
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling cfg_aliases v0.2.2
+   Compiling once_cell v1.21.4
+   Compiling windows-sys v0.61.2
+   Compiling windows-threading v0.2.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling rustversion v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling cc v1.12.0
+   Compiling thiserror v2.0.21
+   Compiling equivalent v1.0.3
+   Compiling writeable v0.6.4
+   Compiling arrayvec v0.7.9
+   Compiling serde_core v1.0.229
+   Compiling zerocopy v0.8.66
+   Compiling log v0.4.35
+   Compiling indexmap v2.14.2
+   Compiling litemap v0.8.3
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling simd-adler32 v0.3.10
+   Compiling zmij v1.0.23
+   Compiling rustc-hash v1.1.0
+   Compiling naga v30.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling constant_time_eq v0.6.2
+   Compiling crc32fast v1.5.6
+   Compiling bit-vec v0.9.1
+   Compiling unicode-width v0.2.3
+   Compiling static_assertions v1.1.0
+   Compiling raw-window-handle v0.6.2
+   Compiling parking_lot_core v0.9.12
+   Compiling utf_types v1.0.0
+   Compiling serde_json v1.0.154
+   Compiling adler2 v2.0.1
+   Compiling utf8_iter v1.1.0
+   Compiling bit-set v0.10.0
+   Compiling codespan-reporting v0.13.1
+   Compiling scopeguard v1.2.0
+   Compiling serde v1.0.229
+   Compiling blake3 v1.8.8
+   Compiling portable-atomic v1.15.0
+   Compiling allocator-api2 v0.2.22
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling lock_api v0.4.14
+   Compiling hashbrown v0.16.1
+   Compiling miniz_oxide v0.9.1
+   Compiling wgpu-hal v30.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling presser v0.3.1
+   Compiling icu_locale_fallback_data v2.4.0
+   Compiling object v0.39.1
+   Compiling icu_properties_data v2.4.0
+   Compiling flate2 v1.1.11
+   Compiling parking_lot v0.12.5
+   Compiling ordered-float v5.5.1
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling libloading v0.8.9
+   Compiling pxfm v0.1.30
+   Compiling range-alloc v0.1.5
+   Compiling synstructure v0.14.0
+   Compiling zune-core v0.5.3
+   Compiling icu_segmenter_data v2.4.0
+   Compiling profiling v1.0.18
+   Compiling icu_normalizer_data v2.4.0
+   Compiling weezl v0.1.12
+   Compiling rune-motion v0.1.0 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling renderdoc-sys v1.1.0
+   Compiling color_quant v1.1.0
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling zerocopy-derive v0.8.66
+   Compiling rustc-hash v2.1.3
+   Compiling byteorder-lite v0.1.0
+   Compiling quick-error v2.0.1
+   Compiling gif v0.14.2
+   Compiling image-webp v0.2.4
+   Compiling zune-jpeg v0.5.15
+   Compiling png v0.18.1
+   Compiling windows-core v0.62.2
+   Compiling rune-core v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling bytemuck_derive v1.12.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling windows-numerics v0.3.1
+   Compiling windows-future v0.3.2
+   Compiling bytemuck v1.25.2
+   Compiling zerofrom v0.1.8
+   Compiling windows-collections v0.3.2
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling thiserror-impl v2.0.21
+   Compiling yoke v0.8.4
+   Compiling windows v0.62.2
+   Compiling font-types v0.12.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling read-fonts v0.41.0
+   Compiling moxcms v0.8.1
+   Compiling naga-types v30.0.2
+   Compiling wgpu-types v30.0.2
+   Compiling wgpu-core v30.0.2
+   Compiling litrs v1.1.0
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling document-features v0.2.12
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling ar_archive_writer v0.5.5
+   Compiling wgpu v30.0.2
+   Compiling cpufeatures v0.3.1
+   Compiling pkg-config v0.3.34
+   Compiling icu_provider v2.4.0
+   Compiling half v2.7.1
+   Compiling memmap2 v0.9.12
+   Compiling pin-project-lite v0.2.18
+   Compiling icu_properties v2.4.0
+   Compiling image v0.25.10
+   Compiling icu_locale_fallback v2.4.0
+   Compiling parlance v0.1.1
+   Compiling version_check v0.9.5
+   Compiling vcpkg v0.2.15
+   Compiling linebender_resource_handle v0.1.1
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling slotmap v1.1.1
+   Compiling parley_data v0.12.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling icu_segmenter v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling psm v0.1.32
+   Compiling libc v0.2.191
+   Compiling parley_emoji v0.12.0
+   Compiling skrifa v0.44.0
+   Compiling harfrust v0.12.0
+   Compiling rune-image v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling stacker v0.1.25
+   Compiling unicode-segmentation v1.13.3
+   Compiling rune-gpu v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling strict-num v0.1.1
+   Compiling wgpu-naga-bridge v30.0.2
+   Compiling arrayref v0.3.9
+   Compiling zeno v0.3.3
+   Compiling yazi v0.2.2
+   Compiling uuid v1.29.3
+   Compiling option-ext v0.2.0
+   Compiling dirs-sys v0.5.0
+   Compiling accesskit v0.25.2
+   Compiling swash v0.2.10
+   Compiling rune-tiny-skia-path v0.11.4 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling windows-targets v0.52.6
+   Compiling tokio-macros v2.7.2
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling winit v0.30.13 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling pollster v1.0.3
+   Compiling zeroize v1.9.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling bytes v1.12.2
+   Compiling error-code v3.4.0
+   Compiling tracing-core v0.1.36
+   Compiling fallible-iterator v0.3.0
+   Compiling tracing v0.1.44
+   Compiling tokio v1.54.1
+   Compiling clipboard-win v5.4.3
+   Compiling windows-sys v0.52.0
+   Compiling taffy v0.15.1
+   Compiling rusqlite v0.43.0
+   Compiling accesskit_consumer v0.39.2
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling directories v6.0.0
+   Compiling cursor-icon v1.2.0
+   Compiling smol_str v0.2.2
+   Compiling dpi v0.1.2
+   Compiling agent-lens-storage v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\storage)
+   Compiling agent-lens-platform v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\platform)
+   Compiling rune-taffy v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling arboard v3.7.0
+   Compiling windows-registry v0.6.1
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\runtime)
+   Compiling gpu-allocator v0.28.0
+   Compiling fontique v0.12.0
+   Compiling rune-spell v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling accesskit_windows v0.35.2 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling parley_engine v0.12.0 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling parley v0.12.0
+   Compiling wgpu-core-deps-windows-linux-android v30.0.2
+   Compiling rune-text v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling rune-edit v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling rune-staging v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling rune-media v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `release` profile [optimized] target(s) in 3m 43s
+exit 0
+
+> powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/check-rust.ps1 -DependenciesOnly
+Workspace dependency directions passed.
+exit 0
+
+> target/release/agent-lens.exe --tree target\r0c-release-feb32cfc49ea41ca87c2a1a636326f20\tree.out
+Agent Lens: command-line tooling requires the dev-fixtures feature
+exit 2
+PASS release --tree created no artifact
+
+> target/release/agent-lens.exe --snap target\r0c-release-feb32cfc49ea41ca87c2a1a636326f20\snap.out
+Agent Lens: command-line tooling requires the dev-fixtures feature
+exit 2
+PASS release --snap created no artifact
+
+> target/release/agent-lens.exe --script target\r0c-release-feb32cfc49ea41ca87c2a1a636326f20\script.out
+Agent Lens: command-line tooling requires the dev-fixtures feature
+exit 2
+PASS release --script created no artifact
+
+> target/release/agent-lens.exe --trace target\r0c-release-feb32cfc49ea41ca87c2a1a636326f20\trace.out
+Agent Lens: command-line tooling requires the dev-fixtures feature
+exit 2
+PASS release --trace created no artifact
+
+> cargo build --release --offline --locked -p agent-lens --example r0b-verify
+error: target `r0b-verify` in package `agent-lens` requires the features: `dev-fixtures`
+Consider enabling them by passing, e.g., `--features="dev-fixtures"`
+exit 101
+
+> cargo build --release --offline --locked -p agent-lens --example r0c-verify
+error: target `r0c-verify` in package `agent-lens` requires the features: `dev-fixtures`
+Consider enabling them by passing, e.g., `--features="dev-fixtures"`
+exit 101
+
+> cargo build --release --offline --locked -p agent-lens-runtime --example r0b-worker
+error: target `r0b-worker` in package `agent-lens-runtime` requires the features: `dev-fixtures`
+Consider enabling them by passing, e.g., `--features="dev-fixtures"`
+exit 101
+
+> cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Checking agent-lens-storage v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\storage)
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\runtime)
+    Checking agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\ui)
+    Checking agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 18.65s
+exit 0
+
+> cargo run --offline --locked -p agent-lens --features dev-fixtures --example r0c-verify
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\runtime)
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 56.10s
+     Running `target\debug\examples\r0c-verify.exe`
+clean restart kept preferences, approved root, profile, anchor and cache snapshot
+generation rollover committed; stale replay and a partial SQL failure left the prior snapshot intact
+Agent Lens storage: The derived cache needs to be rebuilt from approved sources
+damaged cache rebuilt from approved fixture metadata; retained data survived
+version 1 upgraded and version 2 navigation anchor survived restart
+interrupted version 2 transaction rolled back and startup replayed the migration
+Agent Lens storage: Retained storage is busy; retry when it is available
+busy write returned a recovery error, kept prior data and produced no send acknowledgment
+Agent Lens storage: Retained storage is inaccessible
+inaccessible retained location returned its explicit recovery state
+Agent Lens storage: Retained schema version 3 is incompatible with version 2
+future retained schema was reported and preserved
+Agent Lens storage: Cache schema version 2 is incompatible with version 1
+future cache schema was preserved and retained data remained readable
+R0C storage verification passed
+exit 0
+
+> cargo build --offline --locked -p agent-lens --features dev-fixtures
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0c\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.31s
+exit 0
+Platform Microsoft Windows NT 10.0.26300.0 x64
+Fixture script SHA-256 61026ACC82E720575A184C9ACC1062FD35E57D6A7106F9606DC259755B83AE15
+
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r0a/navigation.json --at mark:returned --tree target\r0c-fixture-4371120b909343698b491d84aa6f8092\navigation-1.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 157 frames at 60 fps, gpu init 286.3 ms, first frame 105.74 ms, frame cpu mean 5.372 ms p50 4.363 p95 9.894 max 105.736, 585 instances
+rune: frame cpu p99 17.581 ms, over budget 2 of 156 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 113 (cpu p50 5.028 p95 10.516 ms), at-rest frames 43 (the window draws none; forced cpu p50 2.650 p95 4.125 ms), layout nodes 71, glyphs 551
+exit 0
+
+> target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r0a/navigation.json --at mark:returned --tree target\r0c-fixture-4371120b909343698b491d84aa6f8092\navigation-2.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 157 frames at 60 fps, gpu init 220.2 ms, first frame 82.76 ms, frame cpu mean 4.274 ms p50 3.629 p95 7.481 max 82.758, 585 instances
+rune: frame cpu p99 14.678 ms, over budget 1 of 156 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 113 (cpu p50 3.784 p95 7.664 ms), at-rest frames 43 (the window draws none; forced cpu p50 2.523 p95 3.579 ms), layout nodes 71, glyphs 551
+exit 0
+Tree SHA-256 7E723D83601BA15995BDF64F19E10C0BE4A87A4F8F0B82147CAE24251044C254
+Tree SHA-256 7E723D83601BA15995BDF64F19E10C0BE4A87A4F8F0B82147CAE24251044C254
+PASS both semantic trees are byte-identical
+PASS semantic tree contains the stable key projects-trigger
+PASS semantic tree contains the stable key agents-trigger
+PASS semantic tree contains the stable key export-tool
+PASS semantic tree contains the stable key composer
+PASS Cargo.lock unchanged
+
+> cargo build --workspace --examples --offline --locked --features dev-fixtures
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.87s
+exit 0
+AGENT_LENS_R0B_UNAPPROVED=parent fixture only
+
+> target/debug/examples/r0b-verify.exe process target/debug/examples/r0b-worker.exe
+Fixture install folder and cwd contain spaces; cwd is workspace café 日本
+Observed live worker 692 at creation time 134404191588936482 and live descendant 6496; argv, cwd and environment matched
+Graceful: writer blocked with stderr progressing (819200 bytes), gaps=1, snapshots=1
+Graceful: worker 692 and descendant 6496 exited; unrelated sibling 15572 remains live
+Graceful: Projection { sequence: 40, stage: Exited, storage: None, identity: Some(ProcessIdentity { pid: 692, creation_time: 134404191588936482 }), streams: StreamSummary { frames: 13, malformed_frames: 2, oversized_frames: 1, truncated_frames: 1, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 6496 }), graceful_receipt: true, tail_received: true, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Acknowledged }, Delivery { id: 2, status: Acknowledged }, Delivery { id: 3, status: Acknowledged }, Delivery { id: 4, status: Acknowledged }, Delivery { id: 5, status: Acknowledged }, Delivery { id: 6, status: Acknowledged }, Delivery { id: 7, status: Acknowledged }, Delivery { id: 8, status: Acknowledged }], terminal: Some(Terminal { exit_code: Some(0), graceful_requested: true, escalated: false, job_empty: true, drain_complete: true, failure: None }), shutdown_complete: true }
+Observed live worker 17644 at creation time 134404191632864944 and live descendant 19116; argv, cwd and environment matched
+Escalate: worker 17644 and descendant 19116 exited; unrelated sibling 5520 remains live
+Escalate: Projection { sequence: 27, stage: Exited, storage: None, identity: Some(ProcessIdentity { pid: 17644, creation_time: 134404191632864944 }), streams: StreamSummary { frames: 5, malformed_frames: 2, oversized_frames: 1, truncated_frames: 0, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 19116 }), graceful_receipt: true, tail_received: false, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Acknowledged }], terminal: Some(Terminal { exit_code: Some(3758096385), graceful_requested: true, escalated: true, job_empty: true, drain_complete: true, failure: None }), shutdown_complete: true }
+Observed live worker 17104 at creation time 134404191686002189 and live descendant 6328; argv, cwd and environment matched
+Uncertain: writer blocked with stderr progressing (835584 bytes), gaps=1, snapshots=1
+Uncertain: worker 17104 and descendant 6328 exited; unrelated sibling 18588 remains live
+Uncertain: Projection { sequence: 30, stage: Failed, storage: None, identity: Some(ProcessIdentity { pid: 17104, creation_time: 134404191686002189 }), streams: StreamSummary { frames: 3, malformed_frames: 2, oversized_frames: 1, truncated_frames: 0, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 6328 }), graceful_receipt: false, tail_received: false, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Uncertain }, Delivery { id: 2, status: NotSent }, Delivery { id: 3, status: NotSent }, Delivery { id: 4, status: NotSent }, Delivery { id: 5, status: NotSent }, Delivery { id: 6, status: NotSent }, Delivery { id: 7, status: NotSent }, Delivery { id: 8, status: NotSent }], terminal: Some(Terminal { exit_code: Some(3758096385), graceful_requested: true, escalated: true, job_empty: true, drain_complete: true, failure: Some(Stdin) }), shutdown_complete: true }
+Rejected a non-native executable path: Some(Terminal { exit_code: None, graceful_requested: false, escalated: false, job_empty: false, drain_complete: false, failure: Some(Launch(None)) })
+exit 0
+
+> git diff --check
+exit 0

@@ -5,10 +5,18 @@ edition.workspace = true
 license.workspace = true
 publish = false
 
+[features]
+dev-fixtures = ["agent-lens-runtime/dev-fixtures", "rune/tooling"]
+
 [dependencies]
 agent-lens-runtime.workspace = true
+agent-lens-storage.workspace = true
 agent-lens-ui.workspace = true
 rune.workspace = true
+
+[dev-dependencies]
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+tempfile = "3.27.0"
 
 [target.'cfg(windows)'.dev-dependencies]
 serde_json = "1.0.154"
@@ -17,3 +25,11 @@ windows-sys = { version = "0.61.2", features = [
     "Win32_System_Threading",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+[[example]]
+name = "r0b-verify"
+required-features = ["dev-fixtures"]
+
+[[example]]
+name = "r0c-verify"
+required-features = ["dev-fixtures"]

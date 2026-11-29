@@ -10,7 +10,7 @@ use crate::client::{Command, Publisher};
 use crate::streams::{
     Frame, StreamEvent, WriteRequest, encode, read_stderr, read_stdout, write_stdin,
 };
-use crate::{Delivery, DeliveryStatus, Failure, Projection, Stage, Terminal};
+use crate::{Delivery, DeliveryStatus, Failure, Projection, Stage, Terminal, WriterStatus};
 
 const STREAM_CAPACITY: usize = 32;
 const WRITE_CAPACITY: usize = 8;
@@ -23,8 +23,16 @@ pub(crate) async fn run(
     mut commands: mpsc::Receiver<Command>,
     mut shutdown: watch::Receiver<bool>,
     publisher: Publisher,
+    mut storage: watch::Receiver<Option<WriterStatus>>,
 ) -> Projection {
-    let mut state = Projection::default();
+    let mut state = Projection {
+        storage: *storage.borrow_and_update(),
+        ..Projection::default()
+    };
+    let mut watching_storage = state.storage.is_some();
+    if watching_storage {
+        publisher.update(&mut state);
+    }
     let mut worker = None;
     let mut closing = false;
     let mut commands_drained = false;
@@ -86,6 +94,15 @@ pub(crate) async fn run(
                     publisher.update(&mut state);
                 }
                 dirty = true;
+            }
+            result = storage.changed(), if watching_storage => {
+                if result.is_ok() {
+                    state.storage = *storage.borrow_and_update();
+                } else {
+                    watching_storage = false;
+                    state.storage = Some(WriterStatus::Closed);
+                }
+                publisher.update(&mut state);
             }
             _ = publisher.snapshot_request.notified() => publisher.snapshot(&state),
             _ = tick.tick() => {

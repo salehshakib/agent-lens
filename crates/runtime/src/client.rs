@@ -1,13 +1,15 @@
 use std::io;
+use std::io::Write as _;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc as projection_channel;
 use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 
+use agent_lens_storage::{StoragePaths, StorageWriter};
 use tokio::sync::{Notify, mpsc, watch};
 
 use crate::streams::{WriteRequest, encode};
-use crate::{Failure, LaunchSpec, Projection, supervisor};
+use crate::{Failure, LaunchSpec, Projection, WriterStatus, supervisor};
 
 const COMMAND_CAPACITY: usize = 8;
 const PROJECTION_CAPACITY: usize = 8;
@@ -179,14 +181,45 @@ impl Publisher {
 pub struct Runtime {
     thread: Option<JoinHandle<io::Result<Projection>>>,
     controller: Controller,
+    storage: Option<StorageWriter>,
 }
 
 impl Runtime {
     pub fn start(wake: impl Fn() + Send + 'static) -> io::Result<(Self, Controller, Client)> {
+        Self::start_inner(wake, None)
+    }
+
+    pub fn start_with_storage(
+        wake: impl Fn() + Send + 'static,
+        paths: StoragePaths,
+    ) -> io::Result<(Self, Controller, Client)> {
+        Self::start_inner(wake, Some(paths))
+    }
+
+    pub fn storage(&self) -> Option<&StorageWriter> {
+        self.storage.as_ref()
+    }
+
+    fn start_inner(
+        wake: impl Fn() + Send + 'static,
+        paths: Option<StoragePaths>,
+    ) -> io::Result<(Self, Controller, Client)> {
         let (commands, command_rx) = mpsc::channel(COMMAND_CAPACITY);
         let (shutdown, shutdown_rx) = watch::channel(false);
         let (update_tx, updates) = projection_channel::sync_channel(PROJECTION_CAPACITY);
         let (snapshot_tx, snapshots) = watch::channel(Projection::default());
+        let (storage_tx, storage_rx) =
+            watch::channel(paths.as_ref().map(|_| WriterStatus::Starting));
+        let storage = paths
+            .map(|paths| {
+                StorageWriter::start(paths, move |status| {
+                    storage_tx.send_replace(Some(status));
+                    if let WriterStatus::Recovery(recovery) = status {
+                        let _ = writeln!(io::stderr().lock(), "Agent Lens storage: {recovery}");
+                    }
+                })
+            })
+            .transpose()?;
         let controller = Controller {
             commands,
             shutdown,
@@ -225,7 +258,12 @@ impl Runtime {
                         return Err(error);
                     }
                 };
-                let settled = runtime.block_on(supervisor::run(command_rx, shutdown_rx, publisher));
+                let settled = runtime.block_on(supervisor::run(
+                    command_rx,
+                    shutdown_rx,
+                    publisher,
+                    storage_rx,
+                ));
                 runtime.shutdown_timeout(std::time::Duration::from_secs(1));
                 Ok(settled)
             })?;
@@ -233,20 +271,29 @@ impl Runtime {
             Self {
                 thread: Some(thread),
                 controller: controller.clone(),
+                storage,
             },
             controller,
             client,
         ))
     }
 
-    /// Settle the process boundary after the native event loop returns.
+    /// Settle the process boundary and drain accepted storage requests.
     pub fn finish(mut self) -> io::Result<Projection> {
         self.controller.request_shutdown();
-        self.thread
+        let settled = self
+            .thread
             .take()
             .expect("runtime thread")
             .join()
-            .map_err(|_| io::Error::other("runtime thread failed"))?
+            .map_err(|_| io::Error::other("runtime thread failed"))
+            .and_then(|settled| settled);
+        let storage = self.storage.take().map(StorageWriter::finish).transpose();
+        let mut settled = settled?;
+        if let Some(status) = storage? {
+            settled.storage = Some(status);
+        }
+        Ok(settled)
     }
 }
 

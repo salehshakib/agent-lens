@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["apps/desktop", "crates/platform", "crates/runtime", "crates/ui"]
+members = ["apps/desktop", "crates/platform", "crates/runtime", "crates/storage", "crates/ui"]
 
 [workspace.package]
 edition = "2024"
@@ -10,8 +10,14 @@ license = "MIT"
 rune = { git = "https://github.com/anomalyco/rune", rev = "15041b21d7f9728c9c9284be4871d6c0924f11b9", default-features = false, features = ["accessibility", "embedded-fonts", "metal-backend", "wayland-csd-title"] }
 agent-lens-platform = { path = "crates/platform" }
 agent-lens-runtime = { path = "crates/runtime" }
+agent-lens-storage = { path = "crates/storage" }
 agent-lens-ui = { path = "crates/ui" }
 tokio = "1.54.1"
+
+# Default dev uses Cargo's incremental compilation; distribution uses the locked release defaults.
+[profile.perf]
+inherits = "release"
+debug = "limited"
 
 # A dependency's workspace patches do not propagate to its callers. Keep these at the Rune revision.
 [patch.crates-io]
