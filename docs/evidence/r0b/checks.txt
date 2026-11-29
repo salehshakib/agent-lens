@@ -1,0 +1,102 @@
+CARGO_NET_OFFLINE=true for all Cargo invocations.
+Fixture verifier parent carries AGENT_LENS_R0B_UNAPPROVED. Native verification enables RUNE_GPU_LOG.
+
+$ cargo fmt --all -- --check
+(no output)
+Exit code 0
+
+$ cargo clippy --offline --workspace --all-targets -- -D warnings
+    Checking agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0b\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.17s
+Exit code 0
+
+$ cargo build --offline --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.85s
+Exit code 0
+
+$ cargo test --offline --workspace
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r0b\apps\desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.53s
+     Running unittests src\main.rs (target\debug\deps\agent_lens-5370b9f486cd1692.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-3803d30b69aa3e76.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-0c26e1774897d113.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-768f1de748b455b0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Exit code 0
+
+$ cargo build --offline --locked --workspace --examples
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.33s
+Exit code 0
+
+$ target/debug/examples/r0b-verify.exe process target/debug/examples/r0b-worker.exe
+Fixture install folder and cwd contain spaces; cwd is workspace café 日本
+Observed live worker 3004 at creation time 134404178873458002 and live descendant 3740; argv, cwd and environment matched
+Graceful: writer blocked with stderr progressing (835584 bytes), gaps=1, snapshots=1
+Graceful: worker 3004 and descendant 3740 exited; unrelated sibling 22776 remains live
+Graceful: Projection { sequence: 40, stage: Exited, identity: Some(ProcessIdentity { pid: 3004, creation_time: 134404178873458002 }), streams: StreamSummary { frames: 13, malformed_frames: 2, oversized_frames: 1, truncated_frames: 1, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 3740 }), graceful_receipt: true, tail_received: true, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Acknowledged }, Delivery { id: 2, status: Acknowledged }, Delivery { id: 3, status: Acknowledged }, Delivery { id: 4, status: Acknowledged }, Delivery { id: 5, status: Acknowledged }, Delivery { id: 6, status: Acknowledged }, Delivery { id: 7, status: Acknowledged }, Delivery { id: 8, status: Acknowledged }], terminal: Some(Terminal { exit_code: Some(0), graceful_requested: true, escalated: false, job_empty: true, drain_complete: true, failure: None }), shutdown_complete: true }
+Observed live worker 11632 at creation time 134404178917287562 and live descendant 4960; argv, cwd and environment matched
+Escalate: worker 11632 and descendant 4960 exited; unrelated sibling 21336 remains live
+Escalate: Projection { sequence: 27, stage: Exited, identity: Some(ProcessIdentity { pid: 11632, creation_time: 134404178917287562 }), streams: StreamSummary { frames: 5, malformed_frames: 2, oversized_frames: 1, truncated_frames: 0, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 4960 }), graceful_receipt: true, tail_received: false, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Acknowledged }], terminal: Some(Terminal { exit_code: Some(3758096385), graceful_requested: true, escalated: true, job_empty: true, drain_complete: true, failure: None }), shutdown_complete: true }
+Observed live worker 21920 at creation time 134404178970440452 and live descendant 10984; argv, cwd and environment matched
+Uncertain: writer blocked with stderr progressing (835584 bytes), gaps=1, snapshots=1
+Uncertain: worker 21920 and descendant 10984 exited; unrelated sibling 18096 remains live
+Uncertain: Projection { sequence: 31, stage: Failed, identity: Some(ProcessIdentity { pid: 21920, creation_time: 134404178970440452 }), streams: StreamSummary { frames: 3, malformed_frames: 2, oversized_frames: 1, truncated_frames: 0, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 10984 }), graceful_receipt: false, tail_received: false, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Uncertain }, Delivery { id: 2, status: NotSent }, Delivery { id: 3, status: NotSent }, Delivery { id: 4, status: NotSent }, Delivery { id: 5, status: NotSent }, Delivery { id: 6, status: NotSent }, Delivery { id: 7, status: NotSent }, Delivery { id: 8, status: NotSent }], terminal: Some(Terminal { exit_code: Some(3758096385), graceful_requested: true, escalated: true, job_empty: true, drain_complete: true, failure: Some(Stdin) }), shutdown_complete: true }
+Rejected a non-native executable path: Some(Terminal { exit_code: None, graceful_requested: false, escalated: false, job_empty: false, drain_complete: false, failure: Some(Launch(None)) })
+Exit code 0
+
+$ target/debug/examples/r0b-verify.exe native target/debug/examples/r0b-worker.exe
+Fixture install folder and cwd contain spaces; cwd is workspace café 日本
+Observed live worker 22744 at creation time 134404178999056694 and live descendant 22884; argv, cwd and environment matched
+Native WM_CHAR 'λ' reached the focused composer and drew in 9.1 ms while stdin was blocked and stderr had delivered 65536 bytes
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU driving the primary display
+rune: a surface draws with wgpu Dx12 on AMD Radeon(TM) Graphics
+Posted WM_CLOSE while the owned worker was live
+Native close: worker 22744 and descendant 22884 exited; unrelated sibling 6096 remains live
+Native close: Projection { sequence: 40, stage: Exited, identity: Some(ProcessIdentity { pid: 22744, creation_time: 134404178999056694 }), streams: StreamSummary { frames: 13, malformed_frames: 2, oversized_frames: 1, truncated_frames: 1, stderr_bytes: 2097152, ready: Some(WorkerReady { argv_ok: true, cwd_ok: true, env_ok: true, child_pid: 22884 }), graceful_receipt: true, tail_received: true, stdout_closed: true, stderr_closed: true }, deliveries: [Delivery { id: 1, status: Acknowledged }, Delivery { id: 2, status: Acknowledged }, Delivery { id: 3, status: Acknowledged }, Delivery { id: 4, status: Acknowledged }, Delivery { id: 5, status: Acknowledged }, Delivery { id: 6, status: Acknowledged }, Delivery { id: 7, status: Acknowledged }, Delivery { id: 8, status: Acknowledged }], terminal: Some(Terminal { exit_code: Some(0), graceful_requested: true, escalated: false, job_empty: true, drain_complete: true, failure: None }), shutdown_complete: true }
+Exit code 0
+
+$ target/debug/agent-lens.exe --scene fresh --size 420x760 --scale 1 --tree target/r0b-headless-tree.json
+rune: 1 frames at 60 fps, gpu init 285.3 ms, first frame 100.86 ms, frame cpu mean 100.856 ms p50 100.856 p95 100.856 max 100.856, 142 instances
+rune: frame cpu p99 100.856 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 29, glyphs 110
+Exit code 0
+
+$ git diff --check
+(no output)
+Exit code 0

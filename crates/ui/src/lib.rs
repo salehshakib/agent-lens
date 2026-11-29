@@ -5,7 +5,11 @@ mod sidebar;
 mod style;
 mod transcript;
 
-use rune::{Align, AppSpec, Color, Cx, El, HasPopup, LiveRegion, Side, TextEdit, Tx, col, el, row};
+use agent_lens_runtime::{Client, Controller, Projection, Stage};
+use rune::{
+    Align, App, AppSpec, CloseResponse, Color, Cx, El, HasPopup, LiveRegion, QuitResponse, Side,
+    TextEdit, Tx, col, el, row,
+};
 
 use style::{ACCENT, BG, BORDER, MUTED, PANEL, SURFACE, TEXT, button, label};
 
@@ -61,9 +65,59 @@ pub struct State {
     agents_open: bool,
     agent_stopped: bool,
     reduced_motion: bool,
+    runtime: Option<RuntimeView>,
+}
+
+struct RuntimeView {
+    controller: Controller,
+    client: Client,
+    projection: Projection,
+    closing: bool,
 }
 
 impl State {
+    pub fn with_runtime(controller: Controller, client: Client) -> Self {
+        Self {
+            runtime: Some(RuntimeView {
+                controller,
+                client,
+                projection: Projection::default(),
+                closing: false,
+            }),
+            ..Self::default()
+        }
+    }
+
+    pub fn worker_projection(&self) -> Option<&Projection> {
+        self.runtime.as_ref().map(|runtime| &runtime.projection)
+    }
+
+    fn poll_runtime(&mut self, _clock: f64, tx: &mut Tx) -> bool {
+        let Some(runtime) = &mut self.runtime else {
+            return false;
+        };
+        let Some(projection) = runtime.client.poll() else {
+            return false;
+        };
+        runtime.projection = projection;
+        if runtime.closing && runtime.projection.shutdown_complete {
+            tx.quit();
+        }
+        true
+    }
+
+    fn defer_runtime_close(&mut self) -> bool {
+        let Some(runtime) = &mut self.runtime else {
+            return false;
+        };
+        runtime.controller.request_shutdown();
+        if runtime.projection.shutdown_complete {
+            return false;
+        }
+        runtime.closing = true;
+        true
+    }
+
     fn navigate(&mut self, session: Session, tx: &mut Tx) {
         if self.session != session || session == Session::Fresh {
             self.session = session;
@@ -127,6 +181,34 @@ pub fn app() -> AppSpec<State> {
         ],
         ..AppSpec::new("Agent Lens", (1120.0, 760.0), State::default, view)
     }
+}
+
+pub fn native_app() -> App<State> {
+    // Return to the desktop entrypoint so it can join the runtime on every normal quit.
+    rune::orderly_exit();
+    App::new(AppSpec {
+        poll: Some(State::poll_runtime),
+        ..app()
+    })
+    .on_close_request(|state, _| {
+        if state.defer_runtime_close() {
+            CloseResponse::Defer
+        } else {
+            CloseResponse::Close
+        }
+    })
+    .on_quit_request(|state, _| {
+        if state.defer_runtime_close() {
+            QuitResponse::Defer
+        } else {
+            QuitResponse::Quit
+        }
+    })
+    .on_quit(|state, _| {
+        if let Some(runtime) = &state.runtime {
+            runtime.controller.request_shutdown();
+        }
+    })
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
@@ -229,7 +311,7 @@ fn chat_header(state: &State, narrow: bool) -> El {
                 }),
         );
     }
-    row()
+    let mut header = row()
         .key("chat-header")
         .w_full()
         .h(68.0)
@@ -250,17 +332,37 @@ fn chat_header(state: &State, narrow: bool) -> El {
                     )
                     .child(label(state.session.project(), 12.0, MUTED).truncate()),
             ),
-        )
-        .child(
-            button("agents-trigger", "Agent map")
-                .has_popup(HasPopup::Dialog)
-                .expanded(state.agents_open)
-                .controls("agent-map")
-                .on_press(|state: &mut State| {
-                    state.slash_menu = false;
-                    state.agents_open = true;
-                }),
-        )
+        );
+    if let Some(status) =
+        state
+            .runtime
+            .as_ref()
+            .and_then(|runtime| match runtime.projection.stage {
+                Stage::Idle => None,
+                Stage::Starting => Some("Worker starting"),
+                Stage::Running => Some("Worker running"),
+                Stage::Draining => Some("Worker draining"),
+                Stage::Exited => Some("Worker exited"),
+                Stage::Failed => Some("Worker failed"),
+            })
+    {
+        header = header.child(
+            label(status, 12.0, MUTED)
+                .key("worker-status")
+                .role("status")
+                .live_region(LiveRegion::Polite),
+        );
+    }
+    header.child(
+        button("agents-trigger", "Agent map")
+            .has_popup(HasPopup::Dialog)
+            .expanded(state.agents_open)
+            .controls("agent-map")
+            .on_press(|state: &mut State| {
+                state.slash_menu = false;
+                state.agents_open = true;
+            }),
+    )
 }
 
 fn agent_map(state: &State) -> El {
