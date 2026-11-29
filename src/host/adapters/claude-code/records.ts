@@ -2,6 +2,7 @@ import type { Event, EventBase, Source, Tokens } from "../types";
 import { containsSensitivePath, count, identifier, record, safePath, safeText, timestamp } from "../../privacy/projection";
 import { claudeToolCall, claudeToolResult, taskOutcome } from "./tools";
 import { claudeTaskOutputReference } from "./launcher";
+import { claudeSelectionBlockPrefix } from "./attachments";
 
 type JsonObject = Record<string, unknown>;
 type Metadata = Extract<Event, { kind: "metadata" }>;
@@ -151,7 +152,11 @@ function parseMessage(row: JsonObject, base: EventBase, unsafeCwd: boolean): Eve
       const result = claudeToolResult(block, blockBase, row, results.length === 1, unsafeCwd);
       if (result) events.push(result);
     } else if ((assistant || userPrompt) && block.type === "text") {
-      const text = safeText(block.text);
+      if (userPrompt && index > 0 && typeof block.text === "string" && block.text.startsWith(claudeSelectionBlockPrefix)) {
+        events.push({ ...blockBase, kind: "message", role: "attachment", text: "Editor selection" });
+        continue;
+      }
+      const text = safeText(userPrompt ? beforeSelection(block.text) : block.text);
       if (text?.trim()) events.push({ ...blockBase, kind: "message", role: assistant ? "assistant" : "user", text });
     } else if (assistant && block.type === "thinking") {
       events.push({ ...blockBase, kind: "message", role: "reasoning", text: "Thinking", durationMs: count(row.thinkingDurationMs) });
@@ -168,6 +173,13 @@ function parseMessage(row: JsonObject, base: EventBase, unsafeCwd: boolean): Eve
     tokens, model: identifier(message.model),
   });
   return events;
+}
+
+/** Providers may flatten user text blocks into one field when recording history. */
+function beforeSelection(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  const offset = value.indexOf(claudeSelectionBlockPrefix.trimEnd());
+  return offset < 0 ? value : value.slice(0, offset);
 }
 
 function parseAttachment(row: JsonObject, base: EventBase): Event[] {
@@ -238,7 +250,7 @@ export function parseClaudeRecords(value: unknown, source: Source, offset: numbe
       return title ? [{ ...base, kind: "metadata", title }] : [];
     }
     case "last-prompt": {
-      const title = safeText(row.lastPrompt, 256)?.trim() || undefined;
+      const title = safeText(beforeSelection(row.lastPrompt), 256)?.trim() || undefined;
       const leafId = identifier(row.leafUuid);
       return title || leafId ? [{ ...base, kind: "metadata", title, titleSource: "fallback", leafId }] : [];
     }

@@ -44,6 +44,7 @@ export interface ChatCapabilities {
   permissionMode?: string;
   /** The channel answers permission requests through the host bridge. */
   approvals?: boolean;
+  attachments?: ChatAttachmentCapability;
   effortActive?: boolean;
   ultrathinkAvailable?: boolean;
   fastMode?: string;
@@ -55,7 +56,20 @@ export interface ChatSend {
   id: string;
   text: string;
   command?: 'native' | 'compact' | 'effort' | 'fast';
+  /** Revalidated immediately before delivery. Never placed on a recovery record or transcript row. */
+  attachments?: readonly ChatAttachmentContent[];
+  /** Recheck live authorization at the adapter write boundary. */
+  attachmentCurrent?: () => boolean;
 }
+
+export type ChatAttachmentCapability = 'reference' | 'native';
+
+export type ChatAttachmentContent =
+  | { kind: 'reference'; path: string; lines?: { start: number; end: number }; native?: boolean }
+  | { kind: 'selection'; text: string }
+  | { kind: 'text'; text: string }
+  | { kind: 'image'; bytes: Buffer; mime: 'image/png' }
+  | { kind: 'document'; bytes: Buffer; mime: 'application/pdf' };
 
 export type ChatOutcome = 'completed' | 'interrupted' | 'failed';
 
@@ -82,6 +96,8 @@ type ChatUpdate =
 export type ChatEvent = ChatLaunch & ChatUpdate;
 
 export interface ChatConnection {
+  /** Available before the first input initializes the stream. */
+  attachmentCapability?: ChatAttachmentCapability;
   /** A successful write leaves delivery pending until acknowledged. */
   send(message: ChatSend): Promise<void>;
   interrupt(): Promise<string>;
@@ -102,6 +118,9 @@ export interface ChatAdapter {
 
 /** An adapter supplies only reviewed, user-facing launch messages through this error. */
 export class ChatLaunchError extends Error {}
+
+/** A reviewed local validation error raised before a provider write was attempted. */
+export class ChatPreflightError extends Error {}
 
 /** Minimal recovery metadata. Never persist prompt text or provider output. */
 export interface ChatAttempt {

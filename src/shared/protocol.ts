@@ -536,6 +536,31 @@ export interface ChatStatus {
   interruptHint: boolean;
 }
 
+/** Opaque, conversation-scoped identifier issued by the host. */
+export type ChatAttachmentId = string;
+
+export interface ChatAttachmentChip {
+  id: ChatAttachmentId;
+  kind: 'file' | 'selection' | 'image';
+  mode: 'reference' | 'included';
+  label: string;
+  bytes: number;
+}
+
+export interface ChatAttachmentOffer {
+  id: ChatAttachmentId;
+  label: string;
+}
+
+export interface ChatAttachmentsView {
+  scope: string;
+  chips: readonly ChatAttachmentChip[];
+  content: boolean;
+  search?: { request: number; offers: readonly ChatAttachmentOffer[] };
+  result?: { request: number; error?: string };
+  sendError?: string;
+}
+
 export interface ChatView {
   key: string;
   title: string;
@@ -559,6 +584,7 @@ export interface ChatView {
   commands?: readonly SlashOption[];
   commandScope?: string;
   literalText?: boolean;
+  attachments?: ChatAttachmentsView;
   live?: ChatLive;
   status?: ChatStatus;
 }
@@ -594,9 +620,21 @@ export type SidebarRequest =
   | { type: 'accountStatus'; profile: string }
   | { type: 'relay'; command: RelayCommand; profile: string };
 
+export type ChatAttachmentRequest = (
+  | { type: 'chatAttachmentSearch'; query: string }
+  | { type: 'chatAttachmentPick'; source: 'fileReference' | 'fileContent' | 'selection' | 'selectionReference' }
+  | { type: 'chatAttachmentAdd'; id: ChatAttachmentId }
+  | { type: 'chatAttachmentRemove'; id: ChatAttachmentId }
+  | { type: 'chatAttachmentPaste'; png: string }
+) & { scope: string; request: number };
+
+export type ChatSendRequest = { type: 'chatSend'; revision: number; text: string; attachments?: readonly ChatAttachmentId[] };
+
 export type PanelRequest =
   | { type: 'ready' }
-  | { type: 'chatDraft' | 'chatSend'; revision: number; text: string }
+  | { type: 'chatDraft'; revision: number; text: string }
+  | ChatSendRequest
+  | ChatAttachmentRequest
   | { type: 'chatCardAction'; id: string; input?: string }
   | { type: 'chatContinue' }
   | { type: 'chatInterrupt' }
@@ -635,6 +673,9 @@ function text(value: unknown, max: number): value is string {
 
 export const maxSearch = 200;
 export const maxChatDraft = 32_000;
+export const maxChatAttachments = 8;
+export const maxAttachmentBytes = 512 * 1024;
+export const maxAttachmentTotalBytes = 560 * 1024;
 /** Provider id, a colon and a profile id of up to 160 characters. */
 export const maxProfileKey = 180;
 
@@ -681,6 +722,24 @@ function readerRevision(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
 
+function attachmentId(value: unknown): value is ChatAttachmentId {
+  return typeof value === 'string' && value.length === 64 && actionId.test(value);
+}
+
+function attachmentIds(value: unknown): value is readonly ChatAttachmentId[] {
+  return Array.isArray(value) && value.length <= maxChatAttachments && Array.from(value).every(attachmentId)
+    && new Set(value).size === value.length;
+}
+
+function pngPayload(value: unknown): value is string {
+  if (!text(value, 4 * Math.ceil(maxAttachmentBytes / 3)) || value.length === 0 || value.length % 4 !== 0
+    || /[^A-Za-z0-9+/=]/.test(value)) return false;
+  const padding = value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0;
+  const firstPadding = value.indexOf('=');
+  return (firstPadding === -1 || firstPadding === value.length - padding)
+    && value.length / 4 * 3 - padding <= maxAttachmentBytes;
+}
+
 /** Validate a message from the session panel webview. */
 export function parsePanelRequest(message: unknown): PanelRequest | undefined {
   if (typeof message !== 'object' || message === null) return undefined;
@@ -695,8 +754,34 @@ export function parsePanelRequest(message: unknown): PanelRequest | undefined {
   if ((type === 'chatContinue' || type === 'chatInterrupt' || type === 'chatRetry' || type === 'chatChooseScope' || type === 'chatCycleMode')
     && shape(message, ['type'])) return { type };
   if ((type === 'chatDraft' || type === 'chatSend') && shape(message, ['type', 'revision', 'text'])
-    && typeof message.revision === 'number' && Number.isSafeInteger(message.revision) && message.revision >= 0
-    && text(message.text, maxChatDraft)) return { type, revision: message.revision, text: message.text };
+    && readerRevision(message.revision) && text(message.text, maxChatDraft)) {
+    return { type, revision: message.revision, text: message.text };
+  }
+  if (type === 'chatSend' && shape(message, ['type', 'revision', 'text', 'attachments'])
+    && readerRevision(message.revision) && text(message.text, maxChatDraft) && attachmentIds(message.attachments)) {
+    return { type, revision: message.revision, text: message.text, attachments: [...message.attachments] };
+  }
+  const attachmentFields = ['type', 'scope', 'request'];
+  if ((type === 'chatAttachmentAdd' || type === 'chatAttachmentRemove')
+    && shape(message, [...attachmentFields, 'id']) && attachmentId(message.scope)
+    && readerRevision(message.request) && attachmentId(message.id)) {
+    return { type, scope: message.scope, request: message.request, id: message.id };
+  }
+  if (type === 'chatAttachmentSearch' && shape(message, [...attachmentFields, 'query'])
+    && attachmentId(message.scope) && readerRevision(message.request)
+    && text(message.query, maxSearch) && !/[\x00-\x1f\x7f]/.test(message.query)) {
+    return { type, scope: message.scope, request: message.request, query: message.query };
+  }
+  if (type === 'chatAttachmentPick' && shape(message, [...attachmentFields, 'source'])
+    && attachmentId(message.scope) && readerRevision(message.request)
+    && (message.source === 'fileReference' || message.source === 'fileContent' || message.source === 'selection'
+      || message.source === 'selectionReference')) {
+    return { type, scope: message.scope, request: message.request, source: message.source };
+  }
+  if (type === 'chatAttachmentPaste' && shape(message, [...attachmentFields, 'png'])
+    && attachmentId(message.scope) && readerRevision(message.request) && pngPayload(message.png)) {
+    return { type, scope: message.scope, request: message.request, png: message.png };
+  }
   if (type === 'chatApproval' && shape(message, ['type', 'id', 'decision']) && typeof message.id === 'string'
     && actionId.test(message.id) && (message.decision === 'allow' || message.decision === 'deny')) {
     return { type, id: message.id, decision: message.decision };

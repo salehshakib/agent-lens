@@ -48,7 +48,7 @@ import { resolveAllStops } from './host/chat/control';
 import type { ChatPanelRequest, PanelTarget } from './host/views/panel';
 import { SidebarView } from './host/views/sidebar';
 import { StatusView } from './host/views/status';
-import { maxSearch } from './shared/protocol';
+import { maxAttachmentBytes, maxSearch } from './shared/protocol';
 import type { ChatCard, ChatCardAction, ChatCardEntry, ChatView, PanelTab, SessionDetail, SourceView } from './shared/protocol';
 
 type CommandTarget = ChatCardTarget
@@ -192,6 +192,26 @@ export async function activate(context: ExtensionContext): Promise<SessionStore>
       && pathKey(profile.home) === pathKey(scope.home));
   }
 
+  function excludedFileRoots(): string[] {
+    return [...configuration.values()].flatMap(config => config.roots.map(root => root.boundary))
+      .concat(taskRoot ? [taskRoot] : []);
+  }
+
+  function attachmentPolicy(scope: ChatScope) {
+    const folder = workspace.getWorkspaceFolder(Uri.file(scope.cwd));
+    const root = folder?.uri.scheme === 'file' && localPath(folder.uri.fsPath);
+    if (!root) return undefined;
+    const generation = commandGeneration;
+    const ownsPath = (path: string) => workspace.getWorkspaceFolder(Uri.file(path))?.uri.toString() === folder.uri.toString();
+    const current = () => workspace.isTrusted && !privateMode() && scope.provider === chatProvider
+      && Boolean(adapterFor(scope.provider)?.chat) && approvedProfile(scope)
+      && commandGeneration === generation && ownsPath(scope.cwd);
+    if (!current()) return undefined;
+    const excludedRoots = excludedFileRoots().concat(profiles().map(profile => profile.home), context.globalStorageUri.fsPath,
+      context.storageUri?.scheme === 'file' ? [context.storageUri.fsPath] : []);
+    return { cwd: scope.cwd, workspaceRoot: root, excludedRoots, ownsPath, current, content: true };
+  }
+
   function identityFor(session: Session): ChatIdentity | undefined {
     if (!canContinue(session) || !session.cwd || !session.profile) return undefined;
     const [source] = exactSources(session.id, session.provider);
@@ -280,6 +300,7 @@ export async function activate(context: ExtensionContext): Promise<SessionStore>
 
   const chat = new ChatSessions({
     adapter: provider => adapterFor(provider)?.chat,
+    attachmentPolicy,
     validate: validateChat,
     changed: key => panel.update(key),
     claim: launch => claimChatWriter(context.globalStorageUri.fsPath, launch),
@@ -812,18 +833,56 @@ export async function activate(context: ExtensionContext): Promise<SessionStore>
     void commands.executeCommand('vscode.open', Uri.file(source.path));
   }
 
-  function chatRequest(key: string, request: ChatPanelRequest, id?: string): void {
+  let lastTextEditor = window.activeTextEditor;
+
+  function editorAttachment(include: boolean) {
+    const editor = window.activeTextEditor ?? lastTextEditor;
+    const document = editor?.document;
+    const range = editor?.selection;
+    if (!document || document.isClosed || document.uri.scheme !== 'file' || !range || range.isEmpty
+      || editor?.selections.length !== 1) return { error: 'Select one range in a local text editor first.' };
+    if (include && document.offsetAt(range.end) - document.offsetAt(range.start) > maxAttachmentBytes) {
+      return { error: 'The selected text exceeds the attachment size limit.' };
+    }
+    const { version } = document;
+    const start = range.start.line + 1;
+    const end = Math.max(start, range.end.line + (range.end.character > 0 ? 1 : 0));
+    return { path: document.uri.fsPath, selection: { start, end, readText: include ? () => document.getText(range) : undefined,
+      current: () => !document.isClosed && document.version === version } };
+  }
+
+  function chatRequest(key: string, request: ChatPanelRequest, id?: string, current?: () => boolean): void {
     if (request.type === 'chatInterrupt') { void chat.handle(key, request); return; }
     if (privateMode()) return;
     // The key is the panel's own conversation. The ledger refuses a request that belongs to any other.
     if (request.type === 'chatApproval') { void chat.handle(key, request); return; }
     if (request.type === 'chatChooseScope') { void chooseScope(key); return; }
     if (request.type === 'chatCardAction') { void runCardAction(key, id, request); return; }
+    if (request.type === 'chatAttachmentSearch' || request.type === 'chatAttachmentAdd' || request.type === 'chatAttachmentRemove'
+      || request.type === 'chatAttachmentPaste') {
+      void chat.attachment(key, request, undefined, current);
+      return;
+    }
+    if (request.type === 'chatAttachmentPick') {
+      void chat.attachment(key, request, async () => {
+        if (request.source === 'selection' || request.source === 'selectionReference') {
+          return editorAttachment(request.source === 'selection');
+        }
+        const cwd = chat.scope(key)?.cwd;
+        if (!cwd) return;
+        const files = await window.showOpenDialog({ defaultUri: Uri.file(cwd), canSelectFiles: true,
+          canSelectFolders: false, canSelectMany: false,
+          openLabel: request.source === 'fileContent' ? 'Include file content' : 'Attach file reference' });
+        const file = files?.[0];
+        return file && (file.scheme === 'file' ? { path: file.fsPath } : { error: 'Choose a local workspace file.' });
+      }, current);
+      return;
+    }
     chat.inspect(key);
     if (request.type !== 'chatSend') { void chat.handle(key, request); return; }
     const state = chat.commandState(key);
     const parsed = parseChatInput(request.text, state.capabilities, state.busy);
-    if (parsed.kind === 'text' || parsed.kind === 'literal'
+    if (request.attachments?.length || parsed.kind === 'text' || parsed.kind === 'literal'
       || (parsed.kind === 'native' && parsed.route === 'Native' && !parsed.reason)) {
       void chat.handle(key, request);
       return;
@@ -1037,11 +1096,9 @@ export async function activate(context: ExtensionContext): Promise<SessionStore>
     return picked?.key;
   }
 
-  registerFileActions(context, id => store.file(id), () => [
-    ...[...configuration.values()].flatMap(config => config.roots.map(root => root.boundary)),
-    ...(taskRoot ? [taskRoot] : []),
-  ]);
+  registerFileActions(context, id => store.file(id), excludedFileRoots);
   context.subscriptions.push(
+    window.onDidChangeActiveTextEditor(editor => { if (editor) lastTextEditor = editor; }),
     window.registerWebviewViewProvider(SidebarView.viewType, sidebar),
     window.registerWebviewPanelSerializer(PanelView.viewType, { deserializeWebviewPanel: restoreEditor }),
     commands.registerCommand('agentLens.newChat', () => newChat()),
@@ -1077,6 +1134,7 @@ export async function activate(context: ExtensionContext): Promise<SessionStore>
       else if (event.affectsConfiguration('agentLens.privateDisplay')) {
         commandGeneration++;
         chat.clearEarlierHistory();
+        chat.clearAttachments();
         panel.invalidateAgentReaders();
         refreshViews();
       }
@@ -1088,6 +1146,7 @@ export async function activate(context: ExtensionContext): Promise<SessionStore>
     workspace.onDidChangeWorkspaceFolders(event => {
       commandGeneration++;
       if (event.removed.length) chat.invalidate('The workspace folders changed. Check the original folder before continuing.');
+      else chat.clearAttachments();
       refreshViews();
     }),
     workspace.onDidGrantWorkspaceTrust(() => {

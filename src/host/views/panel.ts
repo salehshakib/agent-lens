@@ -25,7 +25,7 @@ export interface PanelActions {
   agentSource(scope: AgentScope): Promise<'readable' | 'missing' | 'unavailable'>;
   materializeAgent(scope: AgentScope, ancestors: readonly AgentScope[], current: () => boolean, verify: () => Promise<boolean>): Promise<void>;
   keepAgentHistory(key: string, path: readonly AgentScope[]): void;
-  chatRequest(key: string, request: ChatPanelRequest, id?: string): void;
+  chatRequest(key: string, request: ChatPanelRequest, id?: string, current?: () => boolean): void;
   sessionId(key: string): string | undefined;
   openSession(id: string, tab: PanelTab, focus?: Focus, from?: string): void;
   openFile(id: string): void;
@@ -213,6 +213,11 @@ export class PanelView {
       case 'chatDraft': case 'chatSend': case 'chatContinue': case 'chatInterrupt': case 'chatRetry': case 'chatChooseScope':
       case 'chatCardAction': case 'chatApproval':
         if (editor.target.kind === 'chat') this.actions.chatRequest(editor.key, request, this.sessionId(editor));
+        break;
+      case 'chatAttachmentSearch': case 'chatAttachmentAdd': case 'chatAttachmentRemove': case 'chatAttachmentPaste': case 'chatAttachmentPick':
+        if (editor.target.kind === 'chat' && editor.panel.visible) {
+          this.actions.chatRequest(editor.key, request, this.sessionId(editor), () => this.editors.get(editor.key) === editor);
+        }
         break;
       case 'agentEnter': case 'agentJump': case 'agentBack': case 'agentClose': case 'agentEarlier': case 'agentOutput':
         if (editor.target.kind === 'chat' && editor.panel.visible) this.handleAgent(editor, request);

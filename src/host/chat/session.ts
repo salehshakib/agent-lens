@@ -2,7 +2,7 @@ import { reconcileDelegations, reconcileRows, scopeSessionId } from './reconcile
 import type { ProvisionalRow } from './reconcile';
 import { randomUUID } from 'node:crypto';
 import { maxChatDraft } from '../../shared/protocol';
-import type { AgentDelegation, ChatRow, ChatView } from '../../shared/protocol';
+import type { AgentDelegation, ChatAttachmentRequest, ChatRow, ChatSendRequest, ChatView } from '../../shared/protocol';
 import type { Provider } from '../adapters/types';
 import { safeText } from '../privacy/projection';
 import { key as opaqueKey } from '../sessions/evidence';
@@ -10,8 +10,10 @@ import { parseChatInput, slashCatalog } from './commands';
 import { canCheckFast, isVerifiedClaudeChat, normalizeEffortChoice, normalizeModelChoice } from '../adapters/claude-code/chat-settings';
 import { ApprovalLedger } from './approvals';
 import type { ApprovalDecision } from './approvals';
+import { ChatAttachments } from './attachments';
+import type { AttachmentPolicy, AttachmentSelection } from './attachments';
 import { chatWriterKey, ChatOwnership, sameChatIdentity } from './ownership';
-import { ChatLaunchError } from './types';
+import { ChatLaunchError, ChatPreflightError } from './types';
 import { nextPermissionMode } from '../adapters/claude-code/chat';
 import { supportsClaudeCodeVersion } from '../adapters/claude-code/version';
 import type { ChatAdapter, ChatAttempt, ChatCapabilities, ChatConnection, ChatEvent, ChatIdentity, ChatLaunch, ChatScope,
@@ -21,6 +23,7 @@ import type { ProbeWindows } from '../limits/claude-probe';
 
 export interface ChatSessionDeps {
   adapter(provider: Provider): ChatAdapter | undefined;
+  attachmentPolicy?(scope: ChatScope): AttachmentPolicy | undefined;
   validate(launch: ChatLaunch, ownWorker?: boolean): Promise<string | undefined>;
   changed(key: string): void;
   persist(attempt: ChatAttempt, remove: boolean): Promise<void>;
@@ -53,7 +56,8 @@ export type ChatHistoryRow = ChatRow & {
 };
 
 export type ChatRequest =
-  | { type: 'chatDraft' | 'chatSend'; revision: number; text: string }
+  | { type: 'chatDraft'; revision: number; text: string }
+  | ChatSendRequest
   | { type: 'chatContinue' | 'chatInterrupt' | 'chatRetry' | 'chatCycleMode' }
   | { type: 'chatApproval'; id: string; decision: ApprovalDecision };
 
@@ -95,6 +99,8 @@ interface Turn {
   effort?: string;
   textRows?: Set<string>;
   startedAt?: number;
+  attachmentIds?: readonly string[];
+  attachmentScope?: string;
 }
 
 interface Interrupt {
@@ -145,6 +151,7 @@ interface Conversation {
   observedCapabilities?: ChatCapabilities;
   conflict?: string;
   recoveryQueue: ChatAttempt[];
+  attachments?: ChatAttachments;
 }
 
 const maxLiveRows = 400;
@@ -157,6 +164,14 @@ const identityConflict = 'The recorded project or profile conflicts with the cur
 const deliveryUncertain = 'Delivery could not be confirmed. Check history before retrying.';
 const launchFailed = 'Could not start the provider chat worker.';
 const approvalsLater = 'Needs approval. In-chat approval is planned for a later update.';
+const attachmentScopeChanged = 'The attachment scope changed. Review the attachments and send again.';
+const attachmentListChanged = 'The attachments changed. Review them and send again.';
+
+type AttachmentPick = () => Promise<{ path: string; selection?: AttachmentSelection } | { error: string } | undefined>;
+
+function sameAttachmentIds(expected: readonly string[], actual: readonly string[]): boolean {
+  return expected.length === actual.length && expected.every((id, index) => id === actual[index]);
+}
 
 function makeConversation(key: string, scope: ChatScope | undefined, armed: boolean): Conversation {
   return {
@@ -449,6 +464,7 @@ export class ChatSessions {
   setScope(key: string, scope: ChatScope): void {
     const conversation = this.conversations.get(key);
     if (!conversation?.armed || conversation.identity || this.busy(conversation) || conversation.worker) return;
+    conversation.attachments?.clear();
     conversation.scope = scope;
     conversation.armed = true;
     conversation.reason = undefined;
@@ -462,6 +478,61 @@ export class ChatSessions {
 
   clearEarlierHistory(): void {
     for (const conversation of this.conversations.values()) conversation.earlierHistory.clear();
+  }
+
+  clearAttachments(): void {
+    for (const conversation of this.conversations.values()) conversation.attachments?.clear();
+  }
+
+  private attachmentPolicy(conversation: Conversation): AttachmentPolicy | undefined {
+    const { scope, worker } = conversation;
+    if (!scope || !conversation.armed || conversation.privateMode || conversation.conflict || this.disposed) return undefined;
+    const policy = this.deps.attachmentPolicy?.(scope);
+    if (!policy?.current()) return undefined;
+    const content = policy.content && (worker?.connection
+      ? worker.connection.attachmentCapability === 'native' : !(worker?.launch.resume ?? conversation.identity));
+    const current = () => !this.disposed && !conversation.privateMode && !conversation.conflict
+      && conversation.scope === scope && policy.current();
+    return { ...policy, content, current };
+  }
+
+  async attachment(key: string, request: ChatAttachmentRequest, pick?: AttachmentPick, panelCurrent = () => true): Promise<void> {
+    const conversation = this.conversations.get(key);
+    if (!conversation) return;
+    const { attachments } = conversation;
+    const policy = this.attachmentPolicy(conversation);
+    if (!attachments || attachments.scope !== request.scope || !policy) return;
+    const current = () => attachments.scope === request.scope && policy.current() && panelCurrent();
+    if (request.type !== 'chatAttachmentSearch'
+      && (conversation.turn?.delivery === 'pending' || conversation.turn?.delivery === 'uncertain')) {
+      attachments.reportResult(request.request, 'Wait for the current message delivery to finish.');
+      this.changed(conversation);
+      return;
+    }
+    try {
+      switch (request.type) {
+        case 'chatAttachmentSearch': await attachments.search(request.request, request.query, { ...policy, current }); break;
+        case 'chatAttachmentAdd': await attachments.add(request.request, request.id, { ...policy, current }); break;
+        case 'chatAttachmentRemove': attachments.remove(request.request, request.id); break;
+        case 'chatAttachmentPaste': await attachments.paste(request.request, request.png, { ...policy, current }); break;
+        case 'chatAttachmentPick': {
+          const reference = request.source === 'fileReference' || request.source === 'selectionReference';
+          if (!reference && !policy.content) {
+            attachments.reportResult(request.request, 'Including content is unavailable for this conversation.');
+            break;
+          }
+          const target = await pick?.();
+          if (!current()) return;
+          if (!target || 'error' in target) attachments.reportResult(request.request, target?.error);
+          else await attachments.pick(request.request, reference ? 'reference' : 'included',
+            target.path, { ...policy, current }, target.selection);
+          break;
+        }
+      }
+    } catch {
+      if (current()) attachments.reportResult(request.request, 'The attachment could not be verified.');
+    }
+    if (current()) this.changed(conversation);
   }
 
   view(key: string, presentation: ChatPresentation): ChatView | undefined {
@@ -479,7 +550,10 @@ export class ChatSessions {
     const verified = Boolean(identity && presentation.sessionId && presentation.sessionId === scopeSessionId(identity));
     const privacyChanged = conversation.privateMode !== undefined && conversation.privateMode !== presentation.privateMode;
     if (privacyChanged) conversation.earlierHistory.clear();
+    if (presentation.privateMode && !conversation.privateMode) conversation.attachments?.clear();
     conversation.privateMode = presentation.privateMode;
+    const attachmentPolicy = !blockingReason ? this.attachmentPolicy(conversation) : undefined;
+    const attachments = attachmentPolicy ? (conversation.attachments ??= new ChatAttachments()).view(attachmentPolicy.content) : undefined;
     if (!frozen) {
       conversation.history = history.map(row => row.id);
       conversation.historyStart = history.find(row => row.sourceRowId !== undefined)?.sourceRowId;
@@ -515,6 +589,7 @@ export class ChatSessions {
       commands: slashCatalog(this.commandState(key).capabilities, busy),
       commandScope: [presentation.project, presentation.provider, presentation.profile].filter(Boolean).join(' · '),
       literalText: !worker?.closing && worker?.capabilities?.literalText,
+      attachments,
       live: presentation.privateMode ? undefined : {
         model: conversation.resolvedModel ?? (worker?.capabilities ? conversation.model : undefined),
         permissionMode: worker?.capabilities ? conversation.reportedMode ?? worker.capabilities.permissionMode : undefined,
@@ -527,13 +602,15 @@ export class ChatSessions {
 
   async handle(key: string, request: ChatRequest): Promise<void> {
     const conversation = this.conversations.get(key);
-    if (!conversation || this.disposed) return;
+    if (!conversation || this.disposed || (conversation.privateMode && request.type !== 'chatInterrupt')) return;
     switch (request.type) {
       case 'chatDraft':
         this.updateDraft(conversation, request.revision, request.text);
         break;
       case 'chatSend':
-        if (this.submitDraft(conversation, request.revision, request.text)) await this.send(conversation);
+        if (this.submitDraft(conversation, request.revision, request.text)) {
+          await this.send(conversation, undefined, request.attachments ?? []);
+        }
         else this.changed(conversation);
         break;
       case 'chatContinue':
@@ -555,6 +632,7 @@ export class ChatSessions {
   }
 
   invalidate(reason = 'Chat eligibility changed. Check the current project and profile before sending.'): void {
+    this.clearAttachments();
     for (const conversation of this.conversations.values()) {
       if (conversation.worker) void this.disconnect(conversation, conversation.worker, reason);
     }
@@ -563,6 +641,7 @@ export class ChatSessions {
   dispose(): Promise<void> {
     if (this.shutdown) return this.shutdown;
     this.disposed = true;
+    this.clearAttachments();
     this.shutdown = Promise.all([...this.conversations.values()].flatMap(conversation => {
       const { turn, worker } = conversation;
       const close = worker ? this.close(conversation, worker) : undefined;
@@ -650,7 +729,8 @@ export class ChatSessions {
     this.changed(conversation);
   }
 
-  private async send(conversation: Conversation, setting?: { row: string; command: 'effort' | 'fast'; text: string; effort?: string }): Promise<void> {
+  private async send(conversation: Conversation, setting?: { row: string; command: 'effort' | 'fast'; text: string; effort?: string },
+    requestedAttachments?: readonly string[]): Promise<void> {
     const { scope, identity } = conversation;
     if (!scope || !conversation.armed || conversation.conflict || this.busy(conversation) || this.disposed) {
       if (setting) this.updateLocal(conversation.key, setting.row, { result: { state: 'failed', message: 'The chat is unavailable.' } });
@@ -661,6 +741,18 @@ export class ChatSessions {
     const native = parsed.kind === 'native' && parsed.route === 'Native' && !parsed.reason ? parsed : undefined;
     const command: ChatSend['command'] = setting?.command ?? (native ? native.name === 'compact' ? 'compact' : 'native' : undefined);
     const text = setting?.text ?? (parsed.kind === 'text' || parsed.kind === 'literal' ? parsed.text : native?.text);
+    const attachmentStore = setting ? undefined : conversation.attachments;
+    const attachmentIds = requestedAttachments ?? attachmentStore?.ids ?? [];
+    const attachmentScope = attachmentStore?.scope;
+    const attachmentError = !sameAttachmentIds(attachmentIds, attachmentStore?.ids ?? []) ? attachmentListChanged
+      : attachmentIds.length && (!attachmentScope || !this.attachmentPolicy(conversation)) ? attachmentScopeChanged
+      : attachmentIds.length && (command || !text) ? 'Send attachments with a chat message.' : undefined;
+    if (attachmentError) {
+      attachmentStore?.setSendError(attachmentError);
+      conversation.reason = attachmentError;
+      this.changed(conversation);
+      return;
+    }
     const launch = conversation.worker?.launch ?? {
       identity: identity ?? { ...scope, nativeId: randomUUID() }, owner: randomUUID(), resume: !!identity,
       settings: conversation.settings,
@@ -677,7 +769,10 @@ export class ChatSessions {
     const turn: Turn = {
       record: { identity: launch.identity, id, acknowledged: false, conversation: conversation.key },
       rowId, revision: setting ? undefined : conversation.revision, written: false, delivery: 'pending', command, effort: setting?.effort,
+      attachmentIds: attachmentIds.length ? [...attachmentIds] : undefined,
+      attachmentScope,
     };
+    attachmentStore?.setSendError();
     conversation.retryRow = undefined;
     conversation.turn = turn;
     conversation.reason = undefined;
@@ -720,17 +815,50 @@ export class ChatSessions {
       return;
     }
     if (!this.current(conversation, worker, turn)) return;
+    const previousFrozen = conversation.frozenHistory;
+    const previousHistory = conversation.history;
+    const message: ChatSend = { id, text, command };
+    if (attachmentIds.length && attachmentStore) {
+      const policy = this.attachmentPolicy(conversation);
+      const currentWorker = worker;
+      const attachmentCurrent = () => Boolean(this.current(conversation, currentWorker, turn)
+        && attachmentStore.scope === attachmentScope && policy?.current()
+        && sameAttachmentIds(attachmentIds, attachmentStore.ids));
+      const verified = policy && attachmentCurrent()
+        ? await attachmentStore.validate(attachmentIds, { ...policy, current: attachmentCurrent })
+        : { error: attachmentScopeChanged };
+      if (!this.current(conversation, worker, turn)) return;
+      if ('error' in verified || !attachmentCurrent()) {
+        await this.failBeforeWrite(conversation, worker, turn, 'error' in verified ? verified.error : attachmentScopeChanged);
+        return;
+      }
+      message.attachments = verified.attachments;
+      message.attachmentCurrent = attachmentCurrent;
+    }
     conversation.frozenHistory ??= new Set(conversation.history);
     conversation.history = [];
     turn.written = true;
     turn.startedAt = Date.now();
     try {
-      await worker.connection.send({ id, text, command });
-    } catch {
+      await worker.connection.send(message);
+    } catch (error) {
       if (this.current(conversation, worker, turn)) {
-        await this.disconnect(conversation, worker, 'The chat connection stopped while submitting the message.');
+        if (error instanceof ChatPreflightError && turn.delivery === 'pending') {
+          conversation.frozenHistory = previousFrozen;
+          conversation.history = previousHistory;
+          await this.failBeforeWrite(conversation, worker, turn, error.message);
+        } else {
+          await this.disconnect(conversation, worker, 'The chat connection stopped while submitting the message.');
+        }
       }
     }
+  }
+
+  private async failBeforeWrite(conversation: Conversation, worker: Worker, turn: Turn, reason: string): Promise<void> {
+    turn.written = false;
+    if (turn.attachmentIds) conversation.attachments?.setSendError(reason);
+    if (!worker.capabilities?.send) await this.disconnect(conversation, worker, reason);
+    else this.fail(conversation, turn, reason);
   }
 
   private async open(conversation: Conversation, worker: Worker, turn: Turn, adapter: ChatAdapter): Promise<boolean> {
@@ -925,6 +1053,9 @@ export class ChatSessions {
     void turn.journal.catch(() => undefined);
     const row = conversation.rows.get(turn.rowId);
     if (row) row.state = undefined;
+    if (turn.attachmentIds && conversation.attachments?.scope === turn.attachmentScope) {
+      conversation.attachments?.clearSent(turn.attachmentIds);
+    }
     if (conversation.revision === turn.revision) {
       conversation.draft = conversation.parkedDraft?.revision !== turn.revision ? conversation.parkedDraft?.text ?? '' : '';
       conversation.parkedDraft = undefined;
@@ -1179,6 +1310,13 @@ export class ChatSessions {
     if (row?.role === 'notice') this.addRow(conversation, { id: row.id, role: 'notice',
       text: 'Recorded history shows the previous message was not delivered. Re-enter it to send.' });
     this.fail(conversation, turn, 'The previous message was not delivered.');
-    if (retry && row?.role === 'user' && row.text === conversation.draft) await this.send(conversation);
+    if (retry && row?.role === 'user' && row.text === conversation.draft) {
+      if (turn.attachmentIds && conversation.attachments?.scope !== turn.attachmentScope) {
+        conversation.reason = attachmentScopeChanged;
+        this.changed(conversation);
+        return;
+      }
+      await this.send(conversation, undefined, turn.attachmentIds ?? []);
+    }
   }
 }

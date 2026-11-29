@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 import { clean } from '../src/shared/clean';
-import { isHostMessage, parsePanelRequest, parseSidebarRequest } from '../src/shared/protocol';
+import { isHostMessage, maxAttachmentBytes, maxChatAttachments, parsePanelRequest, parseSidebarRequest } from '../src/shared/protocol';
 
 const session = 'a'.repeat(32);
 const action = 'b'.repeat(64);
@@ -105,11 +105,11 @@ interface BrowserReplay {
 
 // Use an existing local browser installation without adding a runtime or dev dependency to Agent Lens.
 const browserModule = process.env.AGENT_LENS_PLAYWRIGHT;
-test('bundled webview preserves modal navigation, live anchors, and access invalidation in Chromium', {
-  skip: !browserModule && 'Set AGENT_LENS_PLAYWRIGHT to an installed Playwright module for the offline DOM replay',
-}, async () => {
+const browserRequired = { skip: !browserModule && 'Set AGENT_LENS_PLAYWRIGHT to an installed Playwright module for the offline DOM replay' };
+
+async function runBrowserReplay(fixture: string): Promise<void> {
   const { chromium } = require(browserModule!) as BrowserReplay;
-  const replay = await build({ entryPoints: ['test/fixtures/agent-popup-replay.ts'], bundle: true,
+  const replay = await build({ entryPoints: [fixture], bundle: true,
     platform: 'browser', format: 'iife', target: 'es2023', write: false });
   const browser = await chromium.launch({ channel: process.env.AGENT_LENS_PLAYWRIGHT_CHANNEL, timeout: 15_000,
     args: ['--in-process-gpu', '--disable-gpu', '--disable-software-rasterizer', '--disable-background-networking'] });
@@ -125,4 +125,45 @@ test('bundled webview preserves modal navigation, live anchors, and access inval
   } finally {
     await browser.close();
   }
+}
+
+test('bundled webview preserves modal navigation, live anchors, and access invalidation in Chromium', browserRequired, async () => {
+  await runBrowserReplay('test/fixtures/agent-popup-replay.ts');
+});
+
+test('attachment requests validate IDs, scopes, cases and bounded PNG payloads', () => {
+  const scope = 'c'.repeat(64);
+  const fields = { scope, request: 3 };
+  for (const request of [
+    { ...fields, type: 'chatAttachmentSearch', query: 'folder/a b' },
+    { ...fields, type: 'chatAttachmentAdd', id: action },
+    { ...fields, type: 'chatAttachmentRemove', id: action },
+    { ...fields, type: 'chatAttachmentPick', source: 'fileContent' },
+    { ...fields, type: 'chatAttachmentPick', source: 'selectionReference' },
+    { ...fields, type: 'chatAttachmentPaste', png: 'aA==' },
+  ]) {
+    deepEqual(parsePanelRequest(request), request);
+    equal(parsePanelRequest({ ...request, path: '../outside' }), undefined);
+    equal(parsePanelRequest({ ...request, request: 0.5 }), undefined);
+    equal(parsePanelRequest({ ...request, scope: '../outside' }), undefined);
+    equal(parseSidebarRequest(request), undefined);
+  }
+  equal(parsePanelRequest({ ...fields, type: 'chatAttachmentSearch', query: 'x\0y' }), undefined);
+  equal(parsePanelRequest({ ...fields, type: 'chatAttachmentSearch', query: 'x'.repeat(201) }), undefined);
+  equal(parsePanelRequest({ ...fields, type: 'chatAttachmentAdd', id: '../outside' }), undefined);
+  equal(parsePanelRequest({ ...fields, type: 'chatAttachmentPick', source: 'url' }), undefined);
+  for (const png of ['', 'data:image/png;base64,aA==', 'aa=a', 'aA=\n', '====', Buffer.alloc(maxAttachmentBytes + 1).toString('base64')]) {
+    equal(parsePanelRequest({ ...fields, type: 'chatAttachmentPaste', png }), undefined);
+  }
+  const send = { type: 'chatSend', revision: 4, text: 'Look here' };
+  deepEqual(parsePanelRequest(send), send);
+  deepEqual(parsePanelRequest({ ...send, attachments: [action] }), { ...send, attachments: [action] });
+  for (const attachments of [[action, action], [session], ['relative/path'], new Array(1), Array(maxChatAttachments + 1).fill(action)]) {
+    equal(parsePanelRequest({ ...send, attachments }), undefined);
+  }
+  equal(parsePanelRequest({ ...send, attachments: [action], png: 'aA==' }), undefined);
+});
+
+test('bundled attachment composer preserves drafts, keyboard precedence and scope in Chromium', browserRequired, async () => {
+  await runBrowserReplay('test/fixtures/chat-attachments-webview-replay.ts');
 });

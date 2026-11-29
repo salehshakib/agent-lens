@@ -4,14 +4,15 @@ import { opendir, realpath } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { delimiter, isAbsolute, join } from 'node:path';
 import { promisify, TextDecoder } from 'node:util';
-import { ChatLaunchError } from '../../chat/types';
-import type { ChatAdapter, ChatConnection, ChatEvent, ChatIdentity, ChatLaunch } from '../../chat/types';
+import { ChatLaunchError, ChatPreflightError } from '../../chat/types';
+import type { ChatAdapter, ChatAttachmentCapability, ChatConnection, ChatEvent, ChatIdentity, ChatLaunch, ChatSend } from '../../chat/types';
 import { accessError, inspectLocal, localPath, openLocalFile } from '../../discovery/local-path';
 import { profileEnv, resolveClaude } from '../../limits/claude-probe';
 import { record } from '../../privacy/projection';
 import { claudeDiagnostic, ClaudeChatStream, isClaudeSessionId, readClaudeFrames } from './stream';
 import { normalizeModelChoice, normalizeEffortChoice } from './chat-settings';
 import { ApprovalBridge, permissionPromptArgs } from './approval-bridge';
+import { claudeAttachmentCapability, encodeClaudeChatContent, maxClaudeAttachmentFrameBytes } from './attachments';
 import { minimumClaudeCodeVersion, supportsClaudeCodeVersion } from './version';
 
 export { isClaudeSessionId } from './stream';
@@ -181,8 +182,21 @@ export function startupSettings(launch: ChatLaunch): string[] {
   return argv;
 }
 
+export function claudeUserFrame(message: ChatSend, session: string, capability: ChatAttachmentCapability): string {
+  if (!isClaudeSessionId(message.id) || typeof message.text !== 'string' || !message.text.trim()
+    || message.text.length > maxInputBytes) throw new ChatPreflightError('The Claude Code message is empty or too large.');
+  const content = encodeClaudeChatContent(message, capability);
+  const line = JSON.stringify({ type: 'user', uuid: message.id, session_id: session, parent_tool_use_id: null,
+    message: { role: 'user', content } }) + '\n';
+  const limit = message.attachments?.length ? maxClaudeAttachmentFrameBytes : maxInputBytes;
+  if (Buffer.byteLength(line) > limit) throw new ChatPreflightError(message.attachments?.length
+    ? 'The message and attachments exceed the provider input limit.' : 'The Claude Code message is too large.');
+  return line;
+}
+
 function openWorker(executable: { path: string; version: string }, launch: ChatLaunch, emit: (event: ChatEvent) => void, signal: AbortSignal): Promise<ChatConnection> {
   const { identity, resume } = launch;
+  const attachmentCapability = resume ? 'reference' : claudeAttachmentCapability(executable.version);
   const overrides = startupSettings(launch);
   if (overrides.length && !supportsClaudeCodeVersion(executable.version)) {
     throw new ChatLaunchError(`Startup model and effort overrides require Claude Code ${minimumClaudeCodeVersion} or newer.`);
@@ -215,8 +229,10 @@ function openWorker(executable: { path: string; version: string }, launch: ChatL
     emit: event => emit({ ...launch, ...event }),
   }) : undefined;
   const stream: ClaudeChatStream = new ClaudeChatStream(launch, event => {
-    if (event.kind === 'ready') clearTimeout(initializationTimer);
-    emit(event);
+    if (event.kind === 'ready') {
+      clearTimeout(initializationTimer);
+      emit({ ...event, capabilities: { ...event.capabilities, attachments: attachmentCapability } });
+    } else emit(event);
   }, close, executable.version, bridge);
 
   /** Approval answers bypass the single-slot input queue: the CLI is blocked waiting for them. */
@@ -278,18 +294,16 @@ function openWorker(executable: { path: string; version: string }, launch: ChatL
   }
 
   const connection: ChatConnection = {
+    attachmentCapability,
     async send(message) {
       if (waitingForInterrupt) await waitingForInterrupt;
       if (closing || exited || pendingWrite || finishModelChange || finishModeChange || !child.stdin.writable) throw new Error(unavailable);
       if (stream.active) throw new Error('Claude Code is still processing the previous message.');
       if (!stream.permits(message.command)) throw new Error('The command is unavailable on the current Claude Code channel.');
-      if (!isClaudeSessionId(message.id) || typeof message.text !== 'string' || !message.text.trim()
-          || message.text.length > maxInputBytes) throw new Error('The Claude Code message is empty or too large.');
-      const line = JSON.stringify({ type: 'user', uuid: message.id,
-        session_id: resume || stream.initialized ? identity.nativeId : '', parent_tool_use_id: null,
-        message: { role: 'user', content: message.text },
-      }) + '\n';
-      if (Buffer.byteLength(line) > maxInputBytes) throw new Error('The Claude Code message is too large.');
+      if (message.attachments?.length && !message.attachmentCurrent?.()) {
+        throw new ChatPreflightError('The attachment scope changed before the message could be sent.');
+      }
+      const line = claudeUserFrame(message, resume || stream.initialized ? identity.nativeId : '', attachmentCapability);
       stream.begin(message.id, message.command, message.text);
       if (!stream.initialized) {
         initializationTimer = setTimeout(() => close('Claude Code did not initialize the selected conversation.'), 30_000);

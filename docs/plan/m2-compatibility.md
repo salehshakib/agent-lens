@@ -85,3 +85,16 @@ Probe flags: `-p --input-format stream-json --output-format stream-json --verbos
 | Not verified | Applying `permission_suggestions` (persistent rules, `setMode`), changing `updatedInput`, behavior on no answer (timeout), and a reply after an interrupt. | Persistent rules are not offered. Timeout and interrupt use Agent Lens's own deny path. Stop agent and Stop session stay disabled because no control subtype for them is verified. |
 
 Verified earlier in this file: `interrupt` (`interrupt_receipt_v1`), `set_permission_mode`, `set_model`.
+
+## Phase G live evidence — attachments and mentions
+
+The coordinator ran four independent probes on Windows with PowerShell on 2026-11-26, using the official Claude Code 2.1.332 CLI. Flags were `-p --input-format stream-json --output-format stream-json --verbose --replay-user-messages --setting-sources project --permission-prompts none --model haiku`. Each run submitted one user frame with a unique UUID. Each produced a replay with the same UUID, a `result.subtype` of `success`, and exit code 0. The model returned the exact fixture code in each run without calling a tool.
+
+| Route | Submitted `message.content` | Replay content | Observation |
+| --- | --- | --- | --- |
+| Native mention | String starting `@phase-g-probe.txt `, with the file in the working directory | String | The CLI expanded the reference. The model reported the code was already in the conversation. |
+| PNG | Text block followed by `{type:image,source:{type:base64,media_type:image/png,data}}` | `text,image` | The model read the image code. |
+| PDF | Text block followed by `{type:document,source:{type:base64,media_type:application/pdf,data}}` | `text,document` | The model read the PDF code. |
+| Plain text document | Text block followed by `{type:document,source:{type:text,media_type:text/plain,data}}` | `text,document` | The model read the document code. |
+
+The coordinator authorized these routes at the existing minimum of 2.1.330 using the shared numeric version comparison. A selected excerpt uses a separate plain `text` block. The native mention route accepts one portable, validated relative text path on a plain prompt. Paths with spaces, multiple references, referenced ranges and references mixed with content use plain workspace references. JPEG, GIF, WebP and Codex attachment transport remain unavailable. Native attachment delivery on a resumed worker and image/document history behavior remain unverified. A resumed worker uses references, and the local history reader projects only attachment labels. [Phase G report](m2-phase-g-report.md)

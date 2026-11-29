@@ -1,6 +1,7 @@
 import { maxChatDraft } from '../../shared/protocol';
 import type { ChatView, PanelRequest } from '../../shared/protocol';
 import { button, clean, el } from '../dom';
+import { ChatAttachments } from './chat-attachments';
 import { ChatStatusLine } from './chat-status';
 import { PromptHistory, resolveKey } from './chat-keys';
 import { SlashMenu } from './slash';
@@ -34,7 +35,10 @@ export class Composer {
   private readonly slash = new SlashMenu(this.input, value => {
     this.input.value = value;
     this.saveDraft();
+    this.attachments.inputChanged();
   });
+  private readonly attachments = new ChatAttachments(this.input, request => this.post(request),
+    () => this.saveDraft(), () => this.updateSend());
   readonly element = el('section', { cls: 'chat-composer', attrs: { 'aria-label': 'Composer' } },
     el('div', { cls: 'chat-activity' },
       el('p', { cls: 'chat-status-line', attrs: { role: 'status', 'aria-atomic': 'true' } }, this.status),
@@ -44,6 +48,7 @@ export class Composer {
     el('div', { cls: 'chat-input-frame' },
       this.slash.element,
       el('span', { cls: 'chat-input-mark', attrs: { 'aria-hidden': true }, text: '›' }), this.input,
+      this.attachments.element,
       el('div', { cls: 'chat-composer-footer' }, this.keys,
         el('div', { cls: 'chat-composer-actions' }, this.scope, this.resume, this.retry, this.sendButton))));
 
@@ -61,6 +66,7 @@ export class Composer {
         if ((event as InputEvent).inputType) this.history.stop();
         this.saveDraft();
         this.slash.inputChanged();
+        this.attachments.inputChanged();
       }
     });
     this.input.addEventListener('compositionstart', () => {
@@ -71,9 +77,11 @@ export class Composer {
       this.composing = false;
       this.saveDraft();
       this.slash.inputChanged();
+      this.attachments.inputChanged();
     });
     this.input.addEventListener('keydown', event => {
       if (event.defaultPrevented || this.composing || event.isComposing || event.keyCode === 229) return;
+      if (this.attachments.handleKey(event)) return;
       if (this.slash.handleKey(event)) return;
       const action = resolveKey(event, {
         menuOpen: false, canInterrupt: Boolean(this.model?.canInterrupt), canCycleMode: Boolean(this.model?.canCycleMode),
@@ -102,6 +110,7 @@ export class Composer {
     this.input.setSelectionRange(text.length, text.length);
     this.saveDraft();
     this.slash.inputChanged();
+    this.attachments.inputChanged();
   }
 
   update(model: ChatView, first: boolean): void {
@@ -110,6 +119,7 @@ export class Composer {
     this.history.seed(model.privateMode ? [] : model.rows.filter(row => row.role === 'user' && !row.state).map(row => row.text));
     if (first) {
       this.slash.reset();
+      this.attachments.reset();
       this.revision = model.revision;
       this.sentRevision = undefined;
       this.composing = false;
@@ -138,6 +148,7 @@ export class Composer {
     this.input.placeholder = model.privateMode ? 'Draft hidden in private display mode'
       : model.state === 'view-only' ? 'Type / to inspect this conversation' : 'Write a message or type / for commands';
     this.slash.update(model.commands, model.commandScope, !editable);
+    this.attachments.update(editable ? model.attachments : undefined);
     this.sendButton.hidden = !editable;
     this.interrupt.hidden = !model.canInterrupt;
     this.resume.hidden = !model.canContinue || model.privateMode;
@@ -151,10 +162,12 @@ export class Composer {
     const status = stateLabel[model.state] + (model.canInterrupt ? ' · Esc to interrupt' : '');
     if (this.status.textContent !== status) this.status.textContent = status;
     this.status.dataset.state = model.state;
-    const reason = model.privateMode ? 'Private display mode hides conversation content.' : clean(model.reason);
+    const reason = model.privateMode ? 'Private display mode hides conversation content.'
+      : model.reason === model.attachments?.sendError ? '' : clean(model.reason);
     if (this.reason.textContent !== reason) this.reason.textContent = reason;
     this.reason.hidden = !reason;
-    const hint = editable ? model.canSend ? 'Enter to send · Shift+Enter for a new line · Up for earlier prompts · / for commands · @ files: unavailable until attachments ship' : '/ for commands' : '';
+    const hint = editable ? model.canSend ? 'Enter to send · Shift+Enter for a new line · Up for earlier prompts · / for commands'
+      + (model.attachments ? ' · @ for files' : '') : '/ for commands' : '';
     if (this.keys.textContent !== hint) this.keys.textContent = hint;
     this.updateSend();
 
@@ -186,17 +199,21 @@ export class Composer {
     const label = command ? 'Run command' : 'Send';
     if (this.sendButton.textContent !== label) this.sendButton.textContent = label;
     this.sendButton.disabled = (!command && !this.model?.canSend) || this.input.disabled || this.composing
-      || this.sentRevision !== undefined || !leading;
+      || this.sentRevision !== undefined || this.attachments.pending || !leading;
   }
 
   private send(): void {
     if (this.sendButton.disabled) return;
     this.input.focus({ preventScroll: true });
+    if (this.attachments.open) return;
     if (this.slash.openForIncomplete()) return;
     this.slash.dismiss();
+    this.attachments.dismiss();
     this.history.push(this.input.value);
     this.sentRevision = ++this.revision;
-    this.post({ type: 'chatSend', revision: this.sentRevision, text: this.input.value });
+    const attachments = this.attachments.ids;
+    this.post({ type: 'chatSend', revision: this.sentRevision, text: this.input.value,
+      ...(attachments.length ? { attachments } : {}) });
     this.updateSend();
     this.input.focus({ preventScroll: true });
   }

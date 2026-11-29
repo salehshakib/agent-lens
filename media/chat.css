@@ -209,7 +209,8 @@
 .chat-input-frame { position: relative; }
 
 .chat-slash { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-.chat-slash-menu {
+.chat-slash-menu,
+.chat-mention-menu {
   position: absolute;
   inset-inline: 0;
   inset-block-end: calc(100% + 5px);
@@ -222,11 +223,11 @@
   pointer-events: auto;
 }
 
-.chat-slash-heading { padding: 4px 6px; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.chat-slash-list { list-style: none; padding: 0; margin: 0; max-block-size: min(36dvh, 19rem); overflow: auto; }
-.chat-slash-option { padding: 5px 7px; cursor: pointer; overflow-wrap: anywhere; }
-.chat-slash-option:hover { background: var(--vscode-list-hoverBackground); }
-.chat-slash-option[aria-selected="true"] {
+.chat-slash-heading, .chat-mention-heading { padding: 4px 6px; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.chat-slash-list, .chat-mention-list { list-style: none; padding: 0; margin: 0; max-block-size: min(36dvh, 19rem); overflow: auto; }
+.chat-slash-option, .chat-mention-option { padding: 5px 7px; cursor: pointer; overflow-wrap: anywhere; }
+.chat-slash-option:hover, .chat-mention-option:hover { background: var(--vscode-list-hoverBackground); }
+.chat-slash-option[aria-selected="true"], .chat-mention-option[aria-selected="true"] {
   background: var(--vscode-editorSuggestWidget-selectedBackground, var(--vscode-list-activeSelectionBackground));
   color: var(--vscode-editorSuggestWidget-selectedForeground, var(--vscode-list-activeSelectionForeground));
   outline: 1px solid var(--vscode-focusBorder);
@@ -236,6 +237,32 @@
 .chat-slash-command { font: 600 1em var(--chat-mono); }
 .chat-slash-description, .chat-slash-reason { display: block; font-size: 0.91em; margin: 2px 0; }
 .chat-slash-reason { opacity: 0.85; }
+
+.chat-attachments { grid-column: 1 / -1; min-inline-size: 0; }
+.chat-mention-menu { z-index: 3; }
+.chat-mention-empty { margin: 4px 6px; }
+.chat-attachment-controls, .chat-attachment-actions, .chat-attachment-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chat-attachment-controls { margin-block-start: 5px; }
+.chat-attachment-chips { list-style: none; padding: 0; margin: 5px 0; }
+.chat-attachment-chip {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  max-inline-size: 100%;
+  padding: 3px 5px 3px 7px;
+  border: 1px solid var(--vscode-input-border, var(--chat-border));
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.chat-attachment-mode { color: var(--vscode-descriptionForeground, var(--vscode-foreground)); font-size: 0.9em; }
+.chat-attachment-error { margin: 5px 0 0; color: var(--vscode-errorForeground, var(--vscode-foreground)); overflow-wrap: anywhere; }
+.chat-attachments [hidden] { display: none; }
 
 .chat-card {
   margin-block-start: 7px;
