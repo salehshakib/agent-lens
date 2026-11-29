@@ -16,6 +16,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 
 **Verify.** Repeat the authorized Windows disposable CLI exercise from [chat runtime](../17-chat-runtime.md). Capture acknowledgments, exact resume, local controls, targeted cancellation results and owner release. Record evidence or explicit unavailable status for each route. Replay recorded shapes offline before a later phase consumes them. Run platform probes independently before enabling a corresponding macOS/Linux control.
 
+**Codex work order.**
+- Branch and worktree: `r2/phase-a` · `../agent-lens-wt-r2a`
+- Depends on: R1 (catalog, reducer, profile model)
+- Owns: the Claude transport entrypoint, writer identity contract and route evidence fixtures; must not edit: `features/*`, `crates/ui`
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: live official Claude CLI probes (version gate, stream-json, approval bridge, interrupt/Stop, settings discovery) and the authorized disposable terminal and desktop launch; Codex builds the probe harness and replay fixtures
+- User gate: none
+- Effort: high — CLI transport, writer ownership and process control
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2a/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R2B
 
 **Chat shell and send.** Own `features/chat` shell/composer and the runtime send path after R2A verifies ownership and transport.
@@ -27,6 +37,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 
 **Verify.** Script New, Send, Continue, one-tab deduplication, competing writer and draft isolation against deterministic fixtures. Replay an acknowledgment loss, duplicate frame and same-session restart. In disposable live use, verify fresh chat, exact continuation and the unavailable reason while the official client owns the session.
 
+**Codex work order.**
+- Branch and worktree: `r2/phase-b` · `../agent-lens-wt-r2b`
+- Depends on: R2A merged (ownership and transport verified)
+- Owns: `features/chat` shell and composer and the runtime send path; must not edit: the R2A transport contract, `features/*` outside chat
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: disposable live check of fresh chat and exact continuation while the official client owns the session; otherwise git only
+- User gate: none
+- Effort: high — runtime send path, writer exclusion and delivery state
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2b/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R2C
 
 **Slash commands and inline cards.** Own the command catalog, typed action dispatch and composer menu using R2B's composer and the R1 projections.
@@ -37,6 +57,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Include verified native passthrough, commands and skills advertised by the session. Resolve collisions with local names, retain draft and scope during a user-invoked official terminal handoff, and record an unsupported daily native action as a parity gap. Enable `/compact` only when command and reset evidence are verified.
 
 **Verify.** Drive the menu and cards with `--script` and inspect `--tree` after opening Usage, Context, Agents, Files, Diff and Tasks in one running session. Include bad arguments, literal text, a native command collision, an unavailable command, and `/clear` plus return to the prior draft. Exercise an authorized verified native command and confirm its effect in the appropriate scope.
+
+**Codex work order.**
+- Branch and worktree: `r2/phase-c` · `../agent-lens-wt-r2c`
+- Depends on: R2B merged (composer), R1 projections
+- Owns: the command catalog, typed action dispatch and the composer `/` menu; must not edit: the R2B send path
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: one authorized verified native command in a disposable session; otherwise git only
+- User gate: none
+- Effort: medium — UI and dispatch over existing projections
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2c/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R2D1
 
@@ -50,6 +80,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 
 **Verify.** Replay interleaved stdout and file tail with a late tool/child result, reused response/block IDs in another scope, and a rewritten source generation. Exercise partial recorded → live terminal → duplicate live terminal → durable terminal usage plus unmatched and unresolved turns. Check one ledger contribution per eligible usage scope, independent limits, one visible row per verified result and stable anchors as provisional rows resolve. Inspect the long and narrow transcript fixtures and compare totals against the input records.
 
+**Codex work order.**
+- Branch and worktree: `r2/phase-d1` · `../agent-lens-wt-r2d1`
+- Depends on: R2B merged (live frames and acknowledgments)
+- Owns: the common reducer integration, shared transcript and turn-level ledger handoff; must not edit: the send path, `features/chat` composer
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: git only (replays use recorded fixtures)
+- User gate: none
+- Effort: high — reducer and ledger reconciliation across usage scopes
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2d1/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R2D2
 
 **Agent drill-down and conversation-scoped Codex.** Own nested transcript presentation and connected Codex actions after R2C and R2D1.
@@ -62,6 +102,17 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Popup keyboard and approval rules: Escape closes an open menu inside the popup first, then the popup, and never interrupts the active turn while the popup is open. If an approval arrives for the conversation while the popup is open, show a non-modal "Approval waiting in chat" notice in the popup header with a button that closes the popup and focuses the approval card.
 **Verify.** Drive root Claude → Claude child → nested Claude child, root Claude → marked Codex run → Codex child → deeper Codex descendant, and pending/unavailable routes. Check a long popup, late matched result, Back, Escape, keyboard and focus restoration. In an authorized disposable launcher flow compare the emitted marker and verified rollout before using Follow. Record the route and version if connected Start proves eligible. [Historical drill-down plan](https://github.com/salehshakib/agent-lens/tree/extension-final/docs/plan/m2-agent-drilldown-plan.md)
 
+**Codex work order.**
+- Branch and worktree: `r2/phase-d2` · `../agent-lens-wt-r2d2`
+- Depends on: R2C and R2D1 merged
+- Owns: nested transcript popup and drill-down, plus the connected `/codex follow` and `/codex start` actions; must not edit: the reducer core, the approval store
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: the authorized disposable launcher flow that compares the emitted marker with the verified Codex rollout; otherwise git only
+- User gate: none
+- Effort: medium — UI-heavy, recursive traversal over existing evidence
+- Split: step 1 = popup, child states, late links and Open parent (items 1, 2, 4 and the popup keyboard rule), step 2 = `/codex follow` and `/codex start` (item 3)
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2d2/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R2E
 
 **Keyboard, working status and model controls.** Own composer commands and current-status projection after R2B–D1.
@@ -72,6 +123,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Decode independent `five_hour` and `seven_day` entries in `rate_limit_info.unifiedWindows` from live `rate_limit_event` frames. Normalize utilization and epoch milliseconds, scope samples to owning profile/account, preserve eligible fallback windows and keep the R1 local refresh worker independent of the chat stream.
 
 **Verify.** Script the keyboard sequence with a focused menu, multiline text, permission options and transcript folds. Manually check IME, screen reader, terminal handoff and high contrast. Replay two profiles with reset, missing and malformed windows, then use a disposable CLI session for versioned permission cycle, model/effort and Fast observations. Recheck independent refresh behavior against [R1D](r1-implementation.md#r1d).
+
+**Codex work order.**
+- Branch and worktree: `r2/phase-e` · `../agent-lens-wt-r2e`
+- Depends on: R2B, R2C and R2D1 merged
+- Owns: composer keyboard handling, the working-status projection and model/effort/Fast controls, plus `rate_limit_event` decoding; must not edit: the R1 limit refresh worker
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: disposable CLI session for permission cycle, model/effort and Fast observations; manual IME, screen reader and high contrast checks stay with the user
+- User gate: none
+- Effort: high — control requests, rate-limit decoding and accessibility-sensitive input
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2e/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R2F
 
@@ -84,6 +145,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 
 **Verify.** In an authorized disposable repo, allow and deny real harmless tool calls and verify only the chosen call receives the decision. Replay stale, duplicate, superseded, unsupported, channel-loss and timeout requests. Verify turn interrupt. Stop one eligible target while its parent and sibling stay live if the official route is proven. Record exact blockers for child/task or registered background scope where the route is missing.
 
+**Codex work order.**
+- Branch and worktree: `r2/phase-f` · `../agent-lens-wt-r2f`
+- Depends on: R2A requalified, R2B and R2C merged
+- Owns: the live request store, approval cards and Stop route presentation; must not edit: the R2A transport entrypoint outside the approval bridge
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: real harmless allow/deny tool calls and the Stop checks in an authorized disposable repo
+- User gate: user approves the disposable repo and the harmless tool calls before the live approval and Stop run
+- Effort: high — approvals, ownership binding and process Stop
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2f/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R2G
 
 **Attachments and mentions.** Own selection, validation and provider encoding using R2B/E's composer and input handling.
@@ -93,6 +164,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Encode references and attachments only through verified provider interfaces. Offer a clear supported fallback with user control when the original format is unavailable. Keep app attachment bytes in memory, with redacted diagnostics and no automatic reading of an external editor's selection.
 
 **Verify.** In disposable scope, send a reference, explicit selection and pasted screenshot on each verified route, checking the provider received the intended type and contents. Exercise a deleted file, escaped path, malformed image, size limit, unsupported payload and `@` keyboard focus. Keep the draft on each failed delivery.
+
+**Codex work order.**
+- Branch and worktree: `r2/phase-g` · `../agent-lens-wt-r2g`
+- Depends on: R2B and R2E merged
+- Owns: attachment selection, validation and provider encoding; must not edit: the queue and the R2F request store
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: sending a reference, selection and pasted screenshot on each verified live route in disposable scope
+- User gate: none
+- Effort: medium — validation and encoding over verified interfaces
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2g/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R2H
 
@@ -104,6 +185,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 
 **Verify.** Queue two drafts on a running turn, edit or remove an item, and compare delivery order with acknowledgment and completion evidence. Replay duplicate confirmations, lost ownership, profile switch and completion vs interrupt. Verify there is no auto-redelivery on uncertain state.
 
+**Codex work order.**
+- Branch and worktree: `r2/phase-h` · `../agent-lens-wt-r2h`
+- Depends on: R2B, R2F and R2G merged
+- Owns: queued items, delivery and editor affordances; must not edit: the R2F request store and the attachment encoder
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: git only (queue behavior replays against fixtures); an optional disposable turn for the ordering check
+- User gate: none
+- Effort: high — delivery ordering, revalidation and restart recovery
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2h/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R2I
 
 **Background work.** Own runtime tracking, visibility and attention/completion delivery after R2D2/F/H provide stable launch targets, live requests and writer ordering.
@@ -113,6 +204,16 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Persist only safe visibility and minimal verified notification metadata. Continue owned work across tab or view changes. On app restart, rediscover prior work and restore only separately proven control. Apply one notification per confirmed completion, and link attention to the exact live request.
 
 **Verify.** Background a turn and supported child/task, switch tabs, reveal one item and open a pending decision. Replay completion evidence and confirm a single notice with the exact destination. Check cold restart, natural exit vs Stop, no unrelated cancellation, and visibility restoration.
+
+**Codex work order.**
+- Branch and worktree: `r2/phase-i` · `../agent-lens-wt-r2i`
+- Depends on: R2D2, R2F and R2H merged
+- Owns: background work tracking, visibility and attention/completion notifications; must not edit: the queue and the approval store
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: cold restart and native-exit versus Stop checks on a real disposable session
+- User gate: none
+- Effort: high — process tracking, notifications and restart rediscovery
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2i/README.md`, checks pass, and the Verify steps are recorded.
 
 ## R2J
 
@@ -124,3 +225,14 @@ R2 makes Agent Lens the primary chat surface for the user's daily Claude Code wo
 - [ ] Run R1's manual carryovers and the [daily-flow matrix](../15-milestones.md) on a clean desktop app data directory. Include exact Continue from terminal history, Claude Docs/artifact skills, native settings and permissions, drill-down, attachments, queue, focus, long transcripts, Background tasks and projected usage. Carry package and release gates into R4.
 
 **Verify.** Use two authorized disposable homes per provider to exercise status isolation and Claude official sign-in/out, active switch during a turn, rechecking after account change and Unknown with an unverified output. Record binary/version, OS, app build and the outcome of each daily-flow case. Keep any essential unsupported operation open with a concrete reproduction and the supported observation or official handoff path.
+
+**Codex work order.**
+- Branch and worktree: `r2/phase-j` · `../agent-lens-wt-r2j`
+- Depends on: R2A–R2I merged
+- Owns: official Claude auth integration, saved-profile switching and the daily-flow acceptance evidence; must not edit: provider transport internals
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: official Claude sign-in/out, `claude auth status --json` and `codex login status` on two disposable homes per provider, plus the daily-flow matrix on a clean app data directory
+- User gate: user performs the interactive official sign-in and sign-out and approves the disposable homes
+- Effort: high — auth, accounts and profile switching
+- Split: step 1 = status projection and profile switching (items 1–3), step 2 = acceptance harness and daily-flow evidence (item 4)
+- Done when: every checklist box is checked with file:line in `docs/evidence/r2j/README.md`, checks pass, and the Verify steps are recorded.

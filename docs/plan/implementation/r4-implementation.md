@@ -15,6 +15,16 @@ R4 produces reproducible native releases for Windows first, then macOS and Linux
 
 **Verify.** In a clean Windows 11 x64 non-admin environment, inspect signing and install, launch, upgrade and uninstall end-to-end. Verify startup both with and without installed provider CLIs, path/shortcut correctness, separate profiles and no credential/provider files inside artifacts. Check that an interrupted replacement preserves a usable prior install.
 
+**Codex work order.**
+- Branch and worktree: `r4/phase-a` · `../agent-lens-wt-r4a`
+- Depends on: R2 and R3 accepted on the supported version matrix
+- Owns: per-user Windows installer packaging, payload inspection and signing scripts; must not edit: app runtime crates
+- Prefetch: packaging tool crates or tools chosen in the approved release format, none confirmed yet; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: building the installer, signing with the release identity, and the clean Windows 11 x64 non-admin install, upgrade, interrupted-install and uninstall run; Codex writes the scripts and checklists
+- User gate: user approves the release format, brand/icon assets and signing identity
+- Effort: high — packaging, signing and install lifecycle
+- Done when: every checklist box is checked with file:line in `docs/evidence/r4a/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R4B
 
 **macOS and Linux packages.** Own secondary desktop packaging and native acceptance after R4A proves the payload boundaries and install lifecycle.
@@ -26,6 +36,17 @@ R4 produces reproducible native releases for Windows first, then macOS and Linux
 
 **Verify.** On each selected target, inspect the final package, run a clean native install, startup fixture and basic observation/chat smoke with a supported CLI, then uninstall and inspect preserved provider state. Record signing/notarization and documented supporting GPU environments. Add no support claim for an unqualified target.
 
+**Codex work order.**
+- Branch and worktree: `r4/phase-b` · `../agent-lens-wt-r4b`
+- Depends on: R4A merged (payload boundaries and install lifecycle)
+- Owns: macOS and Linux packaging scripts and native acceptance checklists; must not edit: app runtime crates
+- Prefetch: packaging tool crates for the chosen formats, none confirmed yet; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: building, signing and notarizing on real macOS and Linux machines, and the clean install, startup and smoke checks on each target
+- User gate: user approves the target list (arm64 DMG, x64 AppImage, any DEB/RPM or Intel) and the signing identity
+- Effort: high — cross-platform packaging, signing and notarization
+- Split: step 1 = macOS (item 1), step 2 = Linux (item 2), step 3 = shared evidence and policy reuse (items 3 and 4)
+- Done when: every checklist box is checked with file:line in `docs/evidence/r4b/README.md`, checks pass, and the Verify steps are recorded.
+
 ## R4C
 
 **Update and release gates.** Own signed artifacts, candidate verification and the update flow for the packages qualified in R4A/B.
@@ -36,3 +57,13 @@ R4 produces reproducible native releases for Windows first, then macOS and Linux
 - [ ] Document channels and consume only the approved release source. Keep provider CLI updates independently managed by each user's installation. Record package digest, compatibility and smoke procedures so the operator can reproduce the release gate.
 
 **Verify.** Exercise a successful upgrade, corrupted artifact, tampered manifest, wrong architecture, untrusted signer, active owned session, offline feed, interrupted install and failed first startup on disposable installs. Check the working app binary and scoped configuration remain usable, previous generation recovery is available where promised, and the exact staged artifact matches the release digest. Repeat packaged smoke checks for supported platforms before distribution.
+
+**Codex work order.**
+- Branch and worktree: `r4/phase-c` · `../agent-lens-wt-r4c`
+- Depends on: R4A and R4B merged
+- Owns: signed manifest, update staging and rollback logic, and the release gate procedure; must not edit: installer payload definitions from R4A and R4B
+- Prefetch: signature and hash verification crates for the approved update route, none confirmed yet; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: signing the feed in the protected release flow, publishing to the approved release source, and the upgrade, tampered-manifest and failed-startup checks on disposable installs
+- User gate: user gives release approval after the provider terms and branding review, and picks the update route
+- Effort: high — update security, signature verification and rollback
+- Done when: every checklist box is checked with file:line in `docs/evidence/r4c/README.md`, checks pass, and the Verify steps are recorded.
