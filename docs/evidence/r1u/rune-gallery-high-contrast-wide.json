@@ -828,7 +828,7 @@
                                   312.0,
                                   20.0
                                 ],
-                                "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+                                "description": "Enter to send. Shift+Enter for a new line. Shift+Tab to switch modes. Type slash for commands.",
                                 "key": "design-composer",
                                 "name": "Message",
                                 "placeholder": "Ask anything, / for commands, @ for context…",
@@ -884,9 +884,9 @@
                               52.2,
                               28.0
                             ],
-                            "hasPopup": "menu",
+                            "hasPopup": "dialog",
                             "key": "design-mode-picker",
-                            "name": "Claude Code permission mode: Auto",
+                            "name": "Modes: Auto",
                             "role": "button",
                             "states": [
                               "collapsed"
@@ -902,33 +902,12 @@
                             "bounds": [
                               597.2,
                               604.0,
-                              100.0,
+                              114.2,
                               28.0
                             ],
-                            "hasPopup": "menu",
+                            "hasPopup": "dialog",
                             "key": "design-model-picker",
-                            "name": "Model: Anthropic / Claude Opus",
-                            "role": "button",
-                            "states": [
-                              "collapsed"
-                            ]
-                          },
-                          {
-                            "actions": [
-                              "click",
-                              "focus",
-                              "expand",
-                              "scroll-into-view"
-                            ],
-                            "bounds": [
-                              701.2,
-                              604.0,
-                              51.8,
-                              28.0
-                            ],
-                            "hasPopup": "menu",
-                            "key": "design-effort-picker",
-                            "name": "Effort: High",
+                            "name": "Select a model: Opus 5.5  High",
                             "role": "button",
                             "states": [
                               "collapsed"
@@ -5321,7 +5300,7 @@
       "backdropBlur": 0.0,
       "blur": 0.0,
       "color": "#ffffffff",
-      "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+      "description": "Enter to send. Shift+Enter for a new line. Shift+Tab to switch modes. Type slash for commands.",
       "fill": "#00000000",
       "focusVisible": false,
       "focusable": true,
@@ -5432,7 +5411,7 @@
       "focused": false,
       "inert": false,
       "key": "design-mode-picker",
-      "label": "Claude Code permission mode: Auto",
+      "label": "Modes: Auto",
       "layerOpacity": 1.0,
       "loopPhase": null,
       "opacity": 1.0,
@@ -5512,7 +5491,7 @@
       "focused": false,
       "inert": false,
       "key": "design-model-picker",
-      "label": "Model: Anthropic / Claude Opus",
+      "label": "Select a model: Opus 5.5  High",
       "layerOpacity": 1.0,
       "loopPhase": null,
       "opacity": 1.0,
@@ -5521,7 +5500,7 @@
       "rect": [
         597.19,
         604.0,
-        99.97,
+        114.2,
         28.0
       ],
       "role": "button",
@@ -5544,12 +5523,12 @@
       "rect": [
         601.19,
         608.5,
-        76.97,
+        91.2,
         19.0
       ],
       "role": "text",
       "scale": 1.0,
-      "text": "Anthropic / Claude Opus",
+      "text": "Opus 5.5  High",
       "textStyle": {
         "family": "Inter",
         "italic": false,
@@ -5574,87 +5553,7 @@
       "path": "design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#0/#0/#7/design-composer-panel/#1/design-model-picker/#1",
       "radius": 0.0,
       "rect": [
-        682.16,
-        612.5,
-        11.0,
-        11.0
-      ],
-      "role": "icon",
-      "scale": 1.0
-    },
-    {
-      "backdropBlur": 0.0,
-      "blur": 0.0,
-      "expanded": false,
-      "fill": "#00000000",
-      "focusVisible": false,
-      "focusable": true,
-      "focused": false,
-      "inert": false,
-      "key": "design-effort-picker",
-      "label": "Effort: High",
-      "layerOpacity": 1.0,
-      "loopPhase": null,
-      "opacity": 1.0,
-      "path": "design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#0/#0/#7/design-composer-panel/#1/design-effort-picker",
-      "radius": 6.0,
-      "rect": [
-        701.16,
-        604.0,
-        51.84,
-        28.0
-      ],
-      "role": "button",
-      "scale": 1.0
-    },
-    {
-      "backdropBlur": 0.0,
-      "blur": 0.0,
-      "color": "#ddddddff",
-      "fill": "#00000000",
-      "focusVisible": false,
-      "focusable": false,
-      "focused": false,
-      "inert": false,
-      "layerOpacity": 1.0,
-      "loopPhase": null,
-      "opacity": 1.0,
-      "path": "design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#0/#0/#7/design-composer-panel/#1/design-effort-picker/#0",
-      "radius": 0.0,
-      "rect": [
-        705.16,
-        608.5,
-        28.84,
-        19.0
-      ],
-      "role": "text",
-      "scale": 1.0,
-      "text": "High",
-      "textStyle": {
-        "family": "Inter",
-        "italic": false,
-        "lineHeight": 19.0,
-        "size": 13.0,
-        "tracking": 0.0,
-        "weight": 500.0
-      }
-    },
-    {
-      "backdropBlur": 0.0,
-      "blur": 0.0,
-      "color": "#ddddddff",
-      "fill": "#00000000",
-      "focusVisible": false,
-      "focusable": false,
-      "focused": false,
-      "inert": false,
-      "layerOpacity": 1.0,
-      "loopPhase": null,
-      "opacity": 1.0,
-      "path": "design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#0/#0/#7/design-composer-panel/#1/design-effort-picker/#1",
-      "radius": 0.0,
-      "rect": [
-        738.0,
+        696.39,
         612.5,
         11.0,
         11.0
@@ -5673,12 +5572,12 @@
       "layerOpacity": 1.0,
       "loopPhase": null,
       "opacity": 1.0,
-      "path": "design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#0/#0/#7/design-composer-panel/#1/#4",
+      "path": "design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#0/#0/#7/design-composer-panel/#1/#3",
       "radius": 0.0,
       "rect": [
-        757.0,
+        715.39,
         618.0,
-        0.0,
+        41.61,
         0.0
       ],
       "role": "group",

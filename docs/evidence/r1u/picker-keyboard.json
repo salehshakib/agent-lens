@@ -1,0 +1,21 @@
+[
+  { "t": 0.16, "type": "click", "key": "design-mode-picker" },
+  { "t": 0.55, "type": "mark", "name": "opened" },
+  { "t": 0.67, "type": "key", "name": "Up" },
+  { "t": 0.97, "type": "mark", "name": "arrow" },
+  { "t": 1.09, "type": "key", "name": "Enter" },
+  { "t": 1.49, "type": "mark", "name": "selected" },
+  { "t": 1.61, "type": "key", "name": "Tab", "shift": true },
+  { "t": 1.91, "type": "mark", "name": "cycled" },
+  { "t": 2.03, "type": "key", "name": "Enter" },
+  { "t": 2.43, "type": "key", "name": "Down" },
+  { "t": 2.58, "type": "mark", "name": "effort" },
+  { "t": 2.70, "type": "key", "name": "Right" },
+  { "t": 2.93, "type": "mark", "name": "effort-changed" },
+  { "t": 3.05, "type": "key", "name": "Down" },
+  { "t": 3.26, "type": "mark", "name": "ultracode-off" },
+  { "t": 3.38, "type": "key", "name": " " },
+  { "t": 3.68, "type": "mark", "name": "ultracode-on" },
+  { "t": 3.80, "type": "key", "name": "Escape" },
+  { "t": 4.22, "type": "mark", "name": "closed" }
+]

@@ -1,0 +1,15 @@
+[
+  { "t": 0.16, "type": "click", "key": "design-model-picker" },
+  { "t": 0.55, "type": "scroll", "key": "design-model-list", "dy": -900, "dur": 0.22 },
+  { "t": 1.10, "type": "mark", "name": "before-switch" },
+  { "t": 1.26, "type": "click", "key": "design-model-codex" },
+  { "t": 1.72, "type": "mark", "name": "switched" },
+  { "t": 1.84, "type": "click", "key": "design-mode-picker" },
+  { "t": 2.30, "type": "mark", "name": "modes" },
+  { "t": 2.42, "type": "key", "name": "Escape" },
+  { "t": 2.72, "type": "click", "key": "design-model-picker" },
+  { "t": 3.18, "type": "mark", "name": "models" },
+  { "t": 3.30, "type": "key", "name": "Escape" },
+  { "t": 3.62, "type": "click", "key": "design-session-tab-0" },
+  { "t": 4.10, "type": "mark", "name": "restored" }
+]

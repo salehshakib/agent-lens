@@ -1,6 +1,6 @@
 # Run from the worktree root with the locked offline cache populated.
 param(
-    [ValidateSet('All', 'Required', 'Captures')]
+    [ValidateSet('All', 'Required', 'Captures', 'Pickers', 'Matrix')]
     [string]$Group = 'All',
     [string]$Log = 'docs/evidence/r1u/checks.txt',
     [switch]$AppendLog,
@@ -304,6 +304,192 @@ function Save-SidebarCheckpoints([string]$Staging) {
     }
 }
 
+function Measure-PickerDescriptions($Tree, [string]$Name, [string]$Theme) {
+    $source = Get-Content -LiteralPath 'crates/ui/src/tokens.rs' -Raw -Encoding utf8
+    $themeArm = switch ($Theme) {
+        'light' { 'Light' }
+        'dark' { 'Dark' }
+        'high-contrast' { 'HighContrast' }
+    }
+    $accent = (Get-ThemeColors $source 'canvas' $themeArm 8)[7] + 'ff'
+    $nodes = @{}
+    foreach ($node in $Tree.elements) { $nodes[$node.path] = $node }
+
+    $normal = @()
+    $selected = @()
+    $descriptions = @($Tree.elements | Where-Object key -eq 'picker-description')
+    foreach ($node in $descriptions) {
+        if (!$node.text -or $node.color -notmatch '^#[0-9a-f]{6}ff$' -or
+            $node.opacity -ne 1 -or $node.layerOpacity -ne 1) { continue }
+        $path = $node.path
+        while ($path) {
+            $fill = $nodes[$path].fill
+            if ($fill -match '^#[0-9a-f]{6}ff$') {
+                $ratio = Get-Contrast $node.color $fill
+                if ($fill -eq $accent) { $selected += $ratio }
+                else { $normal += $ratio }
+                break
+            }
+            if ($fill -notmatch '^#[0-9a-f]{6}00$') { break }
+            $end = $path.LastIndexOf('/')
+            if ($end -lt 0) { break }
+            $path = $path.Substring(0, $end)
+        }
+    }
+
+    Confirm-Check ($descriptions.Count -gt 0 -and
+        $normal.Count + $selected.Count -eq $descriptions.Count) "$Name every description has an opaque foreground and background"
+    foreach ($result in @(
+        @{ Name = 'normal row'; Values = $normal }
+        @{ Name = 'selected accent row'; Values = $selected }
+    )) {
+        if ($result.Values.Count -eq 0) {
+            Confirm-Check $false "$Name $($result.Name) has a measured description"
+            continue
+        }
+        $minimum = ($result.Values | Measure-Object -Minimum).Minimum
+        Confirm-Check ($minimum -ge 4.5) (
+            '{0} {1} description minimum {2:F2}:1 ({3} runs)' -f $Name, $result.Name, $minimum, $result.Values.Count
+        )
+    }
+}
+
+function Read-PickerCheckpoint(
+    [string]$Staging, [string]$Name, [string]$Scene, [string]$Theme,
+    [string]$Replay, [string]$Mark, [switch]$Snap
+) {
+    $base = Join-Path $Staging $Name
+    $hostTheme = $Theme
+    if ($Theme -eq 'high-contrast') {
+        $hostTheme = 'dark'
+        $Scene = "$Scene-hc"
+    }
+    $arguments = @('--scene', $Scene, '--size', '1440x900', '--scale', '1', '--theme', $hostTheme,
+        '--fps', '60', '--script', "$evidence/$Replay.json", '--at', "mark:$Mark", '--tree', "$base.json")
+    if ($Snap) { $arguments += @('--snap', "$base.png") }
+    if (!(Invoke-Check $exe $arguments)) { throw "Picker replay failed at $Name." }
+    if ($Snap) {
+        Confirm-Frame $base $Name 1440 900 $Theme 'chat'
+        Copy-Item -LiteralPath "$base.png" -Destination $evidence
+    }
+    Read-Tree "$base.json"
+}
+
+function Confirm-PickerContents($Tree, [string]$Name, [string]$Mark, [bool]$Codex) {
+    $elements = $Tree.elements
+    $keys = $elements.key
+    $menu = $elements | Where-Object key -eq 'design-composer-choices'
+    $trigger = if ($Mark -eq 'modes') { 'design-mode-picker' } else { 'design-model-picker' }
+    $trigger = $elements | Where-Object key -eq $trigger
+    $focused = @($elements | Where-Object { $_.focused -and $_.focusVisible })
+
+    Confirm-Check ($menu -and $menu.opacity -eq 1 -and $menu.layerOpacity -eq 1 -and $trigger.expanded -and
+        $focused.Count -eq 1 -and $focused[0].path.StartsWith($menu.path + '/')) "$Name expanded picker with visible row focus"
+    Confirm-Check (('design-ultracode' -in $keys) -eq !$Codex) "$Name Ultracode matches the current agent"
+    $effort = 'design-effort-low', 'design-effort-medium', 'design-effort-high', 'design-effort-xhigh', 'design-effort-max'
+    Confirm-Check (@($effort | Where-Object { $_ -notin $keys }).Count -eq 0) "$Name all five effort choices"
+
+    if (!$Codex) {
+        Confirm-Check ('design-effort-picker' -notin $keys) "$Name Claude composer has one effort control"
+    }
+    $title = if ($Mark -eq 'models') { 'Select a model' }
+        elseif ($Codex) { 'Codex permissions' }
+        else { 'Modes' }
+    Confirm-Check ($title -in $elements.text) "$Name has the $title header"
+    if ($Mark -eq 'modes') {
+        Confirm-Check ('Shift plus Tab to switch modes' -in $elements.label) "$Name has the Shift+Tab hint"
+        $modeKeys = if ($Codex) {
+            'design-mode-workspace', 'design-mode-full-access'
+        } else {
+            'design-mode-default', 'design-mode-accept-edits', 'design-mode-plan', 'design-mode-auto'
+        }
+        Confirm-Check ('design-mode-bypass-permissions' -notin $keys -and
+            @($modeKeys | Where-Object { $_ -notin $keys }).Count -eq 0) "$Name allowed permission modes"
+    } else {
+        $modelKeys = 'design-model-claude-default', 'design-model-opus', 'design-model-sonnet', 'design-model-fable',
+            'design-model-haiku', 'design-model-codex-default', 'design-model-codex'
+        $chip = $elements | Where-Object key -eq 'design-model-picker'
+        $model = if ($Codex) { 'gpt-6.2-sol' } else { 'Opus 5.5' }
+        Confirm-Check ('design-model-list' -in $keys -and
+            @($modelKeys | Where-Object { $_ -notin $keys }).Count -eq 0) "$Name all seven models in the scroller"
+        Confirm-Check ($chip.label -like "*$model*High*") "$Name composer chip shows model and effort"
+        if (!$Codex) {
+            $hint = $elements | Where-Object { $_.key -eq 'picker-agent-hint' -and $_.text -eq 'Starts a new Codex chat' }
+            Confirm-Check ([bool]$hint) "$Name other-agent rows explain the new chat"
+        }
+    }
+}
+
+function Save-PickerCaptures([string]$Staging) {
+    foreach ($mark in 'modes', 'models') {
+        $prefix = if ($mark -eq 'modes') { 'permission-modes' } else { 'model-picker' }
+        foreach ($theme in 'dark', 'light', 'high-contrast') {
+            $name = "$prefix-$theme-wide"
+            $tree = Read-PickerCheckpoint $Staging $name 'rune-chat' $theme 'picker-claude' $mark -Snap
+            Confirm-PickerContents $tree $name $mark $false
+            Measure-PickerDescriptions $tree $name $theme
+        }
+        $name = "$prefix-codex-dark-wide"
+        $tree = Read-PickerCheckpoint $Staging $name 'rune-chat-new' 'dark' 'picker-codex' $mark -Snap
+        Confirm-PickerContents $tree $name $mark $true
+        Measure-PickerDescriptions $tree $name 'dark'
+    }
+}
+
+function Save-PickerKeyboard([string]$Staging) {
+    $marks = @(
+        @{ Mark = 'opened'; Key = 'design-mode-auto'; Open = $true }
+        @{ Mark = 'arrow'; Key = 'design-mode-plan'; Open = $true }
+        @{ Mark = 'selected'; Key = 'design-mode-picker'; Open = $false; Mode = 'Plan' }
+        @{ Mark = 'cycled'; Key = 'design-mode-picker'; Open = $false; Mode = 'Auto' }
+        @{ Mark = 'effort'; Key = 'design-effort-high'; Open = $true }
+        @{ Mark = 'effort-changed'; Key = 'design-effort-xhigh'; Open = $true; Effort = 'XHigh' }
+        @{ Mark = 'ultracode-off'; Key = 'design-ultracode'; Open = $true; Toggle = 'Off' }
+        @{ Mark = 'ultracode-on'; Key = 'design-ultracode'; Open = $true; Toggle = 'On' }
+        @{ Mark = 'closed'; Key = 'design-mode-picker'; Open = $false }
+    )
+    foreach ($checkpoint in $marks) {
+        $name = "keyboard-picker-$($checkpoint.Mark)"
+        $tree = Read-PickerCheckpoint $Staging $name 'rune-chat' 'dark' 'picker-keyboard' $checkpoint.Mark
+        $focus = @($tree.elements | Where-Object { $_.focused -and $_.focusVisible })
+        Confirm-Check (!$tree.warnings -and $focus.Count -eq 1 -and $focus[0].key -eq $checkpoint.Key -and
+            (('design-composer-choices' -in $tree.elements.key) -eq $checkpoint.Open)) "$name expected menu state and visible focus"
+        if ($checkpoint.Mode) {
+            $trigger = $tree.elements | Where-Object key -eq 'design-mode-picker'
+            Confirm-Check ($trigger.label -like "*$($checkpoint.Mode)*") "$name mode is $($checkpoint.Mode)"
+        }
+        if ($checkpoint.Effort) {
+            $chip = $tree.elements | Where-Object key -eq 'design-model-picker'
+            Confirm-Check ($chip.label -like "*$($checkpoint.Effort)*") "$name composer effort is $($checkpoint.Effort)"
+        }
+        if ($checkpoint.Toggle) {
+            $item = $tree.elements | Where-Object key -eq 'design-ultracode'
+            Confirm-Check ($item.description -eq $checkpoint.Toggle) "$name Ultracode is $($checkpoint.Toggle)"
+        }
+    }
+}
+
+function Save-PickerAgentSwitch([string]$Staging) {
+    $before = Read-PickerCheckpoint $Staging 'picker-empty-before' 'rune-chat-new' 'dark' 'picker-codex' 'before-switch'
+    $after = Read-PickerCheckpoint $Staging 'picker-empty-after' 'rune-chat-new' 'dark' 'picker-codex' 'switched'
+    $beforeCount = @($before.elements.key -match '^design-session-row-\d+$').Count
+    $afterCount = @($after.elements.key -match '^design-session-row-\d+$').Count
+    $draft = $after.elements | Where-Object key -eq 'design-chat-tab'
+    Confirm-Check (!$before.warnings -and !$after.warnings -and $beforeCount -gt 0 -and $beforeCount -eq $afterCount -and
+        $draft.label -eq 'New Codex chat' -and $draft.description -like '*Codex*' -and
+        'design-composer-choices' -notin $after.elements.key) 'picker switched the empty chat in place to Codex'
+
+    $switched = Read-PickerCheckpoint $Staging 'picker-history-switched' 'rune-chat' 'dark' 'picker-codex' 'switched'
+    $restored = Read-PickerCheckpoint $Staging 'picker-history-restored' 'rune-chat' 'dark' 'picker-codex' 'restored'
+    $newTab = $switched.elements | Where-Object key -eq 'design-chat-tab'
+    $oldTab = $switched.elements | Where-Object key -eq 'design-session-tab-0'
+    $oldTranscript = $restored.elements | Where-Object { $_.text -like 'The export downloads an empty file after a retry.*' }
+    $restoredTab = $restored.elements | Where-Object key -eq 'design-chat-tab'
+    Confirm-Check (!$switched.warnings -and !$restored.warnings -and
+        $newTab.label -eq 'New Codex chat' -and $oldTab.label -eq 'Preserve exports after retry' -and
+        $restoredTab.label -eq $oldTab.label -and [bool]$oldTranscript) 'picker starts a new Codex chat and preserves the original Claude transcript'
+}
+
 function Save-Comparison(
     [string]$ReferencePath, [string]$CaptureName, [string]$OutputName, [switch]$TrimChatAttachment
 ) {
@@ -361,7 +547,7 @@ Write-CheckLog "R1U group $Group on $([Environment]::OSVersion.VersionString) $e
 Write-CheckLog "Cargo.lock SHA-256 $lockHash"
 
 try {
-    if ($Group -ne 'Captures') {
+    if ($Group -in 'All', 'Required') {
         $null = Invoke-Check 'powershell.exe' @('-NoProfile', '-ExecutionPolicy', 'Bypass',
             '-File', 'scripts/check-rust.ps1')
         $null = Invoke-Check 'cargo' @('test', '--workspace', '--offline')
@@ -373,15 +559,22 @@ try {
         if (!$built) { throw 'Fixture build failed. See the command output above.' }
         $staging = Join-Path 'target' ('r1u-captures-' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $staging | Out-Null
-        Save-SidebarCheckpoints $staging
-        Save-Matrix $staging
-        Save-KeyboardCheckpoint $staging 'start' 'design-projects-trigger' $false
-        Save-KeyboardCheckpoint $staging 'views' 'design-views-trigger' $false -Snap
-        Save-KeyboardCheckpoint $staging 'open' 'design-views-agents' $true
-        Save-KeyboardCheckpoint $staging 'returned' 'design-views-trigger' $false
-        Save-KeyboardCheckpoint $staging 'opening' 'design-views-agents' $true -Reduced
-        Save-KeyboardCheckpoint $staging 'returned' 'design-views-trigger' $false -Reduced
-        Save-Comparisons
+        if ($Group -ne 'Matrix') {
+            Save-PickerCaptures $staging
+            Save-PickerKeyboard $staging
+            Save-PickerAgentSwitch $staging
+        }
+        if ($Group -ne 'Pickers') {
+            Save-SidebarCheckpoints $staging
+            Save-Matrix $staging
+            Save-KeyboardCheckpoint $staging 'start' 'design-projects-trigger' $false
+            Save-KeyboardCheckpoint $staging 'views' 'design-views-trigger' $false -Snap
+            Save-KeyboardCheckpoint $staging 'open' 'design-views-agents' $true
+            Save-KeyboardCheckpoint $staging 'returned' 'design-views-trigger' $false
+            Save-KeyboardCheckpoint $staging 'opening' 'design-views-agents' $true -Reduced
+            Save-KeyboardCheckpoint $staging 'returned' 'design-views-trigger' $false -Reduced
+            Save-Comparisons
+        }
     }
 } catch {
     Write-CheckLog "FAIL $_"
