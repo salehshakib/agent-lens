@@ -92,8 +92,8 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 
 - [x] Open All projects with Live, Today, and Earlier rows, paginated historical loading, nested child lanes, source coverage, profile filtering, and exact session links. Provide a concrete unavailable reason when a row's source cannot be materialized.
 - [x] Add Timeline, Files, Agent map, Usage entry point, observed Background tasks, and a native status summary. Use shared projections for views, stable row/list keys, bounded detail pages, keyboard reachability, and explicit latest-follow/Jump to latest behavior.
-- [ ] Show ordered calls, eligible expanded content and agent detail in native overlays. Provide Open transcript, file and recorded diff opening, and read-only Stop agent until the exact scope has a verified control. Apply private-display projection to every surface, including notices and copied content.
-- [ ] Share theme, focus, high-contrast, and narrow-window behavior through the desktop shell and the R1U component kit.
+- [x] Show ordered calls, eligible expanded content and agent detail in native overlays. Provide Open transcript, file and recorded diff opening, and read-only Stop agent until the exact scope has a verified control. Apply private-display projection to every surface, including notices and copied content.
+- [x] Share theme, focus, high-contrast, and narrow-window behavior through the desktop shell and the R1U component kit.
 
 **Verify.** Use headless `--tree` and `--script` to page Earlier, open a child transcript, expand evidence, and restore focus. Check native file and diff actions, theme, narrow layout, and screen-reader navigation on Windows. Profile warm catalog startup, active append latency, paging and scroll under the [architecture budgets](../07-architecture.md#parsing-merging-and-resource-budgets). Record timings for large replays and busy watchers.
 
