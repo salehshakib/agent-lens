@@ -1,0 +1,4869 @@
+{
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      1440.0,
+      900.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1440.0,
+          900.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1440.0,
+              900.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  1440.0,
+                  44.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "collapse"
+                    ],
+                    "bounds": [
+                      12.0,
+                      6.0,
+                      36.0,
+                      32.0
+                    ],
+                    "key": "design-projects-trigger",
+                    "name": "Hide sidebar",
+                    "role": "button",
+                    "states": [
+                      "focused",
+                      "expanded"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      52.0,
+                      8.0,
+                      28.0,
+                      28.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-views-trigger",
+                    "name": "Session views",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      84.0,
+                      8.0,
+                      28.0,
+                      28.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-search-trigger",
+                    "name": "Search sessions",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      138.0,
+                      8.0,
+                      836.0,
+                      28.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          138.0,
+                          8.0,
+                          164.0,
+                          28.0
+                        ],
+                        "current": "page",
+                        "description": "agent-lens / Claude Code / Running",
+                        "key": "design-chat-tab",
+                        "name": "Preserve exports after retry",
+                        "role": "tab"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          306.0,
+                          8.0,
+                          164.0,
+                          28.0
+                        ],
+                        "description": "agent-lens / Codex / Finished, unread",
+                        "key": "design-session-tab-1",
+                        "name": "Restore saved sessions on launch",
+                        "role": "tab"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          474.0,
+                          8.0,
+                          164.0,
+                          28.0
+                        ],
+                        "description": "agent-lens / Claude Code / Needs attention",
+                        "key": "design-session-tab-2",
+                        "name": "Review keyboard navigation",
+                        "role": "tab"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          642.0,
+                          8.0,
+                          164.0,
+                          28.0
+                        ],
+                        "description": "Field Notes / Codex / Idle",
+                        "key": "design-session-tab-3",
+                        "name": "Index project notes",
+                        "role": "tab"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          810.0,
+                          8.0,
+                          164.0,
+                          28.0
+                        ],
+                        "description": "Parcel / Claude Code / Finished, unread",
+                        "key": "design-session-tab-4",
+                        "name": "Track long-running exports",
+                        "role": "tab"
+                      }
+                    ],
+                    "key": "design-session-tabs",
+                    "name": "Open sessions",
+                    "role": "tab-list"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      978.0,
+                      8.0,
+                      28.0,
+                      28.0
+                    ],
+                    "key": "design-new-tab",
+                    "name": "New session",
+                    "role": "button"
+                  }
+                ],
+                "key": "design-titlebar",
+                "name": "Agent Lens title bar",
+                "role": "toolbar"
+              },
+              {
+                "bounds": [
+                  8.0,
+                  44.0,
+                  242.0,
+                  848.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      8.0,
+                      48.0,
+                      242.0,
+                      28.0
+                    ],
+                    "key": "design-home",
+                    "name": "Home",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      8.0,
+                      80.0,
+                      242.0,
+                      28.0
+                    ],
+                    "key": "design-sidebar-search",
+                    "name": "Search sessions",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      8.0,
+                      112.0,
+                      242.0,
+                      28.0
+                    ],
+                    "key": "design-new-session",
+                    "name": "New session",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "scroll-up",
+                      "scroll-down",
+                      "set-scroll-offset"
+                    ],
+                    "bounds": [
+                      8.0,
+                      152.0,
+                      242.0,
+                      740.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          152.0,
+                          242.0,
+                          20.0
+                        ],
+                        "level": 2,
+                        "name": "SESSIONS",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          175.0,
+                          242.0,
+                          38.0
+                        ],
+                        "current": "page",
+                        "description": "agent-lens / Claude Code / Running",
+                        "key": "design-session-row-0",
+                        "name": "Preserve exports after retry",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          216.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "agent-lens / Codex / Finished, unread",
+                        "key": "design-session-row-1",
+                        "name": "Restore saved sessions on launch",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          257.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "agent-lens / Claude Code / Needs attention",
+                        "key": "design-session-row-2",
+                        "name": "Review keyboard navigation",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          298.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "Field Notes / Codex / Idle",
+                        "key": "design-session-row-3",
+                        "name": "Index project notes",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          339.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "Parcel / Claude Code / Finished, unread",
+                        "key": "design-session-row-4",
+                        "name": "Track long-running exports",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          380.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "Parcel / Codex / Idle",
+                        "key": "design-session-row-5",
+                        "name": "Normalize CSV headers",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          421.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "Parcel / Claude Code / Running",
+                        "key": "design-session-row-6",
+                        "name": "Resume interrupted requests",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          8.0,
+                          462.0,
+                          242.0,
+                          38.0
+                        ],
+                        "description": "agent-lens / Codex / Idle",
+                        "key": "design-session-row-7",
+                        "name": "Profile large transcripts",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "design-sidebar-sessions",
+                    "role": "scroll-view",
+                    "scroll": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "states": [
+                      "clips"
+                    ]
+                  }
+                ],
+                "key": "design-sidebar",
+                "name": "Sessions",
+                "role": "navigation"
+              },
+              {
+                "bounds": [
+                  258.0,
+                  44.0,
+                  1174.0,
+                  848.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "scroll-up",
+                      "scroll-down",
+                      "set-scroll-offset"
+                    ],
+                    "bounds": [
+                      258.0,
+                      44.0,
+                      1174.0,
+                      848.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          497.0,
+                          68.0,
+                          696.0,
+                          25.0
+                        ],
+                        "level": 1,
+                        "name": "All projects",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          129.0,
+                          672.0,
+                          22.0
+                        ],
+                        "level": 2,
+                        "name": "agent-lens",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          155.0,
+                          672.0,
+                          38.0
+                        ],
+                        "current": "page",
+                        "description": "agent-lens / Claude Code / Running",
+                        "key": "design-session-row-0",
+                        "name": "Preserve exports after retry",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          197.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "agent-lens / Codex / Finished, unread",
+                        "key": "design-session-row-1",
+                        "name": "Restore saved sessions on launch",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          239.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "agent-lens / Claude Code / Needs attention",
+                        "key": "design-session-row-2",
+                        "name": "Review keyboard navigation",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          281.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "agent-lens / Codex / Idle",
+                        "key": "design-session-row-7",
+                        "name": "Profile large transcripts",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          367.0,
+                          672.0,
+                          22.0
+                        ],
+                        "level": 2,
+                        "name": "Field Notes",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          393.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "Field Notes / Codex / Idle",
+                        "key": "design-session-row-3",
+                        "name": "Index project notes",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          479.0,
+                          672.0,
+                          22.0
+                        ],
+                        "level": 2,
+                        "name": "Parcel",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          505.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "Parcel / Claude Code / Finished, unread",
+                        "key": "design-session-row-4",
+                        "name": "Track long-running exports",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          547.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "Parcel / Codex / Idle",
+                        "key": "design-session-row-5",
+                        "name": "Normalize CSV headers",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          509.0,
+                          589.0,
+                          672.0,
+                          38.0
+                        ],
+                        "description": "Parcel / Claude Code / Running",
+                        "key": "design-session-row-6",
+                        "name": "Resume interrupted requests",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "design-projects-scroll",
+                    "role": "scroll-view",
+                    "scroll": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "states": [
+                      "clips"
+                    ]
+                  }
+                ],
+                "key": "design-primary-pane",
+                "name": "Agent Lens",
+                "role": "main"
+              }
+            ],
+            "key": "design-screen-projects",
+            "role": "group"
+          }
+        ],
+        "key": "design-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Agent Lens",
+    "role": "window"
+  },
+  "anim_t": 0.24999999999999997,
+  "animating": false,
+  "dark_system": true,
+  "elements": [
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#000000ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-root",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        900.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-screen-projects",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        900.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-titlebar",
+      "label": "Agent Lens title bar",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        44.0
+      ],
+      "role": "toolbar",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": true,
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": true,
+      "help": "Hide sidebar",
+      "inert": false,
+      "key": "design-projects-trigger",
+      "label": "Hide sidebar",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-projects-trigger",
+      "radius": 6.0,
+      "rect": [
+        12.0,
+        6.0,
+        36.0,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-projects-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        22.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": false,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-views-trigger",
+      "label": "Session views",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-views-trigger",
+      "radius": 6.0,
+      "rect": [
+        52.0,
+        8.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-views-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        58.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": false,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-search-trigger",
+      "label": "Search sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-search-trigger",
+      "radius": 6.0,
+      "rect": [
+        84.0,
+        8.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-search-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        90.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/#3",
+      "radius": 0.0,
+      "rect": [
+        116.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-tabs",
+      "label": "Open sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs",
+      "radius": 0.0,
+      "rect": [
+        138.0,
+        8.0,
+        836.0,
+        28.0
+      ],
+      "role": "tablist",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Running",
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-chat-tab",
+      "label": "Preserve exports after retry",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-chat-tab",
+      "radius": 6.0,
+      "rect": [
+        138.0,
+        8.0,
+        164.0,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-chat-tab/#0",
+      "radius": 5.0,
+      "rect": [
+        146.0,
+        12.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-chat-tab/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        151.45,
+        14.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-chat-tab/#1",
+      "radius": 0.0,
+      "rect": [
+        173.0,
+        12.0,
+        95.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Preserve exports after retry",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-chat-tab/session-activity",
+      "radius": 0.0,
+      "rect": [
+        276.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a8c7ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-chat-tab/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        277.5,
+        14.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Codex / Finished, unread",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-tab-1",
+      "label": "Restore saved sessions on launch",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1",
+      "radius": 6.0,
+      "rect": [
+        306.0,
+        8.0,
+        164.0,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/#0",
+      "radius": 5.0,
+      "rect": [
+        314.0,
+        12.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        319.55,
+        14.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/#1",
+      "radius": 0.0,
+      "rect": [
+        341.0,
+        12.0,
+        95.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Restore saved sessions on launch",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/session-activity",
+      "radius": 0.0,
+      "rect": [
+        444.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#ffffffff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/session-activity/#0",
+      "radius": 3.0,
+      "rect": [
+        450.0,
+        19.0,
+        6.0,
+        6.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Needs attention",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-tab-2",
+      "label": "Review keyboard navigation",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-2",
+      "radius": 6.0,
+      "rect": [
+        474.0,
+        8.0,
+        164.0,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-2/#0",
+      "radius": 5.0,
+      "rect": [
+        482.0,
+        12.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-2/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        487.45,
+        14.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-2/#1",
+      "radius": 0.0,
+      "rect": [
+        509.0,
+        12.0,
+        95.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Review keyboard navigation",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-2/session-activity",
+      "radius": 0.0,
+      "rect": [
+        612.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#fff099ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-2/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        614.0,
+        15.0,
+        14.0,
+        14.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Field Notes / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-tab-3",
+      "label": "Index project notes",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-3",
+      "radius": 6.0,
+      "rect": [
+        642.0,
+        8.0,
+        164.0,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-3/#0",
+      "radius": 5.0,
+      "rect": [
+        650.0,
+        12.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-3/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        655.55,
+        14.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-3/#1",
+      "radius": 0.0,
+      "rect": [
+        677.0,
+        12.0,
+        95.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Index project notes",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-3/session-activity",
+      "radius": 0.0,
+      "rect": [
+        780.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Claude Code / Finished, unread",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-tab-4",
+      "label": "Track long-running exports",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-4",
+      "radius": 6.0,
+      "rect": [
+        810.0,
+        8.0,
+        164.0,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-4/#0",
+      "radius": 5.0,
+      "rect": [
+        818.0,
+        12.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-4/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        823.45,
+        14.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-4/#1",
+      "radius": 0.0,
+      "rect": [
+        845.0,
+        12.0,
+        95.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Track long-running exports",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-4/session-activity",
+      "radius": 0.0,
+      "rect": [
+        948.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#ffffffff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-4/session-activity/#0",
+      "radius": 3.0,
+      "rect": [
+        954.0,
+        19.0,
+        6.0,
+        6.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-new-tab",
+      "label": "New session",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-new-tab",
+      "radius": 6.0,
+      "rect": [
+        978.0,
+        8.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/design-new-tab/#0",
+      "radius": 0.0,
+      "rect": [
+        984.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/design-titlebar/#6",
+      "radius": 0.0,
+      "rect": [
+        1010.0,
+        22.0,
+        430.0,
+        0.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        44.0,
+        1440.0,
+        856.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-sidebar",
+      "label": "Sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        44.0,
+        242.0,
+        848.0
+      ],
+      "role": "navigation",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        48.0,
+        242.0,
+        92.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-home",
+      "label": "Home",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-home",
+      "radius": 6.0,
+      "rect": [
+        8.0,
+        48.0,
+        242.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-home/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        54.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-home/#1",
+      "radius": 0.0,
+      "rect": [
+        39.0,
+        52.5,
+        36.72,
+        19.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Home",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 19.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-sidebar-search",
+      "label": "Search sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-sidebar-search",
+      "radius": 6.0,
+      "rect": [
+        8.0,
+        80.0,
+        242.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-sidebar-search/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        86.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-sidebar-search/#1",
+      "radius": 0.0,
+      "rect": [
+        39.0,
+        84.5,
+        101.7,
+        19.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Search sessions",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 19.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-new-session",
+      "label": "New session",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-new-session",
+      "radius": 6.0,
+      "rect": [
+        8.0,
+        112.0,
+        242.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-new-session/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        118.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/#0/design-new-session/#1",
+      "radius": 0.0,
+      "rect": [
+        39.0,
+        116.5,
+        79.09,
+        19.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "New session",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 19.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-sidebar-sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        152.0,
+        242.0,
+        740.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        152.0,
+        242.0,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "SESSIONS",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.7,
+        "weight": 550.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Running",
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-0",
+      "label": "Preserve exports after retry",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        175.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        184.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.45,
+        186.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        184.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Preserve exports after retry",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        185.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a8c7ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        221.5,
+        186.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#fff46bff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "selected-session-marker",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-0/selected-session-marker",
+      "radius": 1.0,
+      "rect": [
+        8.0,
+        183.0,
+        2.0,
+        22.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Codex / Finished, unread",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-1",
+      "label": "Restore saved sessions on launch",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-1",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        216.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-1/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        225.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-1/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.55,
+        227.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-1/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        225.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Restore saved sessions on launch",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-1/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        226.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#ffffffff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-1/session-activity/#0",
+      "radius": 3.0,
+      "rect": [
+        226.0,
+        232.0,
+        6.0,
+        6.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Needs attention",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-2",
+      "label": "Review keyboard navigation",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-2",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        257.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-2/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        266.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-2/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.45,
+        268.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-2/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        266.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Review keyboard navigation",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-2/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        267.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#fff099ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-2/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        222.0,
+        269.0,
+        14.0,
+        14.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Field Notes / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-3",
+      "label": "Index project notes",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-3",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        298.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-3/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        307.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-3/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.55,
+        309.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-3/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        307.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Index project notes",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-3/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        308.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Claude Code / Finished, unread",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-4",
+      "label": "Track long-running exports",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-4",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        339.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-4/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        348.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-4/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.45,
+        350.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-4/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        348.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Track long-running exports",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-4/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        349.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#ffffffff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-4/session-activity/#0",
+      "radius": 3.0,
+      "rect": [
+        226.0,
+        355.0,
+        6.0,
+        6.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-5",
+      "label": "Normalize CSV headers",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-5",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        380.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-5/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        389.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-5/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.55,
+        391.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-5/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        389.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Normalize CSV headers",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-5/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        390.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Claude Code / Running",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-6",
+      "label": "Resume interrupted requests",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-6",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        421.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-6/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        430.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-6/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.45,
+        432.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-6/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        430.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Resume interrupted requests",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-6/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        431.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a8c7ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-6/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        221.5,
+        432.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-7",
+      "label": "Profile large transcripts",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-7",
+      "radius": 9.0,
+      "rect": [
+        8.0,
+        462.0,
+        242.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-7/#0",
+      "radius": 5.0,
+      "rect": [
+        20.0,
+        471.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-7/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        25.55,
+        473.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-7/#1",
+      "radius": 0.0,
+      "rect": [
+        47.0,
+        471.0,
+        165.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Profile large transcripts",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-sidebar/design-sidebar-sessions/design-session-row-7/session-activity",
+      "radius": 0.0,
+      "rect": [
+        220.0,
+        472.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0b0b0bff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-primary-pane",
+      "label": "Agent Lens",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        44.0,
+        1174.0,
+        848.0
+      ],
+      "role": "main",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-projects-scroll",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        44.0,
+        1174.0,
+        848.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0",
+      "radius": 0.0,
+      "rect": [
+        485.0,
+        44.0,
+        720.0,
+        619.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        497.0,
+        68.0,
+        696.0,
+        571.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 1,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        497.0,
+        68.0,
+        696.0,
+        25.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "All projects",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 25.0,
+        "size": 17.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1",
+      "radius": 12.0,
+      "rect": [
+        497.0,
+        117.0,
+        696.0,
+        214.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        509.0,
+        129.0,
+        672.0,
+        22.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "agent-lens",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 15.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Running",
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-0",
+      "label": "Preserve exports after retry",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        155.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        164.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.45,
+        166.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        164.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Preserve exports after retry",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        165.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a8c7ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        1152.5,
+        166.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#fff46bff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "selected-session-marker",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-0/selected-session-marker",
+      "radius": 1.0,
+      "rect": [
+        509.0,
+        163.0,
+        2.0,
+        22.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Codex / Finished, unread",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-1",
+      "label": "Restore saved sessions on launch",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        197.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        206.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.55,
+        208.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        206.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Restore saved sessions on launch",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        207.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#ffffffff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/session-activity/#0",
+      "radius": 3.0,
+      "rect": [
+        1157.0,
+        213.0,
+        6.0,
+        6.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Needs attention",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-2",
+      "label": "Review keyboard navigation",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-2",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        239.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-2/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        248.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-2/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.45,
+        250.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-2/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        248.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Review keyboard navigation",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-2/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        249.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#fff099ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-2/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        1153.0,
+        251.0,
+        14.0,
+        14.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-7",
+      "label": "Profile large transcripts",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-7",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        281.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-7/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        290.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-7/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.55,
+        292.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-7/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        290.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Profile large transcripts",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-7/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        291.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2",
+      "radius": 12.0,
+      "rect": [
+        497.0,
+        355.0,
+        696.0,
+        88.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2/#0",
+      "radius": 0.0,
+      "rect": [
+        509.0,
+        367.0,
+        672.0,
+        22.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Field Notes",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 15.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Field Notes / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-3",
+      "label": "Index project notes",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2/design-session-row-3",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        393.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2/design-session-row-3/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        402.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2/design-session-row-3/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.55,
+        404.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2/design-session-row-3/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        402.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Index project notes",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#2/design-session-row-3/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        403.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#161616ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3",
+      "radius": 12.0,
+      "rect": [
+        497.0,
+        467.0,
+        696.0,
+        172.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        509.0,
+        479.0,
+        672.0,
+        22.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Parcel",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 22.0,
+        "size": 15.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Claude Code / Finished, unread",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-4",
+      "label": "Track long-running exports",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-4",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        505.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-4/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        514.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-4/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.45,
+        516.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-4/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        514.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Track long-running exports",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-4/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        515.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#ffffffff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-4/session-activity/#0",
+      "radius": 3.0,
+      "rect": [
+        1157.0,
+        521.0,
+        6.0,
+        6.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Codex / Idle",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-5",
+      "label": "Normalize CSV headers",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-5",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        547.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0d6979ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-5/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        556.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-5/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.55,
+        558.0,
+        7.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "X",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-5/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        556.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Normalize CSV headers",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-5/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        557.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "Parcel / Claude Code / Running",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-row-6",
+      "label": "Resume interrupted requests",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-6",
+      "radius": 9.0,
+      "rect": [
+        509.0,
+        589.0,
+        672.0,
+        38.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-6/#0",
+      "radius": 5.0,
+      "rect": [
+        521.0,
+        598.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-6/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        526.45,
+        600.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ddddddff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-6/#1",
+      "radius": 0.0,
+      "rect": [
+        548.0,
+        598.0,
+        595.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Resume interrupted requests",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 450.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-6/session-activity",
+      "radius": 0.0,
+      "rect": [
+        1151.0,
+        599.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a8c7ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#3/design-session-row-6/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        1152.5,
+        600.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    }
+  ],
+  "reduced_motion": false,
+  "scale": 1.0,
+  "t": 0.25,
+  "time_scale": 1.0,
+  "title": "Agent Lens",
+  "viewport": [
+    1440.0,
+    900.0
+  ],
+  "warnings": []
+}

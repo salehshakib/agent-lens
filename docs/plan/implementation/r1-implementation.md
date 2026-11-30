@@ -67,14 +67,14 @@ Agent Lens follows the interaction patterns of popular open-source agentic edito
 Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so they are not primary references.
 
 - [ ] Study each reference from its public README, docs, screenshots and official release builds. Write `docs/design/references.md`: one section per Agent Lens surface (transcript, tool and agent rows, diffs, composer and `/` menu, status line, sidebar, Agent map, approvals, Usage). For each one, record which reference patterns to adopt, which to reject and why. Cite the source and license of each image or note. Keep screenshots out of the repo unless the license allows them.
-- [ ] Write `docs/design/direction.md` with two candidate visual directions. Each covers density, layout grid, type scale, colour approach, corner radius, elevation and motion. Both stay Claude Code-style chat-first per [Desktop UI](../08-ui.md).
-- [ ] Implement the tokens in `crates/ui`: colour for light, dark and high contrast; spacing and type scales; UI and monospace fonts; radius; elevation; motion durations with reduced-motion; tool, diff, warning and agent-state colours; focus ring.
-- [ ] Implement the shared components: app frame (sidebar, tabs, header with Views), transcript rows (user, assistant Markdown, folded tool call, agent or subagent row, code block, diff block), inline card, composer with `/` menu, status line, overlay and popover, list row, button, badge and state chip, and empty, loading, error and unavailable states.
-- [ ] Add a `design-gallery` fixture that shows every component in every theme. Add static mock screens on synthetic data: Chat with tool and agent rows, All projects sidebar, Agent map, and the Usage card. No live data or runtime wiring.
+- [x] Write `docs/design/direction.md` with one neutral, chat-first direction based on OpenCode Rune. Cover density, layout grid, type scale, colour, corner radius, elevation and motion.
+- [x] Implement the tokens in `crates/ui`: colour for light, dark and high contrast; spacing and type scales; UI and monospace fonts; radius; elevation; motion durations with reduced-motion; tool, diff, warning and agent-state colours; focus ring.
+- [x] Implement the shared components: app frame (sidebar, tabs, header with Views), transcript rows (user, assistant Markdown, folded tool call, agent or subagent row, code block, diff block), inline card, composer with `/` menu, status line, overlay and popover, list row, button, badge and state chip, and empty, loading, error and unavailable states.
+- [x] Add a `design-gallery` fixture that shows every component in every theme. Add static mock screens on synthetic data: Chat with tool and agent rows, All projects sidebar, Agent map, and the Usage card. No live data or runtime wiring.
 
 **Verify.** Render the gallery and the four mock screens in light, dark and high contrast, at full width and at the narrow drawer width, on Windows 11. Save PNGs and `--tree` output in `docs/evidence/r1u/`. Check text contrast at 4.5:1 or higher, a visible focus ring, keyboard order and reduced motion. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`.
 
-**User approval gate.** Show the user both directions as rendered PNGs. The user picks one, and Agent Lens records the choice in [Open decisions](../open-decisions.md). Rework the chosen direction until the user approves the four mock screens. R1C starts only after that approval.
+**User approval gate.** Show the user the six rendered screens and side-by-side chat and Files Changed comparisons. R1C starts after the user approves the R1U rework.
 
 **Codex work order.**
 - Branch and worktree: `r1/phase-u` · `../agent-lens-wt-r1u`

@@ -1,8 +1,11 @@
 #![forbid(unsafe_code)]
 
+pub mod components;
 mod composer;
+mod design;
 mod sidebar;
 mod style;
+pub mod tokens;
 mod transcript;
 
 use agent_lens_runtime::{Client, Controller, Projection, Stage};
@@ -65,6 +68,7 @@ pub struct State {
     agents_open: bool,
     agent_stopped: bool,
     reduced_motion: bool,
+    design: Option<design::Fixture>,
     runtime: Option<RuntimeView>,
 }
 
@@ -174,11 +178,7 @@ impl State {
 pub fn app() -> AppSpec<State> {
     AppSpec {
         min_size: Some((380.0, 460.0)),
-        scenes: &[
-            ("fresh", |_| {}),
-            ("slash-card", |s| s.turns.push(Turn::Files)),
-            ("reduced-motion", |s| s.reduced_motion = true),
-        ],
+        scenes: design::SCENES,
         ..AppSpec::new("Agent Lens", (1120.0, 760.0), State::default, view)
     }
 }
@@ -212,10 +212,13 @@ pub fn native_app() -> App<State> {
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
-    cx.focus_ring(2.0, -2.0, ACCENT);
     if state.reduced_motion {
         cx.reduced_motion(true);
     }
+    if let Some(fixture) = &state.design {
+        return design::view(fixture, cx);
+    }
+    cx.focus_ring(2.0, -2.0, ACCENT);
     let narrow = cx
         .window_layout_with("lens", |[_, _, width, _]| width < NARROW_WIDTH)
         .unwrap_or(false);
