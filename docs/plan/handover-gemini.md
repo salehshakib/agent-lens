@@ -289,7 +289,7 @@ These phases require a separate assignment and a fresh ownership check.
 ```text
 You are Gemini 4 Hydrogen in a local coding agent with PowerShell and access to the Agent Lens checkout at D:\Documents\Dev\Saleh Shakib\personal\agent-lens.
 
-Read the handover at D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-gemini\docs\plan\handover-gemini.md and the R1D section of docs/plan/implementation/r1-implementation.md in the primary checkout. Check git worktree list and open GitHub PRs, then confirm R1C's merge into main and read docs/evidence/r1c/README.md on the merged base.
+Read the handover at docs/plan/handover-gemini.md in the primary checkout (main) and the R1D section of docs/plan/implementation/r1-implementation.md in the primary checkout. Check git worktree list and open GitHub PRs, then confirm R1C's merge into main and read docs/evidence/r1c/README.md on the merged base.
 
 Start R1D in ../agent-lens-wt-r1d on r1/phase-d, based on fetched origin/main. Use the primary checkout for read-only inspection and Git worktree coordination. Make all phase edits in the R1D worktree. Codex owns R1C. Do not touch its branch, worktree, paths, features/projects, features/transcript, or the R1B reducers.
 
