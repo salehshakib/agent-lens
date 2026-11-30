@@ -9,6 +9,7 @@ mod scheduler;
 pub mod session;
 mod tail;
 
+pub(crate) use codex::timestamp_order_key;
 pub use discovery::{CatalogEntry, Coverage, Root, RootKind, SessionKey, SourceKey, SourceState};
 pub use scheduler::{Change, Observer, ObserverError, Page, WatchMode};
 
@@ -189,15 +190,34 @@ pub struct FileEvidence {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct RateLimitWindow {
+    pub used_percent: f64,
+    pub window_minutes: u64,
+    pub resets_at: i64,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct RateLimitSnapshot {
+    pub limit_id: Option<String>,
+    pub limit_name: Option<String>,
+    pub primary: Option<RateLimitWindow>,
+    pub secondary: Option<RateLimitWindow>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Usage {
     pub scope: Option<String>,
     pub response_id: Option<String>,
     pub input: Option<u64>,
     pub cached_input: Option<u64>,
     pub cache_write_input: Option<u64>,
+    pub cache_write_5m_input: Option<u64>,
+    pub cache_write_1h_input: Option<u64>,
     pub output: Option<u64>,
     pub reasoning_output: Option<u64>,
     pub total: Option<u64>,
+    pub last_usage_includes_reasoning: Option<bool>,
+    pub rate_limits: Option<RateLimitSnapshot>,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]

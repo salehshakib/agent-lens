@@ -1,11 +1,12 @@
 mod agents;
 mod details;
 mod files;
+#[path = "../usage/mod.rs"]
+pub(crate) mod usage;
 
 use std::ops::Range;
 
-use agent_lens_runtime::observation::session::LaneId;
-use agent_lens_ui::components::{Notice, button, caption, card, notice, overlay as kit_overlay};
+use agent_lens_ui::components::{button, caption, overlay as kit_overlay};
 use agent_lens_ui::tokens::Tokens;
 use rune::{Cx, El, ScrollSpec, col, row};
 
@@ -19,11 +20,11 @@ pub(crate) const DETAIL_CLOSE: &str = "r1c-detail-close";
 pub(crate) const DETAIL_SCROLL: &str = "r1c-detail-scroll";
 pub(crate) const VIEW_SCROLL: &str = "r1c-inspection-scroll";
 
-pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El {
+pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens) -> El {
     let body = match state.page {
         Page::Files => files::view(state, t),
         Page::Agents => agents::view(state, t),
-        Page::Usage => usage(state, t),
+        Page::Usage => usage::view(state, cx, t),
         Page::Background => agents::background(state, t),
         _ => unreachable!("inspection views are registered with the desktop shell"),
     };
@@ -129,29 +130,4 @@ fn pager_controls(
         .child(
             action(t, &format!("{prefix}-next"), "Next page", forward).disabled(range.end == total),
         )
-}
-
-fn usage(state: &Workspace, t: Tokens) -> El {
-    let scope = state.selected.as_ref().map_or_else(
-        || "All profiles".to_owned(),
-        |LaneId { session, .. }| {
-            format!(
-                "{} / {}",
-                super::projects::shared::provider(session.provider),
-                state.display.profile(&session.scope)
-            )
-        },
-    );
-    card(
-        t,
-        "r1c-usage",
-        "Usage",
-        &scope,
-        notice(
-            t,
-            Notice::Unavailable,
-            "Usage totals unavailable",
-            "The usage ledger and account limits are not connected yet.",
-        ),
-    )
 }

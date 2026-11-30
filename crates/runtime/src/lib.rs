@@ -6,6 +6,7 @@ mod client;
 pub mod observation;
 mod streams;
 mod supervisor;
+pub mod usage;
 
 pub use agent_lens_platform::{LaunchSpec, ProcessIdentity};
 pub use agent_lens_storage::WriterStatus;

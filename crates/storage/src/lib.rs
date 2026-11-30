@@ -9,8 +9,8 @@ pub use database::{StoragePaths, Store};
 pub use writer::{PendingWrite, QueueError, StorageWriter, WriterStatus};
 
 /// Retained metadata and the derived cache each track an independent schema version.
-pub const RETAINED_SCHEMA_VERSION: i64 = 2;
-pub const CACHE_SCHEMA_VERSION: i64 = 1;
+pub const RETAINED_SCHEMA_VERSION: i64 = 3;
+pub const CACHE_SCHEMA_VERSION: i64 = 2;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Database {
@@ -116,6 +116,87 @@ pub struct CacheSnapshot {
     pub ledger: Vec<LedgerEntry>,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct UsagePreferences {
+    pub quota_notifications_enabled: bool,
+    pub quota_warning_percent: u8,
+    pub quota_critical_percent: u8,
+}
+
+impl Default for UsagePreferences {
+    fn default() -> Self {
+        Self {
+            quota_notifications_enabled: false,
+            quota_warning_percent: 80,
+            quota_critical_percent: 95,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum RelayConsent {
+    #[default]
+    Unset,
+    Declined,
+    Enabled,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RelayProfileRecord {
+    pub profile_id: String,
+    pub consent: RelayConsent,
+    pub prior_status_line_json: Option<String>,
+    pub managed_command: Option<String>,
+    pub updated_at: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QuotaAlertWatermark {
+    pub alert_scope_key: String,
+    pub resets_at: i64,
+    pub highest_threshold: u8,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct UsageRetainedState {
+    pub preferences: UsagePreferences,
+    pub relay_profiles: Vec<RelayProfileRecord>,
+    pub alert_watermarks: Vec<QuotaAlertWatermark>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct UsageAggregateRow {
+    pub day_key: String,
+    pub provider_id: String,
+    pub profile_id: String,
+    pub project_key: String,
+    pub session_id: String,
+    pub lane_id: String,
+    pub model: String,
+    pub effort: String,
+    pub fresh_input: i64,
+    pub cache_read: i64,
+    pub cache_write: i64,
+    pub output: i64,
+    pub reasoning: i64,
+    pub total: i64,
+    pub partial: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct QuotaSnapshotRow {
+    pub scope_key: String,
+    pub provider_id: String,
+    pub profile_id: String,
+    pub account_generation: String,
+    pub bucket: String,
+    pub window_minutes: i64,
+    pub used_percent: f64,
+    pub resets_at: i64,
+    pub observed_at: i64,
+    pub provenance: String,
+}
+
 #[derive(Debug)]
 pub enum Write {
     Preferences(Preferences),
@@ -127,6 +208,16 @@ pub enum Write {
         expected: Option<SourcePosition>,
         snapshot: CacheSnapshot,
     },
+    SaveUsagePreferences(UsagePreferences),
+    SaveRelayProfile(RelayProfileRecord),
+    SaveQuotaWatermark(QuotaAlertWatermark),
+    ReplaceUsageSource {
+        source_id: String,
+        expected: Option<SourcePosition>,
+        snapshot: CacheSnapshot,
+        aggregates: Vec<UsageAggregateRow>,
+    },
+    SaveQuotaSnapshot(QuotaSnapshotRow),
     ResetDamagedCache,
 }
 

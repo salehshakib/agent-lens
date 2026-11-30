@@ -4,7 +4,8 @@ use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 
 use crate::{
-    CacheSnapshot, RecoveryState, RetainedState, StoragePaths, Store, Write, WriteOutcome,
+    CacheSnapshot, QuotaSnapshotRow, RecoveryState, RetainedState, StoragePaths, Store,
+    UsageAggregateRow, UsageRetainedState, Write, WriteOutcome,
 };
 
 const CAPACITY: usize = 8;
@@ -40,7 +41,10 @@ pub enum WriterStatus {
 enum Request {
     Write(Write, SyncSender<Completion<WriteOutcome>>),
     Retained(SyncSender<Completion<RetainedState>>),
+    UsageRetained(SyncSender<Completion<UsageRetainedState>>),
     Source(String, SyncSender<Completion<Option<CacheSnapshot>>>),
+    UsageAggregates(SyncSender<Completion<Vec<UsageAggregateRow>>>),
+    QuotaSnapshots(SyncSender<Completion<Vec<QuotaSnapshotRow>>>),
 }
 
 /// Owns the single connection thread and bounded queue for one app runtime.
@@ -85,8 +89,20 @@ impl StorageWriter {
                         Request::Retained(reply) => {
                             complete(&mut store, |store| store.retained(), reply, &publish)
                         }
+                        Request::UsageRetained(reply) => {
+                            complete(&mut store, |store| store.usage_retained(), reply, &publish)
+                        }
                         Request::Source(id, reply) => {
                             complete(&mut store, |store| store.source(&id), reply, &publish)
+                        }
+                        Request::UsageAggregates(reply) => complete(
+                            &mut store,
+                            |store| store.usage_aggregates(),
+                            reply,
+                            &publish,
+                        ),
+                        Request::QuotaSnapshots(reply) => {
+                            complete(&mut store, |store| store.quota_snapshots(), reply, &publish)
                         }
                     }
                 }
@@ -121,6 +137,24 @@ impl StorageWriter {
         source_id: String,
     ) -> Result<Receiver<Completion<Option<CacheSnapshot>>>, QueueError> {
         self.submit(|reply| Request::Source(source_id, reply))
+    }
+
+    pub fn try_usage_retained(
+        &self,
+    ) -> Result<Receiver<Completion<UsageRetainedState>>, QueueError> {
+        self.submit(Request::UsageRetained)
+    }
+
+    pub fn try_usage_aggregates(
+        &self,
+    ) -> Result<Receiver<Completion<Vec<UsageAggregateRow>>>, QueueError> {
+        self.submit(Request::UsageAggregates)
+    }
+
+    pub fn try_quota_snapshots(
+        &self,
+    ) -> Result<Receiver<Completion<Vec<QuotaSnapshotRow>>>, QueueError> {
+        self.submit(Request::QuotaSnapshots)
     }
 
     /// Stops intake, drains accepted requests in order, and joins the connection thread.
