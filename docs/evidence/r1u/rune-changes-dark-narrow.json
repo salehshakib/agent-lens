@@ -1,0 +1,5728 @@
+{
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      420.0,
+      760.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          420.0,
+          760.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              420.0,
+              760.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  420.0,
+                  44.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      12.0,
+                      6.0,
+                      36.0,
+                      32.0
+                    ],
+                    "key": "design-projects-trigger",
+                    "name": "Show sidebar",
+                    "role": "button",
+                    "states": [
+                      "focused",
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      52.0,
+                      8.0,
+                      28.0,
+                      28.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-views-trigger",
+                    "name": "Session views",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      84.0,
+                      8.0,
+                      28.0,
+                      28.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-search-trigger",
+                    "name": "Search sessions",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      116.0,
+                      8.0,
+                      272.0,
+                      28.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          116.0,
+                          8.0,
+                          164.0,
+                          28.0
+                        ],
+                        "current": "page",
+                        "description": "agent-lens / Claude Code / Running",
+                        "key": "design-chat-tab",
+                        "name": "Preserve exports after retry",
+                        "role": "tab"
+                      }
+                    ],
+                    "key": "design-session-tabs",
+                    "name": "Open sessions",
+                    "role": "tab-list"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      392.0,
+                      8.0,
+                      28.0,
+                      28.0
+                    ],
+                    "key": "design-review-switch",
+                    "name": "Switch chat and files",
+                    "role": "button"
+                  }
+                ],
+                "key": "design-titlebar",
+                "name": "Agent Lens title bar",
+                "role": "toolbar"
+              },
+              {
+                "bounds": [
+                  8.0,
+                  44.0,
+                  404.0,
+                  708.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      8.0,
+                      44.0,
+                      404.0,
+                      708.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          8.0,
+                          44.0,
+                          404.0,
+                          48.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              20.0,
+                              54.0,
+                              150.8,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  155.4,
+                                  59.5,
+                                  7.4,
+                                  17.0
+                                ],
+                                "name": "3",
+                                "role": "label"
+                              }
+                            ],
+                            "controls": [
+                              "design-workspace-view"
+                            ],
+                            "key": "design-workspace-files",
+                            "name": "Files Changed",
+                            "role": "tab",
+                            "states": [
+                              "selected"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              174.8,
+                              54.0,
+                              97.8,
+                              28.0
+                            ],
+                            "controls": [
+                              "design-workspace-view"
+                            ],
+                            "key": "design-workspace-terminal",
+                            "name": "Terminal",
+                            "role": "tab",
+                            "states": [
+                              "unselected"
+                            ]
+                          }
+                        ],
+                        "name": "Workspace",
+                        "role": "tab-list"
+                      },
+                      {
+                        "bounds": [
+                          8.0,
+                          93.0,
+                          404.0,
+                          659.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus",
+                              "expand"
+                            ],
+                            "bounds": [
+                              16.0,
+                              101.0,
+                              28.0,
+                              28.0
+                            ],
+                            "key": "design-workspace-tree-toggle",
+                            "name": "Git changes tree",
+                            "role": "button",
+                            "states": [
+                              "collapsed"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              48.0,
+                              101.0,
+                              28.0,
+                              28.0
+                            ],
+                            "key": "design-diff-previous",
+                            "name": "Previous changed file",
+                            "role": "button",
+                            "states": [
+                              "disabled"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              80.0,
+                              101.0,
+                              28.0,
+                              28.0
+                            ],
+                            "key": "design-diff-next",
+                            "name": "Next changed file",
+                            "role": "button"
+                          },
+                          {
+                            "bounds": [
+                              20.0,
+                              147.5,
+                              10.8,
+                              17.0
+                            ],
+                            "name": "Modified",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              60.8,
+                              146.0,
+                              49.7,
+                              20.0
+                            ],
+                            "name": "retry.rs",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              118.5,
+                              147.5,
+                              58.3,
+                              17.0
+                            ],
+                            "name": "src/export",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              358.6,
+                              147.5,
+                              20.6,
+                              17.0
+                            ],
+                            "name": "+14",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              387.2,
+                              147.5,
+                              12.8,
+                              17.0
+                            ],
+                            "name": "−1",
+                            "role": "label"
+                          },
+                          {
+                            "actions": [
+                              "scroll-up",
+                              "scroll-down",
+                              "set-scroll-offset"
+                            ],
+                            "bounds": [
+                              8.0,
+                              174.0,
+                              404.0,
+                              578.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  176.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  1  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  176.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "use std::time::Duration;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  200.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  2  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  200.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  224.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  3  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  224.0,
+                                  346.0,
+                                  40.0
+                                ],
+                                "name": "use crate::{Client, Error, Request, Response, Result};",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  268.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  4  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  268.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  292.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  5 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  292.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "const MAX_ATTEMPTS: u32 = 3;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  316.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  6 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  316.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  340.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  7  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  340.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "pub async fn export(",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  364.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  8  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  364.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    client: &Client,",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  388.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": "  9  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  388.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    path: &Path,",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  412.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 10  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  412.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": ") -> Result<()> {",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  436.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 11  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  436.0,
+                                  346.0,
+                                  40.0
+                                ],
+                                "name": "    let response = client.send_with_retry().await?;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  480.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 10 −",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  480.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    let attachment = response.body;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  504.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 12 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  504.0,
+                                  346.0,
+                                  40.0
+                                ],
+                                "name": "    let attachment = response.bytes().await?;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  548.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 13  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  548.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    fs::write(path, &attachment).await?;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  572.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 14  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  572.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    Ok(())",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  596.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 15  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  596.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "}",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  620.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 16  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  620.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  644.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 17  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  644.0,
+                                  346.0,
+                                  40.0
+                                ],
+                                "name": "async fn send_with_retry(request: Request) -> Result<Response> {",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  688.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 18 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  688.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    for attempt in 1..=MAX_ATTEMPTS {",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  712.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 19 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  712.0,
+                                  346.0,
+                                  40.0
+                                ],
+                                "name": "        let response = request.send().await?;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  756.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 20 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  756.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "        if response.is_ok() {",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  780.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 21 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  780.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "            return Ok(response);",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  804.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 22 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  804.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "        }",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  828.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 23 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  828.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "        if attempt == MAX_ATTEMPTS {",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  852.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 24 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  852.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "            return Err(Error::Timeout);",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  876.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 25 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  876.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "        }",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  900.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 26 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  900.0,
+                                  346.0,
+                                  40.0
+                                ],
+                                "name": "        sleep(Duration::from_millis(200)).await;",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  944.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 27 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  944.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    }",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  968.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 28 +",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  968.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "    unreachable!()",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  992.0,
+                                  38.0,
+                                  20.0
+                                ],
+                                "name": " 29  ",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  62.0,
+                                  992.0,
+                                  346.0,
+                                  20.0
+                                ],
+                                "name": "}",
+                                "role": "label"
+                              }
+                            ],
+                            "key": "design-diff-retry.rs",
+                            "name": "Unified diff",
+                            "role": "scroll-view",
+                            "scroll": [
+                              0.0,
+                              0.0,
+                              262.0
+                            ],
+                            "states": [
+                              "clips"
+                            ]
+                          }
+                        ],
+                        "key": "design-workspace-view",
+                        "name": "Files Changed",
+                        "role": "tab-panel"
+                      }
+                    ],
+                    "key": "design-workspace",
+                    "name": "Workspace",
+                    "role": "region"
+                  }
+                ],
+                "key": "design-workspace-pane",
+                "role": "group"
+              }
+            ],
+            "key": "design-screen-changes",
+            "role": "group"
+          }
+        ],
+        "key": "design-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Agent Lens",
+    "role": "window"
+  },
+  "anim_t": 0.24999999999999997,
+  "animating": false,
+  "dark_system": true,
+  "elements": [
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#0a0a0aff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-root",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-screen-changes",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-titlebar",
+      "label": "Agent Lens title bar",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        44.0
+      ],
+      "role": "toolbar",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": false,
+      "fill": "#222222ff",
+      "focusVisible": true,
+      "focusable": true,
+      "focused": true,
+      "help": "Show sidebar",
+      "inert": false,
+      "key": "design-projects-trigger",
+      "label": "Show sidebar",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-projects-trigger",
+      "radius": 6.0,
+      "rect": [
+        12.0,
+        6.0,
+        36.0,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-projects-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        22.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": false,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-views-trigger",
+      "label": "Session views",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-views-trigger",
+      "radius": 6.0,
+      "rect": [
+        52.0,
+        8.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-views-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        58.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": false,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-search-trigger",
+      "label": "Search sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-search-trigger",
+      "radius": 6.0,
+      "rect": [
+        84.0,
+        8.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-search-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        90.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-session-tabs",
+      "label": "Open sessions",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs",
+      "radius": 0.0,
+      "rect": [
+        116.0,
+        8.0,
+        272.0,
+        28.0
+      ],
+      "role": "tablist",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "agent-lens / Claude Code / Running",
+      "fill": "#222222ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-chat-tab",
+      "label": "Preserve exports after retry",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab",
+      "radius": 6.0,
+      "rect": [
+        116.0,
+        8.0,
+        164.0,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#a62557ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab/#0",
+      "radius": 5.0,
+      "rect": [
+        124.0,
+        12.5,
+        19.0,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        129.45,
+        14.0,
+        8.11,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "C",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 16.0,
+        "size": 11.0,
+        "tracking": 0.0,
+        "weight": 700.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab/#1",
+      "radius": 0.0,
+      "rect": [
+        151.0,
+        12.0,
+        95.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Preserve exports after retry",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "session-activity",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab/session-activity",
+      "radius": 0.0,
+      "rect": [
+        254.0,
+        13.0,
+        18.0,
+        18.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#9bb5ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab/session-activity/#0",
+      "radius": 0.0,
+      "rect": [
+        255.5,
+        14.5,
+        15.0,
+        15.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-review-switch",
+      "label": "Switch chat and files",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-review-switch",
+      "radius": 6.0,
+      "rect": [
+        392.0,
+        8.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/design-titlebar/design-review-switch/#0",
+      "radius": 0.0,
+      "rect": [
+        398.0,
+        14.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        44.0,
+        420.0,
+        716.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-workspace-pane",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        44.0,
+        404.0,
+        708.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-workspace",
+      "label": "Workspace",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace",
+      "radius": 12.0,
+      "rect": [
+        8.0,
+        44.0,
+        404.0,
+        708.0
+      ],
+      "role": "region",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Workspace",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        44.0,
+        404.0,
+        48.0
+      ],
+      "role": "tablist",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#2d2d2dff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "itemSelected": true,
+      "key": "design-workspace-files",
+      "label": "Files Changed",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files",
+      "radius": 6.0,
+      "rect": [
+        20.0,
+        54.0,
+        150.84,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#0",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        60.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#1",
+      "radius": 0.0,
+      "rect": [
+        52.0,
+        58.0,
+        95.42,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Files Changed",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 500.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2",
+      "radius": 0.0,
+      "rect": [
+        155.42,
+        59.5,
+        7.42,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "3",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-workspace-terminal",
+      "label": "Terminal",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-terminal",
+      "radius": 6.0,
+      "rect": [
+        174.84,
+        54.0,
+        97.73,
+        28.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-terminal/#0",
+      "radius": 0.0,
+      "rect": [
+        182.84,
+        60.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-terminal/#1",
+      "radius": 0.0,
+      "rect": [
+        206.84,
+        58.0,
+        57.73,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Terminal",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 500.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#343434ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#1",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        92.0,
+        404.0,
+        1.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-workspace-view",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        93.0,
+        404.0,
+        659.0
+      ],
+      "role": "tabpanel",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        93.0,
+        404.0,
+        659.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        93.0,
+        404.0,
+        659.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        93.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "expanded": false,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-workspace-tree-toggle",
+      "label": "Git changes tree",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/design-workspace-tree-toggle",
+      "radius": 6.0,
+      "rect": [
+        16.0,
+        101.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/design-workspace-tree-toggle/#0",
+      "radius": 0.0,
+      "rect": [
+        22.0,
+        107.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-diff-previous",
+      "label": "Previous changed file",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/design-diff-previous",
+      "radius": 6.0,
+      "rect": [
+        48.0,
+        101.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/design-diff-previous/#0",
+      "radius": 0.0,
+      "rect": [
+        54.0,
+        107.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-diff-next",
+      "label": "Next changed file",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/design-diff-next",
+      "radius": 6.0,
+      "rect": [
+        80.0,
+        101.0,
+        28.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/design-diff-next/#0",
+      "radius": 0.0,
+      "rect": [
+        86.0,
+        107.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#0/#3",
+      "radius": 0.0,
+      "rect": [
+        112.0,
+        115.0,
+        292.0,
+        0.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#343434ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        137.0,
+        404.0,
+        1.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        138.0,
+        404.0,
+        36.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#9bb5ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Modified",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        147.5,
+        10.84,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "M",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#1",
+      "radius": 0.0,
+      "rect": [
+        38.84,
+        149.0,
+        14.0,
+        14.0
+      ],
+      "role": "icon",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#2",
+      "radius": 0.0,
+      "rect": [
+        60.84,
+        146.0,
+        49.64,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "retry.rs",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#3",
+      "radius": 0.0,
+      "rect": [
+        118.48,
+        147.5,
+        58.3,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "src/export",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#4",
+      "radius": 0.0,
+      "rect": [
+        184.78,
+        156.0,
+        165.81,
+        0.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#5",
+      "radius": 0.0,
+      "rect": [
+        358.59,
+        147.5,
+        41.41,
+        17.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#5/#0",
+      "radius": 0.0,
+      "rect": [
+        358.59,
+        147.5,
+        20.58,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "+14",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ff9fa5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/#2/#5/#1",
+      "radius": 0.0,
+      "rect": [
+        387.17,
+        147.5,
+        12.83,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "−1",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-diff-retry.rs",
+      "label": "Unified diff",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        174.0,
+        404.0,
+        578.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        174.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        174.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        176.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  1  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#0/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        176.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "use std::time::Duration;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#1",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        198.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        198.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#1/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        200.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  2  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#1/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        200.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#2",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        222.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#2/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        222.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#2/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        224.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  3  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#2/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        224.0,
+        346.0,
+        40.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "use crate::{Client, Error, Request, Response, Result};",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#3",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        266.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        266.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#3/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        268.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  4  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#3/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        268.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#4",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        290.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#4/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        290.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#4/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        292.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  5 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#4/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        292.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "const MAX_ATTEMPTS: u32 = 3;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#5",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        314.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#5/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        314.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#5/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        316.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  6 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#5/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        316.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#6",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        338.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#6/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        338.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#6/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        340.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  7  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#6/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        340.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "pub async fn export(",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#7",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        362.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#7/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        362.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#7/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        364.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  8  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#7/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        364.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    client: &Client,",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#8",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        386.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#8/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        386.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#8/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        388.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "  9  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#8/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        388.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    path: &Path,",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#9",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        410.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#9/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        410.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#9/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        412.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 10  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#9/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        412.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": ") -> Result<()> {",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#10",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        434.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#10/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        434.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#10/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        436.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 11  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#10/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        436.0,
+        346.0,
+        40.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    let response = client.send_with_retry().await?;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#11",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        478.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#2e1d1dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#11/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        478.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ff9fa5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#11/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        480.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 10 −",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#11/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        480.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    let attachment = response.body;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#12",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        502.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#12/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        502.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#12/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        504.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 12 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#12/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        504.0,
+        346.0,
+        40.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    let attachment = response.bytes().await?;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#13",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        546.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#13/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        546.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#13/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        548.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 13  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#13/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        548.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    fs::write(path, &attachment).await?;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#14",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        570.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#14/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        570.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#14/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        572.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 14  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#14/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        572.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    Ok(())",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#15",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        594.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#15/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        594.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#15/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        596.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 15  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#15/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        596.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "}",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#16",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        618.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#16/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        618.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#16/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        620.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 16  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#16/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        620.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#17",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        642.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#17/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        642.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#17/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        644.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 17  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#17/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        644.0,
+        346.0,
+        40.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "async fn send_with_retry(request: Request) -> Result<Response> {",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#18",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        686.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#18/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        686.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#18/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        688.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 18 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#18/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        688.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    for attempt in 1..=MAX_ATTEMPTS {",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#19",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        710.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#19/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        710.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#19/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        712.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 19 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#19/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        712.0,
+        346.0,
+        40.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "        let response = request.send().await?;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#20",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        754.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#20/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        754.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#20/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        756.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 20 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#20/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        756.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "        if response.is_ok() {",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#21",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        778.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#21/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        778.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#21/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        780.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 21 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#21/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        780.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "            return Ok(response);",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#22",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        802.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#22/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        802.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#22/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        804.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 22 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#22/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        804.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "        }",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#23",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        826.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#23/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        826.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#23/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        828.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 23 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#23/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        828.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "        if attempt == MAX_ATTEMPTS {",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#24",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        850.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#24/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        850.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#24/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        852.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 24 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#24/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        852.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "            return Err(Error::Timeout);",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#25",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        874.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#25/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        874.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#25/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        876.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 25 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#25/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        876.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "        }",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#26",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        898.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#26/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        898.0,
+        404.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#26/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        900.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 26 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#26/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        900.0,
+        346.0,
+        40.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "        sleep(Duration::from_millis(200)).await;",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#27",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        942.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#27/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        942.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#27/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        944.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 27 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#27/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        944.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    }",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#28",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        966.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#18271dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#28/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        966.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#74d995ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#28/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        968.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 28 +",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#28/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        968.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "    unreachable!()",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#29",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        990.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#171717ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#29/#0",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        990.0,
+        404.0,
+        24.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#a4a4a4ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#29/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        992.0,
+        38.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": " 29  ",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f5f5f5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/design-workspace-view/#0/#0/design-diff-retry.rs/#29/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        62.0,
+        992.0,
+        346.0,
+        20.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "}",
+      "textStyle": {
+        "family": "IBM Plex Mono",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 13.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    }
+  ],
+  "reduced_motion": false,
+  "scale": 1.0,
+  "t": 0.25,
+  "time_scale": 1.0,
+  "title": "Agent Lens",
+  "viewport": [
+    420.0,
+    760.0
+  ],
+  "warnings": []
+}

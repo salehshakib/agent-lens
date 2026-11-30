@@ -1,11 +1,13 @@
 //! Shared presentation for chat and inspection surfaces.
 
-use rune::{Anim, Color, Current, Curve, Easing, El, Span, Transition, col, el, row, text};
+use rune::{
+    Anim, Color, Current, Curve, Easing, El, Icon, Span, Transition, col, el, icon, row, text,
+};
 
 use crate::tokens::Tokens;
 
 pub fn label(t: Tokens, value: impl Into<String>) -> El {
-    ink(t, value, t.body, 400.0, t.text)
+    ink(t, value, t.body, 400.0, t.text).font(t.ui_font(t.body, 400.0).lh(22.0))
 }
 
 pub fn caption(t: Tokens, value: impl Into<String>) -> El {
@@ -48,8 +50,21 @@ pub fn button(t: Tokens, key: &str, title: &str) -> El {
             .radius(t.radius)
             .fill(t.surface)
             .hover_fill(t.selected)
-            .border(1.0, t.border)
-            .child(ink(t, title, t.caption, 600.0, t.text)),
+            .child(ink(t, title, t.caption, 550.0, t.text)),
+    )
+}
+
+pub(crate) fn icon_button(t: Tokens, key: &str, title: &str, glyph: &'static Icon) -> El {
+    focusable(
+        t,
+        el().key(key)
+            .role("button")
+            .label(title)
+            .size(t.control_height, t.control_height)
+            .center()
+            .radius(t.radius)
+            .hover_fill(t.selected)
+            .child(icon(glyph, 16.0).color(t.muted).a11y_hidden()),
     )
 }
 
@@ -60,7 +75,6 @@ pub fn badge(t: Tokens, title: &str, color: Color) -> El {
         .py(2.0)
         .radius(t.radius)
         .fill(t.surface)
-        .border(1.0, t.border)
         .child(ink(t, title, t.caption, 600.0, color))
 }
 
@@ -106,9 +120,8 @@ pub fn card(t: Tokens, key: &str, title: &str, scope: &str, body: El) -> El {
         .min_w(0.0)
         .gap(t.gap)
         .padding(t.padding)
-        .radius(t.radius)
-        .fill(t.panel)
-        .border(1.0, t.border)
+        .radius(t.pane_radius)
+        .fill(t.surface)
         .child(title_block)
         .child(body)
 }
@@ -131,34 +144,31 @@ pub fn list_row(t: Tokens, key: &str, title: &str, detail: &str, selected: bool)
             .child(caption(t, detail)),
     );
     if selected {
-        item = item
-            .fill(t.selected)
-            .border(1.0, t.accent)
-            .current(Current::Page);
+        item = item.fill(t.selected).current(Current::Page);
     }
     item
 }
 
-fn message(t: Tokens, speaker: &str) -> El {
-    col()
-        .role("article")
-        .label(speaker)
-        .w_full()
-        .gap(t.compact)
-        .child(ink(t, speaker, t.caption, 600.0, t.accent))
+fn message(speaker: &str) -> El {
+    col().role("article").label(speaker).w_full()
 }
 
 pub fn user_row(t: Tokens, body: &str) -> El {
-    message(t, "You")
+    col()
+        .role("article")
+        .label("You")
+        .self_end()
+        .max_w(460.0)
+        .min_w(0.0)
         .padding(t.padding)
-        .fill(t.selected)
-        .radius(t.radius)
+        .fill(t.surface)
+        .radius(t.pane_radius)
         .child(label(t, body).selectable(true))
 }
 
 /// A display-only Markdown subset for transcripts. Unrecognized markup stays visible as text.
 pub fn assistant_row(t: Tokens, body: &str) -> El {
-    let mut message = message(t, "Assistant").gap(t.gap);
+    let mut message = message("Assistant").gap(t.gap);
     let mut lines = body.lines().peekable();
     while let Some(line) = lines.next() {
         if line.is_empty() {
@@ -176,7 +186,12 @@ pub fn assistant_row(t: Tokens, body: &str) -> El {
                 source.insert(0, '\n');
                 source.insert_str(0, line);
             }
-            code_block(t, source.strip_suffix('\n').unwrap_or(&source))
+            let source = source.strip_suffix('\n').unwrap_or(&source);
+            if matches!(line.trim_start_matches('`').trim(), "" | "rs" | "rust") {
+                code_block(t, source)
+            } else {
+                code_panel(t, "Code").child(code_text(t, source, t.text))
+            }
         } else if let Some(title) = line
             .strip_prefix("### ")
             .or_else(|| line.strip_prefix("## "))
@@ -230,6 +245,18 @@ fn inline_markdown(t: Tokens, mut source: &str) -> El {
         .selectable(true)
 }
 
+static CHEVRON_RIGHT: Icon = Icon {
+    name: "agent-lens-disclosure-right",
+    view: 16.0,
+    body: r#"<path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>"#,
+};
+
+static CHEVRON_DOWN: Icon = Icon {
+    name: "agent-lens-disclosure-down",
+    view: 16.0,
+    body: r#"<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>"#,
+};
+
 pub fn tool_row(
     t: Tokens,
     key: &str,
@@ -238,6 +265,11 @@ pub fn tool_row(
     outcome: &str,
     expanded: bool,
 ) -> El {
+    let arrow = if expanded {
+        &CHEVRON_DOWN
+    } else {
+        &CHEVRON_RIGHT
+    };
     focusable(
         t,
         row()
@@ -249,26 +281,20 @@ pub fn tool_row(
             .w_full()
             .min_h(t.control_height)
             .gap(t.gap)
-            .px(t.gap)
+            .px(t.compact)
             .py(t.compact)
             .center_y()
             .radius(t.radius)
-            .border(1.0, t.border)
-            .fill(t.panel)
             .hover_fill(t.selected)
-            .child(ink(t, if expanded { "−" } else { "+" }, t.body, 600.0, t.tool).a11y_hidden())
+            .child(icon(arrow, 14.0).color(t.muted).a11y_hidden())
+            .child(ink(t, name, t.caption, 550.0, t.text))
             .child(
-                col()
+                text(target)
+                    .font(t.mono_font(t.caption))
+                    .color(t.muted)
                     .grow(1.0)
                     .min_w(0.0)
-                    .gap(2.0)
-                    .child(ink(t, name, t.caption, 600.0, t.tool))
-                    .child(
-                        text(target)
-                            .font(t.mono_font(t.caption))
-                            .color(t.text)
-                            .wrap_anywhere(),
-                    ),
+                    .truncate(),
             )
             .child(caption(t, outcome)),
     )
@@ -289,8 +315,6 @@ pub fn agent_row(t: Tokens, key: &str, name: &str, detail: &str, state: AgentSta
             .px(t.gap)
             .py(t.compact)
             .radius(t.radius)
-            .border(1.0, t.border)
-            .fill(t.panel)
             .hover_fill(t.selected)
             .child(
                 col()
@@ -324,11 +348,54 @@ fn code_panel(t: Tokens, title: &str) -> El {
         .padding(t.gap)
         .radius(t.radius)
         .fill(t.surface)
-        .border(1.0, t.border)
 }
 
 pub fn code_block(t: Tokens, source: &str) -> El {
-    code_panel(t, "Code").child(code_text(t, source, t.text))
+    code_panel(t, "Code").child(syntax_code(t, source))
+}
+
+pub(crate) fn syntax_code(t: Tokens, source: &str) -> El {
+    code_text(t, source, t.text).spans(rust_spans(t, source))
+}
+
+/// Colors the Rust tokens used by the synthetic code and diff fixtures.
+pub(crate) fn rust_spans(t: Tokens, source: &str) -> Vec<Span> {
+    let mut spans = Vec::new();
+    let mut chars = source.char_indices().peekable();
+    while let Some((start, first)) = chars.next() {
+        let color = if first == '/' && chars.next_if(|&(_, ch)| ch == '/').is_some() {
+            while chars.next_if(|&(_, ch)| ch != '\n').is_some() {}
+            t.muted
+        } else if first == '"' {
+            for (_, ch) in chars.by_ref() {
+                if ch == '"' {
+                    break;
+                }
+            }
+            t.code_literal
+        } else if first.is_ascii_alphanumeric() || first == '_' {
+            while chars
+                .next_if(|&(_, ch)| ch.is_ascii_alphanumeric() || ch == '_')
+                .is_some()
+            {}
+            let end = chars.peek().map_or(source.len(), |&(index, _)| index);
+            match &source[start..end] {
+                "as" | "async" | "await" | "const" | "else" | "enum" | "fn" | "for" | "if"
+                | "impl" | "let" | "match" | "mod" | "mut" | "pub" | "ref" | "return"
+                | "static" | "struct" | "type" | "use" | "where" => t.code_keyword,
+                "bool" | "str" | "u8" | "u32" | "u64" | "usize" => t.code_type,
+                "false" | "true" => t.code_literal,
+                _ if first.is_ascii_uppercase() => t.code_type,
+                _ if first.is_ascii_digit() => t.code_literal,
+                _ => continue,
+            }
+        } else {
+            continue;
+        };
+        let end = chars.peek().map_or(source.len(), |&(index, _)| index);
+        spans.push(Span::new(start, end).color(color));
+    }
+    spans
 }
 
 pub fn diff_block(t: Tokens, removed: &str, added: &str) -> El {
@@ -371,22 +438,21 @@ pub fn notice(t: Tokens, state: Notice, title: &str, detail: &str) -> El {
         .gap(t.compact)
         .padding(t.gap)
         .radius(t.radius)
-        .border(1.0, t.border)
+        .fill(t.surface)
         .child(ink(t, title, t.body, 600.0, color))
         .child(caption(t, detail))
 }
 
 pub fn status_line(t: Tokens, narrow: bool, model: &str, context: &str, limits: &str) -> El {
-    let layout = if narrow { col() } else { row() };
-    layout
+    row()
         .key("design-status-line")
         .role("status")
         .label("Session status")
         .w_full()
         .gap(if narrow { t.compact } else { t.gap })
         .child(ink(t, model, t.caption, 600.0, t.text))
-        .child(caption(t, context))
-        .child(caption(t, limits))
+        .child(caption(t, context).shrink())
+        .child(caption(t, limits).shrink())
 }
 
 fn floating(t: Tokens, key: &str, title: &str, body: El) -> El {
@@ -407,68 +473,4 @@ pub fn overlay(t: Tokens, key: &str, title: &str, body: El) -> El {
 
 pub fn popover(t: Tokens, key: &str, title: &str, body: El) -> El {
     floating(t, key, title, body).role("group")
-}
-
-pub fn frame(t: Tokens, sidebar: Option<El>, chat: El) -> El {
-    let mut shell = row().w_full().h_full().fill(t.canvas);
-    if let Some(sidebar) = sidebar {
-        shell = shell
-            .child(
-                el().w(t.sidebar_width)
-                    .h_full()
-                    .fill(t.panel)
-                    .child(sidebar),
-            )
-            .child(el().w(1.0).h_full().fill(t.border));
-    }
-    shell.child(col().h_full().grow(1.0).min_w(0.0).child(chat))
-}
-
-pub fn header(t: Tokens, title: &str, meta: &str, projects: Option<El>, views: El) -> El {
-    let mut header = row()
-        .role("banner")
-        .w_full()
-        .center_y()
-        .gap(t.gap)
-        .px(t.padding)
-        .py(t.gap)
-        .fill(t.canvas);
-    if let Some(projects) = projects {
-        header = header.child(projects);
-    }
-    header
-        .child(
-            col()
-                .grow(1.0)
-                .min_w(0.0)
-                .gap(t.compact)
-                .child(
-                    ink(t, title, t.title, 600.0, t.text)
-                        .role("heading")
-                        .level(1),
-                )
-                .child(caption(t, meta)),
-        )
-        .child(views)
-}
-
-pub fn tabs(t: Tokens, chat: El, gallery: El, gallery_selected: bool) -> El {
-    let tab = |content: El, selected| {
-        let content = content.role("tab");
-        if selected {
-            content.current(Current::Page).fill(t.selected)
-        } else {
-            content
-        }
-    };
-    row()
-        .role("tablist")
-        .label("Conversations")
-        .w_full()
-        .gap(t.compact)
-        .px(t.padding)
-        .py(t.compact)
-        .fill(t.panel)
-        .child(tab(chat, !gallery_selected))
-        .child(tab(gallery, gallery_selected))
 }
