@@ -38,6 +38,8 @@ OpenCode (Rune) is the reference for native rendering, workspace organization, a
 
 Each phase ends with a Codex work order block. Use the [Codex work order template](implementation/codex-work-order.md) when launching it.
 
+[Gemini handover](handover-gemini.md) covers phase selection, verification, and the PR workflow.
+
 ## Migration and decisions
 
 - [Feature-parity matrix](feature-parity.md) maps extension work and planned workflows to Rust phases.
