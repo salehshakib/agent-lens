@@ -53,6 +53,8 @@ None. The workspace and R1C fixture resolved from the locked offline cache.
 
 ## Needs the user
 
+**User decision 2026-11-30:** the Narrator / native manual review below is waived. The user found the result okay and will review the UI directly once the app is complete. Items 3 and 4 are ticked on the fixture and headless evidence; the steps stay here for reference.
+
 1. Run the native viewer and Narrator review in an interactive Windows session. The script builds the example and uses a disposable fixture for the approved file and historical diff.
 
    ```powershell
