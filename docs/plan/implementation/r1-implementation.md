@@ -29,9 +29,9 @@ R1 ports the extension's M1 observation workflows to desktop. It depends on R0's
 
 **Session model, ancestry, and file evidence.** Own the common reducers and lookup actions using R1A's validated source envelopes and generation events.
 
-- [ ] Derive canonical project, session, lane, turn, and row IDs. Preserve Claude prompt branches, native call/result links, Codex item/turn order, late results, and bounded output references. Keep unmatched and conflicting evidence explicit.
-- [ ] Resolve Claude subagents, Codex descendants and Claude-to-Codex delegation from exact structured evidence or the launcher marker `AGENT_LENS_CODEX_SESSION=<UUID>`. Verify cwd, launch interval, and exact resumed turn. Reject cycles, stale candidates, and broad searches across temporary roots.
-- [ ] Index read/edit provenance, association to agent and tool call, represented vs applied changes, and historical diff completeness. Provide verified Open file and Open recorded diff actions. Limit current file reads to approved paths and keep the recorded patch tied to old evidence after the file changes.
+- [x] Derive canonical project, session, lane, turn, and row IDs. Preserve Claude prompt branches, native call/result links, Codex item/turn order, late results, and bounded output references. Keep unmatched and conflicting evidence explicit.
+- [x] Resolve Claude subagents, Codex descendants and Claude-to-Codex delegation from exact structured evidence or the launcher marker `AGENT_LENS_CODEX_SESSION=<UUID>`. Verify cwd, launch interval, and exact resumed turn. Reject cycles, stale candidates, and broad searches across temporary roots.
+- [x] Index read/edit provenance, association to agent and tool call, represented vs applied changes, and historical diff completeness. Provide verified Open file and Open recorded diff actions. Limit current file reads to approved paths and keep the recorded patch tied to old evidence after the file changes.
 
 **Verify.** Replay exact, late, and conflicting child relationships and mixed Claude/Codex file activity. Use the authorized disposable Git Bash launcher example from [delegation](../05-subagents-and-files.md) to verify exact startup attribution when practical. Inspect one nested Codex run, current-file Open, and historical diff. Alter the working file and ensure the recorded patch and attribution stay intact.
 
