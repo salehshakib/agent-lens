@@ -1,0 +1,88 @@
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-rust.ps1
+Workspace dependency directions passed.
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Checking agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1a\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.64s
+cargo build --workspace --offline --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.12s
+Exit code: 0
+
+cargo test --workspace --offline
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+     Running unittests src\main.rs (target\debug\deps\agent_lens-c2aad4b3eaff4f1c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-7260113a4c8fb163.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-a8c1974e2f3655ee.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_storage-7df2b4db93bd8c97.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-da538613aefeb02f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Exit code: 0
+
+cargo run --offline --locked -p agent-lens-runtime --features dev-fixtures --example r1a-verify
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1a\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.94s
+     Running `target\debug\examples\r1a-verify.exe`
+PASS root resolution: disposable default and override, plus independent observation-only scope
+PASS root recovery: hardlink and replacement alias rejected; restored profile kept its session scope and acquired a new generation
+PASS catalog: 3 unique sessions ordered by recency; versions and provenance verified; stale index/lock, opt-in archive, and outside alias excluded
+PASS replay: Claude main, child and presence plus Codex current and legacy; byte ranges and private-field filtering verified
+PASS launcher evidence: accepted one exact marker from a scoped Bash task; arbitrary UUID ignored
+PASS lost watch: polling discovered the midnight folder and completed a split UTF-8/CRLF append in an older folder at bytes 6347..6480
+PASS same-path recreation: invalidated generation 5; replayed generation 12 with BOM and exact cursor 194
+PASS same-size rewrite: prior generation 12 invalidated at unchanged 194-byte length
+PASS record bounds: skipped one oversized and one malformed record; resumed at exact byte 16777430
+PASS in-place truncate: stale generation rejected and replayed at 191 bytes
+PASS metadata replacement: refreshed child outcome without retaining old lifecycle fields
+PASS denied directory: scoped PermissionDenied retained unaffected sessions and recovered through independent polling in 3001 ms
+PASS archive: explicit approval discovers the archive in a separate source class
+PASS native watch: discovered rollout from a watch hint in 126 ms
+R1A fixture verification passed
+Exit code: 0
