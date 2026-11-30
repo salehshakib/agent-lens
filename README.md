@@ -1,55 +1,100 @@
 # Agent Lens
 
-A local VS Code extension for observing coding agents. The Activity Bar reports local source coverage. The host models sessions, turns, agent ancestry, file activity and token observations for Claude Code and Codex.
+Agent Lens is a desktop app for people who use Claude Code or Codex to write code. It's being built so you can follow what they do across your projects and chat with them from one window. You can try the design today with sample data.
 
-**Build plan:** [docs/plan](docs/plan/README.md)
+## Setup on Windows
 
-> **Status (2026-11-29):** the VS Code extension below is archived (last state: tag `extension-final`, v0.1.6). Agent Lens is being rebuilt as a native Rust desktop app on the Rune UI framework — see the [plan](docs/plan/README.md) and [open decisions](docs/plan/open-decisions.md). The extension instructions stay for reference.
+Use Windows 11 on a 64-bit Intel or AMD PC. There is no installer for Agent Lens yet, so you'll build it from the source code. macOS and Linux support is planned.
 
-## Build and install
+1. Install [Visual Studio 2022 Build Tools](https://aka.ms/vs/17/release/vs_BuildTools.exe) and select **Desktop development with C++**, including the Windows SDK. Install [Git for Windows](https://git-scm.com/download/win) and [Rustup](https://rustup.rs/), then open a new PowerShell window and check Git.
 
-Use Node 22 and VS Code Desktop 1.147.0 or newer on Windows.
+   ```powershell
+   git --version
+   ```
 
-~~~powershell
-npm ci
-npm run build
-npm run typecheck
-npm test
-npx @vscode/vsce package
-code --install-extension .\agent-lens-0.1.0.vsix
-~~~
+2. Install the pinned Rust version and the tools used by the developer checks.
 
-Open **Agent Lens** in the Activity Bar to view local source status. Agent Lens reads the default provider homes from the extension host's `CLAUDE_CONFIG_DIR` and `CODEX_HOME` environment, falling back to `.claude` and `.codex` in the local user home. Additional homes and discovery-only roots belong in local **User** Settings (JSON).
+   ```powershell
+   rustup toolchain install 1.99.1-x86_64-pc-windows-msvc --component clippy,rustfmt --no-self-update --no-update
+   ```
 
-~~~json
-{
-  "agentLens.agents": {
-    "claude-code": {
-      "profiles": [
-        { "id": "separate", "label": "Separate profile", "home": "X:\\Example\\claude-profile" }
-      ]
-    },
-    "codex": {
-      "logRoot": "X:\\Example\\recorded-codex\\sessions"
-    }
-  }
-}
-~~~
+3. Copy the source code to your PC and enter its folder.
 
-A profile `home` contains the provider's usual directory layout. A `logRoot` points directly at Claude's `projects` or Codex's `sessions` layout and carries no profile attribution. Set `enabled` to `false` to stop observing a provider. Paths must be absolute and local. Duplicate and overlapping roots are rejected.
+   ```powershell
+   git clone https://github.com/salehshakib/agent-lens.git
+   cd agent-lens
+   ```
 
-## Accounts, profiles and models
+4. Build the app. The first build downloads what it needs and may take a few minutes.
 
-The **Accounts** section in the sidebar lists each configured profile with its home folder, session and token counts, and an account state. In this version every account state shows **Unknown**: Agent Lens does not run `claude` or `codex` and never reads credential files, because the output of the official status commands has not been verified. **Open official status in terminal** (also the command **Agent Lens: Open Official Account Status Terminal**) opens a terminal for that profile and types the official status command without running it, so you press Enter yourself. It needs a trusted workspace. Sign-in, sign-out and account switching are not part of this version.
+   ```powershell
+   cargo build --locked
+   ```
 
-The sidebar profile filter shows only sessions from one profile, and rows name their profile when a provider has more than one. Sessions from a `logRoot` carry no profile and appear as Unassigned. The session Usage tab lists the observed model and effort for each agent, with the evidence it came from. These are values the agent recorded, not the selection that was requested, and a missing value shows as Not recorded.
+5. Open the app. You should see an Agent Lens window with a **New chat** view.
 
-## Claude-to-Codex launcher convention
+   ```powershell
+   .\target\debug\agent-lens.exe
+   ```
 
-When preparing the external `codex-first` launcher for M1 delegation linking, update the fresh and resume launch references in `~/.claude/skills/codex-first/SKILL.md` and `scripts/codex-resume` where used.
+6. Close the app, then build and open the design preview. You should see the dark chat with sample projects and a sample conversation. You can try it without a Claude Code or Codex account.
 
-1. Keep each Codex worker inside one Claude-tracked background Bash task. Preserve its prompt input, final `-o` report, logs, and actual exit status.
-2. Capture the verified thread UUID from the first `thread.started.thread_id` event for a `--json` launch or from the native Codex startup header before the launcher redirects or discards either stream. On resume, require the startup UUID to match the exact requested thread.
-3. Print `AGENT_LENS_CODEX_SESSION=<UUID>` on its own line to the tracked Bash task's stdout as soon as the ID is verified, even when full output goes to a different log.
+   ```powershell
+   cargo build --locked --features dev-fixtures
+   .\target\debug\agent-lens.exe --scene rune-chat --theme dark
+   ```
 
-Agent Lens accepts the exact marker, a matching structured startup event from a JSON launch, or a complete native startup header. It can read the beginning of an attributed Claude task output when the transcript records its approved path. It verifies the working directory and launch interval against the corresponding rollout and links a resume to its exact turn. When provenance is missing or conflicting, the Codex thread remains standalone. Verify the marker in a disposable Git Bash launch before relying on nesting in your regular workflow.
+### If something goes wrong
+
+- If the build can't find `link.exe`, check that the C++ workload and Windows SDK are installed in Visual Studio Installer.
+- If Cargo can't download dependencies, check your connection to GitHub and crates.io. The first build needs internet access.
+- If the app says command-line tooling requires `dev-fixtures`, rebuild with the command in step 6 before opening the preview.
+- If the app says `Retained storage is inaccessible`, check that your Windows account can write to `%LOCALAPPDATA%\agent-lens\data`.
+
+## Screenshots
+
+These screenshots show the design preview with sample data.
+
+![Dark chat with the project sidebar open](docs/evidence/r1u/preview-chat-dark-wide.png)
+
+Dark chat with the project and conversation list on the left.
+
+![Dark chat with the sidebar collapsed](docs/evidence/r1u/preview-chat-dark-wide-collapsed.png)
+
+The same chat with the sidebar tucked away.
+
+![Files Changed with a file list and a split diff](docs/evidence/r1u/rune-changes-dark-wide.png)
+
+Files Changed shows the old and new lines side by side.
+
+![Agent map showing a main agent and its helpers](docs/evidence/r1u/rune-agents-dark-wide.png)
+
+The Agent map shows which agents worked together.
+
+![Chat in the light theme](docs/evidence/r1u/rune-chat-light-wide.png)
+
+Chat in the light theme.
+
+## What works today
+
+- The Windows desktop foundation is complete (R0). You can build and open the app.
+- The design preview lets you explore sample chats, file changes, the Agent map, and usage.
+- Work on reading Claude Code and Codex history has started (R1). The code can read approved local records, and the desktop views for real sessions are still in progress.
+- The old VS Code extension is archived at the `extension-final` tag.
+
+## Coming next
+
+- Finish browsing past and live Claude Code and Codex sessions (R1).
+- Start and resume Claude Code chats and respond to permission requests (R2).
+- Start, resume, and stop Codex runs from the app (R3).
+- Ship a Windows installer, with macOS and Linux builds planned as part of desktop distribution (R4).
+
+## For developers
+
+Run the repository checks in PowerShell from the project folder after your first build.
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/check-rust.ps1
+```
+
+See the [desktop plan](docs/plan/README.md). Agent Lens uses the [MIT license](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for Rune and IBM Plex Mono.
