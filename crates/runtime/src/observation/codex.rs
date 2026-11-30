@@ -1,8 +1,8 @@
 //! Allowlisted observations from Codex rollouts and the advisory session index.
 
 use super::{
-    Decode, Decoded, FileEvidence, Kind, Lifecycle, Record, Role, SessionMetadata, SourceClass,
-    ToolDetails, Usage, Value, id, path, privacy, string, uuid,
+    Decode, Decoded, FileEvidence, Kind, Lifecycle, RateLimitSnapshot, RateLimitWindow, Record,
+    Role, SessionMetadata, SourceClass, ToolDetails, Usage, Value, id, path, privacy, string, uuid,
 };
 
 const MAX_PARTS: usize = 128;
@@ -178,7 +178,7 @@ fn event(base: Record, payload: &Value) -> Records {
             };
             Ok(vec![settings(base, settings_value, "reasoning_effort")])
         }
-        "token_count" => Ok(observed_usage(&base, &payload["info"])),
+        "token_count" => Ok(observed_usage(&base, payload)),
         "user_message" => {
             let Some(raw) = tag(payload, "message") else {
                 return Err(Decode::Malformed);
@@ -683,26 +683,81 @@ fn exact_usage(base: &Record, payload: &Value) -> Vec<Record> {
     records
 }
 
-fn observed_usage(base: &Record, info: &Value) -> Vec<Record> {
-    let mut records: Vec<_> = usage_records(
-        base,
-        info,
-        [
-            ("total_token_usage", "reported"),
-            ("last_token_usage", "last-response"),
-        ],
-    )
-    .collect();
-    if let Some(window) = count(info, "model_context_window").filter(|count| *count > 0) {
+fn observed_usage(base: &Record, payload: &Value) -> Vec<Record> {
+    let info = &payload["info"];
+    let mut records = Vec::new();
+    if info.is_object() {
+        let includes_reasoning = info["last_usage_includes_reasoning"].as_bool();
+        for mut record in usage_records(
+            base,
+            info,
+            [
+                ("total_token_usage", "reported"),
+                ("last_token_usage", "last-response"),
+            ],
+        ) {
+            if let Kind::Usage(usage) = &mut record.kind
+                && usage.scope.as_deref() == Some("last-response")
+            {
+                usage.last_usage_includes_reasoning = includes_reasoning;
+            }
+            records.push(record);
+        }
+        if let Some(window) = count(info, "model_context_window").filter(|count| *count > 0) {
+            records.push(with_kind(
+                base,
+                Kind::Lifecycle(Lifecycle {
+                    context_window: Some(window),
+                    ..Lifecycle::default()
+                }),
+            ));
+        }
+    }
+    if let Some(limits) = rate_limit_snapshot(&payload["rate_limits"]) {
         records.push(with_kind(
             base,
-            Kind::Lifecycle(Lifecycle {
-                context_window: Some(window),
-                ..Lifecycle::default()
+            Kind::Usage(Usage {
+                scope: Some("rate-limits".to_owned()),
+                rate_limits: Some(limits),
+                ..Usage::default()
             }),
         ));
     }
     records
+}
+
+fn rate_limit_snapshot(value: &Value) -> Option<RateLimitSnapshot> {
+    if !value.is_object() {
+        return None;
+    }
+    let primary = rate_limit_window(&value["primary"]);
+    let secondary = rate_limit_window(&value["secondary"]);
+    if primary.is_none() && secondary.is_none() {
+        return None;
+    }
+    Some(RateLimitSnapshot {
+        limit_id: id(value, "limit_id"),
+        limit_name: label(value, "limit_name"),
+        primary,
+        secondary,
+    })
+}
+
+fn rate_limit_window(value: &Value) -> Option<RateLimitWindow> {
+    if !value.is_object() {
+        return None;
+    }
+    let used_percent = value.get("used_percent")?.as_f64()?;
+    if !used_percent.is_finite() || !(0.0..=100.0).contains(&used_percent) {
+        return None;
+    }
+    let window_minutes = count(value, "window_minutes").filter(|minutes| *minutes > 0)?;
+    let resets_at = value.get("resets_at")?.as_i64().filter(|ts| *ts > 0)?;
+    Some(RateLimitWindow {
+        used_percent,
+        window_minutes,
+        resets_at,
+    })
 }
 
 fn usage_records<'a>(
@@ -890,7 +945,7 @@ fn timestamp(value: &Value, field: &str) -> Option<String> {
     Some(stamp.to_owned())
 }
 
-pub(super) fn timestamp_order_key(stamp: &str) -> Option<(i64, u32)> {
+pub(crate) fn timestamp_order_key(stamp: &str) -> Option<(i64, u32)> {
     let bytes = stamp.as_bytes();
     if !(20..=35).contains(&bytes.len())
         || bytes[4] != b'-'

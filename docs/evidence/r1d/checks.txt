@@ -1,0 +1,194 @@
+=== powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-rust.ps1 ===
+Workspace dependency directions passed.
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.91s
+cargo build --workspace --offline --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.81s
+exit 0
+
+=== cargo test --workspace --offline ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
+     Running unittests src\main.rs (target\debug\deps\agent_lens-c2aad4b3eaff4f1c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-7260113a4c8fb163.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-a8c1974e2f3655ee.exe)
+
+running 3 tests
+test usage::tests::quota_alert_jump_stale_and_reset ... ok
+test usage::tests::claude_dedup_and_timezone_rollover ... ok
+test usage::tests::refresh_decoder_and_relay_roundtrip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_storage-7df2b4db93bd8c97.exe)
+
+running 1 test
+test database::tests::usage_retained_and_cache_roundtrip ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-da538613aefeb02f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
+
+=== cargo run --offline --locked -p agent-lens-runtime --features dev-fixtures --example r1d-verify ===
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1d\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.87s
+     Running `target\debug\examples\r1d-verify.exe`
+PASS ledger & backfill: Claude/Codex hand-counted tokens, deduplication, cross-lane collapse, +06:00 date rollover, legacy reset/unknown day, generation rewrite replay, and bounded backfill verified
+PASS quota alerts: opt-in gating, stale suppression, single alert on jump across both thresholds, dedup within reset, and new alert after reset verified
+PASS Claude /usage refresh worker: literal argv, structured + text fallback decoding, zero-turn check, route gating, and prior-sample preservation on failure verified
+PASS Claude status-line relay: consent persistence, atomic install/chaining, allowlisted snapshot, two-home isolation, precedence & concurrent-edit protection, and reversible uninstall verified
+PASS R1D runtime verification suite
+exit 0
+
+=== cargo build --offline --locked -p agent-lens --features dev-fixtures --example r1d-desktop-verify ===
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1d\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.98s
+exit 0
+
+=== powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1d/verify-headless.ps1 ===
+rune: 1 frames at 60 fps, gpu init 863.4 ms, first frame 209.87 ms, frame cpu mean 209.866 ms p50 209.866 p95 209.866 max 209.866, 1149 instances
+rune: frame cpu p99 209.866 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 185, glyphs 1096
+TREE usage-initial 
+PASS Usage surface renders summary, daily chart, and model/effort table
+PASS Claude and Codex scoped token totals render
+PASS Independent 5h and 7d quota gauges render
+PASS Context fill High and Critical warning levels carry text labels
+PASS Opt-in quota notification links to its exact Usage scope
+PASS No cost or currency fields appear in Usage
+rune: 64 frames at 60 fps, gpu init 131.1 ms, first frame 198.26 ms, frame cpu mean 7.580 ms p50 6.141 p95 14.504 max 198.258, 981 instances
+rune: frame cpu p99 57.134 ms, over budget 1 of 63 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 6.642 p95 16.407 ms), at-rest frames 40 (the window draws none; forced cpu p50 5.351 p95 12.590 ms), layout nodes 196, glyphs 931
+TREE usage-table 
+PASS Accessible daily token data table toggles open
+rune: 40 frames at 60 fps, gpu init 120.1 ms, first frame 200.96 ms, frame cpu mean 7.453 ms p50 6.459 p95 14.904 max 200.955, 821 instances
+rune: frame cpu p99 200.955 ms, over budget 0 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 8.030 p95 14.904 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.173 p95 6.430 ms), layout nodes 148, glyphs 770
+TREE usage-alert-scope 
+PASS Open usage notification focuses the exact Claude profile scope
+rune: 1 frames at 60 fps, gpu init 118.9 ms, first frame 201.50 ms, frame cpu mean 201.501 ms p50 201.501 p95 201.501 max 201.501, 1173 instances
+rune: frame cpu p99 201.501 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 184, glyphs 1135
+TREE usage-private 
+PASS Private display masks model and project labels
+rune: 1 frames at 60 fps, gpu init 116.9 ms, first frame 202.67 ms, frame cpu mean 202.675 ms p50 202.675 p95 202.675 max 202.675, 1147 instances
+rune: frame cpu p99 202.675 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 185, glyphs 1094
+TREE wide-light-r1d-usage 
+rune: 1 frames at 60 fps, gpu init 116.9 ms, first frame 178.87 ms, frame cpu mean 178.872 ms p50 178.872 p95 178.872 max 178.872, 566 instances
+rune: frame cpu p99 178.872 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 166, glyphs 541
+TREE narrow-light-r1d-usage 
+PASS Appearance light/r1d-usage renders wide and narrow layouts
+rune: 1 frames at 60 fps, gpu init 115.0 ms, first frame 197.57 ms, frame cpu mean 197.568 ms p50 197.568 p95 197.568 max 197.568, 1149 instances
+rune: frame cpu p99 197.568 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 185, glyphs 1096
+TREE wide-dark-r1d-usage 
+rune: 1 frames at 60 fps, gpu init 114.7 ms, first frame 179.99 ms, frame cpu mean 179.991 ms p50 179.991 p95 179.991 max 179.991, 566 instances
+rune: frame cpu p99 179.991 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 166, glyphs 541
+TREE narrow-dark-r1d-usage 
+PASS Appearance dark/r1d-usage renders wide and narrow layouts
+rune: 1 frames at 60 fps, gpu init 118.1 ms, first frame 196.63 ms, frame cpu mean 196.633 ms p50 196.633 p95 196.633 max 196.633, 1147 instances
+rune: frame cpu p99 196.633 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 185, glyphs 1094
+TREE wide-dark-r1d-usage-hc 
+rune: 1 frames at 60 fps, gpu init 117.4 ms, first frame 177.24 ms, frame cpu mean 177.244 ms p50 177.244 p95 177.244 max 177.244, 566 instances
+rune: frame cpu p99 177.244 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 166, glyphs 541
+TREE narrow-dark-r1d-usage-hc 
+PASS Appearance dark/r1d-usage-hc renders wide and narrow layouts
+exit 0
+
+=== cargo run --offline --locked -p agent-lens --features dev-fixtures --example r0c-verify ===
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1d\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.43s
+     Running `target\debug\examples\r0c-verify.exe`
+clean restart kept preferences, approved root, profile, anchor and cache snapshot
+generation rollover committed; stale replay and a partial SQL failure left the prior snapshot intact
+Agent Lens storage: The derived cache needs to be rebuilt from approved sources
+damaged cache rebuilt from approved fixture metadata; retained data survived
+version 1 upgraded and version 2 navigation anchor survived restart
+interrupted version 2 transaction rolled back and startup replayed the migration
+Agent Lens storage: Retained storage is busy; retry when it is available
+busy write returned a recovery error, kept prior data and produced no send acknowledgment
+Agent Lens storage: Retained storage is inaccessible
+inaccessible retained location returned its explicit recovery state
+Agent Lens storage: Retained schema version 4 is incompatible with version 3
+future retained schema was reported and preserved
+Agent Lens storage: Cache schema version 3 is incompatible with version 2
+future cache schema was preserved and retained data remained readable
+R0C storage verification passed
+exit 0
+
+=== cargo run --offline --locked -p agent-lens-runtime --features dev-fixtures --example r1a-verify ===
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1d\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.20s
+     Running `target\debug\examples\r1a-verify.exe`
+PASS root resolution: disposable default and override, plus independent observation-only scope
+PASS root recovery: hardlink and replacement alias rejected; restored profile kept its session scope and acquired a new generation
+PASS catalog: 3 unique sessions ordered by recency; versions and provenance verified; stale index/lock, opt-in archive, and outside alias excluded
+PASS replay: Claude main, child and presence plus Codex current and legacy; byte ranges and private-field filtering verified
+PASS launcher evidence: accepted one exact marker from a scoped Bash task; arbitrary UUID ignored
+PASS lost watch: polling discovered the midnight folder and completed a split UTF-8/CRLF append in an older folder at bytes 6347..6480
+PASS same-path recreation: invalidated generation 5; replayed generation 12 with BOM and exact cursor 194
+PASS same-size rewrite: prior generation 12 invalidated at unchanged 194-byte length
+PASS record bounds: skipped one oversized and one malformed record; resumed at exact byte 16777430
+PASS in-place truncate: stale generation rejected and replayed at 191 bytes
+PASS metadata replacement: refreshed child outcome without retaining old lifecycle fields
+PASS denied directory: scoped PermissionDenied retained unaffected sessions and recovered through independent polling in 3004 ms
+PASS archive: explicit approval discovers the archive in a separate source class
+PASS native watch: discovered rollout from a watch hint in 127 ms
+R1A fixture verification passed
+exit 0
+
+=== cargo run --offline --locked -p agent-lens-runtime --features dev-fixtures --example r1b-verify ===
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1d\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.49s
+     Running `target\debug\examples\r1b-verify.exe`
+PASS session reduction: scoped identity, Claude branches and pre-call result, native Codex item reconciliation and turn order, and a late result bound to its first turn
+PASS ancestry: late rollout and metadata, exact root and nested spawn, fresh and resumed turns, conflicting task and child claims, rejected stale interval and cycles
+PASS files: mixed Claude and Codex provenance, applied and complete recorded evidence, path fencing, current preview, and unchanged historical diff after edit and removal
+PASS generation invalidation: stale pages, output references, and recorded diff actions expire after rewrite
+exit 0
+

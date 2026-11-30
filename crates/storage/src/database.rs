@@ -10,31 +10,42 @@ use rusqlite::{
 
 use crate::{
     ApprovedRoot, CACHE_SCHEMA_VERSION, CacheSnapshot, CatalogEntry, Database, LedgerEntry,
-    NavigationAnchor, Preferences, Profile, RETAINED_SCHEMA_VERSION, RecoveryState, RetainedState,
-    SourcePosition, Write, WriteOutcome,
+    NavigationAnchor, Preferences, Profile, QuotaAlertWatermark, QuotaSnapshotRow,
+    RETAINED_SCHEMA_VERSION, RecoveryState, RelayConsent, RelayProfileRecord, RetainedState,
+    SourcePosition, UsageAggregateRow, UsagePreferences, UsageRetainedState, Write, WriteOutcome,
 };
 
 const BUSY_TIMEOUT: Duration = Duration::from_millis(250);
 const MAX_ID_BYTES: usize = 256;
 const MAX_PATH_BYTES: usize = 32 * 1024;
 const MAX_SOURCE_ROWS: usize = 4096;
+const MAX_JSON_BYTES: usize = 16 * 1024;
 const CACHE_FILENAME: &str = "derived.sqlite3";
 
 const RETAINED_MIGRATIONS: &[(i64, &str)] = &[
     (1, include_str!("schema/retained-v1.sql")),
     (2, include_str!("schema/retained-v2.sql")),
+    (3, include_str!("schema/retained-v3.sql")),
 ];
-const CACHE_MIGRATIONS: &[(i64, &str)] = &[(1, include_str!("schema/cache-v1.sql"))];
+const CACHE_MIGRATIONS: &[(i64, &str)] = &[
+    (1, include_str!("schema/cache-v1.sql")),
+    (2, include_str!("schema/cache-v2.sql")),
+];
 
 const PREFERENCES: &str = "SELECT private_display FROM settings WHERE singleton = 1";
 const ROOTS: &str = "SELECT id, path FROM approved_roots ORDER BY id";
 const PROFILES: &str = "SELECT id, provider_id, root_id FROM profiles ORDER BY id";
 const ANCHORS: &str =
     "SELECT view_id, session_id, row_key FROM navigation_anchors ORDER BY view_id";
+const USAGE_PREFERENCES: &str = "SELECT quota_notifications_enabled, quota_warning_percent, quota_critical_percent FROM usage_settings WHERE singleton = 1";
+const RELAY_PROFILES: &str = "SELECT profile_id, consent, prior_status_line_json, managed_command, updated_at FROM claude_relay_profiles ORDER BY profile_id";
+const QUOTA_WATERMARKS: &str = "SELECT alert_scope_key, resets_at, highest_threshold FROM quota_alert_watermarks ORDER BY alert_scope_key";
 const POSITION: &str = "SELECT generation, cursor FROM source_positions WHERE source_id = ?1";
 const CATALOG: &str = "SELECT session_id FROM catalog WHERE source_id = ?1 ORDER BY session_id";
 const LEDGER: &str =
     "SELECT session_id, event_count FROM ledger WHERE source_id = ?1 ORDER BY session_id";
+const USAGE_AGGREGATES: &str = "SELECT day_key, provider_id, profile_id, project_key, session_id, lane_id, model, effort, fresh_input, cache_read, cache_write, output, reasoning, total, partial FROM usage_daily_aggregates ORDER BY day_key, provider_id, profile_id";
+const QUOTA_SNAPSHOTS: &str = "SELECT scope_key, provider_id, profile_id, account_generation, bucket, window_minutes, used_percent, resets_at, observed_at, provenance FROM usage_quota_snapshots ORDER BY scope_key";
 
 #[derive(Clone, Debug)]
 pub struct StoragePaths {
@@ -115,10 +126,30 @@ impl Store {
         read_retained(&self.retained).map_err(|error| recovery(Database::Retained, error))
     }
 
+    pub fn usage_retained(&self) -> Result<UsageRetainedState, RecoveryState> {
+        read_usage_retained(&self.retained).map_err(|error| recovery(Database::Retained, error))
+    }
+
     pub fn source(&mut self, source_id: &str) -> Result<Option<CacheSnapshot>, RecoveryState> {
         self.reopen_unavailable_cache();
         let cache = self.cache.as_ref().map_err(|state| *state)?;
         let result = read_source(&cache.connection, source_id)
+            .map_err(|error| recovery(Database::Cache, error));
+        self.remember_cache_damage(result)
+    }
+
+    pub fn usage_aggregates(&mut self) -> Result<Vec<UsageAggregateRow>, RecoveryState> {
+        self.reopen_unavailable_cache();
+        let cache = self.cache.as_ref().map_err(|state| *state)?;
+        let result = read_usage_aggregates(&cache.connection)
+            .map_err(|error| recovery(Database::Cache, error));
+        self.remember_cache_damage(result)
+    }
+
+    pub fn quota_snapshots(&mut self) -> Result<Vec<QuotaSnapshotRow>, RecoveryState> {
+        self.reopen_unavailable_cache();
+        let cache = self.cache.as_ref().map_err(|state| *state)?;
+        let result = read_quota_snapshots(&cache.connection)
             .map_err(|error| recovery(Database::Cache, error));
         self.remember_cache_damage(result)
     }
@@ -157,7 +188,84 @@ impl Store {
             Write::ReplaceSource { source_id, expected, snapshot }
                 if valid_source(&source_id, expected.as_ref(), &snapshot) =>
             {
-                self.replace_source(&source_id, expected.as_ref(), &snapshot)
+                self.replace_source(&source_id, expected.as_ref(), &snapshot, &[])
+            }
+            Write::SaveUsagePreferences(prefs)
+                if (1..=99).contains(&prefs.quota_warning_percent)
+                    && (2..=100).contains(&prefs.quota_critical_percent)
+                    && prefs.quota_warning_percent < prefs.quota_critical_percent =>
+            {
+                retained_write(self.retained.execute(
+                    "UPDATE usage_settings SET quota_notifications_enabled = ?1, quota_warning_percent = ?2, quota_critical_percent = ?3 WHERE singleton = 1",
+                    params![
+                        prefs.quota_notifications_enabled,
+                        i64::from(prefs.quota_warning_percent),
+                        i64::from(prefs.quota_critical_percent),
+                    ],
+                ))
+            }
+            Write::SaveRelayProfile(relay)
+                if valid_id(&relay.profile_id)
+                    && relay.updated_at >= 0
+                    && relay.prior_status_line_json.as_deref().is_none_or(valid_json_field)
+                    && relay.managed_command.as_deref().is_none_or(valid_json_field) =>
+            {
+                let consent = match relay.consent {
+                    RelayConsent::Unset => "unset",
+                    RelayConsent::Declined => "declined",
+                    RelayConsent::Enabled => "enabled",
+                };
+                retained_write(self.retained.execute(
+                    "INSERT INTO claude_relay_profiles VALUES (?1, ?2, ?3, ?4, ?5)
+                     ON CONFLICT(profile_id) DO UPDATE SET
+                        consent = excluded.consent,
+                        prior_status_line_json = excluded.prior_status_line_json,
+                        managed_command = excluded.managed_command,
+                        updated_at = excluded.updated_at",
+                    params![
+                        relay.profile_id,
+                        consent,
+                        relay.prior_status_line_json,
+                        relay.managed_command,
+                        relay.updated_at,
+                    ],
+                ))
+            }
+            Write::SaveQuotaWatermark(watermark) if valid_id(&watermark.alert_scope_key) => {
+                retained_write(self.retained.execute(
+                    "INSERT INTO quota_alert_watermarks VALUES (?1, ?2, ?3)
+                     ON CONFLICT(alert_scope_key) DO UPDATE SET
+                        resets_at = excluded.resets_at,
+                        highest_threshold = excluded.highest_threshold",
+                    params![
+                        watermark.alert_scope_key,
+                        watermark.resets_at,
+                        i64::from(watermark.highest_threshold),
+                    ],
+                ))
+            }
+            Write::ReplaceUsageSource {
+                source_id,
+                expected,
+                snapshot,
+                aggregates,
+            } if valid_source(&source_id, expected.as_ref(), &snapshot)
+                && valid_aggregates(&aggregates) =>
+            {
+                self.replace_source(&source_id, expected.as_ref(), &snapshot, &aggregates)
+            }
+            Write::SaveQuotaSnapshot(row)
+                if valid_id(&row.scope_key)
+                    && valid_id(&row.provider_id)
+                    && valid_id(&row.profile_id)
+                    && valid_id(&row.account_generation)
+                    && valid_id(&row.bucket)
+                    && valid_id(&row.provenance)
+                    && row.window_minutes > 0
+                    && row.used_percent.is_finite()
+                    && (0.0..=100.0).contains(&row.used_percent) =>
+            {
+                self.save_quota_snapshot(&row)
             }
             Write::ResetDamagedCache => self.reset_cache(),
             _ => Ok(WriteOutcome::InvalidMetadata),
@@ -169,11 +277,55 @@ impl Store {
         source_id: &str,
         expected: Option<&SourcePosition>,
         snapshot: &CacheSnapshot,
+        aggregates: &[UsageAggregateRow],
     ) -> Result<WriteOutcome, RecoveryState> {
         self.reopen_unavailable_cache();
         let cache = self.cache.as_mut().map_err(|state| *state)?;
-        let result = write_source(&mut cache.connection, source_id, expected, snapshot);
+        let result = write_source(
+            &mut cache.connection,
+            source_id,
+            expected,
+            snapshot,
+            aggregates,
+        );
         self.remember_cache_damage(write_result(Database::Cache, result))
+    }
+
+    fn save_quota_snapshot(
+        &mut self,
+        row: &QuotaSnapshotRow,
+    ) -> Result<WriteOutcome, RecoveryState> {
+        self.reopen_unavailable_cache();
+        let cache = self.cache.as_mut().map_err(|state| *state)?;
+        let result = cache.connection.execute(
+            "INSERT INTO usage_quota_snapshots VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+             ON CONFLICT(scope_key) DO UPDATE SET
+                provider_id = excluded.provider_id,
+                profile_id = excluded.profile_id,
+                account_generation = excluded.account_generation,
+                bucket = excluded.bucket,
+                window_minutes = excluded.window_minutes,
+                used_percent = excluded.used_percent,
+                resets_at = excluded.resets_at,
+                observed_at = excluded.observed_at,
+                provenance = excluded.provenance",
+            params![
+                row.scope_key,
+                row.provider_id,
+                row.profile_id,
+                row.account_generation,
+                row.bucket,
+                row.window_minutes,
+                row.used_percent,
+                row.resets_at,
+                row.observed_at,
+                row.provenance,
+            ],
+        );
+        self.remember_cache_damage(write_result(
+            Database::Cache,
+            result.map(|_| WriteOutcome::Committed),
+        ))
     }
 
     fn reopen_unavailable_cache(&mut self) {
@@ -284,12 +436,20 @@ fn migrate(connection: &mut Connection, database: Database) -> Result<(), Recove
         Database::Retained => (
             RETAINED_SCHEMA_VERSION,
             RETAINED_MIGRATIONS,
-            &[PREFERENCES, ROOTS, PROFILES, ANCHORS][..],
+            &[
+                PREFERENCES,
+                ROOTS,
+                PROFILES,
+                ANCHORS,
+                USAGE_PREFERENCES,
+                RELAY_PROFILES,
+                QUOTA_WATERMARKS,
+            ][..],
         ),
         Database::Cache => (
             CACHE_SCHEMA_VERSION,
             CACHE_MIGRATIONS,
-            &[POSITION, CATALOG, LEDGER][..],
+            &[POSITION, CATALOG, LEDGER, USAGE_AGGREGATES, QUOTA_SNAPSHOTS][..],
         ),
     };
     let classify = |error| recovery(database, error);
@@ -421,6 +581,95 @@ fn read_retained(connection: &Connection) -> rusqlite::Result<RetainedState> {
     })
 }
 
+fn read_usage_retained(connection: &Connection) -> rusqlite::Result<UsageRetainedState> {
+    let transaction = connection.unchecked_transaction()?;
+    let preferences = transaction.query_row(USAGE_PREFERENCES, [], |row| {
+        Ok(UsagePreferences {
+            quota_notifications_enabled: row.get(0)?,
+            quota_warning_percent: u8::try_from(row.get::<_, i64>(1)?).unwrap_or(80),
+            quota_critical_percent: u8::try_from(row.get::<_, i64>(2)?).unwrap_or(95),
+        })
+    })?;
+    let relay_profiles = transaction
+        .prepare(RELAY_PROFILES)?
+        .query_map([], |row| {
+            let consent = match row.get::<_, String>(1)?.as_str() {
+                "declined" => RelayConsent::Declined,
+                "enabled" => RelayConsent::Enabled,
+                _ => RelayConsent::Unset,
+            };
+            Ok(RelayProfileRecord {
+                profile_id: row.get(0)?,
+                consent,
+                prior_status_line_json: row.get(2)?,
+                managed_command: row.get(3)?,
+                updated_at: row.get(4)?,
+            })
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let alert_watermarks = transaction
+        .prepare(QUOTA_WATERMARKS)?
+        .query_map([], |row| {
+            Ok(QuotaAlertWatermark {
+                alert_scope_key: row.get(0)?,
+                resets_at: row.get(1)?,
+                highest_threshold: u8::try_from(row.get::<_, i64>(2)?).unwrap_or(0),
+            })
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    transaction.commit()?;
+    Ok(UsageRetainedState {
+        preferences,
+        relay_profiles,
+        alert_watermarks,
+    })
+}
+
+fn read_usage_aggregates(connection: &Connection) -> rusqlite::Result<Vec<UsageAggregateRow>> {
+    connection
+        .prepare(USAGE_AGGREGATES)?
+        .query_map([], |row| {
+            Ok(UsageAggregateRow {
+                day_key: row.get(0)?,
+                provider_id: row.get(1)?,
+                profile_id: row.get(2)?,
+                project_key: row.get(3)?,
+                session_id: row.get(4)?,
+                lane_id: row.get(5)?,
+                model: row.get(6)?,
+                effort: row.get(7)?,
+                fresh_input: row.get(8)?,
+                cache_read: row.get(9)?,
+                cache_write: row.get(10)?,
+                output: row.get(11)?,
+                reasoning: row.get(12)?,
+                total: row.get(13)?,
+                partial: row.get(14)?,
+            })
+        })?
+        .collect()
+}
+
+fn read_quota_snapshots(connection: &Connection) -> rusqlite::Result<Vec<QuotaSnapshotRow>> {
+    connection
+        .prepare(QUOTA_SNAPSHOTS)?
+        .query_map([], |row| {
+            Ok(QuotaSnapshotRow {
+                scope_key: row.get(0)?,
+                provider_id: row.get(1)?,
+                profile_id: row.get(2)?,
+                account_generation: row.get(3)?,
+                bucket: row.get(4)?,
+                window_minutes: row.get(5)?,
+                used_percent: row.get(6)?,
+                resets_at: row.get(7)?,
+                observed_at: row.get(8)?,
+                provenance: row.get(9)?,
+            })
+        })?
+        .collect()
+}
+
 fn position(connection: &Connection, source_id: &str) -> rusqlite::Result<Option<SourcePosition>> {
     connection
         .query_row(POSITION, [source_id], |row| {
@@ -470,6 +719,7 @@ fn write_source(
     source_id: &str,
     expected: Option<&SourcePosition>,
     snapshot: &CacheSnapshot,
+    aggregates: &[UsageAggregateRow],
 ) -> rusqlite::Result<WriteOutcome> {
     let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
     if position(&transaction, source_id)?.as_ref() != expected
@@ -502,6 +752,29 @@ fn write_source(
         for entry in &snapshot.ledger {
             ledger.execute(params![source_id, entry.session_id, entry.event_count])?;
         }
+        let mut usage = transaction.prepare(
+            "INSERT INTO usage_daily_aggregates VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)",
+        )?;
+        for row in aggregates {
+            usage.execute(params![
+                source_id,
+                row.day_key,
+                row.provider_id,
+                row.profile_id,
+                row.project_key,
+                row.session_id,
+                row.lane_id,
+                row.model,
+                row.effort,
+                row.fresh_input,
+                row.cache_read,
+                row.cache_write,
+                row.output,
+                row.reasoning,
+                row.total,
+                row.partial,
+            ])?;
+        }
     }
     transaction.commit()?;
     Ok(WriteOutcome::Committed)
@@ -509,6 +782,34 @@ fn write_source(
 
 fn valid_id(value: &str) -> bool {
     !value.is_empty() && value.len() <= MAX_ID_BYTES && !value.chars().any(char::is_control)
+}
+
+fn valid_label(value: &str) -> bool {
+    value.len() <= MAX_ID_BYTES && !value.chars().any(char::is_control)
+}
+
+fn valid_json_field(value: &str) -> bool {
+    value.len() <= MAX_JSON_BYTES && !value.contains('\0')
+}
+
+fn valid_aggregates(rows: &[UsageAggregateRow]) -> bool {
+    rows.len() <= MAX_SOURCE_ROWS
+        && rows.iter().all(|row| {
+            valid_id(&row.day_key)
+                && valid_id(&row.provider_id)
+                && valid_id(&row.profile_id)
+                && valid_label(&row.project_key)
+                && valid_id(&row.session_id)
+                && valid_label(&row.lane_id)
+                && valid_label(&row.model)
+                && valid_label(&row.effort)
+                && row.fresh_input >= 0
+                && row.cache_read >= 0
+                && row.cache_write >= 0
+                && row.output >= 0
+                && row.reasoning >= 0
+                && row.total >= 0
+        })
 }
 
 fn valid_path(value: &str) -> bool {
@@ -537,4 +838,48 @@ fn valid_source(
             .ledger
             .iter()
             .all(|entry| valid_id(&entry.session_id) && entry.event_count >= 0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{RelayConsent, RelayProfileRecord, UsagePreferences, Write, WriteOutcome};
+
+    #[test]
+    fn usage_retained_and_cache_roundtrip() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(
+            dir.path().join("config"),
+            dir.path().join("data"),
+            dir.path().join("cache"),
+        );
+        let mut store = Store::open(paths).unwrap();
+        assert_eq!(
+            store
+                .apply(Write::SaveUsagePreferences(UsagePreferences {
+                    quota_notifications_enabled: true,
+                    quota_warning_percent: 75,
+                    quota_critical_percent: 90,
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        assert_eq!(
+            store
+                .apply(Write::SaveRelayProfile(RelayProfileRecord {
+                    profile_id: "p1".into(),
+                    consent: RelayConsent::Declined,
+                    prior_status_line_json: None,
+                    managed_command: None,
+                    updated_at: 100,
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        let usage = store.usage_retained().unwrap();
+        assert!(usage.preferences.quota_notifications_enabled);
+        assert_eq!(usage.preferences.quota_warning_percent, 75);
+        assert_eq!(usage.relay_profiles.len(), 1);
+        assert_eq!(usage.relay_profiles[0].consent, RelayConsent::Declined);
+    }
 }

@@ -317,10 +317,13 @@ fn message_text(base: &Record, role: Role, text: String) -> Record {
 }
 
 fn response_usage(value: &Value, response_id: Option<String>) -> Option<Usage> {
+    let cache_creation = &value["cache_creation"];
     let usage = Usage {
         input: value["input_tokens"].as_u64(),
         cached_input: value["cache_read_input_tokens"].as_u64(),
         cache_write_input: value["cache_creation_input_tokens"].as_u64(),
+        cache_write_5m_input: cache_creation["ephemeral_5m_input_tokens"].as_u64(),
+        cache_write_1h_input: cache_creation["ephemeral_1h_input_tokens"].as_u64(),
         output: value["output_tokens"].as_u64(),
         reasoning_output: value["output_tokens_details"]["thinking_tokens"].as_u64(),
         ..Usage::default()

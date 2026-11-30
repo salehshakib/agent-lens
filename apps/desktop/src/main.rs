@@ -8,10 +8,14 @@ mod projects;
 mod transcript;
 
 use std::error::Error;
-use std::io;
+use std::io::{self, Read, Write};
+use std::path::PathBuf;
 
 use agent_lens_runtime::Runtime;
 use agent_lens_runtime::observation::{Provider, Root};
+use agent_lens_runtime::usage::ConfiguredClaudeHome;
+use agent_lens_runtime::usage::refresh::now_unix_seconds;
+use agent_lens_runtime::usage::relay::process_relay_stdin;
 use agent_lens_storage::{RetainedState, StoragePaths};
 use projects::observer::Worker;
 use transcript::Workspace;
@@ -26,6 +30,9 @@ fn main() {
 fn launch() -> Result<(), Box<dyn Error>> {
     let mut args = std::env::args_os().skip(1);
     if let Some(_first) = args.next() {
+        if _first == "--claude-relay" {
+            return run_claude_relay(args);
+        }
         #[cfg(feature = "dev-fixtures")]
         {
             if rune::is_headless() {
@@ -66,7 +73,7 @@ fn run_observation(storage: StoragePaths, args: Vec<String>) -> Result<(), Box<d
     let handle = app.handle();
     let runtime_handle = handle.clone();
     let (runtime, controller, client) =
-        Runtime::start_with_storage(move || runtime_handle.wake(), storage)?;
+        Runtime::start_with_storage(move || runtime_handle.wake(), storage.clone())?;
     let window = (|| -> Result<(), Box<dyn Error>> {
         let retained = runtime
             .storage()
@@ -75,13 +82,26 @@ fn run_observation(storage: StoragePaths, args: Vec<String>) -> Result<(), Box<d
             .recv()?;
         // Storage recovery is reported by the runtime. Leave observation unconfigured
         // until the persisted approvals can be read successfully.
-        let (roots, private) = retained.map_or_else(
-            |_| (Vec::new(), true),
-            |state| (approved_sources(&state), state.preferences.private_display),
+        let (roots, usage_roots, claude_homes, private) = retained.map_or_else(
+            |_| (Vec::new(), Vec::new(), Vec::new(), true),
+            |state| {
+                (
+                    approved_sources(&state),
+                    approved_sources(&state),
+                    configured_claude_homes(&state),
+                    state.preferences.private_display,
+                )
+            },
         );
+        let usage_wake = handle.clone();
+        inspection::usage::start_worker(usage_roots, claude_homes, storage, move || {
+            usage_wake.wake()
+        });
         let worker = Worker::start(roots, Vec::new(), move || handle.wake())?;
         let state = Workspace::new(worker, private).with_runtime(controller, client);
-        app.init(move || state).try_run().map_err(Into::into)
+        let run = app.init(move || state).try_run().map_err(Into::into);
+        inspection::usage::stop_worker();
+        run
     })();
     let settled = runtime.finish()?;
     if !settled.shutdown_complete {
@@ -107,4 +127,67 @@ fn approved_sources(state: &RetainedState) -> Vec<Root> {
         }
     }
     sources
+}
+
+fn configured_claude_homes(state: &RetainedState) -> Vec<ConfiguredClaudeHome> {
+    let mut homes = Vec::new();
+    for profile in &state.profiles {
+        if !matches!(profile.provider_id.as_str(), "claude" | "claude-code") {
+            continue;
+        }
+        let Some(root) = state.roots.iter().find(|r| r.id == profile.root_id) else {
+            continue;
+        };
+        homes.push(ConfiguredClaudeHome {
+            profile_id: profile.id.clone(),
+            path: PathBuf::from(&root.path),
+            use_default_home: false,
+            account_generation: "local".to_owned(),
+        });
+    }
+    homes
+}
+
+fn run_claude_relay(
+    mut args: impl Iterator<Item = std::ffi::OsString>,
+) -> Result<(), Box<dyn Error>> {
+    let mut profile = String::from("default");
+    let mut snapshot_dir = None;
+    let mut prior = None;
+    while let Some(arg) = args.next() {
+        match arg.to_str() {
+            Some("--profile") => {
+                if let Some(val) = args.next().and_then(|v| v.into_string().ok()) {
+                    profile = val;
+                }
+            }
+            Some("--snapshot-dir") => {
+                if let Some(val) = args.next() {
+                    snapshot_dir = Some(PathBuf::from(val));
+                }
+            }
+            Some("--chain") => {
+                if let Some(val) = args.next().and_then(|v| v.into_string().ok()) {
+                    prior = Some(val);
+                }
+            }
+            _ => {}
+        }
+    }
+    let snapshot_dir = snapshot_dir.ok_or("Missing --snapshot-dir for --claude-relay")?;
+    let mut stdin_bytes = Vec::new();
+    io::stdin()
+        .lock()
+        .take(64 * 1024)
+        .read_to_end(&mut stdin_bytes)?;
+    let out = process_relay_stdin(
+        &stdin_bytes,
+        &profile,
+        "local",
+        &snapshot_dir,
+        prior.as_deref(),
+        now_unix_seconds(),
+    )?;
+    io::stdout().lock().write_all(&out)?;
+    Ok(())
 }
