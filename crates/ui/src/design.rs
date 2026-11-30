@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use rune::{
     Align, Anim, Color, Curve, Cx, Easing, El, ScrollSpec, Side, TextEdit, Titlebar, Transition,
     Tx, col, el, row, text,
@@ -69,6 +71,9 @@ pub(super) struct Fixture {
     composer_model: composer::Model,
     composer_effort: composer::Effort,
     composer_picker: Option<composer::Picker>,
+    model_thumb: Option<rune::Live<[f32; 4]>>,
+    composer_ultracode: bool,
+    allow_bypass_permissions: bool,
     expanded: bool,
     edit_folded: bool,
     thought_open: bool,
@@ -77,6 +82,8 @@ pub(super) struct Fixture {
     chat_counterpart: bool,
     search: TextEdit,
     active_session: usize,
+    new_sessions: Vec<chrome::Session>,
+    saved_sessions: HashMap<usize, SavedSession>,
     return_from_agents: Option<&'static str>,
     sent: Vec<String>,
     inline: Option<composer::Command>,
@@ -87,6 +94,117 @@ pub(super) struct Fixture {
     workspace_filter: TextEdit,
 }
 
+struct SavedSession {
+    draft: TextEdit,
+    sent: Vec<String>,
+    inline: Option<composer::Command>,
+    mode: composer::Mode,
+    model: composer::Model,
+    effort: composer::Effort,
+    ultracode: bool,
+}
+
+impl SavedSession {
+    fn new(agent: chrome::Agent) -> Self {
+        Self {
+            draft: TextEdit::default(),
+            sent: Vec::new(),
+            inline: None,
+            mode: composer::Mode::default_for(agent),
+            model: composer::Model::default_for(agent),
+            effort: composer::Effort::default(),
+            ultracode: false,
+        }
+    }
+}
+
+impl Fixture {
+    fn session(&self) -> &chrome::Session {
+        self.session_at(self.active_session)
+    }
+
+    fn session_at(&self, index: usize) -> &chrome::Session {
+        chrome::SESSIONS
+            .get(index)
+            .unwrap_or_else(|| &self.new_sessions[index - chrome::SESSIONS.len()])
+    }
+
+    fn sessions(&self) -> impl Iterator<Item = (usize, &chrome::Session)> {
+        chrome::SESSIONS
+            .iter()
+            .chain(&self.new_sessions)
+            .enumerate()
+    }
+
+    fn agent(&self) -> chrome::Agent {
+        self.session().agent
+    }
+
+    fn has_messages(&self) -> bool {
+        self.active_session == 0
+            || !self.session().summary.is_empty()
+            || !self.sent.is_empty()
+            || self.inline.is_some()
+    }
+
+    fn open_chat(&mut self, agent: chrome::Agent) {
+        let index = chrome::SESSIONS.len() + self.new_sessions.len();
+        self.new_sessions
+            .push(chrome::Session::new_chat(agent, self.session().project));
+        self.switch_session(index);
+    }
+
+    fn switch_session(&mut self, index: usize) {
+        if self.active_session == index {
+            return;
+        }
+        let saved = SavedSession {
+            draft: std::mem::take(&mut self.draft),
+            sent: std::mem::take(&mut self.sent),
+            inline: self.inline.take(),
+            mode: self.composer_mode,
+            model: self.composer_model,
+            effort: self.composer_effort,
+            ultracode: self.composer_ultracode,
+        };
+        self.saved_sessions.insert(self.active_session, saved);
+
+        let agent = self.session_at(index).agent;
+        let restored = self
+            .saved_sessions
+            .remove(&index)
+            .unwrap_or_else(|| SavedSession::new(agent));
+        self.active_session = index;
+        self.draft = restored.draft;
+        self.sent = restored.sent;
+        self.inline = restored.inline;
+        self.composer_mode = restored.mode;
+        self.composer_model = restored.model;
+        self.composer_effort = restored.effort;
+        self.composer_ultracode = restored.ultracode;
+        self.composer_picker = None;
+        self.commands = false;
+    }
+
+    fn select_model(&mut self, model: composer::Model) {
+        let agent = model.agent();
+        if agent != self.agent() {
+            if self.has_messages() {
+                self.open_chat(agent);
+            } else {
+                let project = self.session().project;
+                self.new_sessions[self.active_session - chrome::SESSIONS.len()] =
+                    chrome::Session::new_chat(agent, project);
+                self.composer_mode = composer::Mode::default_for(agent);
+                self.composer_ultracode = false;
+            }
+            self.screen = Screen::Chat;
+            self.layer = Layer::None;
+        }
+        self.composer_model = model;
+    }
+}
+
 macro_rules! scenes {
     ($($name:literal => $screen:ident),* $(,)?) => {
         &[
@@ -94,6 +212,8 @@ macro_rules! scenes {
             ("slash-card", |s| s.turns.push(crate::Turn::Files)),
             ("reduced-motion", |s| s.reduced_motion = true),
             ("rune-chat-reduced-motion", reduced),
+            ("rune-chat-new", |state| new_chat(state, false)),
+            ("rune-chat-new-hc", |state| new_chat(state, true)),
             $(
                 ($name, |state| start(state, Screen::$screen, false)),
                 (concat!($name, "-hc"), |state| start(state, Screen::$screen, true)),
@@ -124,6 +244,13 @@ fn start(state: &mut State, screen: Screen, high_contrast: bool) {
         },
         ..Fixture::default()
     });
+}
+
+fn new_chat(state: &mut State, high_contrast: bool) {
+    start(state, Screen::Chat, high_contrast);
+    if let Some(fixture) = &mut state.design {
+        fixture.open_chat(chrome::Agent::Claude);
+    }
 }
 
 pub(super) fn reduced(state: &mut State) {
@@ -449,9 +576,8 @@ fn projects_page(t: Tokens, fixture: &Fixture) -> El {
                 .fill(t.surface)
                 .child(heading(t, project))
                 .children(
-                    chrome::SESSIONS[..chrome::SESSIONS.len() - 1]
-                        .iter()
-                        .enumerate()
+                    fixture
+                        .sessions()
                         .filter(|(_, session)| session.project == project)
                         .map(|(index, _)| chrome::session_item(t, fixture, index, false)),
                 ),

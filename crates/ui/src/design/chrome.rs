@@ -84,10 +84,26 @@ enum Activity {
     Idle,
 }
 
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum Agent {
+    #[default]
+    Claude,
+    Codex,
+}
+
+impl Agent {
+    pub(super) fn name(self) -> &'static str {
+        match self {
+            Self::Claude => "Claude Code",
+            Self::Codex => "Codex",
+        }
+    }
+}
+
 pub(super) struct Session {
     pub title: &'static str,
     pub project: &'static str,
-    pub agent: &'static str,
+    pub agent: Agent,
     pub summary: &'static str,
     activity: Activity,
 }
@@ -96,71 +112,73 @@ pub(super) static SESSIONS: &[Session] = &[
     Session {
         title: CHAT_TITLE,
         project: PROJECT,
-        agent: "Claude Code",
+        agent: Agent::Claude,
         summary: "",
         activity: Activity::Running,
     },
     Session {
         title: "Restore saved sessions on launch",
         project: PROJECT,
-        agent: "Codex",
+        agent: Agent::Codex,
         summary: "The saved session list is restored on launch.",
         activity: Activity::Unread,
     },
     Session {
         title: "Review keyboard navigation",
         project: PROJECT,
-        agent: "Claude Code",
+        agent: Agent::Claude,
         summary: "The keyboard path is ready for a second review.",
         activity: Activity::Waiting,
     },
     Session {
         title: "Index project notes",
         project: "Field Notes",
-        agent: "Codex",
+        agent: Agent::Codex,
         summary: "The notes index now includes titles and tags.",
         activity: Activity::Idle,
     },
     Session {
         title: "Track long-running exports",
         project: "Parcel",
-        agent: "Claude Code",
+        agent: Agent::Claude,
         summary: "The wait state now tracks larger exports.",
         activity: Activity::Unread,
     },
     Session {
         title: "Normalize CSV headers",
         project: "Parcel",
-        agent: "Codex",
+        agent: Agent::Codex,
         summary: "The export now keeps the configured column order.",
         activity: Activity::Idle,
     },
     Session {
         title: "Resume interrupted requests",
         project: "Parcel",
-        agent: "Claude Code",
+        agent: Agent::Claude,
         summary: "I am tracing an interrupted request through the retry handler.",
         activity: Activity::Running,
     },
     Session {
         title: "Profile large transcripts",
         project: PROJECT,
-        agent: "Codex",
+        agent: Agent::Codex,
         summary: "The transcript profile covers streaming and scrolling.",
-        activity: Activity::Idle,
-    },
-    Session {
-        title: "New session",
-        project: PROJECT,
-        agent: "Claude Code",
-        summary: "",
         activity: Activity::Idle,
     },
 ];
 
-impl Fixture {
-    pub(super) fn session(&self) -> &'static Session {
-        &SESSIONS[self.active_session]
+impl Session {
+    pub(super) fn new_chat(agent: Agent, project: &'static str) -> Self {
+        Self {
+            title: match agent {
+                Agent::Claude => "New Claude chat",
+                Agent::Codex => "New Codex chat",
+            },
+            project,
+            agent,
+            summary: "",
+            activity: Activity::Idle,
+        }
     }
 }
 
@@ -244,9 +262,15 @@ pub(super) fn titlebar(t: Tokens, fixture: &Fixture, narrow: bool, insets: Chrom
         for index in 0..5 {
             tabs = tabs.child(session_item(t, fixture, index, true));
         }
-        if fixture.active_session >= 5 {
+        if (5..SESSIONS.len()).contains(&fixture.active_session) {
             tabs = tabs.child(session_item(t, fixture, fixture.active_session, true));
         }
+        tabs = tabs.children(
+            fixture
+                .sessions()
+                .skip(SESSIONS.len())
+                .map(|(index, _)| session_item(t, fixture, index, true)),
+        );
     }
     bar = bar.child(tabs);
     if !narrow {
@@ -274,7 +298,7 @@ pub(super) fn header(t: Tokens, fixture: &Fixture, narrow: bool, review: bool) -
         .px(if narrow { t.padding } else { t.padding + 4.0 })
         .gap(t.gap)
         .center_y()
-        .child(letter_badge(t, session))
+        .child(agent_badge(t, session.agent))
         .child(caption(t, session.project).nowrap())
         .child(caption(t, "/").a11y_hidden())
         .child(
@@ -331,7 +355,7 @@ pub(super) fn status(t: Tokens, fixture: &Fixture, narrow: bool) -> El {
                 .min_w(0.0)
                 .truncate(),
         )
-        .children((!narrow).then(|| caption(t, session.agent).nowrap()))
+        .children((!narrow).then(|| caption(t, session.agent.name()).nowrap()))
         .child(el().size(5.0, 5.0).radius(2.5).fill(t.muted).a11y_hidden())
         .child(caption(t, "Local").nowrap())
 }
@@ -392,11 +416,10 @@ pub(super) fn search(t: Tokens, fixture: &Fixture) -> El {
                 }),
         )
         .children(
-            SESSIONS[..SESSIONS.len() - 1]
-                .iter()
-                .enumerate()
+            fixture
+                .sessions()
                 .filter(|(_, session)| {
-                    [session.title, session.project, session.agent]
+                    [session.title, session.project, session.agent.name()]
                         .iter()
                         .any(|value| value.to_ascii_lowercase().contains(&query))
                 })
@@ -405,7 +428,7 @@ pub(super) fn search(t: Tokens, fixture: &Fixture) -> El {
 }
 
 pub(super) fn session_item(t: Tokens, fixture: &Fixture, index: usize, tab: bool) -> El {
-    let session = &SESSIONS[index];
+    let session = fixture.session_at(index);
     let status = match session.activity {
         Activity::Running => "Running",
         Activity::Waiting => "Needs attention",
@@ -427,7 +450,8 @@ pub(super) fn session_item(t: Tokens, fixture: &Fixture, index: usize, tab: bool
         .label(session.title)
         .description(format!(
             "{} / {} / {status}",
-            session.project, session.agent
+            session.project,
+            session.agent.name()
         ))
         .focusable(true)
         .press_on_return()
@@ -445,7 +469,7 @@ pub(super) fn session_item(t: Tokens, fixture: &Fixture, index: usize, tab: bool
         } else {
             rune::Color::TRANSPARENT
         })
-        .child(letter_badge(t, session))
+        .child(agent_badge(t, session.agent))
         .child(
             text(session.title)
                 .font(t.ui_font(t.body, if selected { 600.0 } else { 450.0 }))
@@ -476,8 +500,8 @@ pub(super) fn session_item(t: Tokens, fixture: &Fixture, index: usize, tab: bool
     }
 }
 
-fn letter_badge(t: Tokens, session: &Session) -> El {
-    let claude = session.agent == "Claude Code";
+pub(super) fn agent_badge(t: Tokens, agent: Agent) -> El {
+    let claude = agent == Agent::Claude;
     el().size(19.0, 19.0)
         .center()
         .radius(5.0)
@@ -558,30 +582,29 @@ fn session_list(t: Tokens, fixture: &Fixture) -> El {
                 .role("heading")
                 .level(2),
         )
-        .children((0..SESSIONS.len() - 1).map(|index| session_item(t, fixture, index, false)))
+        .children(
+            fixture
+                .sessions()
+                .map(|(index, _)| session_item(t, fixture, index, false)),
+        )
 }
 
 fn new_session(state: &mut State, tx: &mut Tx) {
-    select_session(state, tx, SESSIONS.len() - 1);
+    if let Some(fixture) = &mut state.design {
+        fixture.open_chat(fixture.agent());
+    }
+    show_session(state, tx);
     tx.focus_when_shown("design-composer", true);
 }
 
 fn select_session(state: &mut State, tx: &mut Tx, index: usize) {
-    if let Some(fixture) = &mut state.design
-        && fixture.active_session != index
-    {
-        fixture.active_session = index;
-        fixture.draft = rune::TextEdit::default();
-        fixture.commands = false;
-        fixture.composer_picker = None;
-        fixture.composer_model = if SESSIONS[index].agent == "Codex" {
-            super::composer::Model::Codex
-        } else {
-            super::composer::Model::Opus
-        };
-        fixture.sent.clear();
-        fixture.inline = None;
+    if let Some(fixture) = &mut state.design {
+        fixture.switch_session(index);
     }
+    show_session(state, tx);
+}
+
+fn show_session(state: &mut State, tx: &mut Tx) {
     super::show_screen(state, tx, Screen::Chat);
     tx.scroll_to_instant("design-transcript", 0.0, 0.0);
 }
@@ -603,7 +626,7 @@ fn open_search(state: &mut State, tx: &mut Tx) {
 fn token_count(fixture: &Fixture) -> &'static str {
     match fixture.active_session {
         0 => "8.4k",
-        index if index == SESSIONS.len() - 1 => "0",
+        index if index >= SESSIONS.len() => "0",
         _ => "360",
     }
 }
