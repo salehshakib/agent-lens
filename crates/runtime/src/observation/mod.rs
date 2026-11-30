@@ -6,6 +6,7 @@ mod discovery;
 mod local;
 mod privacy;
 mod scheduler;
+pub mod session;
 mod tail;
 
 pub use discovery::{CatalogEntry, Coverage, Root, RootKind, SessionKey, SourceKey, SourceState};
