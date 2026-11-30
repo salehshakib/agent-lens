@@ -90,8 +90,8 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 
 **Desktop observation surfaces.** Own `features/projects`, `features/transcript`, and the observation portions of `features/inspection` using R1B's read models and the approved R1U tokens and components. Build every surface from the R1U component kit. Do not add one-off styles.
 
-- [ ] Open All projects with Live, Today, and Earlier rows, paginated historical loading, nested child lanes, source coverage, profile filtering, and exact session links. Provide a concrete unavailable reason when a row's source cannot be materialized.
-- [ ] Add Timeline, Files, Agent map, Usage entry point, observed Background tasks, and a native status summary. Use shared projections for views, stable row/list keys, bounded detail pages, keyboard reachability, and explicit latest-follow/Jump to latest behavior.
+- [x] Open All projects with Live, Today, and Earlier rows, paginated historical loading, nested child lanes, source coverage, profile filtering, and exact session links. Provide a concrete unavailable reason when a row's source cannot be materialized.
+- [x] Add Timeline, Files, Agent map, Usage entry point, observed Background tasks, and a native status summary. Use shared projections for views, stable row/list keys, bounded detail pages, keyboard reachability, and explicit latest-follow/Jump to latest behavior.
 - [ ] Show ordered calls, eligible expanded content and agent detail in native overlays. Provide Open transcript, file and recorded diff opening, and read-only Stop agent until the exact scope has a verified control. Apply private-display projection to every surface, including notices and copied content.
 - [ ] Share theme, focus, high-contrast, and narrow-window behavior through the desktop shell and the R1U component kit.
 
