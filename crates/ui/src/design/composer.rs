@@ -1,13 +1,16 @@
 use rune::{
-    Align, El, HasPopup, Icon, Key, KeyEvent, Mods, Side, TextEdit, Tx, auto_grow, col, el, icon,
-    row, text, text_input,
+    El, HasPopup, Icon, Key, KeyEvent, Mods, TextEdit, Tx, auto_grow, col, el, icon, row, text,
+    text_input,
 };
 
 use crate::State;
-use crate::components::{button, caption, icon_button, label, popover};
+use crate::components::{caption, icon_button, label, popover};
 use crate::tokens::Tokens;
 
 use super::{Fixture, Screen};
+
+mod pickers;
+pub(super) use pickers::{Effort, Mode, Model, Picker};
 
 const EDITOR: &str = "design-composer";
 const COMMANDS: &str = "design-commands-menu";
@@ -32,168 +35,6 @@ static CHEVRON: Icon = Icon {
     view: 16.0,
     body: r#"<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>"#,
 };
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-pub(super) enum Mode {
-    Default,
-    AcceptEdits,
-    Plan,
-    #[default]
-    Auto,
-    BypassPermissions,
-}
-
-impl Mode {
-    fn title(self) -> &'static str {
-        match self {
-            Self::Default => "Default",
-            Self::AcceptEdits => "Accept edits",
-            Self::Plan => "Plan",
-            Self::Auto => "Auto",
-            Self::BypassPermissions => "Bypass permissions",
-        }
-    }
-}
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-pub(super) enum Model {
-    #[default]
-    Opus,
-    Sonnet,
-    Codex,
-}
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-pub(super) enum Effort {
-    Low,
-    Medium,
-    #[default]
-    High,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Picker {
-    Mode,
-    Model,
-    Effort,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum OptionValue {
-    Mode(Mode),
-    Model(Model),
-    Effort(Effort),
-}
-
-#[derive(Clone, Copy)]
-struct Choice {
-    key: &'static str,
-    label: &'static str,
-    value: OptionValue,
-}
-
-impl Choice {
-    const fn new(key: &'static str, label: &'static str, value: OptionValue) -> Self {
-        Self { key, label, value }
-    }
-}
-
-impl Picker {
-    fn key(self) -> &'static str {
-        match self {
-            Self::Mode => "design-mode-picker",
-            Self::Model => "design-model-picker",
-            Self::Effort => "design-effort-picker",
-        }
-    }
-
-    fn label(self) -> &'static str {
-        match self {
-            Self::Mode => "Claude Code permission mode",
-            Self::Model => "Model",
-            Self::Effort => "Effort",
-        }
-    }
-
-    fn choices(self) -> &'static [Choice] {
-        match self {
-            Self::Mode => {
-                const {
-                    &[
-                        Choice::new(
-                            "design-mode-default",
-                            "default",
-                            OptionValue::Mode(Mode::Default),
-                        ),
-                        Choice::new(
-                            "design-mode-accept-edits",
-                            "acceptEdits",
-                            OptionValue::Mode(Mode::AcceptEdits),
-                        ),
-                        Choice::new("design-mode-plan", "plan", OptionValue::Mode(Mode::Plan)),
-                        Choice::new("design-mode-auto", "auto", OptionValue::Mode(Mode::Auto)),
-                        Choice::new(
-                            "design-mode-bypass-permissions",
-                            "bypassPermissions",
-                            OptionValue::Mode(Mode::BypassPermissions),
-                        ),
-                    ]
-                }
-            }
-            Self::Model => {
-                const {
-                    &[
-                        Choice::new(
-                            "design-model-opus",
-                            "Anthropic / Claude Opus",
-                            OptionValue::Model(Model::Opus),
-                        ),
-                        Choice::new(
-                            "design-model-sonnet",
-                            "Anthropic / Claude Sonnet",
-                            OptionValue::Model(Model::Sonnet),
-                        ),
-                        Choice::new(
-                            "design-model-codex",
-                            "OpenAI / GPT-5 Codex",
-                            OptionValue::Model(Model::Codex),
-                        ),
-                    ]
-                }
-            }
-            Self::Effort => {
-                const {
-                    &[
-                        Choice::new("design-effort-low", "Low", OptionValue::Effort(Effort::Low)),
-                        Choice::new(
-                            "design-effort-medium",
-                            "Medium",
-                            OptionValue::Effort(Effort::Medium),
-                        ),
-                        Choice::new(
-                            "design-effort-high",
-                            "High",
-                            OptionValue::Effort(Effort::High),
-                        ),
-                    ]
-                }
-            }
-        }
-    }
-
-    fn selected(self, fixture: &Fixture) -> Choice {
-        let value = match self {
-            Self::Mode => OptionValue::Mode(fixture.composer_mode),
-            Self::Model => OptionValue::Model(fixture.composer_model),
-            Self::Effort => OptionValue::Effort(fixture.composer_effort),
-        };
-        *self
-            .choices()
-            .iter()
-            .find(|choice| choice.value == value)
-            .expect("picker choice")
-    }
-}
 
 #[derive(Clone, Copy)]
 pub(super) enum Command {
@@ -231,7 +72,7 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, showcase: bool) -> El {
     let field = text_input(&fixture.draft, t.ui_font(t.body, 400.0))
         .key(EDITOR)
         .label("Message")
-        .description("Enter to send. Shift+Enter for a new line. Type slash for commands.")
+        .description("Enter to send. Shift+Enter for a new line. Shift+Tab to switch modes. Type slash for commands.")
         .placeholder("Ask anything, / for commands, @ for context…", t.muted)
         .color(t.text)
         .caret(t.focus, t.selected)
@@ -305,6 +146,9 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, showcase: bool) -> El {
         .w_full()
         .gap(t.gap)
         .on_key_preview(|state: &mut State, event, tx| {
+            if pickers::cycle_mode(state, event, tx) {
+                return true;
+            }
             if let Some(fixture) = &mut state.design
                 && fixture.commands
                 && !fixture.draft.is_composing()
@@ -335,7 +179,6 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, showcase: bool) -> El {
                         .child(commands)
                         .child(picker_button(t, fixture, Picker::Mode))
                         .child(picker_button(t, fixture, Picker::Model).shrink().min_w(0.0))
-                        .child(picker_button(t, fixture, Picker::Effort))
                         .child(el().grow(1.0).min_w(0.0))
                         .child(
                             icon_button(t, "design-dictation", "Dictate", &MIC)
@@ -348,22 +191,25 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, showcase: bool) -> El {
         .children(
             fixture
                 .composer_picker
-                .map(|picker| choices(t, fixture, picker)),
+                .map(|picker| pickers::view(t, fixture, picker)),
         )
 }
 
 fn picker_button(t: Tokens, fixture: &Fixture, picker: Picker) -> El {
-    let choice = picker.selected(fixture);
-    let title = match choice.value {
-        OptionValue::Mode(mode) => mode.title(),
-        _ => choice.label,
+    let title = match picker {
+        Picker::Mode => fixture.composer_mode.title().to_owned(),
+        Picker::Model => format!(
+            "{}  {}",
+            fixture.composer_model.title(),
+            fixture.composer_effort.title()
+        ),
     };
     row()
         .key(picker.key())
         .role("button")
-        .label(format!("{}: {title}", picker.label()))
-        .has_popup(HasPopup::Menu)
-        .controls("design-composer-choices")
+        .label(format!("{}: {title}", picker.heading(fixture.agent())))
+        .has_popup(HasPopup::Dialog)
+        .controls(pickers::PANEL)
         .expanded(fixture.composer_picker == Some(picker))
         .focusable(true)
         .press_on_return()
@@ -384,58 +230,7 @@ fn picker_button(t: Tokens, fixture: &Fixture, picker: Picker) -> El {
                 .truncate(),
         )
         .child(icon(&CHEVRON, 11.0).color(t.muted).a11y_hidden())
-        .on_press_tx(move |state: &mut State, tx| {
-            if let Some(fixture) = &mut state.design {
-                fixture.commands = false;
-                fixture.composer_picker = Some(picker);
-                tx.focus_when_shown(choice.key, true);
-            }
-        })
-}
-
-fn choices(t: Tokens, fixture: &Fixture, picker: Picker) -> El {
-    let selected = picker.selected(fixture).value;
-    let mut options = col().w_full().gap(t.compact);
-    for choice in picker.choices().iter().copied() {
-        let active = selected == choice.value;
-        options = options.child(
-            button(t, choice.key, choice.label)
-                .role("menuitemradio")
-                .checked(active)
-                .w_full()
-                .justify_start()
-                .fill(if active { t.selected } else { t.surface })
-                .on_press_tx(move |state: &mut State, tx| {
-                    if let Some(fixture) = &mut state.design {
-                        match choice.value {
-                            OptionValue::Mode(mode) => fixture.composer_mode = mode,
-                            OptionValue::Model(model) => fixture.composer_model = model,
-                            OptionValue::Effort(effort) => fixture.composer_effort = effort,
-                        }
-                        fixture.composer_picker = None;
-                        tx.focus(picker.key(), true);
-                    }
-                }),
-        );
-    }
-    popover(
-        t,
-        "design-composer-choices",
-        picker.label(),
-        options.role("menu"),
-    )
-    .w(match picker {
-        Picker::Mode => 228.0,
-        Picker::Model => 248.0,
-        Picker::Effort => 142.0,
-    })
-    .anchored_fit(picker.key(), Side::Top, Align::Start, t.gap)
-    .modal_tx(true, move |state: &mut State, tx| {
-        if let Some(fixture) = &mut state.design {
-            fixture.composer_picker = None;
-            tx.focus(picker.key(), true);
-        }
-    })
+        .on_press_tx(move |state: &mut State, tx| picker.open(state, tx))
 }
 
 fn menu(t: Tokens, options: impl Iterator<Item = Command>) -> El {

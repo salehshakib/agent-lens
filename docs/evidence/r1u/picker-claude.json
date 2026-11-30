@@ -1,0 +1,7 @@
+[
+  { "t": 0.16, "type": "click", "key": "design-mode-picker" },
+  { "t": 0.62, "type": "mark", "name": "modes" },
+  { "t": 0.74, "type": "key", "name": "Escape" },
+  { "t": 1.02, "type": "click", "key": "design-model-picker" },
+  { "t": 1.50, "type": "mark", "name": "models" }
+]

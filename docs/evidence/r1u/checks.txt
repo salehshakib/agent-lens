@@ -1,49 +1,83 @@
 ﻿Agent Lens R1U verification
 R1U group All on Microsoft Windows NT 10.0.26300.0 AMD64
-Cargo.lock SHA-256 0AD587732D94300D90AADD7F4CB95EDB147D597F5699DD2D9DEFB9EDC48BFAF3
+Cargo.lock SHA-256 3D519A926735A26F0510A0F6AA50CA5F7C4E7DFE29757256AEAF3E338C2CDF42
 
 > powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check-rust.ps1
 Workspace dependency directions passed.
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Checking windows-sys v0.61.2
+   Compiling serde_derive v1.0.229
+    Checking notify-types v2.3.1
+    Checking xxhash-rust v0.8.21
+    Checking serde v1.0.229
+    Checking dirs-sys v0.5.0
+    Checking winapi-util v0.1.11
+    Checking mio v1.2.5
+    Checking rune-core v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking stacker v0.1.25
+    Checking arboard v3.7.0
+    Checking tempfile v3.27.0
+    Checking directories v6.0.0
+    Checking same-file v1.0.6
+    Checking rune-taffy v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking agent-lens-storage v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\storage)
+    Checking walkdir v2.5.1
+    Checking tokio v1.54.1
+    Checking notify v9.0.0
+    Checking rune-image v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-gpu v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-spell v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-text v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune-media v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking agent-lens-platform v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\platform)
+    Checking agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\runtime)
+    Checking rune-edit v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
     Checking agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
     Checking agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.87s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 59.63s
 cargo build --workspace --offline --locked
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\runtime)
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
    Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
    Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.02s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 18s
 exit 0
 
 > cargo test --workspace --offline
+   Compiling agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\runtime)
+   Compiling agent-lens-platform v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\platform)
+   Compiling tempfile v3.27.0
    Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
    Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.16s
-     Running unittests src\main.rs (target\debug\deps\agent_lens-2e96dadcda4c372b.exe)
+   Compiling agent-lens-storage v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.47s
+     Running unittests src\main.rs (target\debug\deps\agent_lens-c2aad4b3eaff4f1c.exe)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-66f82185a02a0bbf.exe)
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-7260113a4c8fb163.exe)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-267753aa0d7b18e7.exe)
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-a8c1974e2f3655ee.exe)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src\lib.rs (target\debug\deps\agent_lens_storage-c53f2d51d05f65b1.exe)
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_storage-7df2b4db93bd8c97.exe)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-9dd96c9df9e80ec4.exe)
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-da538613aefeb02f.exe)
 
 running 0 tests
 
@@ -89,504 +123,892 @@ PASS HighContrast palette minimum focus contrast 12.75:1
 
 > cargo build -p agent-lens --offline --locked --features dev-fixtures
    Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.04s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.06s
 exit 0
 
-> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:open --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\preview-chat-dark-wide.json --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\preview-chat-dark-wide.png
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-claude.json --at mark:modes --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-dark-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-dark-wide.png
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 7 frames at 60 fps, gpu init 228.1 ms, first frame 239.89 ms, frame cpu mean 9.644 ms p50 9.686 p95 239.891 max 239.891, 1191 instances
-rune: frame cpu p99 239.891 ms, over budget 0 of 6 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 6 (the window draws none; forced cpu p50 9.686 p95 10.789 ms), layout nodes 192, glyphs 1099
+rune: 38 frames at 60 fps, gpu init 384.4 ms, first frame 280.63 ms, frame cpu mean 15.470 ms p50 14.530 p95 23.445 max 280.629, 1480 instances
+rune: frame cpu p99 280.629 ms, over budget 7 of 37 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 16.488 p95 60.919 ms), at-rest frames 27 (the window draws none; forced cpu p50 12.870 p95 17.457 ms), layout nodes 243, glyphs 1364
+exit 0
+PASS permission-modes-dark-wide PNG 1440x900
+PASS permission-modes-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS permission-modes-dark-wide solid-colour tree text minimum 5.53:1 (77 runs, design-root/design-screen-chat/#1/design-primary-pane/#2/#0/#0/design-composer-choices/#0/#1/#0)
+PASS permission-modes-dark-wide expanded picker with visible row focus
+PASS permission-modes-dark-wide Ultracode matches the current agent
+PASS permission-modes-dark-wide all five effort choices
+PASS permission-modes-dark-wide Claude composer has one effort control
+PASS permission-modes-dark-wide has the Modes header
+PASS permission-modes-dark-wide has the Shift+Tab hint
+PASS permission-modes-dark-wide allowed permission modes
+PASS permission-modes-dark-wide every description has an opaque foreground and background
+PASS permission-modes-dark-wide normal row description minimum 6.38:1 (3 runs)
+PASS permission-modes-dark-wide selected accent row description minimum 6.01:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/picker-claude.json --at mark:modes --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-light-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-light-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 38 frames at 60 fps, gpu init 238.5 ms, first frame 283.15 ms, frame cpu mean 10.967 ms p50 10.066 p95 18.318 max 283.150, 1480 instances
+rune: frame cpu p99 283.150 ms, over budget 2 of 37 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 12.211 p95 45.852 ms), at-rest frames 27 (the window draws none; forced cpu p50 9.188 p95 11.405 ms), layout nodes 243, glyphs 1364
+exit 0
+PASS permission-modes-light-wide PNG 1440x900
+PASS permission-modes-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS permission-modes-light-wide solid-colour tree text minimum 5.05:1 (77 runs, design-root/design-screen-chat/#1/design-primary-pane/#2/#0/#0/design-composer-choices/#0/#1/#0)
+PASS permission-modes-light-wide expanded picker with visible row focus
+PASS permission-modes-light-wide Ultracode matches the current agent
+PASS permission-modes-light-wide all five effort choices
+PASS permission-modes-light-wide Claude composer has one effort control
+PASS permission-modes-light-wide has the Modes header
+PASS permission-modes-light-wide has the Shift+Tab hint
+PASS permission-modes-light-wide allowed permission modes
+PASS permission-modes-light-wide every description has an opaque foreground and background
+PASS permission-modes-light-wide normal row description minimum 5.53:1 (3 runs)
+PASS permission-modes-light-wide selected accent row description minimum 6.41:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat-hc --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-claude.json --at mark:modes --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-high-contrast-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-high-contrast-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 38 frames at 60 fps, gpu init 202.2 ms, first frame 234.87 ms, frame cpu mean 11.222 ms p50 9.705 p95 15.712 max 234.874, 1476 instances
+rune: frame cpu p99 234.874 ms, over budget 1 of 37 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 11.327 p95 52.861 ms), at-rest frames 27 (the window draws none; forced cpu p50 9.643 p95 12.917 ms), layout nodes 243, glyphs 1364
+exit 0
+PASS permission-modes-high-contrast-wide PNG 1440x900
+PASS permission-modes-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS permission-modes-high-contrast-wide solid-colour tree text minimum 6.34:1 (77 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS permission-modes-high-contrast-wide expanded picker with visible row focus
+PASS permission-modes-high-contrast-wide Ultracode matches the current agent
+PASS permission-modes-high-contrast-wide all five effort choices
+PASS permission-modes-high-contrast-wide Claude composer has one effort control
+PASS permission-modes-high-contrast-wide has the Modes header
+PASS permission-modes-high-contrast-wide has the Shift+Tab hint
+PASS permission-modes-high-contrast-wide allowed permission modes
+PASS permission-modes-high-contrast-wide every description has an opaque foreground and background
+PASS permission-modes-high-contrast-wide normal row description minimum 13.32:1 (3 runs)
+PASS permission-modes-high-contrast-wide selected accent row description minimum 9.46:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat-new --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-codex.json --at mark:modes --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-codex-dark-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\permission-modes-codex-dark-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 139 frames at 60 fps, gpu init 228.5 ms, first frame 149.99 ms, frame cpu mean 9.114 ms p50 8.079 p95 13.838 max 149.994, 645 instances
+rune: frame cpu p99 53.899 ms, over budget 3 of 138 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 60 (cpu p50 8.086 p95 16.042 ms), at-rest frames 78 (the window draws none; forced cpu p50 8.079 p95 11.357 ms), layout nodes 193, glyphs 537
+exit 0
+PASS permission-modes-codex-dark-wide PNG 1440x900
+PASS permission-modes-codex-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS permission-modes-codex-dark-wide solid-colour tree text minimum 5.53:1 (54 runs, design-root/design-screen-chat/#1/design-primary-pane/#2/#0/#0/design-composer-choices/#0/#1/#0)
+PASS permission-modes-codex-dark-wide expanded picker with visible row focus
+PASS permission-modes-codex-dark-wide Ultracode matches the current agent
+PASS permission-modes-codex-dark-wide all five effort choices
+PASS permission-modes-codex-dark-wide has the Codex permissions header
+PASS permission-modes-codex-dark-wide has the Shift+Tab hint
+PASS permission-modes-codex-dark-wide allowed permission modes
+PASS permission-modes-codex-dark-wide every description has an opaque foreground and background
+PASS permission-modes-codex-dark-wide normal row description minimum 6.38:1 (1 runs)
+PASS permission-modes-codex-dark-wide selected accent row description minimum 6.01:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-claude.json --at mark:models --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-dark-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-dark-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 91 frames at 60 fps, gpu init 237.0 ms, first frame 250.92 ms, frame cpu mean 11.282 ms p50 10.550 p95 17.541 max 250.916, 1528 instances
+rune: frame cpu p99 51.021 ms, over budget 4 of 90 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 32 (cpu p50 11.630 p95 17.541 ms), at-rest frames 58 (the window draws none; forced cpu p50 9.615 p95 13.102 ms), layout nodes 264, glyphs 1415
+exit 0
+PASS model-picker-dark-wide PNG 1440x900
+PASS model-picker-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS model-picker-dark-wide solid-colour tree text minimum 6.01:1 (85 runs, design-root/design-screen-chat/#1/design-primary-pane/#2/#0/#0/design-composer-choices/#1/design-model-list/#0/design-model-claude-default/#0/picker-description)
+PASS model-picker-dark-wide expanded picker with visible row focus
+PASS model-picker-dark-wide Ultracode matches the current agent
+PASS model-picker-dark-wide all five effort choices
+PASS model-picker-dark-wide Claude composer has one effort control
+PASS model-picker-dark-wide has the Select a model header
+PASS model-picker-dark-wide all seven models in the scroller
+PASS model-picker-dark-wide composer chip shows model and effort
+PASS model-picker-dark-wide other-agent rows explain the new chat
+PASS model-picker-dark-wide every description has an opaque foreground and background
+PASS model-picker-dark-wide normal row description minimum 6.38:1 (6 runs)
+PASS model-picker-dark-wide selected accent row description minimum 6.01:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/picker-claude.json --at mark:models --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-light-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-light-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 91 frames at 60 fps, gpu init 259.8 ms, first frame 249.91 ms, frame cpu mean 11.298 ms p50 10.249 p95 16.040 max 249.911, 1528 instances
+rune: frame cpu p99 46.324 ms, over budget 3 of 90 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 32 (cpu p50 11.560 p95 16.040 ms), at-rest frames 58 (the window draws none; forced cpu p50 9.268 p95 13.660 ms), layout nodes 264, glyphs 1415
+exit 0
+PASS model-picker-light-wide PNG 1440x900
+PASS model-picker-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS model-picker-light-wide solid-colour tree text minimum 5.53:1 (85 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS model-picker-light-wide expanded picker with visible row focus
+PASS model-picker-light-wide Ultracode matches the current agent
+PASS model-picker-light-wide all five effort choices
+PASS model-picker-light-wide Claude composer has one effort control
+PASS model-picker-light-wide has the Select a model header
+PASS model-picker-light-wide all seven models in the scroller
+PASS model-picker-light-wide composer chip shows model and effort
+PASS model-picker-light-wide other-agent rows explain the new chat
+PASS model-picker-light-wide every description has an opaque foreground and background
+PASS model-picker-light-wide normal row description minimum 5.53:1 (6 runs)
+PASS model-picker-light-wide selected accent row description minimum 6.41:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat-hc --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-claude.json --at mark:models --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-high-contrast-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-high-contrast-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 91 frames at 60 fps, gpu init 236.2 ms, first frame 252.36 ms, frame cpu mean 12.524 ms p50 12.037 p95 20.236 max 252.361, 1524 instances
+rune: frame cpu p99 52.456 ms, over budget 5 of 90 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 32 (cpu p50 13.626 p95 20.236 ms), at-rest frames 58 (the window draws none; forced cpu p50 10.315 p95 14.283 ms), layout nodes 264, glyphs 1415
+exit 0
+PASS model-picker-high-contrast-wide PNG 1440x900
+PASS model-picker-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS model-picker-high-contrast-wide solid-colour tree text minimum 6.34:1 (85 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS model-picker-high-contrast-wide expanded picker with visible row focus
+PASS model-picker-high-contrast-wide Ultracode matches the current agent
+PASS model-picker-high-contrast-wide all five effort choices
+PASS model-picker-high-contrast-wide Claude composer has one effort control
+PASS model-picker-high-contrast-wide has the Select a model header
+PASS model-picker-high-contrast-wide all seven models in the scroller
+PASS model-picker-high-contrast-wide composer chip shows model and effort
+PASS model-picker-high-contrast-wide other-agent rows explain the new chat
+PASS model-picker-high-contrast-wide every description has an opaque foreground and background
+PASS model-picker-high-contrast-wide normal row description minimum 13.32:1 (6 runs)
+PASS model-picker-high-contrast-wide selected accent row description minimum 9.46:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat-new --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-codex.json --at mark:models --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-codex-dark-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\model-picker-codex-dark-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 192 frames at 60 fps, gpu init 217.9 ms, first frame 172.15 ms, frame cpu mean 7.992 ms p50 7.599 p95 11.364 max 172.150, 802 instances
+rune: frame cpu p99 21.841 ms, over budget 3 of 191 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 82 (cpu p50 8.057 p95 12.201 ms), at-rest frames 109 (the window draws none; forced cpu p50 7.535 p95 8.541 ms), layout nodes 224, glyphs 695
+exit 0
+PASS model-picker-codex-dark-wide PNG 1440x900
+PASS model-picker-codex-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS model-picker-codex-dark-wide solid-colour tree text minimum 6.01:1 (64 runs, design-root/design-screen-chat/#1/design-primary-pane/#2/#0/#0/design-composer-choices/#1/design-model-list/#0/design-model-codex/#0/picker-description)
+PASS model-picker-codex-dark-wide expanded picker with visible row focus
+PASS model-picker-codex-dark-wide Ultracode matches the current agent
+PASS model-picker-codex-dark-wide all five effort choices
+PASS model-picker-codex-dark-wide has the Select a model header
+PASS model-picker-codex-dark-wide all seven models in the scroller
+PASS model-picker-codex-dark-wide composer chip shows model and effort
+PASS model-picker-codex-dark-wide every description has an opaque foreground and background
+PASS model-picker-codex-dark-wide normal row description minimum 6.38:1 (6 runs)
+PASS model-picker-codex-dark-wide selected accent row description minimum 6.01:1 (1 runs)
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:opened --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-opened.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 34 frames at 60 fps, gpu init 206.9 ms, first frame 224.40 ms, frame cpu mean 9.297 ms p50 8.312 p95 15.400 max 224.402, 1480 instances
+rune: frame cpu p99 224.402 ms, over budget 1 of 33 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 10.658 p95 39.469 ms), at-rest frames 23 (the window draws none; forced cpu p50 7.023 p95 8.629 ms), layout nodes 243, glyphs 1364
+exit 0
+PASS keyboard-picker-opened expected menu state and visible focus
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:arrow --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-arrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 59 frames at 60 fps, gpu init 219.3 ms, first frame 225.32 ms, frame cpu mean 8.861 ms p50 8.390 p95 10.334 max 225.322, 1480 instances
+rune: frame cpu p99 39.334 ms, over budget 1 of 58 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 9.860 p95 39.334 ms), at-rest frames 48 (the window draws none; forced cpu p50 8.309 p95 9.128 ms), layout nodes 243, glyphs 1364
+exit 0
+PASS keyboard-picker-arrow expected menu state and visible focus
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:selected --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-selected.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 90 frames at 60 fps, gpu init 223.1 ms, first frame 234.23 ms, frame cpu mean 8.657 ms p50 8.294 p95 10.925 max 234.234, 1178 instances
+rune: frame cpu p99 38.766 ms, over budget 1 of 89 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 34 (cpu p50 9.229 p95 12.524 ms), at-rest frames 55 (the window draws none; forced cpu p50 8.279 p95 9.007 ms), layout nodes 189, glyphs 1086
+exit 0
+PASS keyboard-picker-selected expected menu state and visible focus
+PASS keyboard-picker-selected mode is Plan
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:cycled --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-cycled.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 116 frames at 60 fps, gpu init 211.6 ms, first frame 241.02 ms, frame cpu mean 8.549 ms p50 7.982 p95 12.469 max 241.022, 1179 instances
+rune: frame cpu p99 39.409 ms, over budget 1 of 115 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 54 (cpu p50 7.389 p95 13.918 ms), at-rest frames 61 (the window draws none; forced cpu p50 8.124 p95 10.451 ms), layout nodes 189, glyphs 1086
+exit 0
+PASS keyboard-picker-cycled expected menu state and visible focus
+PASS keyboard-picker-cycled mode is Auto
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:effort --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-effort.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 156 frames at 60 fps, gpu init 210.5 ms, first frame 220.20 ms, frame cpu mean 9.017 ms p50 8.455 p95 12.369 max 220.196, 1480 instances
+rune: frame cpu p99 16.515 ms, over budget 1 of 155 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 69 (cpu p50 9.250 p95 12.841 ms), at-rest frames 86 (the window draws none; forced cpu p50 8.279 p95 10.644 ms), layout nodes 243, glyphs 1364
+exit 0
+PASS keyboard-picker-effort expected menu state and visible focus
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:effort-changed --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-effort-changed.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 177 frames at 60 fps, gpu init 213.9 ms, first frame 226.38 ms, frame cpu mean 9.090 ms p50 8.332 p95 13.601 max 226.377, 1482 instances
+rune: frame cpu p99 20.293 ms, over budget 3 of 176 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 84 (cpu p50 8.925 p95 14.652 ms), at-rest frames 92 (the window draws none; forced cpu p50 8.190 p95 11.767 ms), layout nodes 243, glyphs 1366
+exit 0
+PASS keyboard-picker-effort-changed expected menu state and visible focus
+PASS keyboard-picker-effort-changed composer effort is XHigh
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:ultracode-off --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-ultracode-off.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 197 frames at 60 fps, gpu init 200.9 ms, first frame 236.42 ms, frame cpu mean 8.548 ms p50 8.296 p95 11.772 max 236.419, 1482 instances
+rune: frame cpu p99 19.508 ms, over budget 3 of 196 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 97 (cpu p50 8.699 p95 12.901 ms), at-rest frames 99 (the window draws none; forced cpu p50 8.071 p95 9.783 ms), layout nodes 243, glyphs 1366
+exit 0
+PASS keyboard-picker-ultracode-off expected menu state and visible focus
+PASS keyboard-picker-ultracode-off Ultracode is Off
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:ultracode-on --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-ultracode-on.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 222 frames at 60 fps, gpu init 222.9 ms, first frame 228.99 ms, frame cpu mean 9.364 ms p50 8.608 p95 13.888 max 228.993, 1483 instances
+rune: frame cpu p99 17.088 ms, over budget 3 of 221 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 116 (cpu p50 8.823 p95 13.566 ms), at-rest frames 105 (the window draws none; forced cpu p50 8.489 p95 13.442 ms), layout nodes 244, glyphs 1366
+exit 0
+PASS keyboard-picker-ultracode-on expected menu state and visible focus
+PASS keyboard-picker-ultracode-on Ultracode is On
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-keyboard.json --at mark:closed --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-picker-closed.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 254 frames at 60 fps, gpu init 214.4 ms, first frame 220.66 ms, frame cpu mean 9.664 ms p50 8.925 p95 13.911 max 220.655, 1180 instances
+rune: frame cpu p99 17.320 ms, over budget 3 of 253 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 130 (cpu p50 9.480 p95 15.748 ms), at-rest frames 123 (the window draws none; forced cpu p50 8.396 p95 12.832 ms), layout nodes 189, glyphs 1087
+exit 0
+PASS keyboard-picker-closed expected menu state and visible focus
+
+> target/debug/agent-lens.exe --scene rune-chat-new --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-codex.json --at mark:before-switch --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\picker-empty-before.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 67 frames at 60 fps, gpu init 210.0 ms, first frame 161.35 ms, frame cpu mean 8.505 ms p50 7.754 p95 11.526 max 161.352, 809 instances
+rune: frame cpu p99 58.188 ms, over budget 1 of 66 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 9.000 p95 58.188 ms), at-rest frames 56 (the window draws none; forced cpu p50 7.642 p95 9.217 ms), layout nodes 229, glyphs 698
+exit 0
+
+> target/debug/agent-lens.exe --scene rune-chat-new --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-codex.json --at mark:switched --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\picker-empty-after.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 104 frames at 60 fps, gpu init 201.5 ms, first frame 153.84 ms, frame cpu mean 8.636 ms p50 7.946 p95 14.627 max 153.838, 463 instances
+rune: frame cpu p99 54.177 ms, over budget 2 of 103 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 38 (cpu p50 8.429 p95 15.193 ms), at-rest frames 65 (the window draws none; forced cpu p50 7.756 p95 10.872 ms), layout nodes 156, glyphs 374
+exit 0
+PASS picker switched the empty chat in place to Codex
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-codex.json --at mark:switched --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\picker-history-switched.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 104 frames at 60 fps, gpu init 201.2 ms, first frame 225.31 ms, frame cpu mean 10.454 ms p50 8.942 p95 17.173 max 225.311, 468 instances
+rune: frame cpu p99 55.675 ms, over budget 6 of 103 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 45 (cpu p50 11.183 p95 19.991 ms), at-rest frames 58 (the window draws none; forced cpu p50 8.728 p95 9.708 ms), layout nodes 156, glyphs 374
+exit 0
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/picker-codex.json --at mark:restored --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\picker-history-restored.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 247 frames at 60 fps, gpu init 255.5 ms, first frame 298.32 ms, frame cpu mean 9.713 ms p50 8.853 p95 15.941 max 298.322, 1294 instances
+rune: frame cpu p99 38.695 ms, over budget 8 of 246 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 126 (cpu p50 10.088 p95 18.058 ms), at-rest frames 120 (the window draws none; forced cpu p50 8.321 p95 10.179 ms), layout nodes 199, glyphs 1177
+exit 0
+PASS picker starts a new Codex chat and preserves the original Claude transcript
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:open --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\preview-chat-dark-wide.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\preview-chat-dark-wide.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 7 frames at 60 fps, gpu init 205.6 ms, first frame 227.78 ms, frame cpu mean 8.534 ms p50 8.606 p95 227.779 max 227.779, 1177 instances
+rune: frame cpu p99 227.779 ms, over budget 0 of 6 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 6 (the window draws none; forced cpu p50 8.606 p95 10.156 ms), layout nodes 189, glyphs 1086
 exit 0
 PASS wide dark sidebar keyboard replay open reaches the expected sidebar state
 PASS wide dark sidebar keyboard replay open keeps focus on the toggle
 PASS preview-chat-dark-wide PNG 1440x900
 PASS preview-chat-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS preview-chat-dark-wide solid-colour tree text minimum 6.34:1 (63 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS preview-chat-dark-wide solid-colour tree text minimum 6.34:1 (62 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 
-> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:collapsed --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\preview-chat-dark-wide-collapsed.json --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\preview-chat-dark-wide-collapsed.png
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:collapsed --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\preview-chat-dark-wide-collapsed.json --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\preview-chat-dark-wide-collapsed.png
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 49 frames at 60 fps, gpu init 272.7 ms, first frame 337.07 ms, frame cpu mean 10.236 ms p50 10.207 p95 20.684 max 337.066, 970 instances
-rune: frame cpu p99 337.066 ms, over budget 3 of 48 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 37 (cpu p50 9.473 p95 18.052 ms), at-rest frames 11 (the window draws none; forced cpu p50 10.611 p95 11.918 ms), layout nodes 133, glyphs 896
+rune: 49 frames at 60 fps, gpu init 219.0 ms, first frame 243.12 ms, frame cpu mean 7.144 ms p50 6.391 p95 12.550 max 243.124, 956 instances
+rune: frame cpu p99 243.124 ms, over budget 0 of 48 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 37 (cpu p50 6.204 p95 11.258 ms), at-rest frames 11 (the window draws none; forced cpu p50 6.391 p95 8.454 ms), layout nodes 130, glyphs 883
 exit 0
 PASS wide dark sidebar keyboard replay collapsed reaches the expected sidebar state
 PASS wide dark sidebar keyboard replay collapsed keeps focus on the toggle
 PASS preview-chat-dark-wide-collapsed PNG 1440x900
 PASS preview-chat-dark-wide-collapsed tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS preview-chat-dark-wide-collapsed solid-colour tree text minimum 6.34:1 (43 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS preview-chat-dark-wide-collapsed solid-colour tree text minimum 6.34:1 (42 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 
-> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:restored --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-sidebar-restored.json
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:restored --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\keyboard-sidebar-restored.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 91 frames at 60 fps, gpu init 301.7 ms, first frame 275.21 ms, frame cpu mean 11.025 ms p50 11.006 p95 15.810 max 275.210, 1193 instances
-rune: frame cpu p99 26.578 ms, over budget 3 of 90 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 76 (cpu p50 11.593 p95 15.144 ms), at-rest frames 14 (the window draws none; forced cpu p50 8.226 p95 9.764 ms), layout nodes 192, glyphs 1099
+rune: 91 frames at 60 fps, gpu init 214.7 ms, first frame 249.86 ms, frame cpu mean 8.462 ms p50 8.034 p95 15.894 max 249.855, 1179 instances
+rune: frame cpu p99 17.170 ms, over budget 2 of 90 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 76 (cpu p50 8.270 p95 14.156 ms), at-rest frames 14 (the window draws none; forced cpu p50 7.615 p95 9.577 ms), layout nodes 189, glyphs 1086
 exit 0
 PASS wide dark sidebar keyboard replay restored reaches the expected sidebar state
 PASS wide dark sidebar keyboard replay restored keeps focus on the toggle
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-wide.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-wide.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 299.3 ms, first frame 299.28 ms, frame cpu mean 8.479 ms p50 8.237 p95 11.372 max 299.281, 999 instances
-rune: frame cpu p99 299.281 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.906 p95 10.454 ms), layout nodes 212, glyphs 895
+rune: 16 frames at 60 fps, gpu init 218.5 ms, first frame 288.33 ms, frame cpu mean 9.790 ms p50 9.889 p95 14.159 max 288.331, 995 instances
+rune: frame cpu p99 288.331 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 9.859 p95 12.287 ms), layout nodes 209, glyphs 892
 exit 0
 PASS rune-gallery-light-wide PNG 1440x900
 PASS rune-gallery-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-gallery-light-wide solid-colour tree text minimum 5.05:1 (77 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/#0/gallery-files/gallery-file/#1)
+PASS rune-gallery-light-wide solid-colour tree text minimum 5.05:1 (76 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/#0/gallery-files/gallery-file/#1)
 PASS rune-gallery-light-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-wide-bottom.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-wide-bottom.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-wide-bottom.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-wide-bottom.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 100 frames at 60 fps, gpu init 221.3 ms, first frame 267.17 ms, frame cpu mean 7.904 ms p50 7.573 p95 9.596 max 267.173, 999 instances
-rune: frame cpu p99 10.367 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 7.571 p95 9.589 ms), layout nodes 212, glyphs 895
+rune: 100 frames at 60 fps, gpu init 222.8 ms, first frame 285.87 ms, frame cpu mean 7.703 ms p50 7.398 p95 10.213 max 285.874, 995 instances
+rune: frame cpu p99 12.473 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 7.397 p95 10.178 ms), layout nodes 209, glyphs 892
 exit 0
 PASS rune-gallery-light-wide-bottom reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-narrow.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-narrow.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 261.2 ms, first frame 205.39 ms, frame cpu mean 5.510 ms p50 5.703 p95 7.505 max 205.393, 434 instances
-rune: frame cpu p99 205.393 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.564 p95 6.619 ms), layout nodes 124, glyphs 371
+rune: 16 frames at 60 fps, gpu init 206.8 ms, first frame 216.94 ms, frame cpu mean 4.478 ms p50 4.176 p95 7.127 max 216.944, 424 instances
+rune: frame cpu p99 216.944 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.120 p95 5.884 ms), layout nodes 121, glyphs 362
 exit 0
 PASS rune-gallery-light-narrow PNG 420x760
 PASS rune-gallery-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-gallery-light-narrow solid-colour tree text minimum 5.05:1 (49 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
+PASS rune-gallery-light-narrow solid-colour tree text minimum 5.05:1 (48 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
 PASS rune-gallery-light-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-narrow-middle.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-narrow-middle.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-narrow-middle.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-narrow-middle.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 46 frames at 60 fps, gpu init 240.6 ms, first frame 268.56 ms, frame cpu mean 7.717 ms p50 7.222 p95 14.346 max 268.564, 356 instances
-rune: frame cpu p99 268.564 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 16 (cpu p50 8.328 p95 10.282 ms), at-rest frames 29 (the window draws none; forced cpu p50 6.509 p95 12.202 ms), layout nodes 124, glyphs 284
+rune: 46 frames at 60 fps, gpu init 204.1 ms, first frame 196.54 ms, frame cpu mean 5.423 ms p50 4.690 p95 9.143 max 196.541, 346 instances
+rune: frame cpu p99 196.541 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 6.245 p95 7.551 ms), at-rest frames 29 (the window draws none; forced cpu p50 4.484 p95 8.126 ms), layout nodes 121, glyphs 275
 exit 0
 PASS rune-gallery-light-narrow-middle reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-narrow-bottom.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-light-narrow-bottom.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-narrow-bottom.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-light-narrow-bottom.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 100 frames at 60 fps, gpu init 240.0 ms, first frame 250.88 ms, frame cpu mean 4.972 ms p50 4.288 p95 9.015 max 250.883, 361 instances
-rune: frame cpu p99 11.570 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 16 (cpu p50 6.859 p95 9.565 ms), at-rest frames 83 (the window draws none; forced cpu p50 4.149 p95 6.394 ms), layout nodes 124, glyphs 335
+rune: 100 frames at 60 fps, gpu init 228.7 ms, first frame 192.77 ms, frame cpu mean 4.936 ms p50 4.386 p95 7.604 max 192.767, 361 instances
+rune: frame cpu p99 10.066 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 6.131 p95 7.604 ms), at-rest frames 83 (the window draws none; forced cpu p50 4.272 p95 6.377 ms), layout nodes 121, glyphs 335
 exit 0
 PASS rune-gallery-light-narrow-bottom reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-wide.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-dark-wide.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-dark-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 239.4 ms, first frame 292.95 ms, frame cpu mean 8.458 ms p50 8.165 p95 13.277 max 292.951, 999 instances
-rune: frame cpu p99 292.951 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.119 p95 10.129 ms), layout nodes 212, glyphs 895
+rune: 16 frames at 60 fps, gpu init 200.3 ms, first frame 272.92 ms, frame cpu mean 8.143 ms p50 7.499 p95 11.923 max 272.915, 995 instances
+rune: frame cpu p99 272.915 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.090 p95 11.045 ms), layout nodes 209, glyphs 892
 exit 0
 PASS rune-gallery-dark-wide PNG 1440x900
 PASS rune-gallery-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-gallery-dark-wide solid-colour tree text minimum 5.53:1 (77 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/#0/gallery-files/gallery-file/#1)
+PASS rune-gallery-dark-wide solid-colour tree text minimum 5.53:1 (76 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/#0/gallery-files/gallery-file/#1)
 PASS rune-gallery-dark-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-wide-bottom.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-wide-bottom.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-dark-wide-bottom.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-dark-wide-bottom.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 100 frames at 60 fps, gpu init 232.5 ms, first frame 289.79 ms, frame cpu mean 9.083 ms p50 8.435 p95 13.028 max 289.787, 999 instances
-rune: frame cpu p99 16.669 ms, over budget 1 of 99 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 8.392 p95 12.847 ms), layout nodes 212, glyphs 895
+rune: 100 frames at 60 fps, gpu init 204.0 ms, first frame 262.91 ms, frame cpu mean 8.646 ms p50 7.287 p95 12.862 max 262.913, 995 instances
+rune: frame cpu p99 14.677 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 7.279 p95 12.796 ms), layout nodes 209, glyphs 892
 exit 0
 PASS rune-gallery-dark-wide-bottom reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-narrow.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-dark-narrow.png --tree target\r1u-captures-6f41f2742e7f498f9a3267cc313c34d0\rune-gallery-dark-narrow.json
+
+The preceding capture was interrupted. The complete matrix and shell replays are rerun below.
+R1U group Matrix on Microsoft Windows NT 10.0.26300.0 AMD64
+Cargo.lock SHA-256 3D519A926735A26F0510A0F6AA50CA5F7C4E7DFE29757256AEAF3E338C2CDF42
+PASS Light palette minimum text contrast 5.05:1
+PASS Light code and diff minimum text contrast 5.46:1
+PASS Light inverse control contrast 17.93:1
+PASS Light palette minimum focus contrast 6.30:1
+PASS Dark palette minimum text contrast 5.53:1
+PASS Dark code and diff minimum text contrast 6.26:1
+PASS Dark inverse control contrast 16.44:1
+PASS Dark palette minimum focus contrast 6.85:1
+PASS HighContrast palette minimum text contrast 8.51:1
+PASS HighContrast code and diff minimum text contrast 9.90:1
+PASS HighContrast inverse control contrast 21.00:1
+PASS HighContrast palette minimum focus contrast 12.75:1
+
+> cargo build -p agent-lens --offline --locked --features dev-fixtures
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.50s
+exit 0
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:open --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\preview-chat-dark-wide.json --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\preview-chat-dark-wide.png
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 203.2 ms, first frame 195.67 ms, frame cpu mean 4.079 ms p50 3.878 p95 5.802 max 195.674, 434 instances
-rune: frame cpu p99 195.674 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.874 p95 5.660 ms), layout nodes 124, glyphs 371
+rune: 7 frames at 60 fps, gpu init 302.2 ms, first frame 263.89 ms, frame cpu mean 8.667 ms p50 8.460 p95 263.887 max 263.887, 1177 instances
+rune: frame cpu p99 263.887 ms, over budget 0 of 6 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 6 (the window draws none; forced cpu p50 8.460 p95 10.319 ms), layout nodes 189, glyphs 1086
+exit 0
+PASS wide dark sidebar keyboard replay open reaches the expected sidebar state
+PASS wide dark sidebar keyboard replay open keeps focus on the toggle
+PASS preview-chat-dark-wide PNG 1440x900
+PASS preview-chat-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS preview-chat-dark-wide solid-colour tree text minimum 6.34:1 (62 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:collapsed --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\preview-chat-dark-wide-collapsed.json --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\preview-chat-dark-wide-collapsed.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 49 frames at 60 fps, gpu init 212.8 ms, first frame 259.84 ms, frame cpu mean 7.159 ms p50 7.466 p95 12.416 max 259.838, 956 instances
+rune: frame cpu p99 259.838 ms, over budget 0 of 48 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 37 (cpu p50 7.466 p95 11.244 ms), at-rest frames 11 (the window draws none; forced cpu p50 6.604 p95 10.409 ms), layout nodes 130, glyphs 883
+exit 0
+PASS wide dark sidebar keyboard replay collapsed reaches the expected sidebar state
+PASS wide dark sidebar keyboard replay collapsed keeps focus on the toggle
+PASS preview-chat-dark-wide-collapsed PNG 1440x900
+PASS preview-chat-dark-wide-collapsed tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS preview-chat-dark-wide-collapsed solid-colour tree text minimum 6.34:1 (42 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard-sidebar.json --at mark:restored --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-sidebar-restored.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 91 frames at 60 fps, gpu init 268.6 ms, first frame 261.72 ms, frame cpu mean 12.393 ms p50 11.540 p95 20.219 max 261.725, 1179 instances
+rune: frame cpu p99 25.412 ms, over budget 11 of 90 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 76 (cpu p50 12.781 p95 19.085 ms), at-rest frames 14 (the window draws none; forced cpu p50 10.276 p95 11.960 ms), layout nodes 189, glyphs 1086
+exit 0
+PASS wide dark sidebar keyboard replay restored reaches the expected sidebar state
+PASS wide dark sidebar keyboard replay restored keeps focus on the toggle
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 238.5 ms, first frame 309.23 ms, frame cpu mean 8.937 ms p50 9.836 p95 12.195 max 309.232, 995 instances
+rune: frame cpu p99 309.232 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.004 p95 11.019 ms), layout nodes 209, glyphs 892
+exit 0
+PASS rune-gallery-light-wide PNG 1440x900
+PASS rune-gallery-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS rune-gallery-light-wide solid-colour tree text minimum 5.05:1 (76 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/#0/gallery-files/gallery-file/#1)
+PASS rune-gallery-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-wide-bottom.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 300.3 ms, first frame 370.21 ms, frame cpu mean 15.783 ms p50 13.998 p95 26.721 max 370.212, 995 instances
+rune: frame cpu p99 32.062 ms, over budget 26 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 13.866 p95 25.964 ms), layout nodes 209, glyphs 892
+exit 0
+PASS rune-gallery-light-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 287.0 ms, first frame 247.31 ms, frame cpu mean 6.377 ms p50 6.368 p95 8.204 max 247.315, 424 instances
+rune: frame cpu p99 247.315 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.040 p95 7.822 ms), layout nodes 121, glyphs 362
+exit 0
+PASS rune-gallery-light-narrow PNG 420x760
+PASS rune-gallery-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS rune-gallery-light-narrow solid-colour tree text minimum 5.05:1 (48 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
+PASS rune-gallery-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-narrow-middle.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 319.5 ms, first frame 281.73 ms, frame cpu mean 7.574 ms p50 7.653 p95 12.778 max 281.731, 346 instances
+rune: frame cpu p99 281.731 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 10.000 p95 11.074 ms), at-rest frames 29 (the window draws none; forced cpu p50 6.446 p95 9.610 ms), layout nodes 121, glyphs 275
+exit 0
+PASS rune-gallery-light-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-narrow-bottom.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-light-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 298.2 ms, first frame 228.85 ms, frame cpu mean 7.980 ms p50 7.955 p95 11.545 max 228.851, 361 instances
+rune: frame cpu p99 16.843 ms, over budget 1 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 8.441 p95 10.905 ms), at-rest frames 83 (the window draws none; forced cpu p50 7.437 p95 11.249 ms), layout nodes 121, glyphs 335
+exit 0
+PASS rune-gallery-light-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 214.1 ms, first frame 277.26 ms, frame cpu mean 9.845 ms p50 10.362 p95 12.282 max 277.262, 995 instances
+rune: frame cpu p99 277.262 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 9.829 p95 12.244 ms), layout nodes 209, glyphs 892
+exit 0
+PASS rune-gallery-dark-wide PNG 1440x900
+PASS rune-gallery-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS rune-gallery-dark-wide solid-colour tree text minimum 5.53:1 (76 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/#0/gallery-files/gallery-file/#1)
+PASS rune-gallery-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-wide-bottom.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 360.1 ms, first frame 415.28 ms, frame cpu mean 9.880 ms p50 9.678 p95 13.289 max 415.282, 995 instances
+rune: frame cpu p99 16.422 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 9.654 p95 13.259 ms), layout nodes 209, glyphs 892
+exit 0
+PASS rune-gallery-dark-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 255.2 ms, first frame 270.51 ms, frame cpu mean 6.863 ms p50 6.883 p95 12.032 max 270.507, 424 instances
+rune: frame cpu p99 270.507 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.807 p95 7.786 ms), layout nodes 121, glyphs 362
 exit 0
 PASS rune-gallery-dark-narrow PNG 420x760
 PASS rune-gallery-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-gallery-dark-narrow solid-colour tree text minimum 5.53:1 (49 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
+PASS rune-gallery-dark-narrow solid-colour tree text minimum 5.53:1 (48 runs, design-root/design-screen-gallery/#1/design-primary-pane/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
 PASS rune-gallery-dark-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-narrow-middle.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-narrow-middle.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-narrow-middle.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-narrow-middle.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 46 frames at 60 fps, gpu init 229.0 ms, first frame 197.97 ms, frame cpu mean 5.338 ms p50 4.498 p95 9.693 max 197.972, 356 instances
-rune: frame cpu p99 197.972 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 16 (cpu p50 6.783 p95 9.328 ms), at-rest frames 29 (the window draws none; forced cpu p50 4.278 p95 9.599 ms), layout nodes 124, glyphs 284
+rune: 46 frames at 60 fps, gpu init 299.4 ms, first frame 265.55 ms, frame cpu mean 7.048 ms p50 6.624 p95 11.316 max 265.552, 346 instances
+rune: frame cpu p99 265.552 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 9.279 p95 11.316 ms), at-rest frames 29 (the window draws none; forced cpu p50 6.085 p95 9.210 ms), layout nodes 121, glyphs 275
 exit 0
 PASS rune-gallery-dark-narrow-middle reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-narrow-bottom.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-dark-narrow-bottom.json
+> target/debug/agent-lens.exe --scene rune-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-narrow-bottom.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-dark-narrow-bottom.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 100 frames at 60 fps, gpu init 216.4 ms, first frame 200.75 ms, frame cpu mean 4.792 ms p50 4.285 p95 8.015 max 200.745, 361 instances
-rune: frame cpu p99 10.752 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 16 (cpu p50 6.595 p95 9.040 ms), at-rest frames 83 (the window draws none; forced cpu p50 4.155 p95 5.954 ms), layout nodes 124, glyphs 335
+rune: 100 frames at 60 fps, gpu init 294.8 ms, first frame 262.37 ms, frame cpu mean 5.741 ms p50 5.757 p95 9.699 max 262.369, 361 instances
+rune: frame cpu p99 11.033 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 6.359 p95 10.229 ms), at-rest frames 83 (the window draws none; forced cpu p50 5.458 p95 7.506 ms), layout nodes 121, glyphs 335
 exit 0
 PASS rune-gallery-dark-narrow-bottom reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-wide.json
+> target/debug/agent-lens.exe --scene rune-gallery-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 198.7 ms, first frame 263.67 ms, frame cpu mean 7.388 ms p50 7.057 p95 9.751 max 263.666, 996 instances
-rune: frame cpu p99 263.666 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.054 p95 9.315 ms), layout nodes 212, glyphs 895
+rune: 16 frames at 60 fps, gpu init 211.1 ms, first frame 268.44 ms, frame cpu mean 8.425 ms p50 7.526 p95 13.037 max 268.442, 992 instances
+rune: frame cpu p99 268.442 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.474 p95 11.159 ms), layout nodes 209, glyphs 892
 exit 0
 PASS rune-gallery-high-contrast-wide PNG 1440x900
 PASS rune-gallery-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-gallery-high-contrast-wide solid-colour tree text minimum 6.34:1 (77 runs, design-root/design-screen-gallery/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS rune-gallery-high-contrast-wide solid-colour tree text minimum 6.34:1 (76 runs, design-root/design-screen-gallery/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-gallery-high-contrast-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-gallery-hc --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-wide-bottom.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-wide-bottom.json
+> target/debug/agent-lens.exe --scene rune-gallery-hc --size 1440x900 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-wide-bottom.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-wide-bottom.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 100 frames at 60 fps, gpu init 220.5 ms, first frame 302.33 ms, frame cpu mean 8.620 ms p50 8.339 p95 10.679 max 302.333, 996 instances
-rune: frame cpu p99 11.971 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 8.319 p95 10.626 ms), layout nodes 212, glyphs 895
+rune: 100 frames at 60 fps, gpu init 325.2 ms, first frame 408.44 ms, frame cpu mean 11.328 ms p50 11.465 p95 13.762 max 408.437, 992 instances
+rune: frame cpu p99 15.713 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 11.448 p95 13.672 ms), layout nodes 209, glyphs 892
 exit 0
 PASS rune-gallery-high-contrast-wide-bottom reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-narrow.json
+> target/debug/agent-lens.exe --scene rune-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 210.5 ms, first frame 234.00 ms, frame cpu mean 4.625 ms p50 4.321 p95 7.110 max 233.997, 433 instances
-rune: frame cpu p99 233.997 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.260 p95 6.060 ms), layout nodes 124, glyphs 371
+rune: 16 frames at 60 fps, gpu init 215.4 ms, first frame 230.32 ms, frame cpu mean 4.806 ms p50 4.977 p95 7.081 max 230.325, 423 instances
+rune: frame cpu p99 230.325 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.811 p95 5.776 ms), layout nodes 121, glyphs 362
 exit 0
 PASS rune-gallery-high-contrast-narrow PNG 420x760
 PASS rune-gallery-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-gallery-high-contrast-narrow solid-colour tree text minimum 6.95:1 (49 runs, design-root/design-screen-gallery/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
+PASS rune-gallery-high-contrast-narrow solid-colour tree text minimum 6.95:1 (48 runs, design-root/design-screen-gallery/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
 PASS rune-gallery-high-contrast-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-narrow-middle.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-narrow-middle.json
+> target/debug/agent-lens.exe --scene rune-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-narrow-middle.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-narrow-middle.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 46 frames at 60 fps, gpu init 243.3 ms, first frame 200.58 ms, frame cpu mean 5.784 ms p50 5.447 p95 10.130 max 200.584, 353 instances
-rune: frame cpu p99 200.584 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 16 (cpu p50 6.765 p95 10.130 ms), at-rest frames 29 (the window draws none; forced cpu p50 4.282 p95 7.554 ms), layout nodes 124, glyphs 284
+rune: 46 frames at 60 fps, gpu init 201.7 ms, first frame 199.04 ms, frame cpu mean 5.178 ms p50 4.564 p95 8.920 max 199.039, 343 instances
+rune: frame cpu p99 199.039 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 5.962 p95 7.626 ms), at-rest frames 29 (the window draws none; forced cpu p50 4.318 p95 7.982 ms), layout nodes 121, glyphs 275
 exit 0
 PASS rune-gallery-high-contrast-narrow-middle reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-narrow-bottom.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-gallery-high-contrast-narrow-bottom.json
+> target/debug/agent-lens.exe --scene rune-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-narrow-bottom.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-gallery-high-contrast-narrow-bottom.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 100 frames at 60 fps, gpu init 208.9 ms, first frame 193.80 ms, frame cpu mean 4.203 ms p50 3.840 p95 7.226 max 193.803, 359 instances
-rune: frame cpu p99 8.683 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 16 (cpu p50 5.654 p95 7.226 ms), at-rest frames 83 (the window draws none; forced cpu p50 3.799 p95 4.744 ms), layout nodes 124, glyphs 335
+rune: 100 frames at 60 fps, gpu init 263.7 ms, first frame 194.96 ms, frame cpu mean 4.775 ms p50 4.182 p95 7.416 max 194.955, 359 instances
+rune: frame cpu p99 10.621 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 16 (cpu p50 6.041 p95 7.620 ms), at-rest frames 83 (the window draws none; forced cpu p50 3.931 p95 6.486 ms), layout nodes 121, glyphs 335
 exit 0
 PASS rune-gallery-high-contrast-narrow-bottom reveals the composer or final notice
 
-> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-light-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-light-wide.json
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-light-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-light-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 203.0 ms, first frame 225.94 ms, frame cpu mean 7.014 ms p50 6.461 p95 10.603 max 225.939, 1191 instances
-rune: frame cpu p99 225.939 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.419 p95 9.209 ms), layout nodes 192, glyphs 1099
+rune: 16 frames at 60 fps, gpu init 261.7 ms, first frame 293.52 ms, frame cpu mean 9.797 ms p50 10.093 p95 13.619 max 293.518, 1177 instances
+rune: frame cpu p99 293.518 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 9.808 p95 11.684 ms), layout nodes 189, glyphs 1086
 exit 0
 PASS rune-chat-light-wide PNG 1440x900
 PASS rune-chat-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-chat-light-wide solid-colour tree text minimum 5.53:1 (63 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS rune-chat-light-wide solid-colour tree text minimum 5.53:1 (62 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
 PASS rune-chat-light-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-light-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-light-narrow.json
+> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-light-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-light-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 205.0 ms, first frame 172.83 ms, frame cpu mean 4.418 ms p50 4.333 p95 6.692 max 172.832, 684 instances
-rune: frame cpu p99 172.832 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.255 p95 6.149 ms), layout nodes 103, glyphs 622
+rune: 16 frames at 60 fps, gpu init 230.4 ms, first frame 186.07 ms, frame cpu mean 3.636 ms p50 3.361 p95 5.768 max 186.072, 674 instances
+rune: frame cpu p99 186.072 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.355 p95 5.609 ms), layout nodes 100, glyphs 613
 exit 0
 PASS rune-chat-light-narrow PNG 420x760
 PASS rune-chat-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-chat-light-narrow solid-colour tree text minimum 5.53:1 (34 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS rune-chat-light-narrow solid-colour tree text minimum 5.53:1 (33 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
 PASS rune-chat-light-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-dark-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-dark-wide.json
+> target/debug/agent-lens.exe --scene rune-chat --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-dark-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-dark-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 203.4 ms, first frame 219.13 ms, frame cpu mean 6.153 ms p50 5.919 p95 8.066 max 219.134, 1191 instances
-rune: frame cpu p99 219.134 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.912 p95 7.469 ms), layout nodes 192, glyphs 1099
+rune: 16 frames at 60 fps, gpu init 222.5 ms, first frame 260.84 ms, frame cpu mean 10.368 ms p50 10.685 p95 14.503 max 260.843, 1177 instances
+rune: frame cpu p99 260.843 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 10.603 p95 11.257 ms), layout nodes 189, glyphs 1086
 exit 0
 PASS rune-chat-dark-wide PNG 1440x900
 PASS rune-chat-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-chat-dark-wide solid-colour tree text minimum 6.34:1 (63 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS rune-chat-dark-wide solid-colour tree text minimum 6.34:1 (62 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-chat-dark-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-dark-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-dark-narrow.json
+> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-dark-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-dark-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 210.6 ms, first frame 171.03 ms, frame cpu mean 4.251 ms p50 3.973 p95 7.352 max 171.026, 684 instances
-rune: frame cpu p99 171.026 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.969 p95 5.648 ms), layout nodes 103, glyphs 622
+rune: 16 frames at 60 fps, gpu init 288.0 ms, first frame 197.53 ms, frame cpu mean 6.699 ms p50 6.152 p95 10.172 max 197.532, 674 instances
+rune: frame cpu p99 197.532 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.096 p95 8.859 ms), layout nodes 100, glyphs 613
 exit 0
 PASS rune-chat-dark-narrow PNG 420x760
 PASS rune-chat-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-chat-dark-narrow solid-colour tree text minimum 6.38:1 (34 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS rune-chat-dark-narrow solid-colour tree text minimum 6.38:1 (33 runs, design-root/design-screen-chat/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
 PASS rune-chat-dark-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-chat-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-high-contrast-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-high-contrast-wide.json
+> target/debug/agent-lens.exe --scene rune-chat-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-high-contrast-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-high-contrast-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 231.8 ms, first frame 260.31 ms, frame cpu mean 7.861 ms p50 7.152 p95 11.538 max 260.307, 1191 instances
-rune: frame cpu p99 260.307 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.065 p95 10.836 ms), layout nodes 192, glyphs 1099
+rune: 16 frames at 60 fps, gpu init 258.0 ms, first frame 231.14 ms, frame cpu mean 7.398 ms p50 8.050 p95 8.721 max 231.140, 1177 instances
+rune: frame cpu p99 231.140 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.360 p95 8.700 ms), layout nodes 189, glyphs 1086
 exit 0
 PASS rune-chat-high-contrast-wide PNG 1440x900
 PASS rune-chat-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-chat-high-contrast-wide solid-colour tree text minimum 6.34:1 (63 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS rune-chat-high-contrast-wide solid-colour tree text minimum 6.34:1 (62 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-chat-high-contrast-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-chat-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-high-contrast-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-chat-high-contrast-narrow.json
+> target/debug/agent-lens.exe --scene rune-chat-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-high-contrast-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-chat-high-contrast-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 254.5 ms, first frame 213.96 ms, frame cpu mean 4.898 ms p50 4.847 p95 7.571 max 213.963, 684 instances
-rune: frame cpu p99 213.963 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.731 p95 6.723 ms), layout nodes 103, glyphs 622
+rune: 16 frames at 60 fps, gpu init 207.5 ms, first frame 161.81 ms, frame cpu mean 4.385 ms p50 4.604 p95 6.366 max 161.814, 674 instances
+rune: frame cpu p99 161.814 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.438 p95 5.990 ms), layout nodes 100, glyphs 613
 exit 0
 PASS rune-chat-high-contrast-narrow PNG 420x760
 PASS rune-chat-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-chat-high-contrast-narrow solid-colour tree text minimum 6.95:1 (34 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
+PASS rune-chat-high-contrast-narrow solid-colour tree text minimum 6.95:1 (33 runs, design-root/design-screen-chat/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
 PASS rune-chat-high-contrast-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-changes --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-light-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-light-wide.json
+> target/debug/agent-lens.exe --scene rune-changes --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-light-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-light-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 501.1 ms, first frame 391.37 ms, frame cpu mean 22.324 ms p50 21.040 p95 38.686 max 391.373, 1722 instances
-rune: frame cpu p99 391.373 ms, over budget 15 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 21.032 p95 24.672 ms), layout nodes 387, glyphs 1479
+rune: 16 frames at 60 fps, gpu init 229.3 ms, first frame 308.87 ms, frame cpu mean 20.604 ms p50 20.371 p95 37.705 max 308.868, 1708 instances
+rune: frame cpu p99 308.868 ms, over budget 10 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 20.164 p95 24.338 ms), layout nodes 384, glyphs 1466
 exit 0
 PASS rune-changes-light-wide PNG 1440x900
 PASS rune-changes-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-changes-light-wide solid-colour tree text minimum 5.05:1 (132 runs, design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2)
+PASS rune-changes-light-wide solid-colour tree text minimum 5.05:1 (131 runs, design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2)
 PASS rune-changes-light-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-changes --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-light-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-light-narrow.json
+> target/debug/agent-lens.exe --scene rune-changes --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-light-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-light-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 208.9 ms, first frame 193.87 ms, frame cpu mean 10.169 ms p50 10.051 p95 17.846 max 193.872, 604 instances
-rune: frame cpu p99 193.872 ms, over budget 1 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 9.489 p95 13.118 ms), layout nodes 172, glyphs 520
+rune: 16 frames at 60 fps, gpu init 210.5 ms, first frame 165.42 ms, frame cpu mean 7.732 ms p50 7.260 p95 14.932 max 165.422, 604 instances
+rune: frame cpu p99 165.422 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.189 p95 9.168 ms), layout nodes 172, glyphs 520
 exit 0
 PASS rune-changes-light-narrow PNG 420x760
 PASS rune-changes-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-changes-light-narrow solid-colour tree text minimum 5.05:1 (66 runs, design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2)
 PASS rune-changes-light-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-changes --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-dark-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-dark-wide.json
+> target/debug/agent-lens.exe --scene rune-changes --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-dark-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-dark-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 290.7 ms, first frame 420.03 ms, frame cpu mean 17.597 ms p50 15.710 p95 33.025 max 420.032, 1722 instances
-rune: frame cpu p99 420.032 ms, over budget 5 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 15.567 p95 21.169 ms), layout nodes 387, glyphs 1479
+rune: 16 frames at 60 fps, gpu init 212.2 ms, first frame 278.68 ms, frame cpu mean 17.662 ms p50 16.223 p95 28.379 max 278.680, 1708 instances
+rune: frame cpu p99 278.680 ms, over budget 6 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 15.891 p95 22.044 ms), layout nodes 384, glyphs 1466
 exit 0
 PASS rune-changes-dark-wide PNG 1440x900
 PASS rune-changes-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-changes-dark-wide solid-colour tree text minimum 5.53:1 (132 runs, design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2)
+PASS rune-changes-dark-wide solid-colour tree text minimum 5.53:1 (131 runs, design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2)
 PASS rune-changes-dark-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-changes --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-dark-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-dark-narrow.json
+> target/debug/agent-lens.exe --scene rune-changes --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-dark-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-dark-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 244.7 ms, first frame 231.03 ms, frame cpu mean 9.535 ms p50 9.407 p95 13.402 max 231.031, 604 instances
-rune: frame cpu p99 231.031 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 9.368 p95 12.721 ms), layout nodes 172, glyphs 520
+rune: 16 frames at 60 fps, gpu init 198.8 ms, first frame 175.51 ms, frame cpu mean 6.830 ms p50 6.408 p95 11.900 max 175.510, 604 instances
+rune: frame cpu p99 175.510 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.284 p95 8.654 ms), layout nodes 172, glyphs 520
 exit 0
 PASS rune-changes-dark-narrow PNG 420x760
 PASS rune-changes-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-changes-dark-narrow solid-colour tree text minimum 5.53:1 (66 runs, design-root/design-screen-changes/#1/design-workspace-pane/design-workspace/#0/design-workspace-files/#2)
 PASS rune-changes-dark-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-changes-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-high-contrast-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-high-contrast-wide.json
+> target/debug/agent-lens.exe --scene rune-changes-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-high-contrast-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-high-contrast-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 291.1 ms, first frame 407.80 ms, frame cpu mean 24.342 ms p50 23.706 p95 34.131 max 407.797, 1722 instances
-rune: frame cpu p99 407.797 ms, over budget 15 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 23.703 p95 25.531 ms), layout nodes 387, glyphs 1479
+rune: 16 frames at 60 fps, gpu init 206.3 ms, first frame 284.56 ms, frame cpu mean 14.664 ms p50 13.867 p95 24.495 max 284.560, 1708 instances
+rune: frame cpu p99 284.560 ms, over budget 1 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 13.815 p95 15.545 ms), layout nodes 384, glyphs 1466
 exit 0
 PASS rune-changes-high-contrast-wide PNG 1440x900
 PASS rune-changes-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-changes-high-contrast-wide solid-colour tree text minimum 6.34:1 (132 runs, design-root/design-screen-changes/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS rune-changes-high-contrast-wide solid-colour tree text minimum 6.34:1 (131 runs, design-root/design-screen-changes/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-changes-high-contrast-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-changes-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-high-contrast-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-changes-high-contrast-narrow.json
+> target/debug/agent-lens.exe --scene rune-changes-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-high-contrast-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-changes-high-contrast-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 267.6 ms, first frame 217.39 ms, frame cpu mean 9.787 ms p50 10.909 p95 11.766 max 217.390, 604 instances
-rune: frame cpu p99 217.390 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 10.884 p95 11.315 ms), layout nodes 172, glyphs 520
+rune: 16 frames at 60 fps, gpu init 205.1 ms, first frame 173.32 ms, frame cpu mean 6.617 ms p50 6.211 p95 11.614 max 173.321, 604 instances
+rune: frame cpu p99 173.321 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.155 p95 8.186 ms), layout nodes 172, glyphs 520
 exit 0
 PASS rune-changes-high-contrast-narrow PNG 420x760
 PASS rune-changes-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-changes-high-contrast-narrow solid-colour tree text minimum 6.95:1 (66 runs, design-root/design-screen-changes/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
 PASS rune-changes-high-contrast-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-agents --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-light-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-light-wide.json
+> target/debug/agent-lens.exe --scene rune-agents --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-light-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-light-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 309.3 ms, first frame 405.99 ms, frame cpu mean 12.262 ms p50 12.508 p95 16.301 max 405.995, 1426 instances
-rune: frame cpu p99 405.995 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 12.343 p95 13.825 ms), layout nodes 221, glyphs 1324
+rune: 16 frames at 60 fps, gpu init 199.5 ms, first frame 265.54 ms, frame cpu mean 7.753 ms p50 7.380 p95 10.343 max 265.545, 1412 instances
+rune: frame cpu p99 265.545 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.267 p95 10.043 ms), layout nodes 218, glyphs 1311
 exit 0
 PASS rune-agents-light-wide PNG 1440x900
 PASS rune-agents-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-agents-light-wide solid-colour tree text minimum 5.53:1 (77 runs, design-root/design-screen-agents/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS rune-agents-light-wide solid-colour tree text minimum 5.53:1 (76 runs, design-root/design-screen-agents/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
 PASS rune-agents-light-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-agents --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-light-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-light-narrow.json
+> target/debug/agent-lens.exe --scene rune-agents --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-light-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-light-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 298.4 ms, first frame 294.63 ms, frame cpu mean 7.841 ms p50 7.534 p95 12.643 max 294.634, 918 instances
-rune: frame cpu p99 294.634 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.353 p95 8.703 ms), layout nodes 132, glyphs 847
+rune: 16 frames at 60 fps, gpu init 238.3 ms, first frame 203.29 ms, frame cpu mean 4.913 ms p50 4.635 p95 7.776 max 203.289, 908 instances
+rune: frame cpu p99 203.289 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.502 p95 7.390 ms), layout nodes 129, glyphs 838
 exit 0
 PASS rune-agents-light-narrow PNG 420x760
 PASS rune-agents-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-agents-light-narrow solid-colour tree text minimum 5.53:1 (48 runs, design-root/design-screen-agents/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS rune-agents-light-narrow solid-colour tree text minimum 5.53:1 (47 runs, design-root/design-screen-agents/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
 PASS rune-agents-light-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-agents --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-dark-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-dark-wide.json
+> target/debug/agent-lens.exe --scene rune-agents --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-dark-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-dark-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 298.9 ms, first frame 356.57 ms, frame cpu mean 12.721 ms p50 12.467 p95 17.995 max 356.573, 1426 instances
-rune: frame cpu p99 356.573 ms, over budget 1 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 12.432 p95 12.770 ms), layout nodes 221, glyphs 1324
+rune: 16 frames at 60 fps, gpu init 195.7 ms, first frame 267.77 ms, frame cpu mean 7.348 ms p50 7.247 p95 9.976 max 267.767, 1412 instances
+rune: frame cpu p99 267.767 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.229 p95 8.365 ms), layout nodes 218, glyphs 1311
 exit 0
 PASS rune-agents-dark-wide PNG 1440x900
 PASS rune-agents-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-agents-dark-wide solid-colour tree text minimum 6.34:1 (77 runs, design-root/design-screen-agents/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS rune-agents-dark-wide solid-colour tree text minimum 6.34:1 (76 runs, design-root/design-screen-agents/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-agents-dark-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-agents --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-dark-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-dark-narrow.json
+> target/debug/agent-lens.exe --scene rune-agents --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-dark-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-dark-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 418.1 ms, first frame 418.22 ms, frame cpu mean 10.248 ms p50 9.209 p95 17.489 max 418.217, 918 instances
-rune: frame cpu p99 418.217 ms, over budget 1 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 9.071 p95 14.640 ms), layout nodes 132, glyphs 847
+rune: 16 frames at 60 fps, gpu init 195.9 ms, first frame 208.58 ms, frame cpu mean 5.076 ms p50 4.738 p95 7.755 max 208.577, 908 instances
+rune: frame cpu p99 208.577 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.602 p95 7.132 ms), layout nodes 129, glyphs 838
 exit 0
 PASS rune-agents-dark-narrow PNG 420x760
 PASS rune-agents-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-agents-dark-narrow solid-colour tree text minimum 6.38:1 (48 runs, design-root/design-screen-agents/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
+PASS rune-agents-dark-narrow solid-colour tree text minimum 6.38:1 (47 runs, design-root/design-screen-agents/#1/design-primary-pane/design-transcript/#0/design-messages/design-check-results/#0)
 PASS rune-agents-dark-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-agents-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-high-contrast-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-high-contrast-wide.json
+> target/debug/agent-lens.exe --scene rune-agents-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-high-contrast-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-high-contrast-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 416.0 ms, first frame 433.26 ms, frame cpu mean 12.461 ms p50 12.332 p95 16.650 max 433.258, 1422 instances
-rune: frame cpu p99 433.258 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 12.231 p95 13.933 ms), layout nodes 221, glyphs 1324
+rune: 16 frames at 60 fps, gpu init 197.9 ms, first frame 292.03 ms, frame cpu mean 7.362 ms p50 7.245 p95 9.588 max 292.026, 1408 instances
+rune: frame cpu p99 292.026 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.215 p95 8.604 ms), layout nodes 218, glyphs 1311
 exit 0
 PASS rune-agents-high-contrast-wide PNG 1440x900
 PASS rune-agents-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-agents-high-contrast-wide solid-colour tree text minimum 6.34:1 (77 runs, design-root/design-screen-agents/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
+PASS rune-agents-high-contrast-wide solid-colour tree text minimum 6.34:1 (76 runs, design-root/design-screen-agents/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-agents-high-contrast-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-agents-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-high-contrast-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-agents-high-contrast-narrow.json
+> target/debug/agent-lens.exe --scene rune-agents-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-high-contrast-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-agents-high-contrast-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 308.2 ms, first frame 301.54 ms, frame cpu mean 7.564 ms p50 7.423 p95 12.559 max 301.537, 914 instances
-rune: frame cpu p99 301.537 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.417 p95 7.932 ms), layout nodes 132, glyphs 847
+rune: 16 frames at 60 fps, gpu init 195.8 ms, first frame 201.14 ms, frame cpu mean 4.620 ms p50 4.235 p95 7.488 max 201.140, 904 instances
+rune: frame cpu p99 201.140 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.229 p95 5.694 ms), layout nodes 129, glyphs 838
 exit 0
 PASS rune-agents-high-contrast-narrow PNG 420x760
 PASS rune-agents-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
-PASS rune-agents-high-contrast-narrow solid-colour tree text minimum 6.95:1 (48 runs, design-root/design-screen-agents/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
+PASS rune-agents-high-contrast-narrow solid-colour tree text minimum 6.95:1 (47 runs, design-root/design-screen-agents/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
 PASS rune-agents-high-contrast-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-usage --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-light-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-light-wide.json
+> target/debug/agent-lens.exe --scene rune-usage --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-light-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-light-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 328.0 ms, first frame 266.73 ms, frame cpu mean 8.065 ms p50 8.409 p95 10.243 max 266.734, 579 instances
-rune: frame cpu p99 266.734 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.245 p95 9.361 ms), layout nodes 138, glyphs 535
+rune: 16 frames at 60 fps, gpu init 217.1 ms, first frame 180.46 ms, frame cpu mean 4.907 ms p50 4.563 p95 6.803 max 180.456, 579 instances
+rune: frame cpu p99 180.456 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.562 p95 6.494 ms), layout nodes 138, glyphs 535
 exit 0
 PASS rune-usage-light-wide PNG 1440x900
 PASS rune-usage-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-usage-light-wide solid-colour tree text minimum 5.53:1 (45 runs, design-root/design-screen-usage/#1/design-primary-pane/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
 PASS rune-usage-light-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-usage --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-light-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-light-narrow.json
+> target/debug/agent-lens.exe --scene rune-usage --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-light-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-light-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 340.5 ms, first frame 192.48 ms, frame cpu mean 4.331 ms p50 3.948 p95 8.409 max 192.479, 301 instances
-rune: frame cpu p99 192.479 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.859 p95 5.514 ms), layout nodes 52, glyphs 283
+rune: 16 frames at 60 fps, gpu init 216.5 ms, first frame 118.54 ms, frame cpu mean 2.317 ms p50 2.046 p95 4.352 max 118.544, 301 instances
+rune: frame cpu p99 118.544 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.027 p95 3.404 ms), layout nodes 52, glyphs 283
 exit 0
 PASS rune-usage-light-narrow PNG 420x760
 PASS rune-usage-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-usage-light-narrow solid-colour tree text minimum 5.53:1 (17 runs, design-root/design-screen-usage/#1/design-primary-pane/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
 PASS rune-usage-light-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-usage --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-dark-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-dark-wide.json
+> target/debug/agent-lens.exe --scene rune-usage --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-dark-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-dark-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 309.2 ms, first frame 252.41 ms, frame cpu mean 8.303 ms p50 8.632 p95 12.170 max 252.406, 579 instances
-rune: frame cpu p99 252.406 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.164 p95 9.201 ms), layout nodes 138, glyphs 535
+rune: 16 frames at 60 fps, gpu init 204.8 ms, first frame 179.20 ms, frame cpu mean 4.971 ms p50 4.693 p95 6.935 max 179.196, 579 instances
+rune: frame cpu p99 179.196 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.602 p95 6.189 ms), layout nodes 138, glyphs 535
 exit 0
 PASS rune-usage-dark-wide PNG 1440x900
 PASS rune-usage-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-usage-dark-wide solid-colour tree text minimum 6.34:1 (45 runs, design-root/design-screen-usage/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-usage-dark-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-usage --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-dark-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-dark-narrow.json
+> target/debug/agent-lens.exe --scene rune-usage --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-dark-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-dark-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 307.9 ms, first frame 167.04 ms, frame cpu mean 3.743 ms p50 3.600 p95 5.388 max 167.044, 301 instances
-rune: frame cpu p99 167.044 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.544 p95 5.319 ms), layout nodes 52, glyphs 283
+rune: 16 frames at 60 fps, gpu init 205.9 ms, first frame 119.85 ms, frame cpu mean 2.663 ms p50 2.658 p95 3.893 max 119.847, 301 instances
+rune: frame cpu p99 119.847 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.595 p95 3.501 ms), layout nodes 52, glyphs 283
 exit 0
 PASS rune-usage-dark-narrow PNG 420x760
 PASS rune-usage-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-usage-dark-narrow solid-colour tree text minimum 6.38:1 (17 runs, design-root/design-screen-usage/#1/design-primary-pane/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
 PASS rune-usage-dark-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-usage-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-high-contrast-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-high-contrast-wide.json
+> target/debug/agent-lens.exe --scene rune-usage-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-high-contrast-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-high-contrast-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 321.9 ms, first frame 260.12 ms, frame cpu mean 7.919 ms p50 7.668 p95 11.262 max 260.125, 579 instances
-rune: frame cpu p99 260.125 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 7.557 p95 10.212 ms), layout nodes 138, glyphs 535
+rune: 16 frames at 60 fps, gpu init 211.0 ms, first frame 182.34 ms, frame cpu mean 5.025 ms p50 4.823 p95 6.650 max 182.337, 579 instances
+rune: frame cpu p99 182.337 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.795 p95 6.407 ms), layout nodes 138, glyphs 535
 exit 0
 PASS rune-usage-high-contrast-wide PNG 1440x900
 PASS rune-usage-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-usage-high-contrast-wide solid-colour tree text minimum 6.34:1 (45 runs, design-root/design-screen-usage/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-usage-high-contrast-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-usage-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-high-contrast-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-usage-high-contrast-narrow.json
+> target/debug/agent-lens.exe --scene rune-usage-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-high-contrast-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-usage-high-contrast-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 328.5 ms, first frame 171.76 ms, frame cpu mean 3.988 ms p50 3.762 p95 6.765 max 171.762, 301 instances
-rune: frame cpu p99 171.762 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.746 p95 5.210 ms), layout nodes 52, glyphs 283
+rune: 16 frames at 60 fps, gpu init 198.9 ms, first frame 113.24 ms, frame cpu mean 2.258 ms p50 2.104 p95 3.574 max 113.240, 301 instances
+rune: frame cpu p99 113.240 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.067 p95 2.980 ms), layout nodes 52, glyphs 283
 exit 0
 PASS rune-usage-high-contrast-narrow PNG 420x760
 PASS rune-usage-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-usage-high-contrast-narrow solid-colour tree text minimum 6.95:1 (17 runs, design-root/design-screen-usage/design-titlebar/design-session-tabs/design-chat-tab/#0/#0)
 PASS rune-usage-high-contrast-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-projects --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-light-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-light-wide.json
+> target/debug/agent-lens.exe --scene rune-projects --size 1440x900 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-light-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-light-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 277.7 ms, first frame 177.15 ms, frame cpu mean 8.475 ms p50 8.529 p95 11.804 max 177.153, 548 instances
-rune: frame cpu p99 177.153 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.388 p95 8.892 ms), layout nodes 160, glyphs 494
+rune: 16 frames at 60 fps, gpu init 212.4 ms, first frame 138.85 ms, frame cpu mean 6.178 ms p50 5.656 p95 10.197 max 138.850, 548 instances
+rune: frame cpu p99 138.850 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.648 p95 7.714 ms), layout nodes 160, glyphs 494
 exit 0
 PASS rune-projects-light-wide PNG 1440x900
 PASS rune-projects-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-projects-light-wide solid-colour tree text minimum 5.53:1 (50 runs, design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/#1)
 PASS rune-projects-light-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-projects --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-light-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-light-narrow.json
+> target/debug/agent-lens.exe --scene rune-projects --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-light-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-light-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 281.0 ms, first frame 137.85 ms, frame cpu mean 4.784 ms p50 4.659 p95 7.140 max 137.852, 270 instances
-rune: frame cpu p99 137.852 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.600 p95 5.843 ms), layout nodes 74, glyphs 242
+rune: 16 frames at 60 fps, gpu init 242.3 ms, first frame 142.83 ms, frame cpu mean 3.326 ms p50 2.977 p95 5.636 max 142.831, 270 instances
+rune: frame cpu p99 142.831 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.957 p95 4.189 ms), layout nodes 74, glyphs 242
 exit 0
 PASS rune-projects-light-narrow PNG 420x760
 PASS rune-projects-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-projects-light-narrow solid-colour tree text minimum 5.53:1 (22 runs, design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/#1)
 PASS rune-projects-light-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-projects --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-dark-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-dark-wide.json
+> target/debug/agent-lens.exe --scene rune-projects --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-dark-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-dark-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 276.7 ms, first frame 186.74 ms, frame cpu mean 8.705 ms p50 8.795 p95 12.468 max 186.736, 548 instances
-rune: frame cpu p99 186.736 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.758 p95 9.108 ms), layout nodes 160, glyphs 494
+rune: 16 frames at 60 fps, gpu init 211.2 ms, first frame 132.09 ms, frame cpu mean 5.760 ms p50 5.588 p95 8.357 max 132.089, 548 instances
+rune: frame cpu p99 132.089 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.509 p95 7.202 ms), layout nodes 160, glyphs 494
 exit 0
 PASS rune-projects-dark-wide PNG 1440x900
 PASS rune-projects-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-projects-dark-wide solid-colour tree text minimum 6.34:1 (50 runs, design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-projects-dark-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-projects --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-dark-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-dark-narrow.json
+> target/debug/agent-lens.exe --scene rune-projects --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-dark-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-dark-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 285.6 ms, first frame 138.51 ms, frame cpu mean 4.659 ms p50 4.795 p95 6.538 max 138.506, 270 instances
-rune: frame cpu p99 138.506 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.644 p95 5.666 ms), layout nodes 74, glyphs 242
+rune: 16 frames at 60 fps, gpu init 229.7 ms, first frame 108.67 ms, frame cpu mean 4.085 ms p50 4.464 p95 7.240 max 108.669, 270 instances
+rune: frame cpu p99 108.669 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.516 p95 5.440 ms), layout nodes 74, glyphs 242
 exit 0
 PASS rune-projects-dark-narrow PNG 420x760
 PASS rune-projects-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-projects-dark-narrow solid-colour tree text minimum 6.34:1 (22 runs, design-root/design-screen-projects/#1/design-primary-pane/design-projects-scroll/#0/#0/#1/design-session-row-1/#0/#0)
 PASS rune-projects-dark-narrow PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-projects-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-high-contrast-wide.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-high-contrast-wide.json
+> target/debug/agent-lens.exe --scene rune-projects-hc --size 1440x900 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-high-contrast-wide.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-high-contrast-wide.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 281.3 ms, first frame 176.65 ms, frame cpu mean 8.381 ms p50 8.236 p95 11.061 max 176.651, 548 instances
-rune: frame cpu p99 176.651 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 8.114 p95 9.246 ms), layout nodes 160, glyphs 494
+rune: 16 frames at 60 fps, gpu init 208.1 ms, first frame 130.11 ms, frame cpu mean 6.252 ms p50 5.702 p95 8.659 max 130.111, 548 instances
+rune: frame cpu p99 130.111 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.641 p95 8.636 ms), layout nodes 160, glyphs 494
 exit 0
 PASS rune-projects-high-contrast-wide PNG 1440x900
 PASS rune-projects-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
 PASS rune-projects-high-contrast-wide solid-colour tree text minimum 6.34:1 (50 runs, design-root/design-screen-projects/design-titlebar/design-session-tabs/design-session-tab-1/#0/#0)
 PASS rune-projects-high-contrast-wide PNG unique in the capture matrix
 
-> target/debug/agent-lens.exe --scene rune-projects-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-high-contrast-narrow.png --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\rune-projects-high-contrast-narrow.json
+> target/debug/agent-lens.exe --scene rune-projects-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-high-contrast-narrow.png --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\rune-projects-high-contrast-narrow.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 16 frames at 60 fps, gpu init 294.5 ms, first frame 138.56 ms, frame cpu mean 4.671 ms p50 4.808 p95 7.613 max 138.563, 270 instances
-rune: frame cpu p99 138.563 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.527 p95 5.373 ms), layout nodes 74, glyphs 242
+rune: 16 frames at 60 fps, gpu init 218.0 ms, first frame 104.41 ms, frame cpu mean 3.591 ms p50 3.363 p95 6.626 max 104.408, 270 instances
+rune: frame cpu p99 104.408 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.339 p95 4.330 ms), layout nodes 74, glyphs 242
 exit 0
 PASS rune-projects-high-contrast-narrow PNG 420x760
 PASS rune-projects-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
@@ -594,57 +1016,57 @@ PASS rune-projects-high-contrast-narrow solid-colour tree text minimum 6.34:1 (2
 PASS rune-projects-high-contrast-narrow PNG unique in the capture matrix
 PASS all 36 screen, theme and viewport combinations captured
 
-> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:start --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-start.json
+> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:start --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-start.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 7 frames at 60 fps, gpu init 300.0 ms, first frame 246.81 ms, frame cpu mean 5.732 ms p50 6.278 p95 246.810 max 246.810, 684 instances
-rune: frame cpu p99 246.810 ms, over budget 0 of 6 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 6 (the window draws none; forced cpu p50 6.278 p95 7.075 ms), layout nodes 103, glyphs 622
+rune: 7 frames at 60 fps, gpu init 208.2 ms, first frame 175.08 ms, frame cpu mean 4.665 ms p50 4.813 p95 175.078 max 175.078, 674 instances
+rune: frame cpu p99 175.078 ms, over budget 0 of 6 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 6 (the window draws none; forced cpu p50 4.813 p95 5.919 ms), layout nodes 100, glyphs 613
 exit 0
 PASS keyboard-start visible keyboard focus on design-projects-trigger
 PASS keyboard-start expected popover, reduced-motion state and warnings
 
-> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:views --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-views.json --snap target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-views.png
+> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:views --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-views.json --snap target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-views.png
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 25 frames at 60 fps, gpu init 286.3 ms, first frame 226.29 ms, frame cpu mean 5.383 ms p50 5.212 p95 10.590 max 226.287, 684 instances
-rune: frame cpu p99 226.287 ms, over budget 0 of 24 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 24 (the window draws none; forced cpu p50 5.212 p95 6.841 ms), layout nodes 103, glyphs 622
+rune: 25 frames at 60 fps, gpu init 200.6 ms, first frame 160.91 ms, frame cpu mean 3.675 ms p50 3.226 p95 5.558 max 160.913, 674 instances
+rune: frame cpu p99 160.913 ms, over budget 0 of 24 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 24 (the window draws none; forced cpu p50 3.226 p95 5.366 ms), layout nodes 100, glyphs 613
 exit 0
 PASS keyboard-views visible keyboard focus on design-views-trigger
 PASS keyboard-views expected popover, reduced-motion state and warnings
 
-> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:open --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-open.json
+> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:open --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-open.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 49 frames at 60 fps, gpu init 293.2 ms, first frame 236.16 ms, frame cpu mean 6.214 ms p50 5.946 p95 8.837 max 236.159, 728 instances
-rune: frame cpu p99 236.159 ms, over budget 1 of 48 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 10 (cpu p50 6.556 p95 27.120 ms), at-rest frames 38 (the window draws none; forced cpu p50 5.814 p95 6.364 ms), layout nodes 113, glyphs 658
+rune: 49 frames at 60 fps, gpu init 195.0 ms, first frame 157.96 ms, frame cpu mean 4.072 ms p50 3.504 p95 6.742 max 157.959, 718 instances
+rune: frame cpu p99 157.959 ms, over budget 1 of 48 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 4.310 p95 20.650 ms), at-rest frames 38 (the window draws none; forced cpu p50 3.404 p95 4.362 ms), layout nodes 110, glyphs 649
 exit 0
 PASS keyboard-open visible keyboard focus on design-views-agents
 PASS keyboard-open expected popover, reduced-motion state and warnings
 
-> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:returned --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-returned.json
+> target/debug/agent-lens.exe --scene rune-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:returned --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-returned.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 73 frames at 60 fps, gpu init 291.6 ms, first frame 230.55 ms, frame cpu mean 6.756 ms p50 6.395 p95 8.293 max 230.548, 684 instances
-rune: frame cpu p99 28.358 ms, over budget 1 of 72 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 18 (cpu p50 7.259 p95 9.314 ms), at-rest frames 54 (the window draws none; forced cpu p50 6.117 p95 7.134 ms), layout nodes 103, glyphs 622
+rune: 73 frames at 60 fps, gpu init 199.8 ms, first frame 158.49 ms, frame cpu mean 4.064 ms p50 3.694 p95 5.257 max 158.488, 674 instances
+rune: frame cpu p99 19.353 ms, over budget 1 of 72 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 18 (cpu p50 4.420 p95 5.655 ms), at-rest frames 54 (the window draws none; forced cpu p50 3.450 p95 4.286 ms), layout nodes 100, glyphs 613
 exit 0
 PASS keyboard-returned visible keyboard focus on design-views-trigger
 PASS keyboard-returned expected popover, reduced-motion state and warnings
 
-> target/debug/agent-lens.exe --scene rune-chat-reduced-motion --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:opening --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-reduced-opening.json
+> target/debug/agent-lens.exe --scene rune-chat-reduced-motion --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:opening --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-reduced-opening.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 34 frames at 60 fps, gpu init 294.6 ms, first frame 251.85 ms, frame cpu mean 6.683 ms p50 5.895 p95 8.320 max 251.852, 732 instances
-rune: frame cpu p99 251.852 ms, over budget 1 of 33 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 4 (cpu p50 8.083 p95 32.151 ms), at-rest frames 29 (the window draws none; forced cpu p50 5.815 p95 6.557 ms), layout nodes 113, glyphs 658
+rune: 34 frames at 60 fps, gpu init 201.3 ms, first frame 159.98 ms, frame cpu mean 3.908 ms p50 3.198 p95 5.270 max 159.982, 722 instances
+rune: frame cpu p99 159.982 ms, over budget 1 of 33 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 4 (cpu p50 5.270 p95 19.787 ms), at-rest frames 29 (the window draws none; forced cpu p50 3.137 p95 4.592 ms), layout nodes 110, glyphs 649
 exit 0
 PASS keyboard-reduced-opening visible keyboard focus on design-views-agents
 PASS keyboard-reduced-opening expected popover, reduced-motion state and warnings
 PASS keyboard-reduced-opening popover fully opaque on the first frames after Enter
 
-> target/debug/agent-lens.exe --scene rune-chat-reduced-motion --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:returned --tree target\r1u-captures-8caef2e2e93b4517bfa1972cc6478ca2\keyboard-reduced-returned.json
+> target/debug/agent-lens.exe --scene rune-chat-reduced-motion --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:returned --tree target\r1u-captures-d254bfe5d4d44845b5acb07ff1a51041\keyboard-reduced-returned.json
 rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
-rune: 73 frames at 60 fps, gpu init 279.0 ms, first frame 245.80 ms, frame cpu mean 6.866 ms p50 5.841 p95 10.252 max 245.803, 684 instances
-rune: frame cpu p99 43.406 ms, over budget 1 of 72 frames after the first (16.67 ms a frame at 60 fps)
-rune: animating frames 11 (cpu p50 8.264 p95 43.406 ms), at-rest frames 61 (the window draws none; forced cpu p50 5.778 p95 8.032 ms), layout nodes 103, glyphs 622
+rune: 73 frames at 60 fps, gpu init 199.8 ms, first frame 157.43 ms, frame cpu mean 4.327 ms p50 3.991 p95 5.512 max 157.429, 674 instances
+rune: frame cpu p99 20.550 ms, over budget 1 of 72 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 11 (cpu p50 5.091 p95 20.550 ms), at-rest frames 61 (the window draws none; forced cpu p50 3.806 p95 4.970 ms), layout nodes 100, glyphs 613
 exit 0
 PASS keyboard-reduced-returned visible keyboard focus on design-views-trigger
 PASS keyboard-reduced-returned expected popover, reduced-motion state and warnings
@@ -653,11 +1075,6 @@ PASS compare-changes-dark.png compares app-hero-dark.png and rune-changes-dark-w
 PASS compare-changes-light.png compares app-hero-light.png and rune-changes-light-wide.png
 PASS Cargo.lock unchanged
 
-> cargo clippy --workspace --all-targets --offline --locked -- -D warnings
-   Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.74s
-exit 0
-PASS permission-modes click replay showed default, acceptEdits, plan, auto and bypassPermissions
-PASS workspace-terminal click replay showed the terminal and its cargo test transcript
-PASS wide dark preview trees use IBM Plex Mono for fenced code
+PASS 420x760 model picker viewport rect [62, 151, 350, 527] fits, with zero tree warnings
 > git diff --check
 exit 0
