@@ -92,8 +92,8 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 
 - [x] Open All projects with Live, Today, and Earlier rows, paginated historical loading, nested child lanes, source coverage, profile filtering, and exact session links. Provide a concrete unavailable reason when a row's source cannot be materialized.
 - [x] Add Timeline, Files, Agent map, Usage entry point, observed Background tasks, and a native status summary. Use shared projections for views, stable row/list keys, bounded detail pages, keyboard reachability, and explicit latest-follow/Jump to latest behavior.
-- [ ] Show ordered calls, eligible expanded content and agent detail in native overlays. Provide Open transcript, file and recorded diff opening, and read-only Stop agent until the exact scope has a verified control. Apply private-display projection to every surface, including notices and copied content.
-- [ ] Share theme, focus, high-contrast, and narrow-window behavior through the desktop shell and the R1U component kit.
+- [x] Show ordered calls, eligible expanded content and agent detail in native overlays. Provide Open transcript, file and recorded diff opening, and read-only Stop agent until the exact scope has a verified control. Apply private-display projection to every surface, including notices and copied content.
+- [x] Share theme, focus, high-contrast, and narrow-window behavior through the desktop shell and the R1U component kit.
 
 **Verify.** Use headless `--tree` and `--script` to page Earlier, open a child transcript, expand evidence, and restore focus. Check native file and diff actions, theme, narrow layout, and screen-reader navigation on Windows. Profile warm catalog startup, active append latency, paging and scroll under the [architecture budgets](../07-architecture.md#parsing-merging-and-resource-budgets). Record timings for large replays and busy watchers.
 
@@ -152,3 +152,25 @@ Roo Code and Void are archived and Aider and Gemini CLI are terminal-only, so th
 - User gate: none
 - Effort: medium — projections over existing evidence, small UI
 - Done when: every checklist box is checked with file:line in `docs/evidence/r1e/README.md`, checks pass, and the Verify steps are recorded.
+
+## R1F
+
+**Real app on the approved design, and first-run source approval.** Added 2026-11-30 after the user opened the regular app following R1C and found a plain layout with no sessions. R1C built correct behavior on generic kit cards and buttons instead of the approved R1U composition, and the app had no way to approve the Claude Code and Codex history folders, so every fresh install showed "No sessions found". R1F makes the regular executable look and behave like the R1U captures with real data.
+
+- [ ] Replace the R1C shell layout with the R1U composition from `crates/ui/src/design/` (`chrome.rs`, `workspace.rs`, `composer.rs`): title bar with sidebar toggle, search, session tabs and New session; collapsible sidebar with Home, Search sessions, New session, a SESSIONS label and one-line rows (agent letter badge, truncated title, right-aligned status icon: spinner running, dot finished or unread, amber diamond needs attention); breadcrumb header (project / session) with token count and right-pane toggle; status bar (folder, agent, Local). Promote the pieces the real app needs from design-only fixture code into reusable kit components in `crates/ui`, and keep the design scenes rendering from the same components so preview and app cannot drift apart.
+- [ ] Feed every surface from the R1B/R1C projections: sidebar rows and tabs from the session catalog (Live, Today, Earlier grouping kept), the selected session's transcript in the R1U chat layout (user bubbles, Thought for / Used N tools rows, markdown, monospace code blocks), Files changed and Terminal in the right pane, and Agent map, Usage and All projects as R1U-styled views. Keep all R1C behavior (paging, filters, child links, unavailable reasons, private display, overlays, focus restore). The composer is shown in the R1U style but stays read-only with a clear "Chat arrives in R2" state until R2B wires sending.
+- [ ] First-run source approval: when no Claude Code or Codex source is approved, show a centered welcome card in the R1U style instead of an empty list. Detect the default homes (`%USERPROFILE%\.claude`, `%USERPROFILE%\.codex`, or `CLAUDE_CONFIG_DIR` / `CODEX_HOME` when set) through the R1A resolver, show each found home with its agent badge and session count estimate, and offer one primary action "Show my sessions" that approves the found homes, plus "Choose another folder" for custom homes and "Not now". Persist approvals in retained storage (R1E profile settings model when merged; otherwise the existing retained state) and start observation immediately without a restart. Never read credential or token files; approval covers history files only. Settings keeps a list of approved folders with Remove.
+- [ ] Visual gate: capture the regular executable (not a design scene) with an isolated storage dir and a sanitized fixture catalog via `--r1c-launch <dir> --snap`, at 1440x900 dark, light, high contrast and 420 px narrow, for: first run (welcome card), sidebar open and collapsed with sessions, a chat transcript, Files changed, Agent map and Usage. Put each next to the matching R1U capture in `docs/evidence/r1f/compare-*.png` and list every remaining visual difference with a reason. The phase is not done while the regular app and the R1U captures differ in layout, spacing, colors, typography or iconography without a recorded reason.
+
+**Verify.** Headless `--tree` and `--script` replays for first-run approval (approve, custom folder, Not now, remove), sidebar collapse, tab switching, session open, right-pane toggle and keyboard focus, all on the regular executable path. Re-run the R1C and R1D replays to prove no behavior regressed. Claude opens the regular app outside the sandbox with real approved homes and sends the user a screenshot before merge.
+
+**Codex work order.**
+- Branch and worktree: `r1/phase-f` · `../agent-lens-wt-r1f`
+- Depends on: R1C, R1D and R1E merged (R1E owns profile settings; R1F builds the approval UI on them)
+- Owns: the desktop shell composition in `apps/desktop/src/features/*` view code, promotion of R1U design pieces into reusable `crates/ui` components, the first-run approval view and its retained-state wiring, `docs/evidence/r1f/`; must not edit: R1A/R1B adapters and reducers, the R1D ledger logic, R2 transport
+- Prefetch: none expected; Claude runs `cargo fetch` before launch
+- Claude does outside the sandbox: run the regular app against the user's real homes after approval, take the screenshot for the user; git
+- User gate: the user approves the regular-app screenshots before merge
+- Effort: high — app-wide UI composition over existing projections
+- Done when: every checklist box is checked with file:line in `docs/evidence/r1f/README.md`, the compare images are recorded, checks pass, and the user approved the screenshots.
+- Assigned to: Gemini 4 Hydrogen after R1D and R1E if its limit allows; otherwise Codex (user 2026-11-30).

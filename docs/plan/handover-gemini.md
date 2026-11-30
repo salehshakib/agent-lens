@@ -43,6 +43,8 @@ Read [the plan index](README.md), the [R1 implementation plan](implementation/r1
 
    The response must be `salehshakib`. The repository's Git credential helper already pins this account. Keep the token out of transcripts, evidence and command output. Use a user or Claude shell for GitHub operations when the coding-agent sandbox cannot do them.
 
+**Design rule for every UI phase (added 2026-11-30):** build screens from the R1U composition, not from bare cards and buttons, and before reporting Done capture the regular executable (not only fixtures or design scenes) and compare it with the matching R1U capture.
+
 ## 4. Setup on this PC
 
 1. **User prerequisite.** Launch Gemini 4 Hydrogen through a local coding-agent tool with access to read and write the phase worktree and run Cargo, PowerShell, Git and `gh`. The Gemini CLI is one option if the selected tool and account can run the requested model locally. The `gemini-api` CLI alone makes remote model or managed-agent calls and cannot edit this checkout or run these local checks. Verify tool and model access before assigning the phase. Some sandboxed agents will need the user or Claude to run the Git, network or live Windows steps in an authorized local shell.
@@ -260,6 +262,14 @@ Read [the plan index](README.md), the [R1 implementation plan](implementation/r1
 4. **Verify.** Use mixed parent/child and profile fixtures for loop threshold and reset, changed polling output, all three checks outcomes, ignored docs edits, context threshold and compaction, and one alert per applicable epoch. Verify exact parent navigation for every lane relation and multiple launches. Verify Back restores the precise row and filters. Inspect simulated signed-out status, unverified Unknown and unassigned scope. Record timings, offline replays, authorized disposable CLI checks and open coverage with reasons. R2 consumes the catalog, projections, ledger and profile IDs.
 5. **User or Claude outside the sandbox.** The work order has no separate design gate. It lists official status in a scoped terminal and native signed-out and Unknown checks outside the sandbox. Use separate approved disposable profiles for live CLI checks. If the operator needs a real-profile confirmation under the work order, the user handles it through the official CLI and returns a scrubbed observation. Gemini must never probe ordinary provider homes or inspect credentials. Ask the user or Claude for native Windows focus, status-terminal or screen-reader checks when required to verify behavior beyond headless output, and for Git/GitHub when the sandbox blocks it. Record which operator checks ran and which are still open.
 6. **Done when.** All four boxes are verified with `file:line` in `docs/evidence/r1e/README.md`, the Verify steps and handoff coverage are recorded, and the gates pass with output in `docs/evidence/r1e/checks.txt`. Finish review, green Windows CI, merge and clean-up per section 5, then report.
+
+### Assignment 3. R1F — Real app on the approved design, and first-run source approval
+
+1. **Start and scope.** Use `r1/phase-f` at `../agent-lens-wt-r1f` after R1E is merged and only if your usage limit allows; otherwise the user gives R1F to Codex. Read the [R1F phase](implementation/r1-implementation.md#r1f) and follow its Owns / must-not-edit lines.
+2. **Why it exists.** After R1C the regular app showed a plain card layout and no sessions. The approved look exists only as design scenes (`crates/ui/src/design/`, captures in `docs/evidence/r1u/`). R1F moves that look into the real app and adds the first-run "Show my sessions" approval.
+3. **Checklist.** Copy the four R1F items into `docs/evidence/r1f/README.md`.
+4. **Visual gate.** Capture the regular executable with `--r1c-launch <isolated dir> --snap`, compare each screen with its R1U capture in `docs/evidence/r1f/compare-*.png`, and list every remaining difference. Do not report Done while they differ without a reason.
+5. **Done when.** All boxes verified with file:line, compare images recorded, checks pass, Claude has sent the user the real-app screenshots and the user approved them.
 
 ### Later, optional
 
