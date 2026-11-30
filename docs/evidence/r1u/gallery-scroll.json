@@ -1,0 +1,6 @@
+[
+  { "t": 0.10, "type": "scroll", "key": "design-gallery-scroll", "dy": -480, "dur": 0.25 },
+  { "t": 0.75, "type": "mark", "name": "middle" },
+  { "t": 0.85, "type": "scroll", "key": "design-gallery-scroll", "dy": -900, "dur": 0.25 },
+  { "t": 1.65, "type": "mark", "name": "bottom" }
+]

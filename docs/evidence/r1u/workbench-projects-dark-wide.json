@@ -1,0 +1,3186 @@
+{
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      1120.0,
+      760.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1120.0,
+          760.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              216.0,
+              760.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  12.0,
+                  12.0,
+                  87.1,
+                  20.0
+                ],
+                "level": 2,
+                "name": "All projects",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  52.0,
+                  192.0,
+                  15.0
+                ],
+                "level": 3,
+                "name": "Live",
+                "role": "heading"
+              },
+              {
+                "actions": [
+                  "click",
+                  "focus"
+                ],
+                "bounds": [
+                  12.0,
+                  71.0,
+                  192.0,
+                  48.5
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      20.0,
+                      98.5,
+                      176.0,
+                      15.0
+                    ],
+                    "name": "Workbench / Claude Code",
+                    "role": "label"
+                  }
+                ],
+                "current": "page",
+                "description": "Workbench / Claude Code",
+                "key": "design-project-live",
+                "name": "Export reliability",
+                "role": "button",
+                "states": [
+                  "focused"
+                ]
+              },
+              {
+                "bounds": [
+                  12.0,
+                  139.5,
+                  192.0,
+                  15.0
+                ],
+                "level": 3,
+                "name": "Today",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  158.5,
+                  192.0,
+                  48.5
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      20.0,
+                      186.0,
+                      176.0,
+                      15.0
+                    ],
+                    "name": "Field Notes / Codex",
+                    "role": "label",
+                    "states": [
+                      "disabled"
+                    ]
+                  }
+                ],
+                "description": "This conversation is a static fixture.",
+                "key": "design-project-today",
+                "name": "Search indexing",
+                "role": "button",
+                "states": [
+                  "disabled"
+                ]
+              },
+              {
+                "bounds": [
+                  12.0,
+                  227.0,
+                  192.0,
+                  15.0
+                ],
+                "level": 3,
+                "name": "Earlier",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  246.0,
+                  192.0,
+                  48.5
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      20.0,
+                      273.5,
+                      176.0,
+                      15.0
+                    ],
+                    "name": "Workbench / Claude Code",
+                    "role": "label",
+                    "states": [
+                      "disabled"
+                    ]
+                  }
+                ],
+                "description": "This conversation is a static fixture.",
+                "key": "design-project-earlier",
+                "name": "CSV formatting",
+                "role": "button",
+                "states": [
+                  "disabled"
+                ]
+              }
+            ],
+            "key": "design-projects-list",
+            "name": "All projects",
+            "role": "navigation"
+          },
+          {
+            "bounds": [
+              217.0,
+              0.0,
+              903.0,
+              760.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  217.0,
+                  0.0,
+                  903.0,
+                  60.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      229.0,
+                      8.0,
+                      819.6,
+                      25.0
+                    ],
+                    "level": 1,
+                    "name": "Export reliability",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      229.0,
+                      37.0,
+                      819.6,
+                      15.0
+                    ],
+                    "name": "Workbench / Claude Code / Local",
+                    "role": "label"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      1056.6,
+                      14.0,
+                      51.5,
+                      32.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-views-trigger",
+                    "name": "Views",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  }
+                ],
+                "role": "banner"
+              },
+              {
+                "bounds": [
+                  217.0,
+                  60.0,
+                  903.0,
+                  40.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      229.0,
+                      64.0,
+                      110.4,
+                      32.0
+                    ],
+                    "current": "page",
+                    "key": "design-chat-tab",
+                    "name": "Export reliability",
+                    "role": "tab"
+                  },
+                  {
+                    "bounds": [
+                      343.4,
+                      64.0,
+                      109.4,
+                      32.0
+                    ],
+                    "description": "This conversation is a static fixture.",
+                    "key": "design-search-tab",
+                    "name": "Search indexing",
+                    "role": "tab",
+                    "states": [
+                      "disabled"
+                    ]
+                  }
+                ],
+                "name": "Conversations",
+                "role": "tab-list"
+              },
+              {
+                "actions": [
+                  "scroll-up",
+                  "scroll-down",
+                  "set-scroll-offset"
+                ],
+                "bounds": [
+                  217.0,
+                  100.0,
+                  903.0,
+                  538.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      330.5,
+                      120.0,
+                      676.0,
+                      379.5
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          120.0,
+                          676.0,
+                          60.5
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              342.5,
+                              132.0,
+                              652.0,
+                              15.0
+                            ],
+                            "name": "You",
+                            "role": "label"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              342.5,
+                              151.0,
+                              652.0,
+                              17.5
+                            ],
+                            "name": "Fix the export flow and check the error path.",
+                            "role": "label"
+                          }
+                        ],
+                        "name": "You",
+                        "role": "article"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          192.5,
+                          676.0,
+                          58.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              330.5,
+                              192.5,
+                              676.0,
+                              15.0
+                            ],
+                            "name": "Assistant",
+                            "role": "label"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              330.5,
+                              215.5,
+                              676.0,
+                              35.0
+                            ],
+                            "name": "The response handler drops the attachment on retry. I’ll check the response branch and ask an agent to review the tests.",
+                            "role": "label"
+                          }
+                        ],
+                        "name": "Assistant",
+                        "role": "article"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "expand",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          262.5,
+                          676.0,
+                          40.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              953.8,
+                              275.0,
+                              44.7,
+                              15.0
+                            ],
+                            "name": "42 lines",
+                            "role": "label"
+                          }
+                        ],
+                        "description": "42 lines",
+                        "key": "design-read-tool",
+                        "name": "Read export/retry.rs",
+                        "role": "button",
+                        "states": [
+                          "collapsed"
+                        ]
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          306.5,
+                          676.0,
+                          42.5
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              338.5,
+                              330.0,
+                              591.3,
+                              15.0
+                            ],
+                            "name": "Codex / 00:18",
+                            "role": "label"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              943.8,
+                              320.3,
+                              48.7,
+                              15.0
+                            ],
+                            "name": "Working",
+                            "role": "label"
+                          }
+                        ],
+                        "description": "Codex / 00:18. Working",
+                        "key": "design-review-agent",
+                        "name": "Agent Review export tests",
+                        "role": "button"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "collapse",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          353.0,
+                          676.0,
+                          40.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              961.8,
+                              365.5,
+                              36.7,
+                              15.0
+                            ],
+                            "name": "+1 / −1",
+                            "role": "label"
+                          }
+                        ],
+                        "description": "+1 / −1",
+                        "key": "design-edit-tool",
+                        "name": "Edit export/retry.rs",
+                        "role": "button",
+                        "states": [
+                          "expanded"
+                        ]
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          397.0,
+                          676.0,
+                          50.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              338.5,
+                              405.0,
+                              660.0,
+                              15.0
+                            ],
+                            "name": "- return response.body;",
+                            "role": "label"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              338.5,
+                              424.0,
+                              660.0,
+                              15.0
+                            ],
+                            "name": "+ return response.bytes().await;",
+                            "role": "label"
+                          }
+                        ],
+                        "name": "Recorded diff",
+                        "role": "group"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          330.5,
+                          459.0,
+                          676.0,
+                          40.5
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              330.5,
+                              459.0,
+                              676.0,
+                              15.0
+                            ],
+                            "name": "Assistant",
+                            "role": "label"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              330.5,
+                              482.0,
+                              676.0,
+                              17.5
+                            ],
+                            "name": "The export now reads the response bytes after a retry. The reviewer is checking timeout coverage.",
+                            "role": "label"
+                          }
+                        ],
+                        "name": "Assistant",
+                        "role": "article"
+                      }
+                    ],
+                    "key": "design-messages",
+                    "name": "Transcript",
+                    "role": "group"
+                  }
+                ],
+                "key": "design-transcript",
+                "role": "scroll-view",
+                "scroll": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "states": [
+                  "clips"
+                ]
+              },
+              {
+                "bounds": [
+                  330.5,
+                  638.0,
+                  676.0,
+                  91.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "scroll-up",
+                      "scroll-down",
+                      "set-scroll-offset"
+                    ],
+                    "bounds": [
+                      338.5,
+                      646.0,
+                      660.0,
+                      35.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "set-value",
+                          "replace-selected-text",
+                          "set-text-selection",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          338.5,
+                          646.0,
+                          660.0,
+                          17.5
+                        ],
+                        "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+                        "key": "design-composer",
+                        "name": "Message",
+                        "placeholder": "Message or / for commands",
+                        "role": "multiline-text-input",
+                        "value": ""
+                      }
+                    ],
+                    "key": "scroll",
+                    "role": "scroll-view",
+                    "scroll": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "states": [
+                      "clips"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      338.5,
+                      689.0,
+                      54.1,
+                      32.0
+                    ],
+                    "description": "Attachments are unavailable in the fixture.",
+                    "key": "design-attach",
+                    "name": "Attach",
+                    "role": "button",
+                    "states": [
+                      "disabled"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      396.6,
+                      689.0,
+                      82.1,
+                      32.0
+                    ],
+                    "hasPopup": "menu",
+                    "key": "design-commands-trigger",
+                    "name": "Commands",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      952.8,
+                      689.0,
+                      45.8,
+                      32.0
+                    ],
+                    "description": "Enter a message to continue.",
+                    "key": "design-send",
+                    "name": "Send",
+                    "role": "button",
+                    "states": [
+                      "disabled"
+                    ]
+                  }
+                ],
+                "key": "design-composer-panel",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  330.5,
+                  733.0,
+                  676.0,
+                  15.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      330.5,
+                      733.0,
+                      66.6,
+                      15.0
+                    ],
+                    "name": "Opus / high",
+                    "role": "label"
+                  },
+                  {
+                    "bounds": [
+                      405.1,
+                      733.0,
+                      74.2,
+                      15.0
+                    ],
+                    "name": "Context 26%",
+                    "role": "label"
+                  },
+                  {
+                    "bounds": [
+                      487.3,
+                      733.0,
+                      98.8,
+                      15.0
+                    ],
+                    "name": "5h 62% / 7d 39%",
+                    "role": "label"
+                  }
+                ],
+                "key": "design-status-line",
+                "name": "Session status",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              }
+            ],
+            "key": "design-screen-projects",
+            "name": "Conversation",
+            "role": "main"
+          }
+        ],
+        "key": "design-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Agent Lens",
+    "role": "window"
+  },
+  "anim_t": 0.24999999999999997,
+  "animating": false,
+  "dark_system": true,
+  "elements": [
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#131822ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-root",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1120.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#131822ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1120.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#1b2230ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        216.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#1b2230ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-projects-list",
+      "label": "All projects",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        216.0,
+        760.0
+      ],
+      "role": "navigation",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        12.0,
+        192.0,
+        20.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        12.0,
+        87.05,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "All projects",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 16.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#1",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        52.0,
+        192.0,
+        67.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 3,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        52.0,
+        192.0,
+        15.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Live",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#b8c4ffff",
+      "description": "Workbench / Claude Code",
+      "fill": "#2d3750ff",
+      "focusVisible": true,
+      "focusable": true,
+      "focused": true,
+      "inert": false,
+      "key": "design-project-live",
+      "label": "Export reliability",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#1/design-project-live",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        71.0,
+        192.0,
+        48.5
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#1/design-project-live/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        77.0,
+        176.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Export reliability",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#1/design-project-live/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        98.5,
+        176.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Workbench / Claude Code",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#2",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        139.5,
+        192.0,
+        67.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 3,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#2/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        139.5,
+        192.0,
+        15.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Today",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "This conversation is a static fixture.",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-project-today",
+      "label": "Search indexing",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#2/design-project-today",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        158.5,
+        192.0,
+        48.5
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#2/design-project-today/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        164.5,
+        176.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Search indexing",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#2/design-project-today/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        186.0,
+        176.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Field Notes / Codex",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#3",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        227.0,
+        192.0,
+        67.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 3,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        227.0,
+        192.0,
+        15.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Earlier",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "This conversation is a static fixture.",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-project-earlier",
+      "label": "CSV formatting",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#3/design-project-earlier",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        246.0,
+        192.0,
+        48.5
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#3/design-project-earlier/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        252.0,
+        176.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "CSV formatting",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-projects-list/#3/design-project-earlier/#1",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        273.5,
+        176.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Workbench / Claude Code",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#596782ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        216.0,
+        0.0,
+        1.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2",
+      "radius": 0.0,
+      "rect": [
+        217.0,
+        0.0,
+        903.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-screen-projects",
+      "label": "Conversation",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects",
+      "radius": 0.0,
+      "rect": [
+        217.0,
+        0.0,
+        903.0,
+        760.0
+      ],
+      "role": "main",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#131822ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#0",
+      "radius": 0.0,
+      "rect": [
+        217.0,
+        0.0,
+        903.0,
+        60.0
+      ],
+      "role": "banner",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        229.0,
+        8.0,
+        819.55,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 1,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        229.0,
+        8.0,
+        819.55,
+        25.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Export reliability",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 25.0,
+        "size": 20.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#0/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        229.0,
+        37.0,
+        819.55,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Workbench / Claude Code / Local",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "expanded": false,
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-views-trigger",
+      "label": "Views",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#0/design-views-trigger",
+      "radius": 4.0,
+      "rect": [
+        1056.55,
+        14.0,
+        51.45,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#0/design-views-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        1064.55,
+        22.5,
+        35.45,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Views",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#1b2230ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Conversations",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#1",
+      "radius": 0.0,
+      "rect": [
+        217.0,
+        60.0,
+        903.0,
+        40.0
+      ],
+      "role": "tablist",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "fill": "#2d3750ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-chat-tab",
+      "label": "Export reliability",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#1/design-chat-tab",
+      "radius": 4.0,
+      "rect": [
+        229.0,
+        64.0,
+        110.36,
+        32.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#1/design-chat-tab/#0",
+      "radius": 0.0,
+      "rect": [
+        237.0,
+        72.5,
+        94.36,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Export reliability",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "description": "This conversation is a static fixture.",
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-search-tab",
+      "label": "Search indexing",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#1/design-search-tab",
+      "radius": 4.0,
+      "rect": [
+        343.36,
+        64.0,
+        109.41,
+        32.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#1/design-search-tab/#0",
+      "radius": 0.0,
+      "rect": [
+        351.36,
+        72.5,
+        93.41,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Search indexing",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-transcript",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript",
+      "radius": 0.0,
+      "rect": [
+        217.0,
+        100.0,
+        903.0,
+        538.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0",
+      "radius": 0.0,
+      "rect": [
+        318.5,
+        100.0,
+        700.0,
+        419.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-messages",
+      "label": "Transcript",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        120.0,
+        676.0,
+        379.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#2d3750ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "You",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#0",
+      "radius": 4.0,
+      "rect": [
+        330.5,
+        120.0,
+        676.0,
+        60.5
+      ],
+      "role": "article",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b8c4ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        342.5,
+        132.0,
+        652.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "You",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        342.5,
+        151.0,
+        652.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Fix the export flow and check the error path.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Assistant",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#1",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        192.5,
+        676.0,
+        58.0
+      ],
+      "role": "article",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b8c4ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        192.5,
+        676.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Assistant",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        215.5,
+        676.0,
+        35.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "The response handler drops the attachment on retry. I’ll check the response branch and ask an agent to review the tests.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        262.5,
+        676.0,
+        184.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "description": "42 lines",
+      "expanded": false,
+      "fill": "#1b2230ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-read-tool",
+      "label": "Read export/retry.rs",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-read-tool",
+      "radius": 4.0,
+      "rect": [
+        330.5,
+        262.5,
+        676.0,
+        40.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b0c5efff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-read-tool/#0",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        273.75,
+        9.42,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "+",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-read-tool/#1",
+      "radius": 0.0,
+      "rect": [
+        355.92,
+        266.5,
+        589.89,
+        32.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b0c5efff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-read-tool/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        355.92,
+        266.5,
+        589.89,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Read",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-read-tool/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        355.92,
+        283.5,
+        589.89,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "export/retry.rs",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-read-tool/#2",
+      "radius": 0.0,
+      "rect": [
+        953.81,
+        275.0,
+        44.69,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "42 lines",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "description": "Codex / 00:18. Working",
+      "fill": "#1b2230ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-review-agent",
+      "label": "Agent Review export tests",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-review-agent",
+      "radius": 4.0,
+      "rect": [
+        330.5,
+        306.5,
+        676.0,
+        42.5
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-review-agent/#0",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        310.5,
+        591.28,
+        34.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-review-agent/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        310.5,
+        591.28,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Review export tests",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-review-agent/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        330.0,
+        591.28,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Codex / 00:18",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-review-agent/#1",
+      "radius": 4.0,
+      "rect": [
+        937.78,
+        318.25,
+        60.72,
+        19.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#c5b9ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-review-agent/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        943.78,
+        320.25,
+        48.72,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Working",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "description": "+1 / −1",
+      "expanded": true,
+      "fill": "#1b2230ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-edit-tool",
+      "label": "Edit export/retry.rs",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-edit-tool",
+      "radius": 4.0,
+      "rect": [
+        330.5,
+        353.0,
+        676.0,
+        40.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b0c5efff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-edit-tool/#0",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        364.25,
+        9.42,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "−",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-edit-tool/#1",
+      "radius": 0.0,
+      "rect": [
+        355.92,
+        357.0,
+        597.86,
+        32.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b0c5efff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-edit-tool/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        355.92,
+        357.0,
+        597.86,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Edit",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-edit-tool/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        355.92,
+        374.0,
+        597.86,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "export/retry.rs",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/design-edit-tool/#2",
+      "radius": 0.0,
+      "rect": [
+        961.78,
+        365.5,
+        36.72,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "+1 / −1",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Recorded diff",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/#3",
+      "radius": 4.0,
+      "rect": [
+        330.5,
+        397.0,
+        676.0,
+        50.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffa8aeff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        405.0,
+        660.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "- return response.body;",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#9be0b5ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/#3/#1",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        424.0,
+        660.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "+ return response.bytes().await;",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Assistant",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#3",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        459.0,
+        676.0,
+        40.5
+      ],
+      "role": "article",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b8c4ffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        459.0,
+        676.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Assistant",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#3/#1",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        482.0,
+        676.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "The export now reads the response bytes after a retry. The reviewer is checking timeout coverage.",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3",
+      "radius": 0.0,
+      "rect": [
+        217.0,
+        638.0,
+        903.0,
+        122.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        638.0,
+        676.0,
+        110.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        638.0,
+        676.0,
+        91.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-composer-panel",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel",
+      "radius": 4.0,
+      "rect": [
+        330.5,
+        638.0,
+        676.0,
+        91.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "scroll",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/scroll",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        646.0,
+        660.0,
+        35.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "description": "Enter to send. Shift+Enter for a new line. Type slash for commands.",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-composer",
+      "label": "Message",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/scroll/design-composer",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        646.0,
+        660.0,
+        17.5
+      ],
+      "role": "textbox",
+      "scale": 1.0,
+      "text": "",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        689.0,
+        660.0,
+        32.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        338.5,
+        689.0,
+        140.2,
+        32.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "description": "Attachments are unavailable in the fixture.",
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-attach",
+      "label": "Attach",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/#0/design-attach",
+      "radius": 4.0,
+      "rect": [
+        338.5,
+        689.0,
+        54.13,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/#0/design-attach/#0",
+      "radius": 0.0,
+      "rect": [
+        346.5,
+        697.5,
+        38.13,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Attach",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "expanded": false,
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-commands-trigger",
+      "label": "Commands",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/#0/design-commands-trigger",
+      "radius": 4.0,
+      "rect": [
+        396.63,
+        689.0,
+        82.08,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/#0/design-commands-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        404.63,
+        697.5,
+        66.08,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Commands",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#596782ff",
+      "description": "Enter a message to continue.",
+      "fill": "#232c3dff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-send",
+      "label": "Send",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/design-send",
+      "radius": 4.0,
+      "rect": [
+        952.77,
+        689.0,
+        45.73,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/#0/design-composer-panel/#1/design-send/#0",
+      "radius": 0.0,
+      "rect": [
+        960.77,
+        697.5,
+        29.73,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Send",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-status-line",
+      "label": "Session status",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/design-status-line",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        733.0,
+        676.0,
+        15.0
+      ],
+      "role": "status",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#edf0f9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/design-status-line/#0",
+      "radius": 0.0,
+      "rect": [
+        330.5,
+        733.0,
+        66.59,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Opus / high",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/design-status-line/#1",
+      "radius": 0.0,
+      "rect": [
+        405.09,
+        733.0,
+        74.22,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Context 26%",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#b6c2d9ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#2/design-screen-projects/#3/#0/design-status-line/#2",
+      "radius": 0.0,
+      "rect": [
+        487.31,
+        733.0,
+        98.75,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "5h 62% / 7d 39%",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    }
+  ],
+  "reduced_motion": false,
+  "scale": 1.0,
+  "t": 0.25,
+  "time_scale": 1.0,
+  "title": "Agent Lens",
+  "viewport": [
+    1120.0,
+    760.0
+  ],
+  "warnings": []
+}

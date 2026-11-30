@@ -1,0 +1,1838 @@
+{
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      420.0,
+      760.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          420.0,
+          760.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              420.0,
+              760.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  420.0,
+                  60.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      12.0,
+                      14.0,
+                      63.5,
+                      32.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-projects-trigger",
+                    "name": "Projects",
+                    "role": "button",
+                    "states": [
+                      "focused",
+                      "collapsed"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      83.5,
+                      8.0,
+                      265.0,
+                      25.0
+                    ],
+                    "level": 1,
+                    "name": "Export reliability",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      83.5,
+                      37.0,
+                      265.0,
+                      15.0
+                    ],
+                    "name": "Workbench / Claude Code / Local",
+                    "role": "label"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "expand"
+                    ],
+                    "bounds": [
+                      356.6,
+                      14.0,
+                      51.5,
+                      32.0
+                    ],
+                    "hasPopup": "dialog",
+                    "key": "design-views-trigger",
+                    "name": "Views",
+                    "role": "button",
+                    "states": [
+                      "collapsed"
+                    ]
+                  }
+                ],
+                "role": "banner"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  60.0,
+                  420.0,
+                  40.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      12.0,
+                      64.0,
+                      110.4,
+                      32.0
+                    ],
+                    "current": "page",
+                    "key": "design-chat-tab",
+                    "name": "Export reliability",
+                    "role": "tab"
+                  },
+                  {
+                    "bounds": [
+                      126.4,
+                      64.0,
+                      109.4,
+                      32.0
+                    ],
+                    "description": "This conversation is a static fixture.",
+                    "key": "design-search-tab",
+                    "name": "Search indexing",
+                    "role": "tab",
+                    "states": [
+                      "disabled"
+                    ]
+                  }
+                ],
+                "name": "Conversations",
+                "role": "tab-list"
+              },
+              {
+                "actions": [
+                  "scroll-up",
+                  "scroll-down",
+                  "set-scroll-offset"
+                ],
+                "bounds": [
+                  0.0,
+                  100.0,
+                  420.0,
+                  660.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      12.0,
+                      120.0,
+                      396.0,
+                      32.0
+                    ],
+                    "key": "design-return-chat",
+                    "name": "Back to chat",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      12.0,
+                      164.0,
+                      396.0,
+                      380.5
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          176.0,
+                          372.0,
+                          20.0
+                        ],
+                        "level": 2,
+                        "name": "Usage",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          200.0,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "Claude Code / Local profile",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          223.0,
+                          372.0,
+                          20.0
+                        ],
+                        "level": 2,
+                        "name": "8,420 tokens",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          255.0,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "Today / 6,120 input · 2,300 output",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          282.0,
+                          372.0,
+                          17.5
+                        ],
+                        "name": "Conversation context",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          303.5,
+                          372.0,
+                          7.0
+                        ],
+                        "description": "26% · 8,420 / 32,000 tokens",
+                        "key": "Conversation context",
+                        "name": "Conversation context",
+                        "role": "progress-indicator"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          314.5,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "26% · 8,420 / 32,000 tokens",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          333.5,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "Provider-reported capacity",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          360.5,
+                          372.0,
+                          17.5
+                        ],
+                        "name": "5-hour limit",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          382.0,
+                          372.0,
+                          7.0
+                        ],
+                        "description": "62% used",
+                        "key": "5-hour limit",
+                        "name": "5-hour limit",
+                        "role": "progress-indicator"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          393.0,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "62% used",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          412.0,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "Resets 18:20 · sampled 2 min ago",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          439.0,
+                          372.0,
+                          17.5
+                        ],
+                        "name": "Weekly limit",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          460.5,
+                          372.0,
+                          7.0
+                        ],
+                        "description": "39% used",
+                        "key": "Weekly limit",
+                        "name": "Weekly limit",
+                        "role": "progress-indicator"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          471.5,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "39% used",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          490.5,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "Resets Friday 09:00 · sampled 2 min ago",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          24.0,
+                          517.5,
+                          372.0,
+                          15.0
+                        ],
+                        "name": "Limit source: Claude Code status sample",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "design-usage-card",
+                    "name": "Usage",
+                    "role": "region"
+                  }
+                ],
+                "key": "design-usage-scroll",
+                "role": "scroll-view",
+                "scroll": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "states": [
+                  "clips"
+                ]
+              }
+            ],
+            "key": "design-screen-usage",
+            "name": "Conversation",
+            "role": "main"
+          }
+        ],
+        "key": "design-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Agent Lens",
+    "role": "window"
+  },
+  "anim_t": 0.24999999999999997,
+  "animating": false,
+  "dark_system": true,
+  "elements": [
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#000000ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-root",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#000000ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-screen-usage",
+      "label": "Conversation",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        760.0
+      ],
+      "role": "main",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#000000ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        420.0,
+        60.0
+      ],
+      "role": "banner",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#ffffffff",
+      "expanded": false,
+      "fill": "#101010ff",
+      "focusVisible": true,
+      "focusable": true,
+      "focused": true,
+      "inert": false,
+      "key": "design-projects-trigger",
+      "label": "Projects",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/design-projects-trigger",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        14.0,
+        63.52,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/design-projects-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        22.5,
+        47.52,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Projects",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        83.52,
+        8.0,
+        265.03,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 1,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        83.52,
+        8.0,
+        265.03,
+        25.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Export reliability",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 25.0,
+        "size": 20.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        83.52,
+        37.0,
+        265.03,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Workbench / Claude Code / Local",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#ffffffff",
+      "expanded": false,
+      "fill": "#101010ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-views-trigger",
+      "label": "Views",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/design-views-trigger",
+      "radius": 4.0,
+      "rect": [
+        356.55,
+        14.0,
+        51.45,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#0/design-views-trigger/#0",
+      "radius": 0.0,
+      "rect": [
+        364.55,
+        22.5,
+        35.45,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Views",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#080808ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "label": "Conversations",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#1",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        60.0,
+        420.0,
+        40.0
+      ],
+      "role": "tablist",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#ffffffff",
+      "fill": "#202020ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-chat-tab",
+      "label": "Export reliability",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#1/design-chat-tab",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        64.0,
+        110.36,
+        32.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#1/design-chat-tab/#0",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        72.5,
+        94.36,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Export reliability",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#ffffffff",
+      "description": "This conversation is a static fixture.",
+      "fill": "#101010ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-search-tab",
+      "label": "Search indexing",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#1/design-search-tab",
+      "radius": 4.0,
+      "rect": [
+        126.36,
+        64.0,
+        109.41,
+        32.0
+      ],
+      "role": "tab",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/#1/design-search-tab/#0",
+      "radius": 0.0,
+      "rect": [
+        134.36,
+        72.5,
+        93.41,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Search indexing",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-usage-scroll",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        100.0,
+        420.0,
+        660.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        100.0,
+        420.0,
+        464.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        120.0,
+        396.0,
+        424.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#ffffffff",
+      "fill": "#101010ff",
+      "focusVisible": false,
+      "focusable": true,
+      "focused": false,
+      "inert": false,
+      "key": "design-return-chat",
+      "label": "Back to chat",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-return-chat",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        120.0,
+        396.0,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-return-chat/#0",
+      "radius": 0.0,
+      "rect": [
+        174.22,
+        128.5,
+        71.56,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Back to chat",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "borderColor": "#ffffffff",
+      "fill": "#080808ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "design-usage-card",
+      "label": "Usage",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card",
+      "radius": 4.0,
+      "rect": [
+        12.0,
+        164.0,
+        396.0,
+        380.5
+      ],
+      "role": "region",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        176.0,
+        372.0,
+        39.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        176.0,
+        372.0,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "Usage",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 16.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        200.0,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Claude Code / Local profile",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        223.0,
+        372.0,
+        309.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "level": 2,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        223.0,
+        372.0,
+        20.0
+      ],
+      "role": "heading",
+      "scale": 1.0,
+      "text": "8,420 tokens",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 20.0,
+        "size": 16.0,
+        "tracking": 0.0,
+        "weight": 600.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        255.0,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Today / 6,120 input · 2,300 output",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        282.0,
+        372.0,
+        66.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        282.0,
+        372.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Conversation context",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "26% · 8,420 / 32,000 tokens",
+      "fill": "#202020ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "Conversation context",
+      "label": "Conversation context",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2/Conversation context",
+      "radius": 4.0,
+      "rect": [
+        24.0,
+        303.5,
+        372.0,
+        7.0
+      ],
+      "role": "progressbar",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#8ffff9ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2/Conversation context/#0",
+      "radius": 4.0,
+      "rect": [
+        24.0,
+        303.5,
+        96.72,
+        7.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2/Conversation context/#1",
+      "radius": 0.0,
+      "rect": [
+        120.72,
+        303.5,
+        275.28,
+        7.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        314.5,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "26% · 8,420 / 32,000 tokens",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#2/#3",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        333.5,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Provider-reported capacity",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        360.5,
+        372.0,
+        66.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        360.5,
+        372.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "5-hour limit",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "62% used",
+      "fill": "#202020ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "5-hour limit",
+      "label": "5-hour limit",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3/5-hour limit",
+      "radius": 4.0,
+      "rect": [
+        24.0,
+        382.0,
+        372.0,
+        7.0
+      ],
+      "role": "progressbar",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#8ffff9ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3/5-hour limit/#0",
+      "radius": 4.0,
+      "rect": [
+        24.0,
+        382.0,
+        230.64,
+        7.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3/5-hour limit/#1",
+      "radius": 0.0,
+      "rect": [
+        254.64,
+        382.0,
+        141.36,
+        7.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        393.0,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "62% used",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#3/#3",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        412.0,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Resets 18:20 · sampled 2 min ago",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        439.0,
+        372.0,
+        66.5
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#ffffffff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        439.0,
+        372.0,
+        17.5
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Weekly limit",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 17.5,
+        "size": 14.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "description": "39% used",
+      "fill": "#202020ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "key": "Weekly limit",
+      "label": "Weekly limit",
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4/Weekly limit",
+      "radius": 4.0,
+      "rect": [
+        24.0,
+        460.5,
+        372.0,
+        7.0
+      ],
+      "role": "progressbar",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#8ffff9ff",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4/Weekly limit/#0",
+      "radius": 4.0,
+      "rect": [
+        24.0,
+        460.5,
+        145.08,
+        7.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4/Weekly limit/#1",
+      "radius": 0.0,
+      "rect": [
+        169.08,
+        460.5,
+        226.92,
+        7.0
+      ],
+      "role": "group",
+      "scale": 1.0
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        471.5,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "39% used",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#4/#3",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        490.5,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Resets Friday 09:00 · sampled 2 min ago",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    },
+    {
+      "backdropBlur": 0.0,
+      "blur": 0.0,
+      "color": "#f0f0f0ff",
+      "fill": "#00000000",
+      "focusVisible": false,
+      "focusable": false,
+      "focused": false,
+      "inert": false,
+      "layerOpacity": 1.0,
+      "loopPhase": null,
+      "opacity": 1.0,
+      "path": "design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#1/#5",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        517.5,
+        372.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Limit source: Claude Code status sample",
+      "textStyle": {
+        "family": "Inter",
+        "italic": false,
+        "lineHeight": 15.0,
+        "size": 12.0,
+        "tracking": 0.0,
+        "weight": 400.0
+      }
+    }
+  ],
+  "reduced_motion": false,
+  "scale": 1.0,
+  "t": 0.25,
+  "time_scale": 1.0,
+  "title": "Agent Lens",
+  "viewport": [
+    420.0,
+    760.0
+  ],
+  "warnings": []
+}

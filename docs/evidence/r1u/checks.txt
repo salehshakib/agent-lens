@@ -1,0 +1,967 @@
+﻿Agent Lens R1U verification
+R1U group All on Microsoft Windows NT 10.0.26300.0 AMD64
+Cargo.lock SHA-256 0AD587732D94300D90AADD7F4CB95EDB147D597F5699DD2D9DEFB9EDC48BFAF3
+
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check-rust.ps1
+Workspace dependency directions passed.
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Checking agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
+    Checking agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.13s
+cargo build --workspace --offline --locked
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 19.56s
+exit 0
+
+> cargo test --workspace --offline
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.95s
+     Running unittests src\main.rs (target\debug\deps\agent_lens-2e96dadcda4c372b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_platform-66f82185a02a0bbf.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_runtime-267753aa0d7b18e7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_storage-c53f2d51d05f65b1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\agent_lens_ui-9dd96c9df9e80ec4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
+PASS Workbench Light palette minimum text contrast 6.09:1
+PASS Workbench Light palette minimum focus contrast 6.50:1
+PASS Workbench Dark palette minimum text contrast 6.46:1
+PASS Workbench Dark palette minimum focus contrast 6.98:1
+PASS Workbench HighContrast palette minimum text contrast 10.21:1
+PASS Workbench HighContrast palette minimum focus contrast 14.28:1
+PASS Thread Light palette minimum text contrast 5.87:1
+PASS Thread Light palette minimum focus contrast 6.88:1
+PASS Thread Dark palette minimum text contrast 6.74:1
+PASS Thread Dark palette minimum focus contrast 6.89:1
+PASS Thread HighContrast palette minimum text contrast 10.21:1
+PASS Thread HighContrast palette minimum focus contrast 14.28:1
+
+> cargo build -p agent-lens --offline --locked --features dev-fixtures
+   Compiling agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
+   Compiling agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.68s
+exit 0
+
+> target/debug/agent-lens.exe --scene design-gallery --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 410.3 ms, first frame 180.34 ms, frame cpu mean 5.865 ms p50 5.354 p95 8.435 max 180.335, 905 instances
+rune: frame cpu p99 180.335 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.275 p95 7.241 ms), layout nodes 137, glyphs 838
+exit 0
+PASS workbench-gallery-light-wide PNG 1120x760
+PASS workbench-gallery-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-gallery-light-wide solid-colour tree text minimum 6.09:1 (65 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-gallery-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-gallery --size 1120x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-wide-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 189.0 ms, first frame 162.22 ms, frame cpu mean 5.212 ms p50 4.966 p95 6.894 max 162.221, 916 instances
+rune: frame cpu p99 10.096 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 4.963 p95 6.851 ms), layout nodes 137, glyphs 849
+exit 0
+PASS workbench-gallery-light-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 195.8 ms, first frame 156.48 ms, frame cpu mean 4.015 ms p50 3.891 p95 5.775 max 156.477, 472 instances
+rune: frame cpu p99 156.477 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.732 p95 5.323 ms), layout nodes 117, glyphs 427
+exit 0
+PASS workbench-gallery-light-narrow PNG 420x760
+PASS workbench-gallery-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-gallery-light-narrow solid-colour tree text minimum 6.09:1 (56 runs, design-root/#0/#0/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
+PASS workbench-gallery-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-narrow-middle.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 229.0 ms, first frame 186.85 ms, frame cpu mean 6.400 ms p50 5.957 p95 12.390 max 186.853, 402 instances
+rune: frame cpu p99 186.853 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 8.912 p95 13.689 ms), at-rest frames 35 (the window draws none; forced cpu p50 5.523 p95 8.579 ms), layout nodes 117, glyphs 346
+exit 0
+PASS workbench-gallery-light-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-narrow-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-light-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 196.8 ms, first frame 144.38 ms, frame cpu mean 4.618 ms p50 4.060 p95 8.731 max 144.379, 418 instances
+rune: frame cpu p99 11.447 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 17 (cpu p50 6.018 p95 9.758 ms), at-rest frames 82 (the window draws none; forced cpu p50 3.983 p95 5.377 ms), layout nodes 117, glyphs 390
+exit 0
+PASS workbench-gallery-light-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 199.4 ms, first frame 172.03 ms, frame cpu mean 5.195 ms p50 4.975 p95 7.050 max 172.025, 905 instances
+rune: frame cpu p99 172.025 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.970 p95 6.875 ms), layout nodes 137, glyphs 838
+exit 0
+PASS workbench-gallery-dark-wide PNG 1120x760
+PASS workbench-gallery-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-gallery-dark-wide solid-colour tree text minimum 6.60:1 (65 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-gallery-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-gallery --size 1120x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-wide-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 207.0 ms, first frame 234.33 ms, frame cpu mean 5.336 ms p50 4.936 p95 8.369 max 234.327, 916 instances
+rune: frame cpu p99 14.200 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 4.917 p95 8.294 ms), layout nodes 137, glyphs 849
+exit 0
+PASS workbench-gallery-dark-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 188.3 ms, first frame 141.89 ms, frame cpu mean 3.428 ms p50 3.207 p95 5.203 max 141.891, 472 instances
+rune: frame cpu p99 141.891 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.200 p95 4.622 ms), layout nodes 117, glyphs 427
+exit 0
+PASS workbench-gallery-dark-narrow PNG 420x760
+PASS workbench-gallery-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-gallery-dark-narrow solid-colour tree text minimum 6.60:1 (56 runs, design-root/#0/#0/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
+PASS workbench-gallery-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-narrow-middle.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 195.5 ms, first frame 154.49 ms, frame cpu mean 4.574 ms p50 3.805 p95 9.961 max 154.489, 402 instances
+rune: frame cpu p99 154.489 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 5.663 p95 8.033 ms), at-rest frames 35 (the window draws none; forced cpu p50 3.684 p95 4.924 ms), layout nodes 117, glyphs 346
+exit 0
+PASS workbench-gallery-dark-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-narrow-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-dark-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 179.4 ms, first frame 144.78 ms, frame cpu mean 4.028 ms p50 3.509 p95 7.828 max 144.777, 418 instances
+rune: frame cpu p99 8.811 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 17 (cpu p50 5.604 p95 8.624 ms), at-rest frames 82 (the window draws none; forced cpu p50 3.456 p95 5.068 ms), layout nodes 117, glyphs 390
+exit 0
+PASS workbench-gallery-dark-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 186.9 ms, first frame 161.39 ms, frame cpu mean 5.221 ms p50 5.001 p95 7.424 max 161.389, 896 instances
+rune: frame cpu p99 161.389 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.985 p95 6.536 ms), layout nodes 137, glyphs 838
+exit 0
+PASS workbench-gallery-high-contrast-wide PNG 1120x760
+PASS workbench-gallery-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-gallery-high-contrast-wide solid-colour tree text minimum 11.92:1 (65 runs, design-root/#0/#2/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#0/#0/#6/#0)
+PASS workbench-gallery-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-gallery-hc --size 1120x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-wide-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 193.7 ms, first frame 172.27 ms, frame cpu mean 5.688 ms p50 5.381 p95 7.922 max 172.270, 907 instances
+rune: frame cpu p99 12.595 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 5.369 p95 7.788 ms), layout nodes 137, glyphs 849
+exit 0
+PASS workbench-gallery-high-contrast-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 181.9 ms, first frame 140.89 ms, frame cpu mean 3.451 ms p50 3.174 p95 5.241 max 140.895, 468 instances
+rune: frame cpu p99 140.895 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.169 p95 4.934 ms), layout nodes 117, glyphs 427
+exit 0
+PASS workbench-gallery-high-contrast-narrow PNG 420x760
+PASS workbench-gallery-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-gallery-high-contrast-narrow solid-colour tree text minimum 11.92:1 (56 runs, design-root/#0/#0/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#0/#6/#0)
+PASS workbench-gallery-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-narrow-middle.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 182.9 ms, first frame 140.07 ms, frame cpu mean 4.096 ms p50 3.410 p95 7.331 max 140.071, 393 instances
+rune: frame cpu p99 140.071 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 5.542 p95 7.331 ms), at-rest frames 35 (the window draws none; forced cpu p50 3.350 p95 4.972 ms), layout nodes 117, glyphs 346
+exit 0
+PASS workbench-gallery-high-contrast-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-narrow-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-gallery-high-contrast-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 174.5 ms, first frame 145.31 ms, frame cpu mean 3.709 ms p50 3.301 p95 6.507 max 145.305, 413 instances
+rune: frame cpu p99 8.829 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 17 (cpu p50 4.997 p95 7.474 ms), at-rest frames 82 (the window draws none; forced cpu p50 3.290 p95 4.040 ms), layout nodes 117, glyphs 390
+exit 0
+PASS workbench-gallery-high-contrast-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene design-chat --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 195.5 ms, first frame 139.92 ms, frame cpu mean 4.026 ms p50 3.590 p95 7.928 max 139.918, 675 instances
+rune: frame cpu p99 139.918 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.553 p95 5.220 ms), layout nodes 87, glyphs 632
+exit 0
+PASS workbench-chat-light-wide PNG 1120x760
+PASS workbench-chat-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-chat-light-wide solid-colour tree text minimum 6.09:1 (40 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-chat-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-chat --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 190.4 ms, first frame 119.70 ms, frame cpu mean 2.978 ms p50 2.821 p95 4.428 max 119.698, 553 instances
+rune: frame cpu p99 119.698 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.766 p95 4.028 ms), layout nodes 69, glyphs 513
+exit 0
+PASS workbench-chat-light-narrow PNG 420x760
+PASS workbench-chat-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-chat-light-narrow solid-colour tree text minimum 6.50:1 (31 runs, design-root/#0/#0/design-screen-chat/design-transcript/#0/design-messages/#0/#0)
+PASS workbench-chat-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-chat --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 188.6 ms, first frame 133.99 ms, frame cpu mean 3.657 ms p50 3.614 p95 5.116 max 133.989, 675 instances
+rune: frame cpu p99 133.989 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.486 p95 5.025 ms), layout nodes 87, glyphs 632
+exit 0
+PASS workbench-chat-dark-wide PNG 1120x760
+PASS workbench-chat-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-chat-dark-wide solid-colour tree text minimum 6.60:1 (40 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-chat-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-chat --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 211.8 ms, first frame 126.13 ms, frame cpu mean 3.714 ms p50 3.723 p95 5.075 max 126.130, 553 instances
+rune: frame cpu p99 126.130 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.532 p95 4.752 ms), layout nodes 69, glyphs 513
+exit 0
+PASS workbench-chat-dark-narrow PNG 420x760
+PASS workbench-chat-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-chat-dark-narrow solid-colour tree text minimum 6.98:1 (31 runs, design-root/#0/#0/design-screen-chat/design-transcript/#0/design-messages/#0/#0)
+PASS workbench-chat-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-chat-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 216.7 ms, first frame 144.10 ms, frame cpu mean 4.024 ms p50 3.754 p95 6.870 max 144.101, 675 instances
+rune: frame cpu p99 144.101 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.741 p95 5.330 ms), layout nodes 87, glyphs 632
+exit 0
+PASS workbench-chat-high-contrast-wide PNG 1120x760
+PASS workbench-chat-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-chat-high-contrast-wide solid-colour tree text minimum 11.92:1 (40 runs, design-root/#0/#2/design-screen-chat/design-transcript/#0/design-messages/#2/#3/#0)
+PASS workbench-chat-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-chat-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-chat-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 187.4 ms, first frame 124.82 ms, frame cpu mean 3.103 ms p50 2.799 p95 5.236 max 124.824, 553 instances
+rune: frame cpu p99 124.824 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.783 p95 4.024 ms), layout nodes 69, glyphs 513
+exit 0
+PASS workbench-chat-high-contrast-narrow PNG 420x760
+PASS workbench-chat-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-chat-high-contrast-narrow solid-colour tree text minimum 11.92:1 (31 runs, design-root/#0/#0/design-screen-chat/design-transcript/#0/design-messages/#2/#3/#0)
+PASS workbench-chat-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-projects --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 184.3 ms, first frame 134.61 ms, frame cpu mean 3.673 ms p50 3.478 p95 4.948 max 134.615, 675 instances
+rune: frame cpu p99 134.615 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.417 p95 4.944 ms), layout nodes 87, glyphs 632
+exit 0
+PASS workbench-projects-light-wide PNG 1120x760
+PASS workbench-projects-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-projects-light-wide solid-colour tree text minimum 6.09:1 (40 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-projects-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-projects --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 182.7 ms, first frame 138.14 ms, frame cpu mean 3.653 ms p50 3.505 p95 5.033 max 138.141, 690 instances
+rune: frame cpu p99 138.141 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.425 p95 4.941 ms), layout nodes 91, glyphs 645
+exit 0
+PASS workbench-projects-light-narrow PNG 420x760
+PASS workbench-projects-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-projects-light-narrow solid-colour tree text minimum 6.09:1 (42 runs, design-root/design-projects-drawer/design-projects-list/#1/design-project-live/#1)
+PASS workbench-projects-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-projects --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 185.5 ms, first frame 135.11 ms, frame cpu mean 3.945 ms p50 3.601 p95 5.427 max 135.110, 675 instances
+rune: frame cpu p99 135.110 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.472 p95 5.391 ms), layout nodes 87, glyphs 632
+exit 0
+PASS workbench-projects-dark-wide PNG 1120x760
+PASS workbench-projects-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-projects-dark-wide solid-colour tree text minimum 6.60:1 (40 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-projects-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-projects --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 180.1 ms, first frame 136.45 ms, frame cpu mean 3.538 ms p50 3.377 p95 4.887 max 136.446, 690 instances
+rune: frame cpu p99 136.446 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.315 p95 4.770 ms), layout nodes 91, glyphs 645
+exit 0
+PASS workbench-projects-dark-narrow PNG 420x760
+PASS workbench-projects-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-projects-dark-narrow solid-colour tree text minimum 6.60:1 (42 runs, design-root/design-projects-drawer/design-projects-list/#1/design-project-live/#1)
+PASS workbench-projects-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-projects-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 190.3 ms, first frame 136.51 ms, frame cpu mean 3.925 ms p50 3.634 p95 6.068 max 136.506, 675 instances
+rune: frame cpu p99 136.506 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.564 p95 5.344 ms), layout nodes 87, glyphs 632
+exit 0
+PASS workbench-projects-high-contrast-wide PNG 1120x760
+PASS workbench-projects-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-projects-high-contrast-wide solid-colour tree text minimum 11.92:1 (40 runs, design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/#3/#0)
+PASS workbench-projects-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-projects-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-projects-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 196.3 ms, first frame 144.27 ms, frame cpu mean 4.087 ms p50 3.880 p95 5.624 max 144.275, 690 instances
+rune: frame cpu p99 144.275 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.849 p95 5.297 ms), layout nodes 91, glyphs 645
+exit 0
+PASS workbench-projects-high-contrast-narrow PNG 420x760
+PASS workbench-projects-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-projects-high-contrast-narrow solid-colour tree text minimum 11.92:1 (42 runs, design-root/#0/#0/design-screen-projects/design-transcript/#0/design-messages/#2/#3/#0)
+PASS workbench-projects-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-agents --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 188.8 ms, first frame 145.66 ms, frame cpu mean 4.544 ms p50 4.368 p95 6.014 max 145.656, 904 instances
+rune: frame cpu p99 145.656 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.329 p95 5.843 ms), layout nodes 116, glyphs 848
+exit 0
+PASS workbench-agents-light-wide PNG 1120x760
+PASS workbench-agents-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-agents-light-wide solid-colour tree text minimum 6.09:1 (54 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-agents-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-agents --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 175.9 ms, first frame 144.26 ms, frame cpu mean 4.789 ms p50 4.247 p95 6.861 max 144.263, 782 instances
+rune: frame cpu p99 144.263 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.146 p95 6.732 ms), layout nodes 98, glyphs 729
+exit 0
+PASS workbench-agents-light-narrow PNG 420x760
+PASS workbench-agents-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-agents-light-narrow solid-colour tree text minimum 6.50:1 (45 runs, design-root/#0/#0/design-screen-agents/design-transcript/#0/design-messages/#0/#0)
+PASS workbench-agents-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-agents --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 185.1 ms, first frame 154.23 ms, frame cpu mean 4.454 ms p50 4.118 p95 7.470 max 154.233, 904 instances
+rune: frame cpu p99 154.233 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.118 p95 5.940 ms), layout nodes 116, glyphs 848
+exit 0
+PASS workbench-agents-dark-wide PNG 1120x760
+PASS workbench-agents-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-agents-dark-wide solid-colour tree text minimum 6.60:1 (54 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-agents-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-agents --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 179.7 ms, first frame 145.80 ms, frame cpu mean 3.709 ms p50 3.506 p95 5.155 max 145.796, 782 instances
+rune: frame cpu p99 145.796 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.479 p95 5.021 ms), layout nodes 98, glyphs 729
+exit 0
+PASS workbench-agents-dark-narrow PNG 420x760
+PASS workbench-agents-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-agents-dark-narrow solid-colour tree text minimum 6.98:1 (45 runs, design-root/#0/#0/design-screen-agents/design-transcript/#0/design-messages/#0/#0)
+PASS workbench-agents-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-agents-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 181.0 ms, first frame 149.23 ms, frame cpu mean 4.883 ms p50 4.635 p95 6.674 max 149.230, 900 instances
+rune: frame cpu p99 149.230 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.430 p95 5.991 ms), layout nodes 116, glyphs 848
+exit 0
+PASS workbench-agents-high-contrast-wide PNG 1120x760
+PASS workbench-agents-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-agents-high-contrast-wide solid-colour tree text minimum 11.92:1 (54 runs, design-root/#0/#2/design-screen-agents/design-transcript/#0/design-messages/#2/#3/#0)
+PASS workbench-agents-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-agents-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-agents-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 175.9 ms, first frame 139.64 ms, frame cpu mean 3.688 ms p50 3.552 p95 5.034 max 139.636, 778 instances
+rune: frame cpu p99 139.636 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.549 p95 4.794 ms), layout nodes 98, glyphs 729
+exit 0
+PASS workbench-agents-high-contrast-narrow PNG 420x760
+PASS workbench-agents-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-agents-high-contrast-narrow solid-colour tree text minimum 11.92:1 (45 runs, design-root/#0/#0/design-screen-agents/design-transcript/#0/design-messages/#2/#3/#0)
+PASS workbench-agents-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-usage --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 179.9 ms, first frame 118.72 ms, frame cpu mean 2.687 ms p50 2.499 p95 3.945 max 118.718, 497 instances
+rune: frame cpu p99 118.718 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.465 p95 3.836 ms), layout nodes 69, glyphs 477
+exit 0
+PASS workbench-usage-light-wide PNG 1120x760
+PASS workbench-usage-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-usage-light-wide solid-colour tree text minimum 6.09:1 (30 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-usage-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-usage --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 183.2 ms, first frame 103.33 ms, frame cpu mean 2.057 ms p50 1.944 p95 3.226 max 103.332, 375 instances
+rune: frame cpu p99 103.332 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 1.907 p95 3.116 ms), layout nodes 51, glyphs 358
+exit 0
+PASS workbench-usage-light-narrow PNG 420x760
+PASS workbench-usage-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-usage-light-narrow solid-colour tree text minimum 6.60:1 (21 runs, design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
+PASS workbench-usage-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-usage --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 188.9 ms, first frame 118.06 ms, frame cpu mean 2.561 ms p50 2.431 p95 3.813 max 118.060, 497 instances
+rune: frame cpu p99 118.060 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.401 p95 3.674 ms), layout nodes 69, glyphs 477
+exit 0
+PASS workbench-usage-dark-wide PNG 1120x760
+PASS workbench-usage-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-usage-dark-wide solid-colour tree text minimum 6.60:1 (30 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-usage-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-usage --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 229.0 ms, first frame 121.05 ms, frame cpu mean 3.346 ms p50 3.564 p95 4.908 max 121.051, 375 instances
+rune: frame cpu p99 121.051 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.460 p95 3.923 ms), layout nodes 51, glyphs 358
+exit 0
+PASS workbench-usage-dark-narrow PNG 420x760
+PASS workbench-usage-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-usage-dark-narrow solid-colour tree text minimum 8.88:1 (21 runs, design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
+PASS workbench-usage-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-usage-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 194.7 ms, first frame 141.48 ms, frame cpu mean 2.762 ms p50 2.608 p95 4.645 max 141.475, 497 instances
+rune: frame cpu p99 141.475 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.565 p95 3.696 ms), layout nodes 69, glyphs 477
+exit 0
+PASS workbench-usage-high-contrast-wide PNG 1120x760
+PASS workbench-usage-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-usage-high-contrast-wide solid-colour tree text minimum 14.30:1 (30 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS workbench-usage-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene design-usage-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\workbench-usage-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 189.0 ms, first frame 103.45 ms, frame cpu mean 2.264 ms p50 1.927 p95 4.604 max 103.450, 375 instances
+rune: frame cpu p99 103.450 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 1.889 p95 3.859 ms), layout nodes 51, glyphs 358
+exit 0
+PASS workbench-usage-high-contrast-narrow PNG 420x760
+PASS workbench-usage-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS workbench-usage-high-contrast-narrow solid-colour tree text minimum 16.29:1 (21 runs, design-root/#0/#0/design-screen-usage/#1/design-chat-tab/#0)
+PASS workbench-usage-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 214.7 ms, first frame 168.35 ms, frame cpu mean 5.599 ms p50 4.992 p95 8.532 max 168.350, 788 instances
+rune: frame cpu p99 168.350 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.902 p95 8.348 ms), layout nodes 137, glyphs 726
+exit 0
+PASS thread-gallery-light-wide PNG 1120x760
+PASS thread-gallery-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-gallery-light-wide solid-colour tree text minimum 5.87:1 (65 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-gallery-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 1120x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-wide-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 179.4 ms, first frame 156.54 ms, frame cpu mean 5.017 ms p50 4.803 p95 6.458 max 156.541, 835 instances
+rune: frame cpu p99 9.902 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 4.796 p95 6.102 ms), layout nodes 137, glyphs 768
+exit 0
+PASS thread-gallery-light-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 186.2 ms, first frame 134.56 ms, frame cpu mean 3.208 ms p50 2.943 p95 5.061 max 134.558, 432 instances
+rune: frame cpu p99 134.558 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.931 p95 4.483 ms), layout nodes 117, glyphs 390
+exit 0
+PASS thread-gallery-light-narrow PNG 420x760
+PASS thread-gallery-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-gallery-light-narrow solid-colour tree text minimum 5.87:1 (56 runs, design-root/#0/#0/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#1/gallery-files/gallery-file/#1)
+PASS thread-gallery-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-narrow-middle.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 273.1 ms, first frame 140.87 ms, frame cpu mean 4.127 ms p50 3.631 p95 7.494 max 140.872, 352 instances
+rune: frame cpu p99 140.872 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 11 (cpu p50 5.306 p95 8.699 ms), at-rest frames 34 (the window draws none; forced cpu p50 3.163 p95 5.340 ms), layout nodes 117, glyphs 304
+exit 0
+PASS thread-gallery-light-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 420x760 --scale 1 --theme light --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-narrow-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-light-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 175.3 ms, first frame 134.55 ms, frame cpu mean 3.406 ms p50 2.929 p95 6.559 max 134.550, 376 instances
+rune: frame cpu p99 7.938 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 19 (cpu p50 4.527 p95 7.793 ms), at-rest frames 80 (the window draws none; forced cpu p50 2.905 p95 3.383 ms), layout nodes 117, glyphs 348
+exit 0
+PASS thread-gallery-light-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 184.4 ms, first frame 158.20 ms, frame cpu mean 4.670 ms p50 4.391 p95 6.888 max 158.200, 788 instances
+rune: frame cpu p99 158.200 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.385 p95 6.174 ms), layout nodes 137, glyphs 726
+exit 0
+PASS thread-gallery-dark-wide PNG 1120x760
+PASS thread-gallery-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-gallery-dark-wide solid-colour tree text minimum 6.89:1 (65 runs, design-root/#0/#2/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#0/#0/#1/#0)
+PASS thread-gallery-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 1120x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-wide-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 180.4 ms, first frame 155.73 ms, frame cpu mean 5.230 ms p50 4.836 p95 8.568 max 155.731, 835 instances
+rune: frame cpu p99 9.793 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 4.792 p95 8.014 ms), layout nodes 137, glyphs 768
+exit 0
+PASS thread-gallery-dark-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 294.5 ms, first frame 137.68 ms, frame cpu mean 3.240 ms p50 2.931 p95 4.714 max 137.677, 432 instances
+rune: frame cpu p99 137.677 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.924 p95 4.461 ms), layout nodes 117, glyphs 390
+exit 0
+PASS thread-gallery-dark-narrow PNG 420x760
+PASS thread-gallery-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-gallery-dark-narrow solid-colour tree text minimum 6.89:1 (56 runs, design-root/#0/#0/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#0/#1/#0)
+PASS thread-gallery-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-narrow-middle.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 190.9 ms, first frame 135.70 ms, frame cpu mean 3.793 ms p50 3.062 p95 8.784 max 135.702, 352 instances
+rune: frame cpu p99 135.702 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 11 (cpu p50 5.070 p95 9.075 ms), at-rest frames 34 (the window draws none; forced cpu p50 2.917 p95 4.215 ms), layout nodes 117, glyphs 304
+exit 0
+PASS thread-gallery-dark-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-narrow-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-dark-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 179.1 ms, first frame 135.28 ms, frame cpu mean 3.542 ms p50 2.996 p95 7.256 max 135.276, 376 instances
+rune: frame cpu p99 8.266 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 19 (cpu p50 5.413 p95 8.173 ms), at-rest frames 80 (the window draws none; forced cpu p50 2.930 p95 3.683 ms), layout nodes 117, glyphs 348
+exit 0
+PASS thread-gallery-dark-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 178.3 ms, first frame 153.44 ms, frame cpu mean 4.583 ms p50 4.375 p95 6.373 max 153.440, 779 instances
+rune: frame cpu p99 153.440 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.335 p95 5.791 ms), layout nodes 137, glyphs 726
+exit 0
+PASS thread-gallery-high-contrast-wide PNG 1120x760
+PASS thread-gallery-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-gallery-high-contrast-wide solid-colour tree text minimum 11.92:1 (65 runs, design-root/#0/#2/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#0/#0/#6/#0)
+PASS thread-gallery-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery-hc --size 1120x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-wide-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-wide-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 190.4 ms, first frame 157.20 ms, frame cpu mean 5.037 ms p50 4.681 p95 7.093 max 157.196, 826 instances
+rune: frame cpu p99 10.458 ms, over budget 0 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 99 (the window draws none; forced cpu p50 4.665 p95 7.043 ms), layout nodes 137, glyphs 768
+exit 0
+PASS thread-gallery-high-contrast-wide-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 203.3 ms, first frame 143.16 ms, frame cpu mean 3.321 ms p50 3.137 p95 5.323 max 143.157, 428 instances
+rune: frame cpu p99 143.157 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.126 p95 4.327 ms), layout nodes 117, glyphs 390
+exit 0
+PASS thread-gallery-high-contrast-narrow PNG 420x760
+PASS thread-gallery-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-gallery-high-contrast-narrow solid-colour tree text minimum 11.92:1 (56 runs, design-root/#0/#0/design-screen-gallery/design-gallery-scroll/#0/#0/#1/#0/#6/#0)
+PASS thread-gallery-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:middle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-narrow-middle.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-narrow-middle.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 46 frames at 60 fps, gpu init 196.8 ms, first frame 142.67 ms, frame cpu mean 4.357 ms p50 3.697 p95 8.162 max 142.668, 343 instances
+rune: frame cpu p99 142.668 ms, over budget 0 of 45 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 11 (cpu p50 6.235 p95 8.563 ms), at-rest frames 34 (the window draws none; forced cpu p50 3.302 p95 6.004 ms), layout nodes 117, glyphs 304
+exit 0
+PASS thread-gallery-high-contrast-narrow-middle reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-gallery-hc --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/gallery-scroll.json --at mark:bottom --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-narrow-bottom.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-gallery-high-contrast-narrow-bottom.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 100 frames at 60 fps, gpu init 189.0 ms, first frame 153.84 ms, frame cpu mean 5.947 ms p50 5.617 p95 9.844 max 153.838, 371 instances
+rune: frame cpu p99 17.837 ms, over budget 1 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 19 (cpu p50 6.850 p95 10.543 ms), at-rest frames 80 (the window draws none; forced cpu p50 5.521 p95 7.873 ms), layout nodes 117, glyphs 348
+exit 0
+PASS thread-gallery-high-contrast-narrow-bottom reveals the composer or final notice
+
+> target/debug/agent-lens.exe --scene thread-design-chat --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 271.6 ms, first frame 166.15 ms, frame cpu mean 4.987 ms p50 5.124 p95 8.951 max 166.155, 675 instances
+rune: frame cpu p99 166.155 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.922 p95 6.097 ms), layout nodes 87, glyphs 632
+exit 0
+PASS thread-chat-light-wide PNG 1120x760
+PASS thread-chat-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-chat-light-wide solid-colour tree text minimum 5.87:1 (40 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-chat-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-chat --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 238.5 ms, first frame 141.54 ms, frame cpu mean 3.600 ms p50 3.615 p95 5.465 max 141.545, 471 instances
+rune: frame cpu p99 141.545 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.573 p95 4.226 ms), layout nodes 69, glyphs 431
+exit 0
+PASS thread-chat-light-narrow PNG 420x760
+PASS thread-chat-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-chat-light-narrow solid-colour tree text minimum 6.23:1 (31 runs, design-root/#0/#0/design-screen-chat/design-transcript/#0/design-messages/#2/design-read-tool/#2)
+PASS thread-chat-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-chat --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 273.0 ms, first frame 154.50 ms, frame cpu mean 5.204 ms p50 4.989 p95 8.360 max 154.500, 675 instances
+rune: frame cpu p99 154.500 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.862 p95 6.393 ms), layout nodes 87, glyphs 632
+exit 0
+PASS thread-chat-dark-wide PNG 1120x760
+PASS thread-chat-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-chat-dark-wide solid-colour tree text minimum 6.89:1 (40 runs, design-root/#0/#2/design-screen-chat/design-transcript/#0/design-messages/#0/#0)
+PASS thread-chat-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-chat --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 246.8 ms, first frame 175.52 ms, frame cpu mean 4.696 ms p50 4.785 p95 7.451 max 175.521, 471 instances
+rune: frame cpu p99 175.521 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.587 p95 5.987 ms), layout nodes 69, glyphs 431
+exit 0
+PASS thread-chat-dark-narrow PNG 420x760
+PASS thread-chat-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-chat-dark-narrow solid-colour tree text minimum 6.89:1 (31 runs, design-root/#0/#0/design-screen-chat/design-transcript/#0/design-messages/#0/#0)
+PASS thread-chat-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-chat-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 213.4 ms, first frame 172.30 ms, frame cpu mean 4.558 ms p50 4.701 p95 6.500 max 172.300, 675 instances
+rune: frame cpu p99 172.300 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.674 p95 5.535 ms), layout nodes 87, glyphs 632
+exit 0
+PASS thread-chat-high-contrast-wide PNG 1120x760
+PASS thread-chat-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-chat-high-contrast-wide solid-colour tree text minimum 11.92:1 (40 runs, design-root/#0/#2/design-screen-chat/design-transcript/#0/design-messages/#2/#3/#0)
+PASS thread-chat-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-chat-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-chat-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 221.8 ms, first frame 131.39 ms, frame cpu mean 3.734 ms p50 3.648 p95 5.518 max 131.393, 471 instances
+rune: frame cpu p99 131.393 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.553 p95 4.673 ms), layout nodes 69, glyphs 431
+exit 0
+PASS thread-chat-high-contrast-narrow PNG 420x760
+PASS thread-chat-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-chat-high-contrast-narrow solid-colour tree text minimum 11.92:1 (31 runs, design-root/#0/#0/design-screen-chat/design-transcript/#0/design-messages/#2/#3/#0)
+PASS thread-chat-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-projects --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 261.1 ms, first frame 133.23 ms, frame cpu mean 4.819 ms p50 4.724 p95 6.341 max 133.226, 675 instances
+rune: frame cpu p99 133.226 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.695 p95 5.899 ms), layout nodes 87, glyphs 632
+exit 0
+PASS thread-projects-light-wide PNG 1120x760
+PASS thread-projects-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-projects-light-wide solid-colour tree text minimum 5.87:1 (40 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-projects-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-projects --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 243.0 ms, first frame 175.07 ms, frame cpu mean 5.299 ms p50 4.970 p95 7.723 max 175.073, 608 instances
+rune: frame cpu p99 175.073 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.949 p95 6.823 ms), layout nodes 91, glyphs 563
+exit 0
+PASS thread-projects-light-narrow PNG 420x760
+PASS thread-projects-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-projects-light-narrow solid-colour tree text minimum 5.87:1 (42 runs, design-root/design-projects-drawer/design-projects-list/#1/design-project-live/#1)
+PASS thread-projects-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-projects --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 273.2 ms, first frame 132.94 ms, frame cpu mean 4.149 ms p50 4.212 p95 5.942 max 132.943, 675 instances
+rune: frame cpu p99 132.943 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.200 p95 4.861 ms), layout nodes 87, glyphs 632
+exit 0
+PASS thread-projects-dark-wide PNG 1120x760
+PASS thread-projects-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-projects-dark-wide solid-colour tree text minimum 6.89:1 (40 runs, design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#0/#0)
+PASS thread-projects-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-projects --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 188.8 ms, first frame 150.67 ms, frame cpu mean 4.569 ms p50 4.836 p95 6.094 max 150.665, 608 instances
+rune: frame cpu p99 150.665 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.798 p95 5.655 ms), layout nodes 91, glyphs 563
+exit 0
+PASS thread-projects-dark-narrow PNG 420x760
+PASS thread-projects-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-projects-dark-narrow solid-colour tree text minimum 6.89:1 (42 runs, design-root/#0/#0/design-screen-projects/design-transcript/#0/design-messages/#0/#0)
+PASS thread-projects-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-projects-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 231.5 ms, first frame 136.13 ms, frame cpu mean 4.500 ms p50 4.467 p95 6.707 max 136.127, 675 instances
+rune: frame cpu p99 136.127 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.458 p95 5.279 ms), layout nodes 87, glyphs 632
+exit 0
+PASS thread-projects-high-contrast-wide PNG 1120x760
+PASS thread-projects-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-projects-high-contrast-wide solid-colour tree text minimum 11.92:1 (40 runs, design-root/#0/#2/design-screen-projects/design-transcript/#0/design-messages/#2/#3/#0)
+PASS thread-projects-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-projects-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-projects-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 219.7 ms, first frame 180.99 ms, frame cpu mean 6.242 ms p50 6.335 p95 9.153 max 180.989, 608 instances
+rune: frame cpu p99 180.989 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.316 p95 7.291 ms), layout nodes 91, glyphs 563
+exit 0
+PASS thread-projects-high-contrast-narrow PNG 420x760
+PASS thread-projects-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-projects-high-contrast-narrow solid-colour tree text minimum 11.92:1 (42 runs, design-root/#0/#0/design-screen-projects/design-transcript/#0/design-messages/#2/#3/#0)
+PASS thread-projects-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-agents --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 216.0 ms, first frame 208.57 ms, frame cpu mean 5.075 ms p50 5.345 p95 7.150 max 208.567, 904 instances
+rune: frame cpu p99 208.567 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.318 p95 6.247 ms), layout nodes 116, glyphs 848
+exit 0
+PASS thread-agents-light-wide PNG 1120x760
+PASS thread-agents-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-agents-light-wide solid-colour tree text minimum 5.87:1 (54 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-agents-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-agents --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 261.7 ms, first frame 204.13 ms, frame cpu mean 4.703 ms p50 4.692 p95 6.669 max 204.130, 700 instances
+rune: frame cpu p99 204.130 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.648 p95 5.891 ms), layout nodes 98, glyphs 647
+exit 0
+PASS thread-agents-light-narrow PNG 420x760
+PASS thread-agents-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-agents-light-narrow solid-colour tree text minimum 6.23:1 (45 runs, design-root/#0/#0/design-screen-agents/design-transcript/#0/design-messages/#2/design-read-tool/#2)
+PASS thread-agents-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-agents --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 198.3 ms, first frame 157.79 ms, frame cpu mean 6.706 ms p50 6.519 p95 9.773 max 157.791, 904 instances
+rune: frame cpu p99 157.791 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 6.196 p95 8.528 ms), layout nodes 116, glyphs 848
+exit 0
+PASS thread-agents-dark-wide PNG 1120x760
+PASS thread-agents-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-agents-dark-wide solid-colour tree text minimum 6.89:1 (54 runs, design-root/#0/#2/design-screen-agents/design-transcript/#0/design-messages/#0/#0)
+PASS thread-agents-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-agents --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 248.4 ms, first frame 141.45 ms, frame cpu mean 5.976 ms p50 6.397 p95 8.074 max 141.455, 700 instances
+rune: frame cpu p99 141.455 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.789 p95 7.181 ms), layout nodes 98, glyphs 647
+exit 0
+PASS thread-agents-dark-narrow PNG 420x760
+PASS thread-agents-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-agents-dark-narrow solid-colour tree text minimum 6.89:1 (45 runs, design-root/#0/#0/design-screen-agents/design-transcript/#0/design-messages/#0/#0)
+PASS thread-agents-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-agents-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 197.4 ms, first frame 152.78 ms, frame cpu mean 5.158 ms p50 5.444 p95 7.798 max 152.779, 900 instances
+rune: frame cpu p99 152.779 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 5.264 p95 6.135 ms), layout nodes 116, glyphs 848
+exit 0
+PASS thread-agents-high-contrast-wide PNG 1120x760
+PASS thread-agents-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-agents-high-contrast-wide solid-colour tree text minimum 11.92:1 (54 runs, design-root/#0/#2/design-screen-agents/design-transcript/#0/design-messages/#2/#3/#0)
+PASS thread-agents-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-agents-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-agents-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 195.4 ms, first frame 143.69 ms, frame cpu mean 4.591 ms p50 4.682 p95 6.720 max 143.692, 696 instances
+rune: frame cpu p99 143.692 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.654 p95 5.679 ms), layout nodes 98, glyphs 647
+exit 0
+PASS thread-agents-high-contrast-narrow PNG 420x760
+PASS thread-agents-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-agents-high-contrast-narrow solid-colour tree text minimum 11.92:1 (45 runs, design-root/#0/#0/design-screen-agents/design-transcript/#0/design-messages/#2/#3/#0)
+PASS thread-agents-high-contrast-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-usage --size 1120x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-light-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-light-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 195.9 ms, first frame 148.71 ms, frame cpu mean 4.877 ms p50 4.764 p95 6.925 max 148.706, 497 instances
+rune: frame cpu p99 148.706 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.752 p95 5.473 ms), layout nodes 69, glyphs 477
+exit 0
+PASS thread-usage-light-wide PNG 1120x760
+PASS thread-usage-light-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-usage-light-wide solid-colour tree text minimum 5.87:1 (30 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-usage-light-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-usage --size 420x760 --scale 1 --theme light --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-light-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-light-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 275.1 ms, first frame 111.20 ms, frame cpu mean 2.830 ms p50 2.697 p95 4.500 max 111.203, 375 instances
+rune: frame cpu p99 111.203 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 2.528 p95 4.457 ms), layout nodes 51, glyphs 358
+exit 0
+PASS thread-usage-light-narrow PNG 420x760
+PASS thread-usage-light-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-usage-light-narrow solid-colour tree text minimum 6.23:1 (21 runs, design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
+PASS thread-usage-light-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-usage --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-dark-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-dark-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 285.4 ms, first frame 181.80 ms, frame cpu mean 3.833 ms p50 3.679 p95 6.135 max 181.798, 497 instances
+rune: frame cpu p99 181.798 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.534 p95 5.464 ms), layout nodes 69, glyphs 477
+exit 0
+PASS thread-usage-dark-wide PNG 1120x760
+PASS thread-usage-dark-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-usage-dark-wide solid-colour tree text minimum 6.90:1 (30 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-usage-dark-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-usage --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-dark-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-dark-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 187.1 ms, first frame 109.85 ms, frame cpu mean 3.264 ms p50 3.244 p95 5.000 max 109.855, 375 instances
+rune: frame cpu p99 109.855 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 3.212 p95 4.767 ms), layout nodes 51, glyphs 358
+exit 0
+PASS thread-usage-dark-narrow PNG 420x760
+PASS thread-usage-dark-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-usage-dark-narrow solid-colour tree text minimum 9.05:1 (21 runs, design-root/#0/#0/design-screen-usage/design-usage-scroll/#0/#0/design-usage-card/#0/#1)
+PASS thread-usage-dark-narrow PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-usage-hc --size 1120x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-high-contrast-wide.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-high-contrast-wide.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 192.5 ms, first frame 145.61 ms, frame cpu mean 4.433 ms p50 4.593 p95 7.171 max 145.608, 497 instances
+rune: frame cpu p99 145.608 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 4.564 p95 5.980 ms), layout nodes 69, glyphs 477
+exit 0
+PASS thread-usage-high-contrast-wide PNG 1120x760
+PASS thread-usage-high-contrast-wide tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-usage-high-contrast-wide solid-colour tree text minimum 14.30:1 (30 runs, design-root/#0/#0/design-projects-list/#1/design-project-live/#1)
+PASS thread-usage-high-contrast-wide PNG unique in the capture matrix
+
+> target/debug/agent-lens.exe --scene thread-design-usage-hc --size 420x760 --scale 1 --theme dark --fps 60 --at 0.25 --settle --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-high-contrast-narrow.png --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\thread-usage-high-contrast-narrow.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 16 frames at 60 fps, gpu init 180.1 ms, first frame 105.86 ms, frame cpu mean 2.124 ms p50 1.814 p95 3.915 max 105.859, 375 instances
+rune: frame cpu p99 105.859 ms, over budget 0 of 15 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 15 (the window draws none; forced cpu p50 1.760 p95 2.880 ms), layout nodes 51, glyphs 358
+exit 0
+PASS thread-usage-high-contrast-narrow PNG 420x760
+PASS thread-usage-high-contrast-narrow tree screen, viewport, scale, host appearance, accessibility and warnings
+PASS thread-usage-high-contrast-narrow solid-colour tree text minimum 16.29:1 (21 runs, design-root/#0/#0/design-screen-usage/#1/design-chat-tab/#0)
+PASS thread-usage-high-contrast-narrow PNG unique in the capture matrix
+PASS all 60 direction, screen, theme and viewport combinations captured
+
+> target/debug/agent-lens.exe --scene design-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:start --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-start.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 7 frames at 60 fps, gpu init 236.0 ms, first frame 151.51 ms, frame cpu mean 3.864 ms p50 3.678 p95 151.511 max 151.511, 553 instances
+rune: frame cpu p99 151.511 ms, over budget 0 of 6 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 6 (the window draws none; forced cpu p50 3.678 p95 5.058 ms), layout nodes 69, glyphs 513
+exit 0
+PASS keyboard-start visible keyboard focus on design-projects-trigger
+PASS keyboard-start expected popover, reduced-motion state and warnings
+
+> target/debug/agent-lens.exe --scene design-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:views --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-views.json --snap target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-views.png
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 25 frames at 60 fps, gpu init 196.3 ms, first frame 121.90 ms, frame cpu mean 2.852 ms p50 2.660 p95 4.947 max 121.896, 553 instances
+rune: frame cpu p99 121.896 ms, over budget 0 of 24 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 24 (the window draws none; forced cpu p50 2.660 p95 4.043 ms), layout nodes 69, glyphs 513
+exit 0
+PASS keyboard-views visible keyboard focus on design-views-trigger
+PASS keyboard-views expected popover, reduced-motion state and warnings
+
+> target/debug/agent-lens.exe --scene design-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:open --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-open.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 49 frames at 60 fps, gpu init 193.9 ms, first frame 140.87 ms, frame cpu mean 4.236 ms p50 4.022 p95 6.093 max 140.872, 590 instances
+rune: frame cpu p99 140.872 ms, over budget 0 of 48 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 8 (cpu p50 3.991 p95 15.201 ms), at-rest frames 40 (the window draws none; forced cpu p50 4.053 p95 4.968 ms), layout nodes 77, glyphs 543
+exit 0
+PASS keyboard-open visible keyboard focus on design-views-agents
+PASS keyboard-open expected popover, reduced-motion state and warnings
+
+> target/debug/agent-lens.exe --scene design-chat --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:returned --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-returned.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 73 frames at 60 fps, gpu init 207.2 ms, first frame 156.00 ms, frame cpu mean 4.055 ms p50 3.990 p95 5.482 max 156.003, 553 instances
+rune: frame cpu p99 17.684 ms, over budget 1 of 72 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 14 (cpu p50 3.418 p95 4.787 ms), at-rest frames 58 (the window draws none; forced cpu p50 4.109 p95 5.212 ms), layout nodes 69, glyphs 513
+exit 0
+PASS keyboard-returned visible keyboard focus on design-views-trigger
+PASS keyboard-returned expected popover, reduced-motion state and warnings
+
+> target/debug/agent-lens.exe --scene design-chat-reduced-motion --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:opening --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-reduced-opening.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 34 frames at 60 fps, gpu init 189.5 ms, first frame 124.51 ms, frame cpu mean 4.915 ms p50 4.520 p95 7.255 max 124.515, 594 instances
+rune: frame cpu p99 124.515 ms, over budget 1 of 33 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 4 (cpu p50 7.255 p95 24.366 ms), at-rest frames 29 (the window draws none; forced cpu p50 4.340 p95 5.047 ms), layout nodes 77, glyphs 543
+exit 0
+PASS keyboard-reduced-opening visible keyboard focus on design-views-agents
+PASS keyboard-reduced-opening expected popover, reduced-motion state and warnings
+PASS keyboard-reduced-opening popover fully opaque on the first frames after Enter
+
+> target/debug/agent-lens.exe --scene design-chat-reduced-motion --size 420x760 --scale 1 --theme dark --fps 60 --script docs/evidence/r1u/keyboard.json --at mark:returned --tree target\r1u-captures-56514e8399724419aecff047eaf41cba\keyboard-reduced-returned.json
+rune: GPU "AMD Radeon(TM) Graphics" (wgpu; Dx12, IntegratedGpu, 0000:30:00.0): the GPU a window would get (it drives the primary display)
+rune: 73 frames at 60 fps, gpu init 180.9 ms, first frame 124.26 ms, frame cpu mean 3.439 ms p50 3.068 p95 5.020 max 124.263, 553 instances
+rune: frame cpu p99 14.842 ms, over budget 0 of 72 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 11 (cpu p50 4.059 p95 14.842 ms), at-rest frames 61 (the window draws none; forced cpu p50 2.944 p95 4.209 ms), layout nodes 69, glyphs 513
+exit 0
+PASS keyboard-reduced-returned visible keyboard focus on design-views-trigger
+PASS keyboard-reduced-returned expected popover, reduced-motion state and warnings
+PASS Cargo.lock unchanged
+
+> cargo clippy --workspace --all-targets --offline -- -D warnings
+    Blocking waiting for file lock on build directory
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=15041b21d7f9728c9c9284be4871d6c0924f11b9#15041b21)
+    Checking agent-lens-runtime v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\runtime)
+    Checking agent-lens-ui v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\crates\ui)
+    Checking agent-lens v0.1.0 (D:\Documents\Dev\Saleh Shakib\personal\agent-lens-wt-r1u\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 29.82s
+exit 0
+
+> git diff --check
+exit 0
