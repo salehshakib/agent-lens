@@ -862,6 +862,8 @@ mod tests {
         ));
         let claude_home = dir.join("claude");
         std::fs::create_dir_all(claude_home.join("projects/p")).unwrap();
+        // CI temp dirs can be 8.3 short paths (RUNNER~1); the observer only accepts canonical roots.
+        let claude_home = claude_home.canonicalize().unwrap();
         std::fs::write(
             claude_home.join("projects/p/10000000-0000-4000-8000-000000000001.jsonl"),
             "{\"type\":\"user\",\"uuid\":\"u1\",\"sessionId\":\"10000000-0000-4000-8000-000000000001\",\"timestamp\":\"2026-01-03T10:00:00Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\"}}\n",
