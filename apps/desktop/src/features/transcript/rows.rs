@@ -5,13 +5,14 @@ use agent_lens_runtime::observation::session::{
     EvidenceState, LaneId, Row, RowId, Snapshot, TurnId,
 };
 use agent_lens_runtime::observation::{Kind, Lifecycle, Role, SourceKey, ToolDetails};
+use agent_lens_runtime::signals::{ChecksOutcome, ChecksSignal, LoopSignal, LoopState};
 use agent_lens_ui::components::{
-    agent_row, assistant_row, button, caption, label, list_row, tool_row, user_row,
+    agent_row, assistant_row, badge, button, caption, label, list_row, tool_row, user_row,
 };
 use agent_lens_ui::tokens::Tokens;
-use rune::{El, Tx, col};
+use rune::{El, Tx, col, row};
 
-use super::super::inspection;
+use super::super::inspection::{self, accounts};
 use super::super::projects::shared::{Action, Detail, Page, Projection, stable_key};
 use super::{Workspace, row_key};
 
@@ -75,6 +76,15 @@ fn timeline_scope<'a>(projection: &'a Projection, selected: &'a LaneId) -> Scope
 }
 
 pub(crate) fn build_rows(projection: &Projection, selected: &LaneId, page: Page) -> Vec<RowId> {
+    build_rows_with_filter(projection, selected, page, false)
+}
+
+pub(crate) fn build_rows_with_filter(
+    projection: &Projection,
+    selected: &LaneId,
+    page: Page,
+    signals_only: bool,
+) -> Vec<RowId> {
     let snapshot = &projection.snapshot;
     if page == Page::Chat {
         return snapshot
@@ -113,7 +123,39 @@ pub(crate) fn build_rows(projection: &Projection, selected: &LaneId, page: Page)
             }
         }
     }
-    merge_sources(snapshot, sources.into_values())
+    let merged = merge_sources(snapshot, sources.into_values());
+    if !signals_only {
+        return merged;
+    }
+
+    let mut signal_rows = BTreeSet::new();
+    for sig in projection.signals.checks_by_turn.values() {
+        match &sig.outcome {
+            ChecksOutcome::NoChecksAfterEdits { last_edit, .. } => {
+                signal_rows.insert(last_edit);
+            }
+            ChecksOutcome::LastCheckFailed {
+                last_edit,
+                last_check,
+                ..
+            }
+            | ChecksOutcome::CheckResultUnknown {
+                last_edit,
+                last_check,
+                ..
+            } => {
+                signal_rows.insert(last_edit);
+                signal_rows.insert(last_check);
+            }
+        }
+        if let Some(last_row) = turn_marker_row(snapshot, &sig.root_turn, page) {
+            signal_rows.insert(last_row);
+        }
+    }
+    merged
+        .into_iter()
+        .filter(|id| signal_rows.contains(id) || projection.signals.row_to_loop.contains_key(id))
+        .collect()
 }
 
 fn can_display(snapshot: &Snapshot, row: &Row, page: Page) -> bool {
@@ -134,6 +176,19 @@ fn can_display(snapshot: &Snapshot, row: &Row, page: Page) -> bool {
             }
             Kind::Metadata | Kind::Session(_) | Kind::Index { .. } | Kind::Usage(_) => false,
         }
+}
+
+pub(super) fn turn_marker_row<'a>(
+    snapshot: &'a Snapshot,
+    turn: &TurnId,
+    page: Page,
+) -> Option<&'a RowId> {
+    snapshot.turns.get(turn)?.rows.iter().rev().find(|id| {
+        snapshot.rows.get(*id).is_some_and(|row| {
+            (page != Page::Chat || row.current_branch != Some(false))
+                && can_display(snapshot, row, page)
+        })
+    })
 }
 
 type Time = (i64, u32);
@@ -366,7 +421,7 @@ pub(super) fn view_row(state: &Workspace, t: Tokens, row: &Row, links: &AgentLin
         .gap(t.compact)
         .focus_ring(t.focus_width, -t.focus_width, t.focus);
     if state.highlighted.as_ref() == Some(&row.id) {
-        item = item.fill(t.selected).radius(t.radius);
+        item = item.fill(t.selected).border(1.5, t.focus).radius(t.radius);
     }
     if state.page == Page::Timeline {
         let stamp = row
@@ -569,4 +624,111 @@ fn lifecycle_label<'a>(event: &'a Lifecycle, state: &Workspace) -> &'a str {
             .as_deref()
             .map_or("Lifecycle update", |status| state.display.content(status))
     }
+}
+
+pub(super) fn view_loop_group(
+    state: &Workspace,
+    t: Tokens,
+    loop_sig: &LoopSignal,
+    visible_rows: &[&RowId],
+    links: &AgentLinks<'_>,
+) -> El {
+    let key = stable_key("r1e-loop-group", &loop_sig.anchor);
+    let expanded = state.expanded_loops.contains(&loop_sig.anchor);
+    let count = loop_sig.rows.len();
+    let summary = format!(
+        "{} · repeated {count}×",
+        state.display.content(&loop_sig.target_summary)
+    );
+    let state_label = match loop_sig.state {
+        LoopState::Live => "Possible loop (live)",
+        LoopState::Historical => "Possible loop",
+    };
+    let anchor = loop_sig.anchor.clone();
+    let header_row = row()
+        .w_full()
+        .gap(t.compact)
+        .center_y()
+        .flex_wrap()
+        .child(
+            tool_row(
+                t,
+                &format!("{key}-toggle"),
+                "! Possible loop",
+                &summary,
+                if expanded { "Hide calls" } else { "Show calls" },
+                expanded,
+            )
+            .grow(1.0)
+            .on_press_tx(move |state: &mut Workspace, tx| {
+                state.act(Action::ToggleLoopGroup(anchor.clone()), tx);
+            }),
+        )
+        .child(badge(t, state_label, t.warning))
+        .child(
+            button(t, &format!("{key}-settings"), "Signal settings").on_press_tx(
+                |state: &mut Workspace, tx| {
+                    state.act(Action::OpenView(Page::Settings), tx);
+                },
+            ),
+        );
+
+    let mut group = col()
+        .key(&key)
+        .w_full()
+        .focusable(true)
+        .tab_index(-1)
+        .role("group")
+        .label(format!("Possible loop {summary}"))
+        .gap(t.compact)
+        .focus_ring(t.focus_width, -t.focus_width, t.focus)
+        .child(header_row);
+    if visible_rows
+        .iter()
+        .any(|id| state.highlighted.as_ref() == Some(*id))
+    {
+        group = group.fill(t.selected).border(1.5, t.focus).radius(t.radius);
+    }
+
+    if expanded {
+        let snapshot = &state.projection.snapshot;
+        let mut children = col().w_full().pl(t.padding).gap(t.compact);
+        for id in visible_rows {
+            if let Some(record) = snapshot.rows.get(*id) {
+                children = children.child(view_row(state, t, record, links));
+            }
+        }
+        group = group.child(children);
+    }
+    group
+}
+
+pub(super) fn view_turn_checks_marker(state: &Workspace, t: Tokens, checks: &ChecksSignal) -> El {
+    let key = stable_key("r1e-checks-marker", &checks.root_turn);
+    let prefix = key.clone();
+    let label_text = accounts::checks_outcome_text(state, &checks.outcome);
+    col()
+        .key(key)
+        .role("group")
+        .label(label_text.clone())
+        .w_full()
+        .gap(t.compact)
+        .padding(t.gap)
+        .radius(t.radius)
+        .fill(t.surface)
+        .child(
+            row()
+                .w_full()
+                .gap(t.gap)
+                .center_y()
+                .flex_wrap()
+                .child(badge(t, "Checks", t.warning))
+                .child(label(t, label_text).grow(1.0)),
+        )
+        .child(accounts::checks_evidence_links(
+            &checks.outcome,
+            t,
+            &prefix,
+            state.display.private,
+        ))
 }

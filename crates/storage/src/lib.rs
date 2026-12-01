@@ -6,10 +6,10 @@ mod database;
 mod writer;
 
 pub use database::{StoragePaths, Store};
-pub use writer::{PendingWrite, QueueError, StorageWriter, WriterStatus};
+pub use writer::{PendingWrite, QueueError, StorageWriteHandle, StorageWriter, WriterStatus};
 
 /// Retained metadata and the derived cache each track an independent schema version.
-pub const RETAINED_SCHEMA_VERSION: i64 = 3;
+pub const RETAINED_SCHEMA_VERSION: i64 = 4;
 pub const CACHE_SCHEMA_VERSION: i64 = 2;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -197,6 +197,77 @@ pub struct QuotaSnapshotRow {
     pub provenance: String,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AccountState {
+    SignedIn,
+    SignedOut,
+    ExternalConfiguration,
+    #[default]
+    Unknown,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ProfileMetadata {
+    pub profile_id: String,
+    pub label: String,
+    pub is_default_home: bool,
+    pub last_checked_at: Option<i64>,
+    pub account_state: AccountState,
+    pub unknown_reason: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ActiveProfileRecord {
+    pub provider_id: String,
+    pub profile_id: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SignalSettingsRecord {
+    pub loop_threshold: u32,
+    pub ignore_globs_json: String,
+    pub check_patterns_json: Option<String>,
+    pub project_check_patterns_json: String,
+    pub context_high_percent: u8,
+    pub context_critical_percent: u8,
+    pub context_alerts_enabled: bool,
+}
+
+impl Default for SignalSettingsRecord {
+    fn default() -> Self {
+        Self {
+            loop_threshold: 3,
+            ignore_globs_json: r#"["**/*.md","**/*.mdx","**/*.txt"]"#.to_owned(),
+            check_patterns_json: None,
+            project_check_patterns_json: "{}".to_owned(),
+            context_high_percent: 70,
+            context_critical_percent: 90,
+            context_alerts_enabled: false,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ContextAlertLevel {
+    High,
+    Critical,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ContextAlertWatermark {
+    pub alert_scope_key: String,
+    pub compaction_epoch: u64,
+    pub highest_level: ContextAlertLevel,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ShellRetainedState {
+    pub profile_metadata: Vec<ProfileMetadata>,
+    pub active_profiles: Vec<ActiveProfileRecord>,
+    pub signal_settings: SignalSettingsRecord,
+    pub context_alert_watermarks: Vec<ContextAlertWatermark>,
+}
+
 #[derive(Debug)]
 pub enum Write {
     Preferences(Preferences),
@@ -218,6 +289,16 @@ pub enum Write {
         aggregates: Vec<UsageAggregateRow>,
     },
     SaveQuotaSnapshot(QuotaSnapshotRow),
+    RegisterProfile {
+        root: ApprovedRoot,
+        profile: Profile,
+        metadata: ProfileMetadata,
+        active: Option<ActiveProfileRecord>,
+    },
+    SaveProfileMetadata(ProfileMetadata),
+    SetActiveProfile(ActiveProfileRecord),
+    SaveSignalSettings(SignalSettingsRecord),
+    SaveContextAlertWatermark(ContextAlertWatermark),
     ResetDamagedCache,
 }
 

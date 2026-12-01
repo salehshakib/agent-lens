@@ -7,6 +7,11 @@ use agent_lens_runtime::observation::session::{
 use agent_lens_runtime::observation::{
     CatalogEntry, Coverage, Provider, RootKind, SessionKey, SourceClass,
 };
+use agent_lens_runtime::signals::{ContextSignal, SignalSettings, SignalsProjection};
+use agent_lens_runtime::usage::ledger::{ContextLevel, format_tokens};
+use agent_lens_ui::components::{badge, caption};
+use agent_lens_ui::tokens::Tokens;
+use rune::El;
 
 pub(crate) const DETAIL_PAGE: usize = 100;
 
@@ -17,6 +22,7 @@ pub(crate) struct Projection {
     pub snapshot: Snapshot,
     pub ancestry: Ancestry,
     pub files: FileIndex,
+    pub signals: SignalsProjection,
     pub unavailable: BTreeMap<SessionKey, &'static str>,
     pub loading: bool,
     pub startup_error: Option<&'static str>,
@@ -32,6 +38,8 @@ pub(crate) enum Page {
     Agents,
     Usage,
     Background,
+    Accounts,
+    Settings,
 }
 
 #[derive(Clone)]
@@ -42,6 +50,10 @@ pub(crate) enum Action {
     OpenFile(FileActionId, String),
     OpenDiff(FileActionId, String),
     OpenEvidence(RowId),
+    OpenParent(LaneId, String),
+    OpenLaunchParent(LaneId, RowId),
+    CloseLaunchChooser,
+    Back,
     CloseDetail,
     OlderDetail,
     NewerDetail,
@@ -51,13 +63,23 @@ pub(crate) enum Action {
     JumpLatest,
     LoadOlderSessions,
     NextProfile,
+    FilterUnassigned,
     NextProvider,
+    ToggleSidebarWarnings,
+    ToggleTimelineSignals,
+    ToggleLoopGroup(RowId),
     OpenView(Page),
     PageViewBack,
     PageViewForward,
     FilterFiles(super::super::inspection::FileFilter),
     NextFileProvider,
     ToggleFileLane,
+    SaveSignalSettings(SignalSettings),
+    SaveSignalRules,
+    SetActiveProfile(Provider, String),
+    SaveNewProfile,
+    OpenOfficialStatusTerminal(String),
+    DismissContextAlert(String),
 }
 
 #[derive(Clone, Eq, PartialEq)]
@@ -103,6 +125,22 @@ pub(crate) fn provider(provider: Provider) -> &'static str {
         Provider::Claude => "Claude",
         Provider::Codex => "Codex",
     }
+}
+
+pub(crate) fn context_indicator(t: Tokens, signal: &ContextSignal) -> Option<El> {
+    if let Some(percent) = signal.fill.used_percent {
+        let approximate = if signal.fill.approximate { "~" } else { "" };
+        let text = format!("Context {approximate}{percent:.0}%");
+        return Some(match signal.level {
+            Some(ContextLevel::High) => badge(t, &format!("{text} · High"), t.warning),
+            Some(ContextLevel::Critical) => badge(t, &format!("{text} · Critical"), t.error),
+            None => caption(t, text),
+        });
+    }
+    signal
+        .fill
+        .input_tokens
+        .map(|input| caption(t, format!("{} context input tokens", format_tokens(input))))
 }
 
 pub(crate) fn stable_key(prefix: &str, identity: &impl Hash) -> String {

@@ -1,0 +1,274 @@
+R1E Windows verification
+CARGO_BUILD_JOBS=2, CARGO_INCREMENTAL=0, disposable TEMP/TMP, Rune credentials in memory.
+
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-rust.ps1
+Workspace dependency directions passed.
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Checking agent-lens-runtime v0.1.0 (<worktree>\crates\runtime)
+    Checking agent-lens-platform v0.1.0 (<worktree>\crates\platform)
+    Checking agent-lens-ui v0.1.0 (<worktree>\crates\ui)
+    Checking agent-lens v0.1.0 (<worktree>\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.36s
+cargo build --workspace --offline --locked
+   Compiling agent-lens-runtime v0.1.0 (<worktree>\crates\runtime)
+   Compiling agent-lens-ui v0.1.0 (<worktree>\crates\ui)
+   Compiling agent-lens v0.1.0 (<worktree>\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 33.75s
+exit 0
+
+cargo test --workspace --offline
+   Compiling agent-lens v0.1.0 (<worktree>\apps\desktop)
+   Compiling agent-lens-ui v0.1.0 (<worktree>\crates\ui)
+   Compiling agent-lens-runtime v0.1.0 (<worktree>\crates\runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.30s
+     Running unittests src\main.rs (<target>\debug\deps\agent_lens-64afb6464b72b991.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_platform-1bf8775c2e7b6760.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_runtime-b567f3b91885282b.exe)
+
+running 3 tests
+test usage::tests::quota_alert_jump_stale_and_reset ... ok
+test usage::tests::claude_dedup_and_timezone_rollover ... ok
+test usage::tests::refresh_decoder_and_relay_roundtrip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_storage-7bd9988b2b664c7b.exe)
+
+running 2 tests
+test database::tests::usage_retained_and_cache_roundtrip ... ok
+test database::tests::shell_retained_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_ui-9054fcda578e412c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
+
+cargo run --offline --locked -p agent-lens-runtime --features dev-fixtures --example r1e-verify
+   Compiling agent-lens-storage v0.1.0 (<worktree>\crates\storage)
+   Compiling agent-lens-platform v0.1.0 (<worktree>\crates\platform)
+   Compiling agent-lens-runtime v0.1.0 (<worktree>\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.26s
+     Running `<target>\debug\examples\r1e-verify.exe`
+PASS loop threshold, reset, and polling progress vs unchanged output
+PASS all three Done without checks outcomes, ignored docs, cross-lane checks, and failed turn exclusion
+PASS context thresholds, compaction reset, and single alert per epoch
+PASS generation-safe RunStats without double counting
+PASS exact parent navigation across Claude child, Codex child, multi-launch Codex, and unresolved states
+PASS observed model and effort provenance with explicit Missing state
+PASS profile validation, unassigned scope, status decoders, and scoped terminal launch spec
+exit 0
+
+cargo build --offline --locked -p agent-lens --features dev-fixtures --bin agent-lens --example r1e-desktop-verify
+   Compiling agent-lens-runtime v0.1.0 (<worktree>\crates\runtime)
+   Compiling agent-lens-ui v0.1.0 (<worktree>\crates\ui)
+   Compiling agent-lens v0.1.0 (<worktree>\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 44.34s
+exit 0
+
+cargo run --offline --locked -p agent-lens --features dev-fixtures --example r1e-desktop-verify -- --print-keys
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.13s
+     Running `<target>\debug\examples\r1e-desktop-verify.exe --print-keys`
+claude=r1c-project-session-3bae96451cff292d
+sub=r1c-project-session-e37bfb5ac7e7553b
+codex=r1c-project-session-b5fcafd5656dd361
+codex_child=r1c-project-session-143e630f67411510
+agent_sub=r1c-agent-e37bfb5ac7e7553b
+sidebar_child_parent=r1e-sidebar-open-parent-143e630f67411510
+loop_toggle=r1e-loop-group-45c5af254b943624-toggle
+sub_spawn=r1c-row-653405fc770483c2
+child_spawn=r1c-row-3191fa0b23c636a3
+launch_spawn=r1c-row-7b4bdb80579da21b
+exit 0
+
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1e/capture.ps1
+PASS seeded disposable regular-executable state with two approved profiles
+rune: 43 frames at 60 fps, gpu init 238.9 ms, first frame 135.86 ms, frame cpu mean 11.561 ms p50 10.514 p95 23.706 max 135.856, 1218 instances
+rune: frame cpu p99 135.856 ms, over budget 8 of 42 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 26 (cpu p50 14.009 p95 20.290 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.570 p95 4.940 ms), layout nodes 206, glyphs 1162
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap app-dark.png
+PASS app-dark from the regular executable (2552 ms including startup and capture)
+rune: 121 frames at 60 fps, gpu init 236.5 ms, first frame 135.39 ms, frame cpu mean 11.711 ms p50 10.745 p95 18.517 max 135.389, 1191 instances
+rune: frame cpu p99 64.069 ms, over budget 8 of 120 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 93 (cpu p50 11.327 p95 18.217 ms), at-rest frames 27 (the window draws none; forced cpu p50 4.847 p95 11.833 ms), layout nodes 188, glyphs 1138
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap timeline-signals-dark.png
+PASS timeline-signals-dark from the regular executable (2780 ms including startup and capture)
+rune: 145 frames at 60 fps, gpu init 227.1 ms, first frame 136.57 ms, frame cpu mean 10.996 ms p50 10.365 p95 19.034 max 136.569, 840 instances
+rune: frame cpu p99 64.016 ms, over budget 11 of 144 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 110 (cpu p50 11.007 p95 19.034 ms), at-rest frames 34 (the window draws none; forced cpu p50 5.505 p95 12.777 ms), layout nodes 141, glyphs 802
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap parent-chooser-dark.png
+PASS parent-chooser-dark from the regular executable (2912 ms including startup and capture)
+rune: 97 frames at 60 fps, gpu init 252.1 ms, first frame 137.59 ms, frame cpu mean 11.810 ms p50 10.617 p95 20.883 max 137.592, 1251 instances
+rune: frame cpu p99 64.895 ms, over budget 14 of 96 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 69 (cpu p50 10.928 p95 21.741 ms), at-rest frames 27 (the window draws none; forced cpu p50 5.045 p95 13.686 ms), layout nodes 161, glyphs 1208
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap agent-map-dark.png
+PASS agent-map-dark from the regular executable (2550 ms including startup and capture)
+rune: 121 frames at 60 fps, gpu init 219.1 ms, first frame 133.51 ms, frame cpu mean 12.033 ms p50 11.052 p95 23.939 max 133.506, 1546 instances
+rune: frame cpu p99 72.333 ms, over budget 10 of 120 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 93 (cpu p50 11.662 p95 20.497 ms), at-rest frames 27 (the window draws none; forced cpu p50 4.693 p95 12.311 ms), layout nodes 202, glyphs 1490
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap agent-detail-dark.png
+PASS agent-detail-dark from the regular executable (2840 ms including startup and capture)
+rune: 43 frames at 60 fps, gpu init 231.8 ms, first frame 163.13 ms, frame cpu mean 10.257 ms p50 8.508 p95 25.882 max 163.135, 1339 instances
+rune: frame cpu p99 163.135 ms, over budget 2 of 42 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 26 (cpu p50 9.163 p95 16.297 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.324 p95 6.923 ms), layout nodes 159, glyphs 1295
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap accounts-dark.png
+PASS accounts-dark from the regular executable (1825 ms including startup and capture)
+rune: 43 frames at 60 fps, gpu init 232.8 ms, first frame 133.47 ms, frame cpu mean 8.232 ms p50 7.720 p95 23.241 max 133.472, 1219 instances
+rune: frame cpu p99 133.472 ms, over budget 2 of 42 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 26 (cpu p50 8.167 p95 11.859 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.537 p95 5.289 ms), layout nodes 145, glyphs 1178
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap settings-dark.png
+PASS settings-dark from the regular executable (1774 ms including startup and capture)
+rune: 79 frames at 60 fps, gpu init 245.0 ms, first frame 132.86 ms, frame cpu mean 7.616 ms p50 7.513 p95 12.328 max 132.861, 1374 instances
+rune: frame cpu p99 59.233 ms, over budget 2 of 78 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 43 (cpu p50 7.922 p95 12.328 ms), at-rest frames 35 (the window draws none; forced cpu p50 5.010 p95 6.024 ms), layout nodes 145, glyphs 1337
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap settings-stats-dark.png
+PASS settings-stats-dark from the regular executable (1968 ms including startup and capture)
+rune: 43 frames at 60 fps, gpu init 241.1 ms, first frame 128.73 ms, frame cpu mean 9.209 ms p50 8.578 p95 19.931 max 128.731, 1339 instances
+rune: frame cpu p99 128.731 ms, over budget 2 of 42 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 26 (cpu p50 8.804 p95 15.117 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.543 p95 10.463 ms), layout nodes 159, glyphs 1295
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme light --snap accounts-light.png
+PASS accounts-light from the regular executable (1778 ms including startup and capture)
+rune: 67 frames at 60 fps, gpu init 248.3 ms, first frame 89.41 ms, frame cpu mean 7.266 ms p50 5.590 p95 11.663 max 89.407, 612 instances
+rune: frame cpu p99 55.476 ms, over budget 2 of 66 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 50 (cpu p50 6.296 p95 11.663 ms), at-rest frames 16 (the window draws none; forced cpu p50 2.107 p95 3.584 ms), layout nodes 88, glyphs 590
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 420x760 --theme dark --snap accounts-narrow-dark.png
+PASS accounts-narrow-dark from the regular executable (1312 ms including startup and capture)
+rune: 127 frames at 60 fps, gpu init 283.7 ms, first frame 155.00 ms, frame cpu mean 10.372 ms p50 9.672 p95 16.698 max 155.002, 1667 instances
+rune: frame cpu p99 93.035 ms, over budget 6 of 126 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 110 (cpu p50 9.853 p95 16.698 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.857 p95 8.992 ms), layout nodes 224, glyphs 1617
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap usage-dark.png
+PASS usage-dark from the regular executable (2859 ms including startup and capture)
+rune: 151 frames at 60 fps, gpu init 229.8 ms, first frame 153.44 ms, frame cpu mean 9.862 ms p50 9.576 p95 16.370 max 153.440, 1582 instances
+rune: frame cpu p99 68.606 ms, over budget 6 of 150 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 127 (cpu p50 9.747 p95 15.714 ms), at-rest frames 23 (the window draws none; forced cpu p50 4.715 p95 14.313 ms), layout nodes 224, glyphs 1541
+PASS regular executable joined the observation worker, runtime and storage
+exit 0 agent-lens.exe --r1c-launch <disposable> --size 1440x900 --theme dark --snap usage-models-dark.png
+PASS usage-models-dark from the regular executable (2996 ms including startup and capture)
+exit 0
+
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1e/verify-headless.ps1
+rune: 100 frames at 60 fps, gpu init 163.4 ms, first frame 258.16 ms, frame cpu mean 12.890 ms p50 11.386 p95 21.067 max 258.164, 1288 instances
+rune: frame cpu p99 52.751 ms, over budget 12 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 12.241 p95 21.067 ms), at-rest frames 16 (the window draws none; forced cpu p50 9.127 p95 10.235 ms), layout nodes 173, glyphs 1234
+TREE timeline-signals host_elapsed_ms=1867
+PASS Signals and Has warnings filters show the loop group and checks evidence links
+rune: 124 frames at 60 fps, gpu init 159.0 ms, first frame 212.08 ms, frame cpu mean 12.730 ms p50 11.673 p95 20.436 max 212.080, 1682 instances
+rune: frame cpu p99 56.975 ms, over budget 11 of 123 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 107 (cpu p50 12.050 p95 20.436 ms), at-rest frames 16 (the window draws none; forced cpu p50 7.042 p95 9.262 ms), layout nodes 216, glyphs 1624
+TREE timeline-loop-expanded host_elapsed_ms=2138
+PASS Repeated calls expand in the Timeline group
+rune: 196 frames at 60 fps, gpu init 149.3 ms, first frame 212.55 ms, frame cpu mean 11.518 ms p50 10.718 p95 19.534 max 212.550, 1018 instances
+rune: frame cpu p99 27.427 ms, over budget 26 of 195 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 170 (cpu p50 11.310 p95 19.892 ms), at-rest frames 25 (the window draws none; forced cpu p50 6.998 p95 9.489 ms), layout nodes 129, glyphs 976
+TREE parent-chooser host_elapsed_ms=2773
+PASS Resumed Codex shows both verified launches and focuses the newest choice
+rune: 220 frames at 60 fps, gpu init 197.2 ms, first frame 269.02 ms, frame cpu mean 11.160 ms p50 10.849 p95 19.341 max 269.018, 1323 instances
+rune: frame cpu p99 27.732 ms, over budget 20 of 219 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 193 (cpu p50 11.296 p95 19.341 ms), at-rest frames 26 (the window draws none; forced cpu p50 6.866 p95 8.197 ms), layout nodes 193, glyphs 1262
+TREE linked-parent host_elapsed_ms=3121
+PASS Session header Open parent focuses the exact linked Bash launch
+rune: 244 frames at 60 fps, gpu init 196.1 ms, first frame 283.64 ms, frame cpu mean 11.855 ms p50 11.557 p95 18.281 max 283.640, 870 instances
+rune: frame cpu p99 28.329 ms, over budget 36 of 243 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 217 (cpu p50 11.858 p95 18.281 ms), at-rest frames 26 (the window draws none; forced cpu p50 8.004 p95 12.801 ms), layout nodes 116, glyphs 825
+TREE linked-back host_elapsed_ms=3556
+PASS Back restores linked session, Timeline, both filters and the original focus
+rune: 88 frames at 60 fps, gpu init 148.6 ms, first frame 242.36 ms, frame cpu mean 11.524 ms p50 10.408 p95 20.649 max 242.362, 1558 instances
+rune: frame cpu p99 42.644 ms, over budget 9 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 57 (cpu p50 11.786 p95 20.649 ms), at-rest frames 30 (the window draws none; forced cpu p50 7.696 p95 10.094 ms), layout nodes 200, glyphs 1502
+TREE agent-detail host_elapsed_ms=1569
+PASS Agent map detail has the parent action, stable profile and missing effort
+rune: 112 frames at 60 fps, gpu init 164.9 ms, first frame 282.69 ms, frame cpu mean 12.066 ms p50 10.840 p95 18.840 max 282.690, 1235 instances
+rune: frame cpu p99 43.614 ms, over budget 15 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 81 (cpu p50 13.321 p95 19.436 ms), at-rest frames 30 (the window draws none; forced cpu p50 7.390 p95 9.294 ms), layout nodes 206, glyphs 1178
+TREE claude-subagent-parent host_elapsed_ms=1978
+PASS Agent map Open parent focuses the exact Claude Agent call
+rune: 136 frames at 60 fps, gpu init 147.7 ms, first frame 220.95 ms, frame cpu mean 13.804 ms p50 14.348 p95 22.244 max 220.953, 1562 instances
+rune: frame cpu p99 44.952 ms, over budget 28 of 135 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 105 (cpu p50 15.197 p95 23.432 ms), at-rest frames 30 (the window draws none; forced cpu p50 7.762 p95 10.118 ms), layout nodes 200, glyphs 1502
+TREE claude-subagent-back host_elapsed_ms=2399
+PASS Back restores the Agent map detail and parent-action focus
+rune: 112 frames at 60 fps, gpu init 144.6 ms, first frame 219.99 ms, frame cpu mean 11.369 ms p50 10.460 p95 19.764 max 219.990, 701 instances
+rune: frame cpu p99 37.426 ms, over budget 9 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 90 (cpu p50 11.279 p95 20.353 ms), at-rest frames 21 (the window draws none; forced cpu p50 7.583 p95 10.009 ms), layout nodes 126, glyphs 663
+TREE codex-child-parent host_elapsed_ms=1808
+PASS Timeline lane Open parent focuses the recorded Codex child spawn
+rune: 40 frames at 60 fps, gpu init 208.6 ms, first frame 245.38 ms, frame cpu mean 11.202 ms p50 9.221 p95 20.198 max 245.378, 719 instances
+rune: frame cpu p99 245.378 ms, over budget 2 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 14.106 p95 20.198 ms), at-rest frames 16 (the window draws none; forced cpu p50 6.977 p95 9.221 ms), layout nodes 129, glyphs 675
+TREE sidebar-parent host_elapsed_ms=1089
+PASS Sidebar Open parent focuses the same exact Codex spawn
+rune: 40 frames at 60 fps, gpu init 149.9 ms, first frame 215.36 ms, frame cpu mean 12.026 ms p50 10.678 p95 18.385 max 215.358, 1334 instances
+rune: frame cpu p99 215.358 ms, over budget 4 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 13.100 p95 18.385 ms), at-rest frames 16 (the window draws none; forced cpu p50 7.729 p95 10.678 ms), layout nodes 187, glyphs 1281
+TREE accounts host_elapsed_ms=995
+PASS Accounts projects simulated signed-out, unverified Unknown, Unassigned and the terminal action
+rune: 40 frames at 60 fps, gpu init 173.6 ms, first frame 212.17 ms, frame cpu mean 11.570 ms p50 10.149 p95 17.326 max 212.168, 1291 instances
+rune: frame cpu p99 212.168 ms, over budget 2 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 12.534 p95 17.326 ms), at-rest frames 16 (the window draws none; forced cpu p50 8.000 p95 10.149 ms), layout nodes 173, glyphs 1240
+TREE settings host_elapsed_ms=1011
+PASS Settings exposes signal controls with context alerts off and generation-safe counts
+rune: 40 frames at 60 fps, gpu init 160.1 ms, first frame 265.75 ms, frame cpu mean 15.881 ms p50 12.335 p95 25.564 max 265.751, 1756 instances
+rune: frame cpu p99 265.751 ms, over budget 17 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 19.174 p95 25.564 ms), at-rest frames 16 (the window draws none; forced cpu p50 7.652 p95 11.612 ms), layout nodes 245, glyphs 1698
+TREE usage host_elapsed_ms=1241
+PASS Usage projects stable profile labels, Unassigned and missing model provenance
+rune: 1 frames at 60 fps, gpu init 144.1 ms, first frame 210.30 ms, frame cpu mean 210.296 ms p50 210.296 p95 210.296 max 210.296, 1329 instances
+rune: frame cpu p99 210.296 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 187, glyphs 1281
+TREE accounts-light host_elapsed_ms=507
+rune: 1 frames at 60 fps, gpu init 156.4 ms, first frame 173.62 ms, frame cpu mean 173.622 ms p50 173.622 p95 173.622 max 173.622, 619 instances
+rune: frame cpu p99 173.622 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 107, glyphs 595
+TREE accounts-narrow host_elapsed_ms=477
+PASS Accounts renders in light and narrow dark appearances
+exit 0

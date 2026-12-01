@@ -9,11 +9,12 @@ use std::time::SystemTime;
 
 use agent_lens_runtime::observation::session::{AncestryIssue, LaneId};
 use agent_lens_runtime::observation::{Coverage, RootKind, SourceClass, SourceState};
-use agent_lens_ui::components::{Notice, button, caption, card, heading, list_row, notice};
+use agent_lens_ui::components::{Notice, badge, button, caption, heading, list_row, notice};
 use agent_lens_ui::tokens::Tokens;
-use rune::{Cx, El, ScrollSpec, col, row, text_input};
+use rune::{Color, Cx, El, ScrollSpec, col, row, text_input};
 
 use self::shared::{Action, Display, Page, Projection, provider, stable_key, transcript_source};
+use super::inspection::accounts;
 use super::transcript::Workspace;
 use sidebar_catalog::{
     LaneTree, Period, directly_live, matches_scope, matches_search, period, project, title,
@@ -57,7 +58,13 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
         .iter()
         .filter(|entry| {
             matches_scope(&entry.key, state.profile.as_ref(), state.provider)
-                && matches_search(projection, entry, state.display, &query)
+                && (matches_search(projection, entry, state.display, &query)
+                    || state
+                        .profile_label(&entry.key.scope)
+                        .to_lowercase()
+                        .contains(&query))
+                && (!state.sidebar_has_warnings
+                    || projection.signals.session_has_warning(&entry.key))
         })
         .map(|entry| &entry.key)
         .collect::<BTreeSet<_>>();
@@ -143,11 +150,23 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
                     .label(period.label())
                     .gap(t.compact)
                     .w_full()
-                    .child(caption(t, period.label()).role("heading").level(4))
+                    .child(
+                        caption(t, period.label())
+                            .role("heading")
+                            .level(4)
+                            .px(t.gap),
+                    )
                     .children(lanes.iter().map(|lane| rows.subtree(lane))),
             );
         }
-        scroll = scroll.child(card(t, &key, title, "", block));
+        scroll = scroll.child(
+            col()
+                .key(key)
+                .w_full()
+                .gap(t.compact)
+                .child(caption(t, title).role("heading").level(3).px(t.gap))
+                .child(block),
+        );
     }
     if has_more {
         scroll = scroll
@@ -195,11 +214,21 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
         .child(scroll)
 }
 
+fn rail_action(t: Tokens, key: &str, label: &str, active: bool, action: Action) -> El {
+    button(t, key, label)
+        .fill(if active {
+            t.selected
+        } else {
+            Color::TRANSPARENT
+        })
+        .on_press_tx(move |state: &mut Workspace, tx| state.act(action.clone(), tx))
+}
+
 fn filters(state: &Workspace, t: Tokens) -> El {
-    let profile = state
-        .profile
-        .as_ref()
-        .map_or("All profiles", |profile| state.display.profile(profile));
+    let profile = state.profile.as_ref().map_or_else(
+        || "All profiles".to_owned(),
+        |profile| state.profile_label(profile),
+    );
     let adapter = state.provider.map_or("All providers", provider);
     let mut controls = col().gap(t.compact).w_full();
     if !state.display.private {
@@ -226,22 +255,68 @@ fn filters(state: &Workspace, t: Tokens) -> El {
                 .w_full()
                 .gap(t.compact)
                 .child(
-                    button(t, "r1c-next-profile", profile)
-                        .description("Cycle profile filter")
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .on_press_tx(|state: &mut Workspace, tx| {
-                            state.act(Action::NextProfile, tx)
-                        }),
+                    rail_action(
+                        t,
+                        "r1c-next-profile",
+                        &profile,
+                        state.profile.is_some(),
+                        Action::NextProfile,
+                    )
+                    .description("Cycle profile filter")
+                    .grow(1.0)
+                    .min_w(0.0),
                 )
                 .child(
-                    button(t, "r1c-next-provider", adapter)
-                        .description("Cycle provider filter")
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .on_press_tx(|state: &mut Workspace, tx| {
-                            state.act(Action::NextProvider, tx)
-                        }),
+                    rail_action(
+                        t,
+                        "r1c-next-provider",
+                        adapter,
+                        state.provider.is_some(),
+                        Action::NextProvider,
+                    )
+                    .description("Cycle provider filter")
+                    .grow(1.0)
+                    .min_w(0.0),
+                ),
+        )
+        .child(
+            rail_action(
+                t,
+                "r1e-filter-warnings",
+                if state.sidebar_has_warnings {
+                    "Has warnings: On"
+                } else {
+                    "Has warnings"
+                },
+                state.sidebar_has_warnings,
+                Action::ToggleSidebarWarnings,
+            )
+            .description("Show only sessions with active run signals")
+            .self_start(),
+        )
+        .child(
+            row()
+                .w_full()
+                .gap(t.compact)
+                .child(
+                    rail_action(
+                        t,
+                        "r1c-project-usage",
+                        "Usage",
+                        state.page == Page::Usage,
+                        Action::OpenView(Page::Usage),
+                    )
+                    .grow(1.0),
+                )
+                .child(
+                    rail_action(
+                        t,
+                        "r1c-project-tasks",
+                        "Background tasks",
+                        state.page == Page::Background,
+                        Action::OpenView(Page::Background),
+                    )
+                    .grow(1.0),
                 ),
         )
         .child(
@@ -249,18 +324,24 @@ fn filters(state: &Workspace, t: Tokens) -> El {
                 .w_full()
                 .gap(t.compact)
                 .child(
-                    button(t, "r1c-project-usage", "Usage")
-                        .grow(1.0)
-                        .on_press_tx(|state: &mut Workspace, tx| {
-                            state.act(Action::OpenView(Page::Usage), tx)
-                        }),
+                    rail_action(
+                        t,
+                        "r1e-project-accounts",
+                        "Accounts",
+                        state.page == Page::Accounts,
+                        Action::OpenView(Page::Accounts),
+                    )
+                    .grow(1.0),
                 )
                 .child(
-                    button(t, "r1c-project-tasks", "Background tasks")
-                        .grow(1.0)
-                        .on_press_tx(|state: &mut Workspace, tx| {
-                            state.act(Action::OpenView(Page::Background), tx)
-                        }),
+                    rail_action(
+                        t,
+                        "r1e-project-settings",
+                        "Settings",
+                        state.page == Page::Settings,
+                        Action::OpenView(Page::Settings),
+                    )
+                    .grow(1.0),
                 ),
         )
 }
@@ -339,7 +420,7 @@ impl SessionRows<'_> {
         let mut description = format!(
             "{} · {}",
             provider(lane.session.provider),
-            display.profile(&lane.session.scope),
+            self.state.profile_label(&lane.session.scope),
         );
         if depth != 0 && (lane.session != root.session || self.tree.parents.contains_key(lane)) {
             description.push_str(" · Child lane");
@@ -379,7 +460,12 @@ impl SessionRows<'_> {
         }
         let selected = self.state.selected.as_ref() == Some(lane);
         let key = session_key(lane);
-        if display.private {
+        let parent_key = stable_key("r1e-sidebar-open-parent", lane);
+        let parent_action = (!display.private)
+            .then(|| accounts::open_parent_button(self.state, t, lane, &parent_key))
+            .flatten()
+            .map(|control| control.fill(Color::TRANSPARENT));
+        let row_item = if display.private {
             description.push_str(" · Transcript links are hidden in Private display");
             list_row(t, &key, &title, &description, selected).disabled(true)
         } else {
@@ -387,7 +473,51 @@ impl SessionRows<'_> {
             list_row(t, &key, &title, &description, selected).on_press_tx(
                 move |state: &mut Workspace, tx| state.act(Action::OpenLane(lane.clone()), tx),
             )
+        };
+        let loop_warning = (!projection.signals.live_loops_for_lane(lane).is_empty())
+            .then(|| badge(t, "Possible loop", t.warning));
+        let checks_warning = lane
+            .agent
+            .is_none()
+            .then(|| {
+                projection
+                    .signals
+                    .session_latest_checks
+                    .get(&lane.session)
+                    .map(|check| {
+                        badge(
+                            t,
+                            &accounts::checks_outcome_text(self.state, &check.outcome),
+                            t.warning,
+                        )
+                    })
+            })
+            .flatten();
+        let context_warning = projection
+            .signals
+            .contexts
+            .get(lane)
+            .filter(|ctx| ctx.level.is_some())
+            .and_then(|ctx| shared::context_indicator(t, ctx));
+        if parent_action.is_none()
+            && loop_warning.is_none()
+            && checks_warning.is_none()
+            && context_warning.is_none()
+        {
+            return row_item;
         }
+        col().w_full().gap(t.compact).child(row_item).child(
+            row()
+                .w_full()
+                .px(t.gap)
+                .gap(t.compact)
+                .center_y()
+                .flex_wrap()
+                .children(loop_warning)
+                .children(checks_warning)
+                .children(context_warning)
+                .children(parent_action),
+        )
     }
 }
 
@@ -421,7 +551,6 @@ fn coverage(state: &Workspace, t: Tokens) -> El {
         .w_full()
         .gap(t.compact)
         .child(caption(t, "Source coverage").role("heading").level(3));
-    let display = state.display;
     let sources = state
         .projection
         .coverage
@@ -451,7 +580,7 @@ fn coverage(state: &Workspace, t: Tokens) -> El {
         let text = format!(
             "{} · {} · {} · {}",
             provider(item.provider),
-            display.profile(&item.scope),
+            state.profile_label(&item.scope),
             coverage_source(item),
             coverage_state(item.state),
         );

@@ -23,6 +23,7 @@ const MAX_WINDOWS_PATH_UNITS: usize = 32_767;
 pub(crate) struct ValidatedLaunch {
     executable_file: File,
     cwd_file: File,
+    pub(crate) executable_path: PathBuf,
     cwd_path: PathBuf,
     pub(crate) executable: Vec<u16>,
     pub(crate) cwd: Vec<u16>,
@@ -41,8 +42,21 @@ impl ValidatedLaunch {
             cwd: wide_z(cwd_path.as_os_str())?,
             command_line: command_line(&executable_path, &spec.args)?,
             environment: environment_block(&spec.environment)?,
+            executable_path,
             cwd_path,
         })
+    }
+
+    pub(crate) fn pin_executable(&self) -> io::Result<File> {
+        self.executable_file.try_clone()
+    }
+
+    pub(crate) fn terminal_arguments(args: &[OsString]) -> io::Result<OsString> {
+        let mut units = Vec::new();
+        append_arguments(&mut units, args)?;
+        Ok(OsString::from_wide(
+            units.strip_prefix(&[u16::from(b' ')]).unwrap_or(&units),
+        ))
     }
 
     pub(crate) fn verify_opened_paths(&self, process: HANDLE) -> io::Result<()> {
@@ -122,6 +136,10 @@ fn open_local_path(path: &Path, directory: bool) -> io::Result<(File, PathBuf)> 
     Ok((file, resolved))
 }
 
+pub fn canonical_local_directory(path: &Path) -> io::Result<PathBuf> {
+    open_local_path(path, true).map(|(_, canonical)| canonical)
+}
+
 fn require_exe(path: &Path) -> io::Result<()> {
     if path
         .extension()
@@ -173,13 +191,21 @@ fn wide_z(text: &OsStr) -> io::Result<Vec<u16>> {
 }
 
 fn command_line(program: &Path, args: &[OsString]) -> io::Result<Vec<u16>> {
+    // argv[0] uses the Windows image-name rule. The remaining values use CRT quoting.
+    let mut result = vec![u16::from(b'"')];
+    result.extend(program.as_os_str().encode_wide());
+    result.push(u16::from(b'"'));
+    append_arguments(&mut result, args)?;
+    result.push(0);
+    if result.len() > MAX_WINDOWS_PATH_UNITS {
+        return Err(invalid("launch command line is too long"));
+    }
+    Ok(result)
+}
+
+fn append_arguments(result: &mut Vec<u16>, args: &[OsString]) -> io::Result<()> {
     const QUOTE: u16 = b'"' as u16;
     const BACKSLASH: u16 = b'\\' as u16;
-
-    // argv[0] uses the Windows image-name rule. The remaining values use CRT quoting.
-    let mut result = vec![QUOTE];
-    result.extend(program.as_os_str().encode_wide());
-    result.push(QUOTE);
     for arg in args {
         result.extend([u16::from(b' '), QUOTE]);
         let mut backslashes = 0;
@@ -199,11 +225,7 @@ fn command_line(program: &Path, args: &[OsString]) -> io::Result<Vec<u16>> {
         result.extend(std::iter::repeat_n(BACKSLASH, backslashes * 2));
         result.push(QUOTE);
     }
-    result.push(0);
-    if result.len() > MAX_WINDOWS_PATH_UNITS {
-        return Err(invalid("launch command line is too long"));
-    }
-    Ok(result)
+    Ok(())
 }
 
 fn environment_block(entries: &[(OsString, OsString)]) -> io::Result<Vec<u16>> {

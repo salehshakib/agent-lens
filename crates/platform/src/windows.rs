@@ -1,6 +1,9 @@
+use std::ffi::OsString;
 use std::io;
 use std::mem::{size_of, size_of_val};
+use std::os::windows::ffi::OsStringExt;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+use std::path::PathBuf;
 use std::ptr::{null, null_mut};
 
 use tokio::process::{ChildStderr, ChildStdin, ChildStdout};
@@ -15,13 +18,14 @@ use windows_sys::Win32::System::JobObjects::{
     TerminateJobObject,
 };
 use windows_sys::Win32::System::Pipes::CreatePipe;
+use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
 use windows_sys::Win32::System::Threading::{
-    CREATE_NO_WINDOW, CREATE_SUSPENDED, CREATE_UNICODE_ENVIRONMENT, CreateProcessW,
-    DeleteProcThreadAttributeList, EXTENDED_STARTUPINFO_PRESENT, GetExitCodeProcess,
-    GetProcessTimes, InitializeProcThreadAttributeList, LPPROC_THREAD_ATTRIBUTE_LIST,
-    PROC_THREAD_ATTRIBUTE_HANDLE_LIST, PROC_THREAD_ATTRIBUTE_JOB_LIST, PROCESS_INFORMATION,
-    ResumeThread, STARTF_USESTDHANDLES, STARTUPINFOEXW, STARTUPINFOW, UpdateProcThreadAttribute,
-    WaitForSingleObject,
+    CREATE_NEW_CONSOLE, CREATE_NO_WINDOW, CREATE_SUSPENDED, CREATE_UNICODE_ENVIRONMENT,
+    CreateProcessW, DeleteProcThreadAttributeList, EXTENDED_STARTUPINFO_PRESENT,
+    GetExitCodeProcess, GetProcessTimes, InitializeProcThreadAttributeList,
+    LPPROC_THREAD_ATTRIBUTE_LIST, PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+    PROC_THREAD_ATTRIBUTE_JOB_LIST, PROCESS_INFORMATION, ResumeThread, STARTF_USESTDHANDLES,
+    STARTUPINFOEXW, STARTUPINFOW, TerminateProcess, UpdateProcThreadAttribute, WaitForSingleObject,
 };
 
 use crate::launch::ValidatedLaunch;
@@ -164,6 +168,123 @@ pub fn spawn(spec: &LaunchSpec) -> io::Result<(OwnedProcess, ProcessIo)> {
     ))
 }
 
+/// Validate a launch specification without spawning a child process.
+pub fn validate_launch(spec: &LaunchSpec) -> io::Result<()> {
+    let _ = ValidatedLaunch::new(spec)?;
+    Ok(())
+}
+
+/// Launch a user-visible terminal window bound to the validated executable, neutral cwd,
+/// and per-child environment without capturing terminal output.
+pub fn open_scoped_terminal(spec: &LaunchSpec) -> io::Result<ProcessIdentity> {
+    // Pass the CRT-quoted argument string as data. No provider value is part of the script.
+    // Keep the validated image pinned until Process.Start has opened it in this console.
+    const SCRIPT: &str = concat!(
+        "$pin = [Microsoft.Win32.SafeHandles.SafeFileHandle]::new([IntPtr][long]$env:AGENT_LENS_TERM_PIN, $true); ",
+        "$info = [Diagnostics.ProcessStartInfo]::new($env:AGENT_LENS_TERM_EXE, $env:AGENT_LENS_TERM_ARGS); ",
+        "$info.UseShellExecute = $false; ",
+        "$env:AGENT_LENS_TERM_PIN = $null; $env:AGENT_LENS_TERM_EXE = $null; $env:AGENT_LENS_TERM_ARGS = $null; ",
+        "try { $child = [Diagnostics.Process]::Start($info) } finally { $pin.Dispose() }; ",
+        "if ($null -ne $child) { $child.WaitForExit(); $child.Dispose() }",
+    );
+    let launch = ValidatedLaunch::new(spec)?;
+    let pin = launch.pin_executable()?;
+    let handles = [pin.as_raw_handle()];
+    make_inheritable(&handles)?;
+    let mut env = spec.environment.clone();
+    env.extend([
+        (
+            "AGENT_LENS_TERM_EXE".into(),
+            launch.executable_path.as_os_str().to_owned(),
+        ),
+        (
+            "AGENT_LENS_TERM_ARGS".into(),
+            ValidatedLaunch::terminal_arguments(&spec.args)?,
+        ),
+        (
+            "AGENT_LENS_TERM_PIN".into(),
+            (handles[0] as isize).to_string().into(),
+        ),
+    ]);
+    let mut shell = ValidatedLaunch::new(&LaunchSpec {
+        executable: powershell_path()?,
+        cwd: spec.cwd.clone(),
+        args: ["-NoLogo", "-NoProfile", "-NoExit", "-Command", SCRIPT]
+            .into_iter()
+            .map(OsString::from)
+            .collect(),
+        environment: env,
+    })?;
+    let mut attributes = Attributes::new(&handles, &[])?;
+    let startup = STARTUPINFOEXW {
+        StartupInfo: STARTUPINFOW {
+            cb: size_of::<STARTUPINFOEXW>() as u32,
+            ..STARTUPINFOW::default()
+        },
+        lpAttributeList: attributes.raw(),
+    };
+    let mut process_info = PROCESS_INFORMATION::default();
+    // SAFETY: ValidatedLaunch owns the terminated UTF-16 inputs. The attribute list restricts
+    // inheritance to the executable pin, and no standard handles are redirected.
+    checked(unsafe {
+        CreateProcessW(
+            shell.executable.as_ptr(),
+            shell.command_line.as_mut_ptr(),
+            null(),
+            null(),
+            1,
+            CREATE_NEW_CONSOLE
+                | CREATE_SUSPENDED
+                | CREATE_UNICODE_ENVIRONMENT
+                | EXTENDED_STARTUPINFO_PRESENT,
+            shell.environment.as_ptr().cast(),
+            shell.cwd.as_ptr(),
+            (&raw const startup).cast(),
+            &mut process_info,
+        )
+    })?;
+    // SAFETY: CreateProcessW returned owned process and thread handles.
+    let (process, thread) = unsafe {
+        (
+            OwnedHandle::from_raw_handle(process_info.hProcess),
+            OwnedHandle::from_raw_handle(process_info.hThread),
+        )
+    };
+    let result = (|| {
+        let raw = process.as_raw_handle();
+        shell.verify_opened_paths(raw)?;
+        let creation_time = creation_time(raw)?;
+        // SAFETY: this is the retained primary thread of the just-created suspended shell.
+        match unsafe { ResumeThread(thread.as_raw_handle()) } {
+            1 => Ok(ProcessIdentity {
+                pid: process_info.dwProcessId,
+                creation_time,
+            }),
+            u32::MAX => Err(io::Error::last_os_error()),
+            _ => Err(io::Error::other("unexpected terminal suspend count")),
+        }
+    })();
+    if result.is_err() {
+        // SAFETY: the process handle names the suspended shell created above.
+        unsafe { TerminateProcess(process.as_raw_handle(), OWNED_TERMINATION_CODE) };
+    }
+    result
+}
+
+fn powershell_path() -> io::Result<PathBuf> {
+    let mut units = vec![0; 32_767];
+    // SAFETY: the buffer is writable and holds the indicated number of UTF-16 code units.
+    let len = unsafe { GetSystemDirectoryW(units.as_mut_ptr(), units.len() as u32) } as usize;
+    if len == 0 {
+        return Err(io::Error::last_os_error());
+    }
+    if len >= units.len() {
+        return Err(io::Error::other("system directory path is too long"));
+    }
+    Ok(PathBuf::from(OsString::from_wide(&units[..len]))
+        .join(r"WindowsPowerShell\v1.0\powershell.exe"))
+}
+
 fn checked(status: i32) -> io::Result<()> {
     if status == 0 {
         Err(io::Error::last_os_error())
@@ -208,7 +329,7 @@ fn pipe() -> io::Result<(OwnedHandle, OwnedHandle)> {
     })
 }
 
-fn make_inheritable(handles: &[HANDLE; 3]) -> io::Result<()> {
+fn make_inheritable(handles: &[HANDLE]) -> io::Result<()> {
     for &handle in handles {
         // SAFETY: these pipe handles remain open through process creation.
         checked(unsafe { SetHandleInformation(handle, HANDLE_FLAG_INHERIT, HANDLE_FLAG_INHERIT) })?;
@@ -230,23 +351,23 @@ fn creation_time(process: HANDLE) -> io::Result<u64> {
 
 struct Attributes<'a> {
     storage: Vec<usize>,
-    _handles: &'a [HANDLE; 3],
-    _jobs: &'a [HANDLE; 1],
+    _handles: &'a [HANDLE],
+    _jobs: &'a [HANDLE],
 }
 
 impl<'a> Attributes<'a> {
-    fn new(handles: &'a [HANDLE; 3], jobs: &'a [HANDLE; 1]) -> io::Result<Self> {
-        const COUNT: u32 = 2;
+    fn new(handles: &'a [HANDLE], jobs: &'a [HANDLE]) -> io::Result<Self> {
+        let count = if jobs.is_empty() { 1 } else { 2 };
         let mut bytes = 0;
         // SAFETY: a null list is the documented size query and bytes is writable.
-        unsafe { InitializeProcThreadAttributeList(null_mut(), COUNT, 0, &mut bytes) };
+        unsafe { InitializeProcThreadAttributeList(null_mut(), count, 0, &mut bytes) };
         if bytes == 0 {
             return Err(io::Error::last_os_error());
         }
         let mut storage = vec![0_usize; bytes.div_ceil(size_of::<usize>())];
         // SAFETY: storage is pointer-aligned and has at least the requested number of bytes.
         checked(unsafe {
-            InitializeProcThreadAttributeList(storage.as_mut_ptr().cast(), COUNT, 0, &mut bytes)
+            InitializeProcThreadAttributeList(storage.as_mut_ptr().cast(), count, 0, &mut bytes)
         })?;
         let mut attributes = Self {
             storage,
@@ -265,15 +386,17 @@ impl<'a> Attributes<'a> {
                 null_mut(),
                 null(),
             ))?;
-            checked(UpdateProcThreadAttribute(
-                attributes.raw(),
-                0,
-                PROC_THREAD_ATTRIBUTE_JOB_LIST as usize,
-                jobs.as_ptr().cast(),
-                size_of_val(jobs),
-                null_mut(),
-                null(),
-            ))?;
+            if !jobs.is_empty() {
+                checked(UpdateProcThreadAttribute(
+                    attributes.raw(),
+                    0,
+                    PROC_THREAD_ATTRIBUTE_JOB_LIST as usize,
+                    jobs.as_ptr().cast(),
+                    size_of_val(jobs),
+                    null_mut(),
+                    null(),
+                ))?;
+            }
         }
         Ok(attributes)
     }

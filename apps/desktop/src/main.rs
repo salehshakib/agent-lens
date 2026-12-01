@@ -13,6 +13,8 @@ use std::path::PathBuf;
 
 use agent_lens_runtime::Runtime;
 use agent_lens_runtime::observation::{Provider, Root};
+use agent_lens_runtime::profiles::ProfileRegistry;
+use agent_lens_runtime::signals::SignalSettings;
 use agent_lens_runtime::usage::ConfiguredClaudeHome;
 use agent_lens_runtime::usage::refresh::now_unix_seconds;
 use agent_lens_runtime::usage::relay::process_relay_stdin;
@@ -75,30 +77,48 @@ fn run_observation(storage: StoragePaths, args: Vec<String>) -> Result<(), Box<d
     let (runtime, controller, client) =
         Runtime::start_with_storage(move || runtime_handle.wake(), storage.clone())?;
     let window = (|| -> Result<(), Box<dyn Error>> {
-        let retained = runtime
-            .storage()
-            .expect("runtime started with storage")
-            .try_retained()?
-            .recv()?;
+        let writer = runtime.storage().expect("runtime started with storage");
+        let retained = writer.try_retained()?.recv()?;
+        let shell_retained = writer.try_shell_retained()?.recv()?;
+        let shell_storage = (retained.is_ok() && shell_retained.is_ok()).then(|| writer.handle());
+        let shell_retained = shell_retained.unwrap_or_default();
         // Storage recovery is reported by the runtime. Leave observation unconfigured
         // until the persisted approvals can be read successfully.
-        let (roots, usage_roots, claude_homes, private) = retained.map_or_else(
-            |_| (Vec::new(), Vec::new(), Vec::new(), true),
+        let (roots, usage_roots, claude_homes, private, profiles) = retained.map_or_else(
+            |_| {
+                (
+                    Vec::new(),
+                    Vec::new(),
+                    Vec::new(),
+                    true,
+                    ProfileRegistry::default(),
+                )
+            },
             |state| {
+                let profiles = ProfileRegistry::from_storage(&state, &shell_retained);
                 (
                     approved_sources(&state),
                     approved_sources(&state),
                     configured_claude_homes(&state),
                     state.preferences.private_display,
+                    profiles,
                 )
             },
         );
+        let signal_settings = SignalSettings::from_storage_record(&shell_retained.signal_settings);
         let usage_wake = handle.clone();
+        let worker = Worker::start(roots, Vec::new(), move || handle.wake())?;
         inspection::usage::start_worker(usage_roots, claude_homes, storage, move || {
             usage_wake.wake()
         });
-        let worker = Worker::start(roots, Vec::new(), move || handle.wake())?;
-        let state = Workspace::new(worker, private).with_runtime(controller, client);
+        let state = Workspace::new(worker, private)
+            .with_runtime(controller, client)
+            .with_shell_state(
+                profiles,
+                signal_settings,
+                &shell_retained.context_alert_watermarks,
+                shell_storage,
+            );
         let run = app.init(move || state).try_run().map_err(Into::into);
         inspection::usage::stop_worker();
         run

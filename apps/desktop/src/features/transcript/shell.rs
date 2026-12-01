@@ -2,30 +2,41 @@ use agent_lens_runtime::{Client, Controller};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
-use std::time::SystemTime;
+use std::time::{Duration, Instant, SystemTime};
 
 use agent_lens_runtime::observation::session::{
     FileOpenError, FilePreview, LaneId, RecordedDiff, RowId,
 };
 use agent_lens_runtime::observation::{Provider, RootKind};
-use agent_lens_ui::components::{Notice, button, heading, notice, popover, status_line};
+use agent_lens_runtime::profiles::ProfileRegistry;
+use agent_lens_runtime::signals::{
+    ContextAlertTracker, LaunchChoice, ParentTarget, SignalSettings, ancestor_chain,
+    context_scope_key, resolve_parent,
+};
+use agent_lens_storage::{StorageWriteHandle, Write as StorageWrite, WriteOutcome};
+use agent_lens_ui::components::{
+    Notice, badge, button, caption, heading, notice, popover, status_line,
+};
 use agent_lens_ui::tokens::{Theme, Tokens};
 use rune::{
     Align, App, AppSpec, CloseResponse, Cx, El, QuitResponse, Side, TextEdit, Titlebar, Tx, col,
     el, row,
 };
 
-use super::super::inspection::{self, DETAIL_CLOSE, DETAIL_SCROLL, FileFilter, VIEW_SCROLL};
+use super::super::inspection::{
+    self, DETAIL_CLOSE, DETAIL_SCROLL, FileFilter, VIEW_SCROLL, accounts,
+};
 use super::super::projects::observer::{Request, Worker, utc_day_start};
 use super::super::projects::shared::{Action, DETAIL_PAGE, Detail, Display, Page, Projection};
 use super::super::projects::{self, EARLIER_PAGE};
-use super::{build_rows, row_key, scroll_key};
+use super::{build_rows, build_rows_filtered, row_key, scroll_key};
 
 const PROJECTS: &str = "r1c-projects";
 const PROJECTS_CLOSE: &str = "r1c-projects-close";
 const VIEWS: &str = "r1c-views";
 const SESSION_HEADING: &str = "r1c-session-title";
 const BACK: &str = "r1c-back";
+const HIGHLIGHT_DURATION: Duration = Duration::from_secs(2);
 
 #[derive(Clone, Default)]
 struct Anchor {
@@ -40,8 +51,23 @@ struct Navigation {
     page: Page,
     anchor: Anchor,
     focus: String,
+    timeline_signals_only: bool,
+    sidebar_has_warnings: bool,
+    profile: Option<RootKind>,
+    provider: Option<Provider>,
+    highlighted: Option<RowId>,
+    highlighted_until: Option<Instant>,
+    drawer: bool,
+    views: bool,
+    disclosures: Vec<Disclosure>,
+    earlier_limit: usize,
+    file_filter: FileFilter,
+    file_provider: Option<Provider>,
+    file_lane_only: bool,
+    expanded_loops: BTreeSet<RowId>,
 }
 
+#[derive(Clone)]
 struct Disclosure {
     detail: Detail,
     page: usize,
@@ -84,6 +110,29 @@ pub(crate) struct Workspace {
     pub following: bool,
     pub unseen: usize,
     pub highlighted: Option<RowId>,
+    highlighted_until: Option<Instant>,
+    pub timeline_signals_only: bool,
+    pub sidebar_has_warnings: bool,
+    pub expanded_loops: BTreeSet<RowId>,
+    pub launch_chooser: Option<(Vec<LaunchChoice>, String)>,
+    launch_source: Option<LaneId>,
+    pub profiles: ProfileRegistry,
+    pub signal_settings: SignalSettings,
+    pub context_alerts: ContextAlertTracker,
+    pub storage_writer: Option<StorageWriteHandle>,
+    pub signals_rev: u64,
+    pub new_profile_provider: Provider,
+    pub new_profile_label: TextEdit,
+    pub new_profile_path: TextEdit,
+    pub profile_feedback: Option<String>,
+    pub signal_loop_threshold: TextEdit,
+    pub signal_ignore_globs: TextEdit,
+    pub signal_check_patterns: TextEdit,
+    pub signal_project_root: TextEdit,
+    pub signal_project_patterns: TextEdit,
+    pub signal_context_high: TextEdit,
+    pub signal_context_critical: TextEdit,
+    pub signal_feedback: Option<String>,
     anchors: Vec<((LaneId, Page), Anchor)>,
     scroll_y: Arc<AtomicU32>,
     navigation: Vec<Navigation>,
@@ -98,6 +147,7 @@ pub(crate) struct Workspace {
 
 impl Default for Workspace {
     fn default() -> Self {
+        let signal_settings = SignalSettings::default();
         Self {
             runtime: None,
             worker: None,
@@ -127,6 +177,31 @@ impl Default for Workspace {
             following: true,
             unseen: 0,
             highlighted: None,
+            highlighted_until: None,
+            timeline_signals_only: false,
+            sidebar_has_warnings: false,
+            expanded_loops: BTreeSet::new(),
+            launch_chooser: None,
+            launch_source: None,
+            profiles: ProfileRegistry::default(),
+            signal_loop_threshold: edited_text(signal_settings.loop_threshold.to_string()),
+            signal_ignore_globs: edited_text(signal_settings.ignore_globs.join("\n")),
+            signal_check_patterns: TextEdit::default(),
+            signal_project_root: TextEdit::default(),
+            signal_project_patterns: TextEdit::default(),
+            signal_context_high: edited_text(signal_settings.context_high_percent.to_string()),
+            signal_context_critical: edited_text(
+                signal_settings.context_critical_percent.to_string(),
+            ),
+            signal_feedback: None,
+            signal_settings,
+            context_alerts: ContextAlertTracker::default(),
+            storage_writer: None,
+            signals_rev: 0,
+            new_profile_provider: Provider::Claude,
+            new_profile_label: TextEdit::default(),
+            new_profile_path: TextEdit::default(),
+            profile_feedback: None,
             anchors: Vec::new(),
             scroll_y: Arc::default(),
             navigation: Vec::new(),
@@ -139,6 +214,12 @@ impl Default for Workspace {
             startup: None,
         }
     }
+}
+
+fn edited_text(text: String) -> TextEdit {
+    let mut edit = TextEdit::default();
+    edit.text = text;
+    edit
 }
 
 impl Workspace {
@@ -164,6 +245,50 @@ impl Workspace {
         self
     }
 
+    #[allow(dead_code)]
+    pub fn with_shell_state(
+        mut self,
+        profiles: ProfileRegistry,
+        signal_settings: SignalSettings,
+        watermarks: &[agent_lens_storage::ContextAlertWatermark],
+        storage_writer: Option<StorageWriteHandle>,
+    ) -> Self {
+        self.context_alerts.load_watermarks(watermarks);
+        if let Some(worker) = &self.worker {
+            worker.set_signal_settings(signal_settings.clone());
+        }
+        self.profiles = profiles;
+        self.signal_loop_threshold = edited_text(signal_settings.loop_threshold.to_string());
+        self.signal_ignore_globs = edited_text(signal_settings.ignore_globs.join("\n"));
+        self.signal_check_patterns = edited_text(
+            signal_settings
+                .custom_check_patterns
+                .as_deref()
+                .unwrap_or_default()
+                .join("\n"),
+        );
+        self.signal_context_high = edited_text(signal_settings.context_high_percent.to_string());
+        self.signal_context_critical =
+            edited_text(signal_settings.context_critical_percent.to_string());
+        self.signal_settings = signal_settings;
+        self.storage_writer = storage_writer;
+        self
+    }
+
+    pub(crate) fn profile_label(&self, scope: &RootKind) -> String {
+        match scope {
+            RootKind::Default => "Default profile".to_owned(),
+            RootKind::Observation(_) => "Unassigned".to_owned(),
+            RootKind::Profile(_) => {
+                if self.display.private {
+                    "Hidden in Private display".to_owned()
+                } else {
+                    self.profiles.profile_label(scope)
+                }
+            }
+        }
+    }
+
     fn defer_runtime_close(&mut self) -> bool {
         let Some(runtime) = &mut self.runtime else {
             return false;
@@ -183,6 +308,7 @@ impl Workspace {
             detail: self.detail.clone(),
             detail_page: self.detail_page,
             private: self.display.private,
+            signals_rev: self.signals_rev,
         }
     }
 
@@ -217,15 +343,28 @@ impl Workspace {
                 tx.quit();
             }
         }
-        let Some(worker) = &self.worker else {
-            return false;
-        };
-        let (projection, detail) = worker.take();
         let mut changed = false;
+        if self
+            .highlighted_until
+            .is_some_and(|end| Instant::now() >= end)
+        {
+            self.highlighted = None;
+            self.highlighted_until = None;
+            changed = true;
+        }
+        let Some(worker) = &self.worker else {
+            return changed;
+        };
+        if let Some(contexts) = inspection::usage::poll_relay_contexts() {
+            worker.set_usage_contexts(contexts);
+            changed = true;
+        }
+        let (projection, detail) = worker.take();
         if let Some(projection) = projection {
             if let Some(day) = projection.local_day {
                 self.day_start = day;
             }
+            self.update_context_alerts(&projection);
             self.projection = projection;
             let anchor = self.anchor();
             if let Some(detail) = &self.detail {
@@ -260,6 +399,55 @@ impl Workspace {
             changed = true;
         }
         changed
+    }
+
+    fn update_context_alerts(&mut self, projection: &Projection) {
+        if !self.signal_settings.context_alerts_enabled {
+            return;
+        }
+        let now = agent_lens_runtime::usage::refresh::now_unix_seconds();
+        let (live, historical): (BTreeMap<_, _>, BTreeMap<_, _>) = projection
+            .signals
+            .contexts
+            .iter()
+            .filter(|(_, signal)| signal.level.is_some())
+            .map(|(lane, signal)| (lane.clone(), signal.clone()))
+            .partition(|(lane, signal)| {
+                let observed = signal.fill.observed_at;
+                observed.is_some_and(|timestamp| (0..=60).contains(&(now - timestamp)))
+                    && self
+                        .projection
+                        .signals
+                        .contexts
+                        .get(lane)
+                        .is_some_and(|previous| previous.fill.observed_at < observed)
+            });
+        self.context_alerts
+            .evaluate(&historical, &self.signal_settings, true);
+        for watermark in self
+            .context_alerts
+            .evaluate(&live, &self.signal_settings, false)
+        {
+            let alert = self
+                .context_alerts
+                .active_alerts()
+                .iter()
+                .find(|alert| {
+                    context_scope_key(&alert.lane) == watermark.alert_scope_key
+                        && alert.compaction_epoch == watermark.compaction_epoch
+                        && live
+                            .get(&alert.lane)
+                            .is_some_and(|signal| signal.level == Some(alert.level))
+                })
+                .map(|alert| alert.id.clone());
+            if let Some(id) = alert
+                && self
+                    .persist(StorageWrite::SaveContextAlertWatermark(watermark))
+                    .is_err()
+            {
+                self.context_alerts.dismiss(&id);
+            }
+        }
     }
 
     pub(crate) fn track_scroll(&self, viewport: El) -> El {
@@ -314,7 +502,12 @@ impl Workspace {
 
     fn rebuild_rows(&mut self, anchor: Anchor, tx: &mut Tx) {
         let rows = self.selected.as_ref().map_or_else(Vec::new, |lane| {
-            build_rows(&self.projection, lane, self.page)
+            build_rows_filtered(
+                &self.projection,
+                lane,
+                self.page,
+                self.page == Page::Timeline && self.timeline_signals_only,
+            )
         });
         let rows_changed = rows != self.rows;
         self.following = anchor.following;
@@ -355,40 +548,138 @@ impl Workspace {
         self.remember_anchor();
         let from_disclosure = self.disclosures.first().map(|entry| entry.trigger.clone());
         if self.selected.as_ref() != Some(&lane) && self.selected.is_some() {
-            self.navigation.push(Navigation {
-                lane: self.selected.clone(),
-                page: self.page,
-                anchor: self.anchor(),
-                focus: from_disclosure.unwrap_or_else(|| {
-                    projects::session_key(self.selected.as_ref().expect("selected lane"))
-                }),
-            });
+            self.push_navigation(from_disclosure.unwrap_or_else(|| {
+                projects::session_key(self.selected.as_ref().expect("selected lane"))
+            }));
+            self.navigation.last_mut().unwrap().disclosures.clear();
         }
         self.disclosures.clear();
         self.detail = None;
         self.detail_page = 0;
+        self.launch_chooser = None;
+        self.launch_source = None;
+        self.pending_evidence = None;
         self.page = Page::Chat;
         self.view_page = 0;
         self.drawer = false;
         self.views = false;
         self.selected = Some(lane);
         self.highlighted = None;
+        self.highlighted_until = None;
         self.unseen = 0;
         self.restore_view(self.restore_anchor(), tx);
         self.refresh_detail(tx);
         tx.focus_when_shown(SESSION_HEADING, true);
     }
 
+    fn push_navigation(&mut self, focus: String) {
+        self.navigation.push(Navigation {
+            lane: self.selected.clone(),
+            page: self.page,
+            anchor: self.anchor(),
+            focus,
+            timeline_signals_only: self.timeline_signals_only,
+            sidebar_has_warnings: self.sidebar_has_warnings,
+            profile: self.profile.clone(),
+            provider: self.provider,
+            highlighted: self.highlighted.clone(),
+            highlighted_until: self.highlighted_until,
+            drawer: self.drawer,
+            views: self.views,
+            disclosures: self.disclosures.clone(),
+            earlier_limit: self.earlier_limit,
+            file_filter: self.file_filter,
+            file_provider: self.file_provider,
+            file_lane_only: self.file_lane_only,
+            expanded_loops: self.expanded_loops.clone(),
+        });
+    }
+
+    fn navigate_to_parent_spawn(
+        &mut self,
+        parent_lane: LaneId,
+        spawn_row: Option<RowId>,
+        trigger: String,
+        tx: &mut Tx,
+    ) {
+        let spawn_row = spawn_row.map(|id| {
+            self.projection
+                .snapshot
+                .rows
+                .get(&id)
+                .and_then(|row| row.duplicate_of.clone())
+                .unwrap_or(id)
+        });
+        self.remember_anchor();
+        self.push_navigation(trigger);
+        self.disclosures.clear();
+        self.detail = None;
+        self.detail_page = 0;
+        self.launch_chooser = None;
+        self.launch_source = None;
+        self.pending_evidence = None;
+        let target_page = match &spawn_row {
+            Some(row_id)
+                if build_rows(&self.projection, &parent_lane, Page::Chat).contains(row_id) =>
+            {
+                Page::Chat
+            }
+            Some(_) => Page::Timeline,
+            None => Page::Chat,
+        };
+        if target_page == Page::Timeline
+            && let Some(row_id) = &spawn_row
+            && self.timeline_signals_only
+            && !build_rows_filtered(&self.projection, &parent_lane, Page::Timeline, true)
+                .contains(row_id)
+        {
+            self.timeline_signals_only = false;
+        }
+        self.page = target_page;
+        self.view_page = 0;
+        self.drawer = false;
+        self.views = false;
+        self.selected = Some(parent_lane);
+        self.highlighted = None;
+        self.highlighted_until = None;
+        self.unseen = 0;
+        self.restore_view(self.restore_anchor(), tx);
+        self.refresh_detail(tx);
+        if let Some(row_id) = spawn_row {
+            self.pending_evidence = Some(row_id);
+            self.reveal_pending(tx);
+        } else {
+            tx.focus_when_shown(SESSION_HEADING, true);
+        }
+    }
+
     fn back(&mut self, tx: &mut Tx) {
         if let Some(previous) = self.navigation.pop() {
             self.remember_anchor();
+            self.launch_chooser = None;
+            self.launch_source = None;
+            self.pending_evidence = None;
             self.selected = previous.lane;
             self.page = previous.page;
-            self.view_page = 0;
-            self.highlighted = None;
+            self.timeline_signals_only = previous.timeline_signals_only;
+            self.sidebar_has_warnings = previous.sidebar_has_warnings;
+            self.profile = previous.profile;
+            self.provider = previous.provider;
+            self.drawer = previous.drawer;
+            self.views = previous.views;
+            self.disclosures = previous.disclosures;
+            self.detail = self.disclosures.last().map(|entry| entry.detail.clone());
+            self.detail_page = self.disclosures.last().map_or(0, |entry| entry.page);
+            self.earlier_limit = previous.earlier_limit;
+            self.file_filter = previous.file_filter;
+            self.file_provider = previous.file_provider;
+            self.file_lane_only = previous.file_lane_only;
+            self.expanded_loops = previous.expanded_loops;
+            self.highlighted = previous.highlighted;
+            self.highlighted_until = previous.highlighted_until;
             self.unseen = 0;
             self.restore_view(previous.anchor, tx);
-            self.send();
+            self.refresh_detail(tx);
             tx.focus_when_shown(previous.focus, true);
         }
     }
@@ -421,21 +712,29 @@ impl Workspace {
         self.view_page = 0;
         self.views = false;
         self.drawer = false;
+        self.disclosures.clear();
+        self.detail = None;
+        self.pending_evidence = None;
         self.unseen = 0;
         self.restore_view(self.restore_anchor(), tx);
+        self.refresh_detail(tx);
         tx.focus_when_shown(VIEWS, true);
     }
 
     fn reveal_pending(&mut self, tx: &mut Tx) {
-        let Some(id) = &self.pending_evidence else {
+        let Some(id) = self.pending_evidence.clone() else {
             return;
         };
-        if let Some(index) = self.rows.iter().position(|row| row == id) {
+        if let Some(loop_sig) = self.projection.signals.row_to_loop.get(&id) {
+            self.expanded_loops.insert(loop_sig.anchor.clone());
+        }
+        if let Some(index) = self.rows.iter().position(|row| row == &id) {
             self.row_end = (index + DETAIL_PAGE / 2).min(self.rows.len());
             self.following = false;
 
-            let key = row_key(id);
+            let key = row_key(&id);
             self.highlighted = self.pending_evidence.take();
+            self.highlighted_until = Some(Instant::now() + HIGHLIGHT_DURATION);
             tx.scroll_into_view_in(scroll_key(self.page), key.clone());
             tx.focus_when_shown(key, true);
         } else if !self.lane_loading() {
@@ -447,7 +746,105 @@ impl Workspace {
         self.display.private = !self.display.private;
         self.search = TextEdit::default();
         self.earlier_limit = EARLIER_PAGE;
+        self.launch_chooser = None;
+        self.launch_source = None;
         self.refresh_detail(tx);
+    }
+
+    fn persist(&self, write: StorageWrite) -> Result<(), String> {
+        let Some(writer) = &self.storage_writer else {
+            #[cfg(feature = "dev-fixtures")]
+            if self.worker.is_none() {
+                return Ok(());
+            }
+            return Err("Local settings storage is unavailable.".to_owned());
+        };
+        let pending = writer.try_write(write).map_err(|error| error.to_string())?;
+        match pending.recv() {
+            Ok(Ok(WriteOutcome::Committed)) => Ok(()),
+            Ok(Ok(_)) => Err("The saved state changed or the write was rejected.".to_owned()),
+            _ => Err("Local settings could not be saved.".to_owned()),
+        }
+    }
+
+    fn save_signal_settings(
+        &mut self,
+        settings: SignalSettings,
+        tx: &mut Tx,
+    ) -> Result<(), String> {
+        let settings = settings
+            .validated()
+            .ok_or("Signal thresholds are out of range.")?;
+        self.persist(StorageWrite::SaveSignalSettings(
+            settings.to_storage_record(),
+        ))?;
+        self.signal_settings = settings.clone();
+        self.signals_rev = self.signals_rev.saturating_add(1);
+        if let Some(worker) = &self.worker {
+            worker.set_signal_settings(settings.clone());
+        }
+        #[cfg(feature = "dev-fixtures")]
+        if let Some(engine) = &mut self.fixture {
+            engine.set_signal_settings(settings);
+            self.projection = engine.project(self.selected.as_ref());
+            let anchor = self.anchor();
+            self.rebuild_rows(anchor, tx);
+        }
+        #[cfg(not(feature = "dev-fixtures"))]
+        let _ = tx;
+        self.send();
+        Ok(())
+    }
+
+    fn register_profile(&mut self) -> Result<String, String> {
+        let label = self.new_profile_label.text.trim();
+        let slug = label
+            .chars()
+            .take(64)
+            .map(|ch| {
+                if ch.is_ascii_alphanumeric() {
+                    ch.to_ascii_lowercase()
+                } else {
+                    '-'
+                }
+            })
+            .collect::<String>();
+        let slug = slug.trim_matches('-');
+        let mut profiles = self.profiles.clone();
+        let prefix = if slug.is_empty() { "profile" } else { slug };
+        let id = (1..)
+            .map(|suffix| {
+                if suffix == 1 {
+                    prefix.to_owned()
+                } else {
+                    format!("{prefix}-{suffix}")
+                }
+            })
+            .find(|id| !profiles.profiles.contains_key(id))
+            .expect("available profile ID");
+        let root_id = format!("root-{id}");
+        let provider = self.new_profile_provider;
+        let path = std::path::Path::new(self.new_profile_path.text.trim());
+        let (root, profile, metadata) = profiles
+            .validate_and_register(&id, label, provider, &root_id, path, false)
+            .map_err(|error| error.to_string())?;
+        let active = profiles
+            .active_profile_for(provider)
+            .is_some_and(|active| active.id == id)
+            .then(|| profiles.set_active(provider, &id))
+            .flatten();
+        self.persist(StorageWrite::RegisterProfile {
+            root,
+            profile,
+            metadata,
+            active,
+        })?;
+        self.profiles = profiles;
+        let message =
+            format!("Saved {label}. Session discovery will include this profile after restart.");
+        self.new_profile_label = TextEdit::default();
+        self.new_profile_path = TextEdit::default();
+        Ok(message)
     }
 
     pub fn act(&mut self, action: Action, tx: &mut Tx) {
@@ -470,9 +867,80 @@ impl Workspace {
                     .unwrap_or(id);
                 self.navigate(id.lane.clone(), tx);
                 self.switch_view(Page::Timeline, tx);
+                if self.timeline_signals_only && !self.rows.contains(&id) {
+                    self.timeline_signals_only = false;
+                    let anchor = self.anchor();
+                    self.rebuild_rows(anchor, tx);
+                }
                 self.pending_evidence = Some(id);
                 self.reveal_pending(tx);
             }
+            Action::OpenParent(lane, trigger) => {
+                if self.display.private {
+                    return;
+                }
+                match resolve_parent(
+                    &self.projection.snapshot,
+                    &self.projection.ancestry,
+                    &self.projection.unavailable,
+                    &lane,
+                ) {
+                    ParentTarget::Single {
+                        parent_lane,
+                        spawn_row,
+                    } => {
+                        self.navigate_to_parent_spawn(parent_lane, spawn_row, trigger, tx);
+                    }
+                    ParentTarget::Multiple { choices } => {
+                        let first = choices.iter().position(|choice| choice.source_available);
+                        self.launch_chooser = Some((choices, trigger));
+                        self.launch_source = Some(lane);
+                        let key = first.map_or_else(
+                            || "r1e-launch-chooser-close".to_owned(),
+                            |index| format!("r1e-launch-choice-{index}"),
+                        );
+                        tx.focus_when_shown(key, true);
+                    }
+                    ParentTarget::Hidden | ParentTarget::Unavailable { .. } => {}
+                }
+            }
+            Action::OpenLaunchParent(parent_lane, spawn_row) => {
+                if !self.display.private
+                    && let Some(lane) = self.launch_source.as_ref()
+                    && let Some((_, trigger)) = self.launch_chooser.as_ref()
+                {
+                    let target = resolve_parent(
+                        &self.projection.snapshot,
+                        &self.projection.ancestry,
+                        &self.projection.unavailable,
+                        lane,
+                    );
+                    let available = match target {
+                        ParentTarget::Multiple { choices } => choices.iter().any(|choice| {
+                            choice.source_available
+                                && choice.parent_lane == parent_lane
+                                && choice.spawn_row == spawn_row
+                        }),
+                        ParentTarget::Single {
+                            parent_lane: parent,
+                            spawn_row: Some(spawn),
+                        } => parent == parent_lane && spawn == spawn_row,
+                        _ => false,
+                    };
+                    if available {
+                        self.navigate_to_parent_spawn(
+                            parent_lane,
+                            Some(spawn_row),
+                            trigger.clone(),
+                            tx,
+                        );
+                    } else {
+                        close_launch_chooser(self, tx);
+                    }
+                }
+            }
+            Action::CloseLaunchChooser => close_launch_chooser(self, tx),
+            Action::Back => self.back(tx),
             Action::CloseDetail => self.close_detail(tx),
             Action::OlderDetail | Action::NewerDetail => {
                 self.detail_page = if matches!(action, Action::OlderDetail) {
@@ -510,7 +978,22 @@ impl Workspace {
                 self.unseen = 0;
                 tx.scroll_to_bottom_instant(scroll_key(self.page));
                 if let Some(last) = self.rows.last() {
-                    tx.focus_when_shown(row_key(last), true);
+                    let key = self
+                        .projection
+                        .signals
+                        .row_to_loop
+                        .get(last)
+                        .filter(|signal| !self.expanded_loops.contains(&signal.anchor))
+                        .map_or_else(
+                            || row_key(last),
+                            |signal| {
+                                super::super::projects::shared::stable_key(
+                                    "r1e-loop-group",
+                                    &signal.anchor,
+                                )
+                            },
+                        );
+                    tx.focus_when_shown(key, true);
                 }
             }
             Action::LoadOlderSessions => {
@@ -525,6 +1008,12 @@ impl Workspace {
                         RootKind::Observation(_) => RootKind::Observation(0),
                         scope => scope.clone(),
                     })
+                    .chain(
+                        self.profiles
+                            .profiles
+                            .keys()
+                            .map(|id| RootKind::Profile(id.clone())),
+                    )
                     .collect();
                 scopes.sort_unstable();
                 scopes.dedup();
@@ -538,9 +1027,28 @@ impl Workspace {
                 };
                 self.earlier_limit = EARLIER_PAGE;
             }
+            Action::FilterUnassigned => {
+                self.profile = Some(RootKind::Observation(0));
+                self.earlier_limit = EARLIER_PAGE;
+                self.switch_view(Page::Chat, tx);
+            }
             Action::NextProvider => {
                 self.provider = next_provider(self.provider);
                 self.earlier_limit = EARLIER_PAGE;
+            }
+            Action::ToggleSidebarWarnings => {
+                self.sidebar_has_warnings = !self.sidebar_has_warnings;
+                self.earlier_limit = EARLIER_PAGE;
+            }
+            Action::ToggleTimelineSignals => {
+                self.timeline_signals_only = !self.timeline_signals_only;
+                let anchor = self.anchor();
+                self.rebuild_rows(anchor, tx);
+            }
+            Action::ToggleLoopGroup(anchor) => {
+                if !self.expanded_loops.remove(&anchor) {
+                    self.expanded_loops.insert(anchor);
+                }
             }
             Action::OpenView(page) => self.switch_view(page, tx),
             Action::PageViewBack => {
@@ -562,6 +1070,46 @@ impl Workspace {
             Action::ToggleFileLane => {
                 self.file_lane_only = !self.file_lane_only;
                 self.view_page = 0;
+            }
+            Action::SaveSignalSettings(next) => {
+                self.signal_feedback = Some(
+                    self.save_signal_settings(next, tx)
+                        .map_or_else(|error| error, |()| "Signal settings saved.".to_owned()),
+                );
+            }
+            Action::SaveSignalRules => {
+                self.signal_feedback = Some(
+                    accounts::edited_signal_settings(self)
+                        .map_err(str::to_owned)
+                        .and_then(|settings| self.save_signal_settings(settings, tx))
+                        .map_or_else(|error| error, |()| "Signal settings saved.".to_owned()),
+                );
+            }
+            Action::SetActiveProfile(prov, profile_id) => {
+                let mut profiles = self.profiles.clone();
+                if let Some(active) = profiles.set_active(prov, &profile_id) {
+                    self.profile_feedback =
+                        Some(match self.persist(StorageWrite::SetActiveProfile(active)) {
+                            Ok(()) => {
+                                let label = profiles.profile_label(&RootKind::Profile(profile_id));
+                                self.profiles = profiles;
+                                format!("{label} is active.")
+                            }
+                            Err(error) => error,
+                        });
+                }
+            }
+            Action::SaveNewProfile => {
+                self.profile_feedback = Some(self.register_profile().unwrap_or_else(|error| error));
+            }
+            Action::OpenOfficialStatusTerminal(profile_id) => {
+                match accounts::trigger_official_status_terminal(self, &profile_id) {
+                    Ok(msg) => self.profile_feedback = Some(msg),
+                    Err(err) => self.profile_feedback = Some(err),
+                }
+            }
+            Action::DismissContextAlert(alert_id) => {
+                self.context_alerts.dismiss(&alert_id);
             }
         }
     }
@@ -724,12 +1272,20 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
             (Page::Agents, "r1c-view-agents", "Agent map"),
             (Page::Usage, "r1c-view-usage", "Usage"),
             (Page::Background, "r1c-view-background", "Background tasks"),
+            (Page::Accounts, "r1e-view-accounts", "Accounts"),
+            (Page::Settings, "r1e-view-settings", "Settings"),
         ] {
             entries = entries.child(button(t, key, title).on_press_tx(
                 move |state: &mut Workspace, tx| {
                     state.act(Action::OpenView(page), tx);
                 },
             ));
+        }
+        if let Some(lane) = &state.selected
+            && let Some(parent_btn) =
+                accounts::open_parent_button(state, t, lane, "r1e-menu-open-parent")
+        {
+            entries = entries.child(parent_btn);
         }
         root = root.child(
             popover(t, "r1c-views-menu", "Session views", entries)
@@ -756,6 +1312,15 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
                 ),
         );
     }
+    if let Some((_, trigger)) = state.launch_chooser.as_ref()
+        && let Some(chooser) = accounts::launch_chooser_popover(state, t)
+    {
+        root = root.child(
+            chooser
+                .anchored_fit(trigger, Side::Bottom, Align::End, t.gap)
+                .modal_tx(true, close_launch_chooser),
+        );
+    }
     root
 }
 
@@ -768,16 +1333,27 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
     let mut header = row()
         .w_full()
         .items_center()
+        .flex_wrap()
         .gap(t.gap)
         .padding(t.padding)
         .child(
             heading(t, title)
                 .key(SESSION_HEADING)
                 .focusable(true)
+                .truncate()
                 .grow(1.0),
         );
     if !state.navigation.is_empty() {
-        header = header.child(button(t, BACK, "Back").on_press_tx(Workspace::back));
+        header = header.child(
+            button(t, BACK, "Back")
+                .on_press_tx(|state: &mut Workspace, tx| state.act(Action::Back, tx)),
+        );
+    }
+    if let Some(lane) = selected
+        && let Some(parent_btn) =
+            accounts::open_parent_button(state, t, lane, "r1e-header-open-parent")
+    {
+        header = header.child(parent_btn);
     }
     if state.page != Page::Chat {
         header = header.child(button(t, "r1c-chat", "Back to chat").on_press_tx(
@@ -793,6 +1369,164 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
             tx.focus_when_shown("r1c-view-timeline", true);
         }),
     );
+
+    let mut header_block = col().w_full().child(header);
+    if let Some(lane) = selected {
+        // Breadcrumb chain from root to selected lane.
+        let chain = ancestor_chain(
+            &state.projection.snapshot,
+            &state.projection.ancestry,
+            &state.projection.unavailable,
+            lane,
+        );
+        if chain.len() > 1 {
+            let mut crumbs = row()
+                .key("r1e-header-breadcrumbs")
+                .w_full()
+                .px(t.padding)
+                .pb(t.compact)
+                .gap(t.compact)
+                .flex_wrap()
+                .center_y();
+            for (idx, seg) in chain.iter().enumerate() {
+                if idx > 0 {
+                    crumbs = crumbs.child(caption(t, "›"));
+                }
+                let seg_label = state.display.content(&seg.label);
+                if idx + 1 == chain.len() {
+                    crumbs = crumbs.child(caption(t, seg_label));
+                } else {
+                    let target_lane = seg.lane.clone();
+                    let seg_key = format!("r1e-crumb-{idx}");
+                    crumbs = crumbs.child(button(t, &seg_key, seg_label).on_press_tx(
+                        move |state: &mut Workspace, tx| {
+                            state.act(Action::OpenLane(target_lane.clone()), tx);
+                        },
+                    ));
+                }
+            }
+            header_block = header_block.child(crumbs);
+        }
+
+        // Session header run signals & observed model/effort provenance.
+        let mut signals_row = row()
+            .key("r1e-header-signals")
+            .w_full()
+            .px(t.padding)
+            .pb(t.gap)
+            .gap(t.compact)
+            .flex_wrap()
+            .center_y();
+        let obs = state
+            .projection
+            .signals
+            .model_effort_by_lane
+            .get(lane)
+            .cloned()
+            .unwrap_or_default();
+        let model_badge = match obs.model {
+            Some(ref m) => format!(
+                "{} ({})",
+                state.display.content(m),
+                accounts::provenance_label(obs.model_provenance)
+            ),
+            None => "Model unrecorded (missing)".to_owned(),
+        };
+        let effort_badge = match obs.effort {
+            Some(ref e) => format!(
+                "Effort {} ({})",
+                state.display.content(e),
+                accounts::provenance_label(obs.effort_provenance)
+            ),
+            None => "Effort unrecorded (missing)".to_owned(),
+        };
+        signals_row = signals_row
+            .child(badge(t, &model_badge, t.muted))
+            .child(badge(t, &effort_badge, t.muted));
+
+        let live_loops = state
+            .projection
+            .signals
+            .live_loop_count_for_session(&lane.session);
+        if live_loops > 0 {
+            let noun = if live_loops == 1 { "loop" } else { "loops" };
+            signals_row =
+                signals_row.child(badge(t, &format!("! {live_loops} live {noun}"), t.warning));
+        }
+        if let Some(context) = state.projection.signals.contexts.get(lane)
+            && let Some(indicator) = super::super::projects::shared::context_indicator(t, context)
+        {
+            signals_row = signals_row.child(indicator);
+        }
+        if let Some(chk) = state
+            .projection
+            .signals
+            .session_latest_checks
+            .get(&lane.session)
+        {
+            signals_row = signals_row
+                .child(badge(
+                    t,
+                    &accounts::checks_outcome_text(state, &chk.outcome),
+                    t.warning,
+                ))
+                .child(accounts::checks_evidence_links(
+                    &chk.outcome,
+                    t,
+                    "r1e-hdr-chk",
+                    state.display.private,
+                ));
+        }
+        header_block = header_block.child(signals_row);
+    }
+
+    if state.signal_settings.context_alerts_enabled
+        && !state.context_alerts.active_alerts().is_empty()
+    {
+        let mut alerts_col = col().w_full().px(t.padding).pb(t.gap).gap(t.compact);
+        for alert in state.context_alerts.active_alerts() {
+            let pct = alert.used_percent.round() as u64;
+            let open_lane = alert.lane.clone();
+            let dismiss_id = alert.id.clone();
+            let key_prefix = super::super::projects::shared::stable_key("r1e-ctx-alert", &alert.id);
+            alerts_col = alerts_col.child(
+                row()
+                    .key(&key_prefix)
+                    .w_full()
+                    .gap(t.compact)
+                    .padding(t.compact)
+                    .radius(t.radius)
+                    .fill(t.surface)
+                    .center_y()
+                    .flex_wrap()
+                    .child(badge(
+                        t,
+                        &format!(
+                            "Context {} ({pct}% · epoch {})",
+                            accounts::context_level_label(alert.level),
+                            alert.compaction_epoch
+                        ),
+                        accounts::context_level_color(alert.level, t),
+                    ))
+                    .child(
+                        button(t, &format!("{key_prefix}-open"), "Open lane").on_press_tx(
+                            move |state: &mut Workspace, tx| {
+                                state.act(Action::OpenLane(open_lane.clone()), tx);
+                            },
+                        ),
+                    )
+                    .child(
+                        button(t, &format!("{key_prefix}-dismiss"), "Dismiss").on_press_tx(
+                            move |state: &mut Workspace, tx| {
+                                state.act(Action::DismissContextAlert(dismiss_id.clone()), tx);
+                            },
+                        ),
+                    ),
+            );
+        }
+        header_block = header_block.child(alerts_col);
+    }
+
     let content = if let Some(reason) = state.projection.startup_error {
         notice(t, Notice::Error, "Observation unavailable", reason)
     } else if matches!(state.page, Page::Chat | Page::Timeline) {
@@ -801,9 +1535,10 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
         inspection::view(state, cx, t)
     };
     let live = projects::live_count(&state.projection);
-    let profile = selected.map_or("All profiles", |lane| {
-        state.display.profile(&lane.session.scope)
-    });
+    let profile = selected.map_or_else(
+        || "All profiles".to_owned(),
+        |lane| state.profile_label(&lane.session.scope),
+    );
     let lane_label = selected.map_or_else(
         || "Local observation".to_owned(),
         |lane| state.display.lane(lane),
@@ -816,7 +1551,7 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
         .h_full()
         .clip_rounded(t.pane_radius)
         .fill(t.panel)
-        .child(header)
+        .child(header_block)
         .child(el().h(1.0).w_full().fill(t.border))
         .child(el().grow(1.0).min_h(0.0).w_full().child(content))
         .child(
@@ -825,7 +1560,8 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
                 .gap(t.gap)
                 .items_center()
                 .child(
-                    status_line(t, narrow, &format!("{live} live"), &lane_label, profile).grow(1.0),
+                    status_line(t, narrow, &format!("{live} live"), &lane_label, &profile)
+                        .grow(1.0),
                 )
                 .child(button(t, "r1c-status-usage", "Usage").on_press_tx(
                     |state: &mut Workspace, tx| {
@@ -843,4 +1579,11 @@ fn close_drawer(state: &mut Workspace, tx: &mut Tx) {
 fn close_views(state: &mut Workspace, tx: &mut Tx) {
     state.views = false;
     tx.focus_when_shown(VIEWS, true);
+}
+
+fn close_launch_chooser(state: &mut Workspace, tx: &mut Tx) {
+    state.launch_source = None;
+    if let Some((_, trigger)) = state.launch_chooser.take() {
+        tx.focus_when_shown(trigger, true);
+    }
 }

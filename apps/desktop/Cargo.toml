@@ -37,3 +37,7 @@ required-features = ["dev-fixtures"]
 [[example]]
 name = "r1d-desktop-verify"
 required-features = ["dev-fixtures"]
+
+[[example]]
+name = "r1e-desktop-verify"
+required-features = ["dev-fixtures"]

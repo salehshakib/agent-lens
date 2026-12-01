@@ -34,3 +34,7 @@ required-features = ["dev-fixtures"]
 [[example]]
 name = "r1d-verify"
 required-features = ["dev-fixtures"]
+
+[[example]]
+name = "r1e-verify"
+required-features = ["dev-fixtures"]
