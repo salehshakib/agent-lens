@@ -13,6 +13,8 @@ use agent_lens_runtime::observation::{
     CatalogEntry, Change, Kind, Observer, ObserverError, Root, SessionKey, SourceClass, SourceKey,
     SourceState, WatchMode,
 };
+use agent_lens_runtime::signals::{RunStatsLedger, SignalSettings, derive_signals};
+use agent_lens_runtime::usage::ledger::ContextFill;
 
 use super::shared::{Detail, Projection, transcript_source};
 
@@ -26,6 +28,7 @@ pub(crate) struct Request {
     pub detail: Option<Detail>,
     pub detail_page: usize,
     pub private: bool,
+    pub signals_rev: u64,
 }
 
 #[derive(Default)]
@@ -38,6 +41,8 @@ pub(crate) struct DetailData {
 #[derive(Default)]
 struct Mailbox {
     request: Request,
+    signal_settings: Option<SignalSettings>,
+    usage_contexts: Option<BTreeMap<LaneId, ContextFill>>,
     quit: bool,
     change: Option<Projection>,
     detail: Option<(Request, DetailData)>,
@@ -76,13 +81,25 @@ impl Worker {
                 let mut day = None;
                 let mut next_day_check = SystemTime::now();
                 loop {
-                    let request = {
-                        let mailbox = shared.lock().expect("observation mailbox");
+                    let (request, new_settings, new_contexts) = {
+                        let mut mailbox = shared.lock().expect("observation mailbox");
                         if mailbox.quit {
                             break;
                         }
-                        mailbox.request.clone()
+                        (
+                            mailbox.request.clone(),
+                            mailbox.signal_settings.take(),
+                            mailbox.usage_contexts.take(),
+                        )
                     };
+                    let mut config_changed = false;
+                    if let Some(settings) = new_settings {
+                        engine.set_signal_settings(settings);
+                        config_changed = true;
+                    }
+                    if let Some(contexts) = new_contexts {
+                        config_changed |= engine.set_usage_contexts(contexts);
+                    }
                     let now = SystemTime::now();
                     let day_changed = if !first && now >= next_day_check {
                         let latest = local_day_start();
@@ -94,7 +111,13 @@ impl Worker {
                         false
                     };
                     let changed = engine.advance(request.lane.as_ref(), false);
-                    if changed || first || day_changed || request.lane != last_request.lane {
+                    if changed
+                        || config_changed
+                        || first
+                        || day_changed
+                        || request.lane != last_request.lane
+                        || request.signals_rev != last_request.signals_rev
+                    {
                         let mut projection = engine.project(request.lane.as_ref());
                         projection.local_day = day;
                         shared.lock().expect("observation mailbox").change = Some(projection);
@@ -124,6 +147,26 @@ impl Worker {
 
     pub fn send(&self, request: Request) {
         self.mailbox.lock().expect("observation mailbox").request = request;
+        if let Some(thread) = &self.thread {
+            thread.thread().unpark();
+        }
+    }
+
+    pub fn set_signal_settings(&self, settings: SignalSettings) {
+        self.mailbox
+            .lock()
+            .expect("observation mailbox")
+            .signal_settings = Some(settings);
+        if let Some(thread) = &self.thread {
+            thread.thread().unpark();
+        }
+    }
+
+    pub fn set_usage_contexts(&self, contexts: BTreeMap<LaneId, ContextFill>) {
+        self.mailbox
+            .lock()
+            .expect("observation mailbox")
+            .usage_contexts = Some(contexts);
         if let Some(thread) = &self.thread {
             thread.thread().unpark();
         }
@@ -164,6 +207,9 @@ pub(crate) struct Engine {
     retained: BTreeSet<SessionKey>,
     prefetched: BTreeSet<SessionKey>,
     ready: bool,
+    signal_settings: SignalSettings,
+    usage_contexts: BTreeMap<LaneId, ContextFill>,
+    stats_ledger: std::cell::RefCell<RunStatsLedger>,
 }
 
 impl Engine {
@@ -186,7 +232,22 @@ impl Engine {
             retained: BTreeSet::new(),
             prefetched: BTreeSet::new(),
             ready: false,
+            signal_settings: SignalSettings::default(),
+            usage_contexts: BTreeMap::new(),
+            stats_ledger: std::cell::RefCell::new(RunStatsLedger::default()),
         })
+    }
+
+    pub fn set_signal_settings(&mut self, settings: SignalSettings) {
+        self.signal_settings = settings;
+    }
+
+    pub fn set_usage_contexts(&mut self, contexts: BTreeMap<LaneId, ContextFill>) -> bool {
+        if self.usage_contexts == contexts {
+            return false;
+        }
+        self.usage_contexts = contexts;
+        true
     }
 
     pub fn advance(&mut self, lane: Option<&LaneId>, reconcile: bool) -> bool {
@@ -215,6 +276,7 @@ impl Engine {
             match change {
                 Change::Invalidated { source, .. } => {
                     self.cursors.remove(&source);
+                    self.stats_ledger.borrow_mut().invalidate_source(source);
                 }
                 Change::Added { source, .. } | Change::Updated { source, .. } => {
                     if let Some(cursor) = self.cursors.get_mut(&source) {
@@ -333,6 +395,15 @@ impl Engine {
         let snapshot = self.model.snapshot(&self.approved);
         let ancestry = snapshot.ancestry();
         let files = snapshot.files();
+        let signals = derive_signals(
+            &snapshot,
+            &ancestry,
+            &files,
+            &self.usage_contexts,
+            &self.signal_settings,
+            &mut self.stats_ledger.borrow_mut(),
+            |output_ref| self.model.output(output_ref),
+        );
         let catalog = self.catalog.clone();
         let mut unavailable = BTreeMap::new();
         for entry in &catalog {
@@ -360,6 +431,7 @@ impl Engine {
             snapshot,
             ancestry,
             files,
+            signals,
             unavailable,
             loading,
             ..Projection::default()

@@ -9,10 +9,12 @@ use rusqlite::{
 };
 
 use crate::{
-    ApprovedRoot, CACHE_SCHEMA_VERSION, CacheSnapshot, CatalogEntry, Database, LedgerEntry,
-    NavigationAnchor, Preferences, Profile, QuotaAlertWatermark, QuotaSnapshotRow,
+    AccountState, ActiveProfileRecord, ApprovedRoot, CACHE_SCHEMA_VERSION, CacheSnapshot,
+    CatalogEntry, ContextAlertLevel, ContextAlertWatermark, Database, LedgerEntry,
+    NavigationAnchor, Preferences, Profile, ProfileMetadata, QuotaAlertWatermark, QuotaSnapshotRow,
     RETAINED_SCHEMA_VERSION, RecoveryState, RelayConsent, RelayProfileRecord, RetainedState,
-    SourcePosition, UsageAggregateRow, UsagePreferences, UsageRetainedState, Write, WriteOutcome,
+    ShellRetainedState, SignalSettingsRecord, SourcePosition, UsageAggregateRow, UsagePreferences,
+    UsageRetainedState, Write, WriteOutcome,
 };
 
 const BUSY_TIMEOUT: Duration = Duration::from_millis(250);
@@ -26,6 +28,7 @@ const RETAINED_MIGRATIONS: &[(i64, &str)] = &[
     (1, include_str!("schema/retained-v1.sql")),
     (2, include_str!("schema/retained-v2.sql")),
     (3, include_str!("schema/retained-v3.sql")),
+    (4, include_str!("schema/retained-v4.sql")),
 ];
 const CACHE_MIGRATIONS: &[(i64, &str)] = &[
     (1, include_str!("schema/cache-v1.sql")),
@@ -40,6 +43,11 @@ const ANCHORS: &str =
 const USAGE_PREFERENCES: &str = "SELECT quota_notifications_enabled, quota_warning_percent, quota_critical_percent FROM usage_settings WHERE singleton = 1";
 const RELAY_PROFILES: &str = "SELECT profile_id, consent, prior_status_line_json, managed_command, updated_at FROM claude_relay_profiles ORDER BY profile_id";
 const QUOTA_WATERMARKS: &str = "SELECT alert_scope_key, resets_at, highest_threshold FROM quota_alert_watermarks ORDER BY alert_scope_key";
+const PROFILE_METADATA: &str = "SELECT profile_id, label, is_default_home, last_checked_at, account_state, unknown_reason FROM profile_metadata ORDER BY profile_id";
+const ACTIVE_PROFILES: &str =
+    "SELECT provider_id, profile_id FROM active_profiles ORDER BY provider_id";
+const SIGNAL_SETTINGS: &str = "SELECT loop_threshold, ignore_globs_json, check_patterns_json, project_check_patterns_json, context_high_percent, context_critical_percent, context_alerts_enabled FROM signal_settings WHERE singleton = 1";
+const CONTEXT_WATERMARKS: &str = "SELECT alert_scope_key, compaction_epoch, highest_level FROM context_alert_watermarks ORDER BY alert_scope_key";
 const POSITION: &str = "SELECT generation, cursor FROM source_positions WHERE source_id = ?1";
 const CATALOG: &str = "SELECT session_id FROM catalog WHERE source_id = ?1 ORDER BY session_id";
 const LEDGER: &str =
@@ -128,6 +136,10 @@ impl Store {
 
     pub fn usage_retained(&self) -> Result<UsageRetainedState, RecoveryState> {
         read_usage_retained(&self.retained).map_err(|error| recovery(Database::Retained, error))
+    }
+
+    pub fn shell_retained(&self) -> Result<ShellRetainedState, RecoveryState> {
+        read_shell_retained(&self.retained).map_err(|error| recovery(Database::Retained, error))
     }
 
     pub fn source(&mut self, source_id: &str) -> Result<Option<CacheSnapshot>, RecoveryState> {
@@ -266,6 +278,101 @@ impl Store {
                     && (0.0..=100.0).contains(&row.used_percent) =>
             {
                 self.save_quota_snapshot(&row)
+            }
+            Write::RegisterProfile {
+                root,
+                profile,
+                metadata,
+                active,
+            } if valid_id(&root.id)
+                && valid_path(&root.path)
+                && valid_id(&profile.id)
+                && matches!(profile.provider_id.as_str(), "claude" | "codex")
+                && root.id == profile.root_id
+                && profile.id == metadata.profile_id
+                && valid_profile_metadata(&metadata)
+                && active.as_ref().is_none_or(|active| {
+                    profile.id == active.profile_id && profile.provider_id == active.provider_id
+                }) =>
+            {
+                write_result(
+                    Database::Retained,
+                    register_profile(&mut self.retained, &root, &profile, &metadata, active.as_ref()),
+                )
+            }
+            Write::SaveProfileMetadata(meta) if valid_profile_metadata(&meta) => {
+                retained_write(save_profile_metadata(&self.retained, &meta))
+            }
+            Write::SetActiveProfile(active)
+                if valid_id(&active.provider_id) && valid_id(&active.profile_id) =>
+            {
+                write_result(
+                    Database::Retained,
+                    set_active_profile(&self.retained, &active).map(|changed| {
+                        if changed == 1 {
+                            WriteOutcome::Committed
+                        } else {
+                            WriteOutcome::InvalidMetadata
+                        }
+                    }),
+                )
+            }
+            Write::SaveSignalSettings(settings)
+                if settings.loop_threshold >= 2
+                    && valid_json_field(&settings.ignore_globs_json)
+                    && settings.check_patterns_json.as_deref().is_none_or(valid_json_field)
+                    && valid_json_field(&settings.project_check_patterns_json)
+                    && (1..=99).contains(&settings.context_high_percent)
+                    && (2..=100).contains(&settings.context_critical_percent)
+                    && settings.context_high_percent < settings.context_critical_percent =>
+            {
+                retained_write(self.retained.execute(
+                    "UPDATE signal_settings SET
+                        loop_threshold = ?1,
+                        ignore_globs_json = ?2,
+                        check_patterns_json = ?3,
+                        project_check_patterns_json = ?4,
+                        context_high_percent = ?5,
+                        context_critical_percent = ?6,
+                        context_alerts_enabled = ?7
+                     WHERE singleton = 1",
+                    params![
+                        i64::from(settings.loop_threshold),
+                        settings.ignore_globs_json,
+                        settings.check_patterns_json,
+                        settings.project_check_patterns_json,
+                        i64::from(settings.context_high_percent),
+                        i64::from(settings.context_critical_percent),
+                        settings.context_alerts_enabled,
+                    ],
+                ))
+            }
+            Write::SaveContextAlertWatermark(watermark)
+                if valid_id(&watermark.alert_scope_key) =>
+            {
+                let level = match watermark.highest_level {
+                    ContextAlertLevel::High => "high",
+                    ContextAlertLevel::Critical => "critical",
+                };
+                write_result(Database::Retained, self.retained.execute(
+                    "INSERT INTO context_alert_watermarks VALUES (?1, ?2, ?3)
+                     ON CONFLICT(alert_scope_key) DO UPDATE SET
+                        compaction_epoch = excluded.compaction_epoch,
+                        highest_level = excluded.highest_level
+                     WHERE excluded.compaction_epoch > context_alert_watermarks.compaction_epoch
+                        OR (excluded.compaction_epoch = context_alert_watermarks.compaction_epoch
+                            AND context_alert_watermarks.highest_level = 'high'
+                            AND excluded.highest_level = 'critical')",
+                    params![
+                        watermark.alert_scope_key,
+                        i64::try_from(watermark.compaction_epoch).unwrap_or(i64::MAX),
+                        level,
+                    ],
+                ).map(|changed| if changed == 1 {
+                    WriteOutcome::Committed
+                } else {
+                    WriteOutcome::StaleSource
+                }))
             }
             Write::ResetDamagedCache => self.reset_cache(),
             _ => Ok(WriteOutcome::InvalidMetadata),
@@ -444,6 +551,10 @@ fn migrate(connection: &mut Connection, database: Database) -> Result<(), Recove
                 USAGE_PREFERENCES,
                 RELAY_PROFILES,
                 QUOTA_WATERMARKS,
+                PROFILE_METADATA,
+                ACTIVE_PROFILES,
+                SIGNAL_SETTINGS,
+                CONTEXT_WATERMARKS,
             ][..],
         ),
         Database::Cache => (
@@ -540,6 +651,99 @@ fn write_result(
     }
 }
 
+fn register_profile(
+    connection: &mut Connection,
+    root: &ApprovedRoot,
+    profile: &Profile,
+    metadata: &ProfileMetadata,
+    active: Option<&ActiveProfileRecord>,
+) -> rusqlite::Result<WriteOutcome> {
+    let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let candidate = approved_home_key(&root.path);
+    {
+        let mut roots = tx.prepare("SELECT path FROM approved_roots")?;
+        let paths = roots.query_map([], |row| row.get::<_, String>(0))?;
+        for path in paths {
+            let path = approved_home_key(&path?);
+            if candidate.starts_with(&path) || path.starts_with(&candidate) {
+                return Ok(WriteOutcome::InvalidMetadata);
+            }
+        }
+    }
+    tx.execute(
+        "INSERT INTO approved_roots VALUES (?1, ?2)",
+        params![root.id, root.path],
+    )?;
+    tx.execute(
+        "INSERT INTO profiles VALUES (?1, ?2, ?3)",
+        params![profile.id, profile.provider_id, profile.root_id],
+    )?;
+    save_profile_metadata(&tx, metadata)?;
+    if let Some(active) = active {
+        let changed = tx.execute(
+            "INSERT INTO active_profiles VALUES (?1, ?2) ON CONFLICT(provider_id) DO NOTHING",
+            params![active.provider_id, active.profile_id],
+        )?;
+        if changed != 1 {
+            return Ok(WriteOutcome::InvalidMetadata);
+        }
+    }
+    tx.commit()?;
+    Ok(WriteOutcome::Committed)
+}
+
+fn approved_home_key(path: &str) -> PathBuf {
+    #[cfg(windows)]
+    let path = path
+        .strip_prefix(r"\\?\")
+        .unwrap_or(path)
+        .replace('/', "\\")
+        .to_lowercase();
+    PathBuf::from(path)
+}
+
+fn save_profile_metadata(
+    connection: &Connection,
+    metadata: &ProfileMetadata,
+) -> rusqlite::Result<usize> {
+    let state = match metadata.account_state {
+        AccountState::SignedIn => "signed_in",
+        AccountState::SignedOut => "signed_out",
+        AccountState::ExternalConfiguration => "external_configuration",
+        AccountState::Unknown => "unknown",
+    };
+    connection.execute(
+        "INSERT INTO profile_metadata VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT(profile_id) DO UPDATE SET
+            label = excluded.label,
+            is_default_home = excluded.is_default_home,
+            last_checked_at = excluded.last_checked_at,
+            account_state = excluded.account_state,
+            unknown_reason = excluded.unknown_reason",
+        params![
+            metadata.profile_id,
+            metadata.label,
+            metadata.is_default_home,
+            metadata.last_checked_at,
+            state,
+            metadata.unknown_reason,
+        ],
+    )
+}
+
+fn set_active_profile(
+    connection: &Connection,
+    active: &ActiveProfileRecord,
+) -> rusqlite::Result<usize> {
+    connection.execute(
+        "INSERT INTO active_profiles
+         SELECT ?1, id FROM profiles
+         WHERE id = ?2 AND (provider_id = ?1 OR (?1 = 'claude' AND provider_id = 'claude-code'))
+         ON CONFLICT(provider_id) DO UPDATE SET profile_id = excluded.profile_id",
+        params![active.provider_id, active.profile_id],
+    )
+}
+
 fn read_retained(connection: &Connection) -> rusqlite::Result<RetainedState> {
     let transaction = connection.unchecked_transaction()?;
     let private_display = transaction.query_row(PREFERENCES, [], |row| row.get(0))?;
@@ -622,6 +826,70 @@ fn read_usage_retained(connection: &Connection) -> rusqlite::Result<UsageRetaine
         preferences,
         relay_profiles,
         alert_watermarks,
+    })
+}
+
+fn read_shell_retained(connection: &Connection) -> rusqlite::Result<ShellRetainedState> {
+    let transaction = connection.unchecked_transaction()?;
+    let profile_metadata = transaction
+        .prepare(PROFILE_METADATA)?
+        .query_map([], |row| {
+            let state = match row.get::<_, String>(4)?.as_str() {
+                "signed_in" => AccountState::SignedIn,
+                "signed_out" => AccountState::SignedOut,
+                "external_configuration" => AccountState::ExternalConfiguration,
+                _ => AccountState::Unknown,
+            };
+            Ok(ProfileMetadata {
+                profile_id: row.get(0)?,
+                label: row.get(1)?,
+                is_default_home: row.get(2)?,
+                last_checked_at: row.get(3)?,
+                account_state: state,
+                unknown_reason: row.get(5)?,
+            })
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let active_profiles = transaction
+        .prepare(ACTIVE_PROFILES)?
+        .query_map([], |row| {
+            Ok(ActiveProfileRecord {
+                provider_id: row.get(0)?,
+                profile_id: row.get(1)?,
+            })
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let signal_settings = transaction.query_row(SIGNAL_SETTINGS, [], |row| {
+        Ok(SignalSettingsRecord {
+            loop_threshold: u32::try_from(row.get::<_, i64>(0)?).unwrap_or(3),
+            ignore_globs_json: row.get(1)?,
+            check_patterns_json: row.get(2)?,
+            project_check_patterns_json: row.get(3)?,
+            context_high_percent: u8::try_from(row.get::<_, i64>(4)?).unwrap_or(70),
+            context_critical_percent: u8::try_from(row.get::<_, i64>(5)?).unwrap_or(90),
+            context_alerts_enabled: row.get(6)?,
+        })
+    })?;
+    let context_alert_watermarks = transaction
+        .prepare(CONTEXT_WATERMARKS)?
+        .query_map([], |row| {
+            let highest_level = match row.get::<_, String>(2)?.as_str() {
+                "critical" => ContextAlertLevel::Critical,
+                _ => ContextAlertLevel::High,
+            };
+            Ok(ContextAlertWatermark {
+                alert_scope_key: row.get(0)?,
+                compaction_epoch: u64::try_from(row.get::<_, i64>(1)?).unwrap_or(0),
+                highest_level,
+            })
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    transaction.commit()?;
+    Ok(ShellRetainedState {
+        profile_metadata,
+        active_profiles,
+        signal_settings,
+        context_alert_watermarks,
     })
 }
 
@@ -788,6 +1056,13 @@ fn valid_label(value: &str) -> bool {
     value.len() <= MAX_ID_BYTES && !value.chars().any(char::is_control)
 }
 
+fn valid_profile_metadata(metadata: &ProfileMetadata) -> bool {
+    valid_id(&metadata.profile_id)
+        && valid_id(&metadata.label)
+        && metadata.last_checked_at.is_none_or(|ts| ts >= 0)
+        && metadata.unknown_reason.as_deref().is_none_or(valid_label)
+}
+
 fn valid_json_field(value: &str) -> bool {
     value.len() <= MAX_JSON_BYTES && !value.contains('\0')
 }
@@ -881,5 +1156,90 @@ mod tests {
         assert_eq!(usage.preferences.quota_warning_percent, 75);
         assert_eq!(usage.relay_profiles.len(), 1);
         assert_eq!(usage.relay_profiles[0].consent, RelayConsent::Declined);
+    }
+
+    #[test]
+    fn shell_retained_roundtrip() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(
+            dir.path().join("config"),
+            dir.path().join("data"),
+            dir.path().join("cache"),
+        );
+        let mut store = Store::open(paths).unwrap();
+        let root_path = dir.path().join("home-claude");
+        std::fs::create_dir_all(&root_path).unwrap();
+        assert_eq!(
+            store
+                .apply(Write::ApproveRoot(ApprovedRoot {
+                    id: "r1".into(),
+                    path: root_path.to_string_lossy().into_owned(),
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        assert_eq!(
+            store
+                .apply(Write::SaveProfile(Profile {
+                    id: "work".into(),
+                    provider_id: "claude".into(),
+                    root_id: "r1".into(),
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        assert_eq!(
+            store
+                .apply(Write::SaveProfileMetadata(ProfileMetadata {
+                    profile_id: "work".into(),
+                    label: "Work Claude".into(),
+                    is_default_home: false,
+                    last_checked_at: Some(1_700_000_000),
+                    account_state: AccountState::Unknown,
+                    unknown_reason: Some("Probe gated in R1E".into()),
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        assert_eq!(
+            store
+                .apply(Write::SetActiveProfile(ActiveProfileRecord {
+                    provider_id: "claude".into(),
+                    profile_id: "work".into(),
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        assert_eq!(
+            store
+                .apply(Write::SaveSignalSettings(SignalSettingsRecord {
+                    loop_threshold: 4,
+                    ignore_globs_json: r#"["**/*.md"]"#.into(),
+                    check_patterns_json: Some(r#"["cargo test"]"#.into()),
+                    project_check_patterns_json: "{}".into(),
+                    context_high_percent: 75,
+                    context_critical_percent: 92,
+                    context_alerts_enabled: true,
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        assert_eq!(
+            store
+                .apply(Write::SaveContextAlertWatermark(ContextAlertWatermark {
+                    alert_scope_key: "scope-1".into(),
+                    compaction_epoch: 2,
+                    highest_level: ContextAlertLevel::Critical,
+                }))
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        let shell = store.shell_retained().unwrap();
+        assert_eq!(shell.profile_metadata.len(), 1);
+        assert_eq!(shell.profile_metadata[0].label, "Work Claude");
+        assert_eq!(shell.active_profiles[0].profile_id, "work");
+        assert_eq!(shell.signal_settings.loop_threshold, 4);
+        assert!(shell.signal_settings.context_alerts_enabled);
+        assert_eq!(shell.context_alert_watermarks[0].compaction_epoch, 2);
     }
 }

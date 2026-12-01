@@ -1,15 +1,28 @@
-﻿mod rows;
+mod rows;
 pub(crate) mod shell;
+
+use std::collections::{BTreeMap, BTreeSet};
 
 use agent_lens_runtime::observation::session::RowId;
 use agent_lens_ui::components::{Notice, button, caption, notice};
 use agent_lens_ui::tokens::Tokens;
 use rune::{Cx, El, GrowthSpec, LiveRegion, ScrollSpec, col, row};
 
+use super::inspection::accounts;
 use super::projects::shared::{Action, DETAIL_PAGE, Page, stable_key};
+use super::transcript::rows::{build_rows_with_filter, view_loop_group, view_turn_checks_marker};
 
 pub(crate) use rows::{build_rows, tool_outcome, tool_target};
 pub(crate) use shell::Workspace;
+
+pub(crate) fn build_rows_filtered(
+    projection: &super::projects::shared::Projection,
+    selected: &agent_lens_runtime::observation::session::LaneId,
+    page: Page,
+    signals_only: bool,
+) -> Vec<RowId> {
+    build_rows_with_filter(projection, selected, page, signals_only)
+}
 
 pub(crate) fn scroll_key(page: Page) -> &'static str {
     match page {
@@ -32,8 +45,49 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
         );
     };
     let end = state.row_end.min(state.rows.len());
+    let lane_header = (state.page == Page::Timeline).then(|| {
+        let mut hdr = row()
+            .key("r1e-timeline-lane-header")
+            .role("group")
+            .label("Timeline lane header")
+            .w_full()
+            .px(t.padding)
+            .py(t.gap)
+            .gap(t.gap)
+            .center_y()
+            .flex_wrap()
+            .child(caption(t, state.display.lane(lane)))
+            .child(
+                button(
+                    t,
+                    "r1e-timeline-signals",
+                    if state.timeline_signals_only {
+                        "Signals: On"
+                    } else {
+                        "Signals"
+                    },
+                )
+                .description("Show only rows with run signals")
+                .on_press_tx(|state: &mut Workspace, tx| {
+                    state.act(Action::ToggleTimelineSignals, tx);
+                }),
+            );
+        if let Some(parent_btn) =
+            accounts::open_parent_button(state, t, lane, "r1e-timeline-open-parent")
+        {
+            hdr = hdr.child(parent_btn);
+        }
+        hdr
+    });
     if end == 0 {
-        return if state.lane_loading() {
+        let fallback = if state.page == Page::Timeline && state.timeline_signals_only {
+            empty(
+                t,
+                Notice::Empty,
+                "No signal rows in this timeline",
+                "Turn off the Signals filter to view all timeline events.",
+            )
+        } else if state.lane_loading() {
             empty(
                 t,
                 Notice::Loading,
@@ -57,10 +111,50 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
                 "The selected lane has no displayable events.",
             )
         };
+        return if let Some(hdr) = lane_header {
+            col()
+                .w_full()
+                .grow(1.0)
+                .min_h(0.0)
+                .child(hdr)
+                .child(fallback)
+        } else {
+            fallback
+        };
     }
 
     let start = end.saturating_sub(DETAIL_PAGE);
-    let links = rows::agent_links(&state.projection, &state.rows[start..end]);
+    let visible_slice = &state.rows[start..end];
+    let links = rows::agent_links(&state.projection, visible_slice);
+    let mut groups: BTreeMap<&RowId, Vec<&RowId>> = BTreeMap::new();
+    for id in visible_slice {
+        if let Some(signal) = state.projection.signals.row_to_loop.get(id) {
+            groups.entry(&signal.anchor).or_default().push(id);
+        }
+    }
+    let mut rendered_groups = BTreeSet::new();
+    let mut rendered_rows = Vec::new();
+    for id in visible_slice {
+        let Some(record) = state.projection.snapshot.rows.get(id) else {
+            continue;
+        };
+        if let Some(loop_sig) = state.projection.signals.row_to_loop.get(id) {
+            if rendered_groups.insert(&loop_sig.anchor) {
+                rendered_rows.push(
+                    view_loop_group(state, t, loop_sig, &groups[&loop_sig.anchor], &links)
+                        .pb(t.padding),
+                );
+            }
+        } else {
+            rendered_rows.push(rows::view_row(state, t, record, &links).pb(t.padding));
+        }
+        if let Some(turn_id) = &record.turn
+            && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+            && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page) == Some(id)
+        {
+            rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+        }
+    }
     let mut content = col()
         .key("r1c-transcript-page")
         .w_full()
@@ -73,12 +167,7 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
             .virtualize(t.section * 4.0)
             .virtual_overscan(1.0, 0.5);
     }
-    content = content.children(
-        state.rows[start..end]
-            .iter()
-            .filter_map(|id| state.projection.snapshot.rows.get(id))
-            .map(|record| rows::view_row(state, t, record, &links).pb(t.padding)),
-    );
+    content = content.children(rendered_rows);
 
     let history = col()
         .key(scroll_key(state.page))
@@ -114,6 +203,9 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
         .child(content);
 
     let mut view = col().w_full().grow(1.0).min_h(0.0);
+    if let Some(hdr) = lane_header {
+        view = view.child(hdr);
+    }
     if let Some(reason) = state.projection.unavailable.get(&lane.session) {
         view = view.child(col().w_full().padding(t.gap).child(notice(
             t,

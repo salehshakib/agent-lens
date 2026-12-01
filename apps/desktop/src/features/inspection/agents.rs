@@ -13,7 +13,7 @@ use super::super::projects::shared::{
     Action, DETAIL_PAGE, provider, stable_key, transcript_source,
 };
 use super::super::transcript::{Workspace, tool_outcome, tool_target};
-use super::{action, disabled, page_range, pager};
+use super::{accounts, action, disabled, page_range, pager};
 
 #[derive(Clone, Copy)]
 enum Status {
@@ -191,26 +191,46 @@ pub(super) fn view(state: &Workspace, t: Tokens) -> El {
         let key = stable_key("r1c-agent", id);
         let label = lane_name(state, id);
         let context = lane_summary(state, id);
+        let mut signal_notes = Vec::new();
+        for lp in state.projection.signals.live_loops_for_lane(id) {
+            signal_notes.push(format!(
+                "! Possible loop · {} ×{}",
+                state.display.content(&lp.tool_name),
+                lp.rows.len()
+            ));
+        }
+        if id.agent.is_none()
+            && let Some(chk) = state
+                .projection
+                .signals
+                .session_latest_checks
+                .get(&id.session)
+        {
+            signal_notes.push(accounts::checks_outcome_text(state, &chk.outcome));
+        }
+        if let Some(ctx) = state.projection.signals.contexts.get(id)
+            && let Some(lvl) = ctx.level
+        {
+            let pct = ctx.fill.used_percent.unwrap_or(0.0).round() as u64;
+            signal_notes.push(format!(
+                "Context {}{pct}% ({})",
+                if ctx.fill.approximate { "~" } else { "" },
+                accounts::context_level_label(lvl)
+            ));
+        }
+        let full_detail = if signal_notes.is_empty() {
+            format!("{parent} · {context}")
+        } else {
+            format!("{parent} · {context} · {}", signal_notes.join(" · "))
+        };
         let item = match status {
-            Status::Done => agent_row(
-                t,
-                &key,
-                &label,
-                &format!("{parent} · {context}"),
-                AgentState::Done,
-            ),
-            Status::Stopped => agent_row(
-                t,
-                &key,
-                &label,
-                &format!("{parent} · {context}"),
-                AgentState::Stopped,
-            ),
+            Status::Done => agent_row(t, &key, &label, &full_detail, AgentState::Done),
+            Status::Stopped => agent_row(t, &key, &label, &full_detail, AgentState::Stopped),
             _ => list_row(
                 t,
                 &key,
                 &label,
-                &format!("{parent} · {context} · {}", status.label()),
+                &format!("{full_detail} · {}", status.label()),
                 false,
             ),
         };
@@ -267,10 +287,74 @@ pub(super) fn detail(state: &Workspace, t: Tokens, id: &LaneId) -> (String, El) 
         .gap(t.gap)
         .child(caption(t, lane_summary(state, id)))
         .child(status.chip(t).self_start());
+    if let Some(parent_btn) = accounts::open_parent_button(state, t, id, "r1e-agent-open-parent") {
+        body = body.child(parent_btn.self_start());
+    }
     if let Some(parent) = lane_parents(&state.projection).get(id) {
         body = body.child(caption(t, format!("Child of {}", lane_name(state, parent))));
     } else if id.agent.is_some() {
         body = body.child(caption(t, "Parent evidence is unavailable."));
+    }
+    if let Some(context) = state.projection.signals.contexts.get(id)
+        && let Some(indicator) = super::super::projects::shared::context_indicator(t, context)
+    {
+        body = body.child(
+            row()
+                .gap(t.compact)
+                .center_y()
+                .flex_wrap()
+                .child(indicator)
+                .child(action(
+                    t,
+                    "r1e-agent-signal-settings",
+                    "Signal settings",
+                    Action::OpenView(super::super::projects::shared::Page::Settings),
+                )),
+        );
+    }
+    let live_loops = state.projection.signals.live_loops_for_lane(id);
+    for lp in live_loops {
+        let lp_key = stable_key("r1e-agent-loop", &lp.anchor);
+        let anchor = lp.anchor.clone();
+        body = body.child(
+            row()
+                .gap(t.compact)
+                .flex_wrap()
+                .center_y()
+                .child(badge(
+                    t,
+                    &format!(
+                        "! Possible loop · {} ×{}",
+                        state.display.content(&lp.target_summary),
+                        lp.rows.len()
+                    ),
+                    t.warning,
+                ))
+                .children(
+                    (!state.display.private)
+                        .then(|| action(t, &lp_key, "Jump to loop", Action::OpenEvidence(anchor))),
+                ),
+        );
+    }
+    if id.agent.is_none()
+        && let Some(chk) = state
+            .projection
+            .signals
+            .session_latest_checks
+            .get(&id.session)
+    {
+        body = body
+            .child(badge(
+                t,
+                &accounts::checks_outcome_text(state, &chk.outcome),
+                t.warning,
+            ))
+            .child(accounts::checks_evidence_links(
+                &chk.outcome,
+                t,
+                "r1e-agent-chk",
+                state.display.private,
+            ));
     }
     let calls = lane
         .into_iter()
@@ -386,10 +470,35 @@ fn lane_summary(state: &Workspace, id: &LaneId) -> String {
     let lane = snapshot.lanes.get(id);
     let mut stats = vec![
         provider(id.session.provider).to_owned(),
-        state.display.profile(&id.session.scope).to_owned(),
+        state.profile_label(&id.session.scope),
     ];
+    let obs = state
+        .projection
+        .signals
+        .model_effort_by_lane
+        .get(id)
+        .cloned()
+        .unwrap_or_default();
+    let model_text = match obs.model {
+        Some(ref m) => format!(
+            "{} ({})",
+            state.display.content(m),
+            accounts::provenance_label(obs.model_provenance)
+        ),
+        None => "Model unrecorded (missing)".to_owned(),
+    };
+    let effort_text = match obs.effort {
+        Some(ref e) => format!(
+            "{} ({})",
+            state.display.content(e),
+            accounts::provenance_label(obs.effort_provenance)
+        ),
+        None => "Effort unrecorded (missing)".to_owned(),
+    };
+    stats.push(model_text);
+    stats.push(effort_text);
+
     if let Some(lane) = lane {
-        let mut model = None;
         let mut duration = None;
         let mut usage = None;
         for event in lane
@@ -399,7 +508,6 @@ fn lane_summary(state: &Workspace, id: &LaneId) -> String {
             .filter_map(|id| snapshot.rows.get(id))
         {
             match &event.record.kind {
-                Kind::Session(meta) if model.is_none() => model = meta.model.as_deref(),
                 Kind::Lifecycle(event) if duration.is_none() && event.task_id.is_none() => {
                     duration = event.duration_ms
                 }
@@ -414,15 +522,10 @@ fn lane_summary(state: &Workspace, id: &LaneId) -> String {
                 }
                 _ => {}
             }
-            if model.is_some() && duration.is_some() && usage.is_some() {
+            if duration.is_some() && usage.is_some() {
                 break;
             }
         }
-        stats.push(
-            model
-                .map_or("Model unavailable", |name| state.display.content(name))
-                .to_owned(),
-        );
         if let Some(ms) = duration {
             let seconds = ms / 1000;
             stats.push(format!("{}:{:02} recorded", seconds / 60, seconds % 60));

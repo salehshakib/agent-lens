@@ -5,6 +5,8 @@
 use std::ffi::OsString;
 #[cfg(not(windows))]
 use std::io;
+#[cfg(not(windows))]
+use std::path::Path;
 use std::path::PathBuf;
 use std::pin::Pin;
 
@@ -41,7 +43,30 @@ mod launch;
 mod windows;
 
 #[cfg(windows)]
-pub use windows::{OwnedProcess, spawn};
+pub use launch::canonical_local_directory;
+#[cfg(windows)]
+pub use windows::{OwnedProcess, open_scoped_terminal, spawn, validate_launch};
+
+#[cfg(not(windows))]
+pub fn canonical_local_directory(path: &Path) -> io::Result<PathBuf> {
+    std::fs::canonicalize(path)
+}
+
+#[cfg(not(windows))]
+pub fn validate_launch(_: &LaunchSpec) -> io::Result<()> {
+    Err(io::Error::new(
+        io::ErrorKind::Unsupported,
+        "owned worker launch is unverified on this platform",
+    ))
+}
+
+#[cfg(not(windows))]
+pub fn open_scoped_terminal(_: &LaunchSpec) -> io::Result<ProcessIdentity> {
+    Err(io::Error::new(
+        io::ErrorKind::Unsupported,
+        "scoped terminal launch is unverified on this platform",
+    ))
+}
 
 #[cfg(not(windows))]
 pub fn spawn(_: &LaunchSpec) -> io::Result<(OwnedProcess, ProcessIo)> {

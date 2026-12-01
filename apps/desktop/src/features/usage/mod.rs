@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Mutex, OnceLock};
 
@@ -114,12 +115,31 @@ pub fn set_fixture_projection(projection: UsageProjection, local_offset_seconds:
     guard.local_offset_seconds = local_offset_seconds;
 }
 
-fn sync_worker_projection(guard: &mut UsageHub) {
+fn sync_worker_projection(guard: &mut UsageHub) -> bool {
     if let Some(worker) = &guard.worker
         && let Some(proj) = worker.take_projection()
     {
         guard.projection = Some(proj);
+        return true;
     }
+    false
+}
+
+pub(crate) fn poll_relay_contexts() -> Option<BTreeMap<LaneId, ContextFill>> {
+    let mut guard = hub().lock().expect("usage hub");
+    sync_worker_projection(&mut guard).then(|| {
+        guard
+            .projection
+            .iter()
+            .flat_map(|projection| &projection.contexts)
+            .filter(|(lane, fill)| {
+                lane.session.provider == Provider::Claude
+                    && lane.agent.is_none()
+                    && fill.provenance == ContextProvenance::ClaudeRelay
+            })
+            .map(|(lane, fill)| (lane.clone(), fill.clone()))
+            .collect()
+    })
 }
 
 fn send_command(cmd: UsageCommand) {
@@ -159,7 +179,6 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens) -> El {
 
     let (projection, ui, offset) = {
         let mut guard = hub().lock().expect("usage hub");
-        sync_worker_projection(&mut guard);
         guard.ui.narrow = narrow;
         let offset = guard.local_offset_seconds;
         let projection = guard
@@ -170,9 +189,20 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens) -> El {
     };
 
     let now_unix = now_unix_seconds();
-    let ledger_filter = build_ledger_filter(&ui, now_unix, offset);
+    let mut ledger_filter = build_ledger_filter(&ui, now_unix, offset);
+    let mut entries = Cow::Borrowed(projection.ledger.entries.as_slice());
+    if matches!(ledger_filter.profile, Some(RootKind::Observation(_))) {
+        ledger_filter.profile = None;
+        entries = Cow::Owned(
+            entries
+                .iter()
+                .filter(|entry| matches!(entry.session.scope, RootKind::Observation(_)))
+                .cloned()
+                .collect(),
+        );
+    }
     let summary = ledger_summarize(
-        &projection.ledger.entries,
+        &entries,
         &ledger_filter,
         &projection.session_snapshots,
         &projection.session_provenance,
@@ -229,7 +259,14 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens) -> El {
     body = body.child(daily_chart_section(&summary, &ui, t));
 
     // Model & effort provenance table + session/lane breakdown.
-    body = body.child(model_table_section(&summary, &ui, t, state.display.private));
+    body = body.child(model_table_section(
+        state,
+        &entries,
+        &ledger_filter,
+        &summary,
+        &ui,
+        t,
+    ));
 
     // Quota alerts opt-in settings, Claude /usage refresh, and Claude status-line relay controls.
     body = body.child(controls_section(state, &projection, &ui, t));
@@ -242,7 +279,7 @@ fn scope_heading(state: &Workspace, ui: &UsageUiState) -> String {
     let profile_label = ui
         .profile_filter
         .as_ref()
-        .map_or("All profiles", |p| state.display.profile(p));
+        .map_or_else(|| "All profiles".to_owned(), |p| state.profile_label(p));
     let project_label = ui.project_filter.as_deref().map_or("All projects", |p| {
         if state.display.private {
             "Private project"
@@ -264,7 +301,7 @@ fn filters_bar(
 ) -> El {
     let projects = collect_projects(&projection.ledger.entries);
     let sessions = collect_sessions(&projection.ledger.entries);
-    let profiles = collect_profiles(&projection.ledger.entries);
+    let profiles = collect_profiles(state, &projection.ledger.entries);
 
     let day_label = ui.day_filter.label();
     let proj_label = ui.project_filter.as_deref().map_or("All projects", |p| {
@@ -287,7 +324,7 @@ fn filters_bar(
     let prof_label = ui
         .profile_filter
         .as_ref()
-        .map_or("All profiles", |p| state.display.profile(p));
+        .map_or_else(|| "All profiles".to_owned(), |p| state.profile_label(p));
     let prov_label = ui.provider_filter.map_or("All providers", provider);
 
     row()
@@ -332,7 +369,7 @@ fn filters_bar(
                 }),
         )
         .child(
-            button(t, "r1d-filter-profile", prof_label)
+            button(t, "r1d-filter-profile", &prof_label)
                 .description("Cycle profile filter")
                 .on_press_tx(move |_state: &mut Workspace, tx| {
                     let mut guard = hub().lock().expect("usage hub");
@@ -475,7 +512,7 @@ fn provider_card(
     now_unix: i64,
 ) -> El {
     let counts = summary.by_provider.get(&prov).copied().unwrap_or_default();
-    let profile_id = resolve_quota_profile_id(projection, ui, prov);
+    let profile_id = resolve_quota_profile_id(state, projection, ui, prov);
     let accent = match prov {
         Provider::Claude => t.claude_badge,
         Provider::Codex => t.codex_badge,
@@ -525,10 +562,10 @@ fn provider_card(
         content = content.child(quota_window_meter(t, window, &status, now_unix));
     }
 
-    let profile_display = if state.display.private {
-        "Active profile".to_owned()
-    } else {
-        profile_id
+    let profile_display = match profile_id.as_str() {
+        "default" => state.profile_label(&RootKind::Default),
+        "unassigned" => "Unassigned".to_owned(),
+        _ => state.profile_label(&RootKind::Profile(profile_id)),
     };
 
     col()
@@ -581,7 +618,10 @@ fn context_section(
 
     match (fill.used_percent, fill.input_tokens, fill.capacity) {
         (Some(pct), Some(input), Some(cap)) => {
-            let level = fill.level(70, 90);
+            let level = fill.level(
+                state.signal_settings.context_high_percent,
+                state.signal_settings.context_critical_percent,
+            );
             let bar_color = match level {
                 Some(ContextLevel::Critical) => t.error,
                 Some(ContextLevel::High) => t.warning,
@@ -904,94 +944,124 @@ fn daily_chart_section(summary: &UsageQuerySummary, ui: &UsageUiState, t: Tokens
 }
 
 fn model_table_section(
+    state: &Workspace,
+    entries: &[agent_lens_runtime::usage::ledger::LedgerEntry],
+    filter: &LedgerFilter,
     summary: &UsageQuerySummary,
     ui: &UsageUiState,
     t: Tokens,
-    private: bool,
 ) -> El {
-    let mut section = col()
-        .key("r1d-model-table")
+    use MetadataProvenance as Provenance;
+    type Value<'a> = (&'a str, Provenance);
+    let mut rows: BTreeMap<(Provider, &RootKind, Value<'_>, Value<'_>), TokenCounts> =
+        BTreeMap::new();
+    for entry in entries
+        .iter()
+        .filter(|entry| entry_matches_filter(entry, filter))
+    {
+        rows.entry((
+            entry.session.provider,
+            &entry.session.scope,
+            (&entry.model, entry.model_provenance),
+            (&entry.effort, entry.effort_provenance),
+        ))
+        .or_default()
+        .add_assign(&entry.counts);
+    }
+    let mut table = col()
         .role("table")
         .label("Model and effort token breakdown")
         .w_full()
-        .gap(t.compact)
-        .padding(t.padding)
-        .radius(t.pane_radius)
-        .fill(t.panel)
-        .child(heading(t, "Model and effort breakdown"));
-
-    if summary.by_model.is_empty() {
-        return section.child(caption(
+        .gap(t.compact);
+    if rows.is_empty() {
+        table = table.child(caption(
             t,
             "No model token rows match the selected filters.",
         ));
-    }
-
-    section = section.child(
-        row()
-            .role("row")
-            .w_full()
-            .gap(t.compact)
-            .child(
-                caption(t, "Model / Effort (Provenance)")
-                    .role("columnheader")
-                    .grow(2.0),
-            )
-            .child(caption(t, "Fresh in").role("columnheader").grow(1.0))
-            .child(caption(t, "Cache read").role("columnheader").grow(1.0))
-            .child(caption(t, "Cache write").role("columnheader").grow(1.0))
-            .child(caption(t, "Output").role("columnheader").grow(1.0)),
-    );
-
-    for ((prov, model, effort, provenance), counts) in &summary.by_model {
-        let model_name = if private {
-            "Private model"
-        } else {
-            model.as_str()
-        };
-        let prov_note = match provenance {
-            MetadataProvenance::Recorded => "recorded",
-            MetadataProvenance::TurnContext => "turn context",
-            MetadataProvenance::ChildMetadata => "child meta",
-            MetadataProvenance::SessionDefault => "session default",
-            MetadataProvenance::Missing => "missing",
-        };
-        let label_text = format!(
-            "{} · {model_name} / {effort} ({prov_note})",
-            provider(*prov)
-        );
-        section = section.child(
+    } else if !ui.narrow {
+        table = table.child(
             row()
                 .role("row")
                 .w_full()
                 .gap(t.compact)
-                .child(label(t, label_text).role("cell").grow(2.0))
                 .child(
-                    label(t, format_tokens(counts.fresh_input))
-                        .role("cell")
-                        .grow(1.0),
+                    caption(t, "Provider · Profile · Model / Effort")
+                        .role("columnheader")
+                        .grow(2.0)
+                        .min_w(0.0),
                 )
-                .child(
-                    label(t, format_tokens(counts.cache_read))
-                        .role("cell")
-                        .grow(1.0),
-                )
-                .child(
-                    label(t, format_tokens(counts.cache_write))
-                        .role("cell")
-                        .grow(1.0),
-                )
-                .child(
-                    label(t, format_tokens(counts.output))
-                        .role("cell")
-                        .grow(1.0),
+                .children(
+                    ["Fresh in", "Cache read", "Cache write", "Output"]
+                        .map(|title| caption(t, title).role("columnheader").grow(1.0).min_w(0.0)),
                 ),
         );
     }
-
+    for ((prov, scope, (model, model_prov), (effort, effort_prov)), counts) in rows {
+        let profile = state.profile_label(scope);
+        let model = provenance_text(state, "Model", Some(model), model_prov);
+        let effort = provenance_text(state, "Effort", Some(effort), effort_prov);
+        let title = format!("{} · {profile} · {model} / {effort}", provider(prov));
+        let cells = [
+            ("Fresh in", counts.fresh_input),
+            ("Cache read", counts.cache_read),
+            ("Cache write", counts.cache_write),
+            ("Output", counts.output),
+        ];
+        table = if ui.narrow {
+            table.child(
+                col()
+                    .role("row")
+                    .w_full()
+                    .gap(t.compact)
+                    .child(label(t, title).role("cell"))
+                    .child(
+                        caption(
+                            t,
+                            cells
+                                .map(|(name, n)| format!("{name} {}", format_tokens(n)))
+                                .join(" · "),
+                        )
+                        .role("cell"),
+                    ),
+            )
+        } else {
+            table.child(
+                row()
+                    .role("row")
+                    .w_full()
+                    .gap(t.compact)
+                    .child(label(t, title).role("cell").grow(2.0).min_w(0.0))
+                    .children(cells.map(|(_, n)| {
+                        label(t, format_tokens(n)).role("cell").grow(1.0).min_w(0.0)
+                    })),
+            )
+        };
+    }
+    let mut section = card(
+        t,
+        "r1d-model-table",
+        "Model and effort breakdown",
+        "",
+        table,
+    );
     if let Some(session_key) = &ui.session_filter
         && let Some(breakdown) = summary.sessions.get(session_key)
     {
+        let profile = state.profile_label(&session_key.scope);
+        let provenance = &breakdown.provenance;
+        let model = provenance_text(
+            state,
+            "Model",
+            provenance.model.as_deref(),
+            provenance.model_provenance,
+        );
+        let effort = provenance_text(
+            state,
+            "Effort",
+            provenance.effort.as_deref(),
+            provenance.effort_provenance,
+        );
+        section = section.child(caption(t, format!("{profile} · {model} / {effort}")));
         section = section.child(caption(
             t,
             format!(
@@ -1020,13 +1090,69 @@ fn model_table_section(
     section
 }
 
+fn provenance_text(
+    state: &Workspace,
+    field: &str,
+    value: Option<&str>,
+    provenance: MetadataProvenance,
+) -> String {
+    if state.display.private {
+        return format!("{field} hidden");
+    }
+    match value.filter(|value| *value != "unknown" && !value.is_empty()) {
+        Some(value) if provenance != MetadataProvenance::Missing => {
+            format!(
+                "{value} ({})",
+                super::accounts::provenance_label(provenance)
+            )
+        }
+        _ => format!("{field} unrecorded (missing)"),
+    }
+}
+fn entry_matches_filter(
+    entry: &agent_lens_runtime::usage::ledger::LedgerEntry,
+    filter: &LedgerFilter,
+) -> bool {
+    if let Some(day) = &filter.day
+        && &entry.day != day
+    {
+        return false;
+    }
+    if let Some(window) = &filter.days_window
+        && !window.contains(&entry.day)
+    {
+        return false;
+    }
+    if let Some(project) = &filter.project
+        && &entry.project != project
+    {
+        return false;
+    }
+    if let Some(session) = &filter.session
+        && &entry.session != session
+    {
+        return false;
+    }
+    if let Some(profile) = &filter.profile
+        && &entry.session.scope != profile
+    {
+        return false;
+    }
+    if let Some(prov) = filter.provider
+        && entry.session.provider != prov
+    {
+        return false;
+    }
+    true
+}
+
 fn controls_section(
     state: &Workspace,
     projection: &UsageProjection,
     ui: &UsageUiState,
     t: Tokens,
 ) -> El {
-    let claude_profile = resolve_quota_profile_id(projection, ui, Provider::Claude);
+    let claude_profile = resolve_quota_profile_id(state, projection, ui, Provider::Claude);
     let relay_state = projection
         .relay_records
         .get(&claude_profile)
@@ -1310,12 +1436,16 @@ fn build_quota_tracker(projection: &UsageProjection) -> QuotaTracker {
 }
 
 fn resolve_quota_profile_id(
+    state: &Workspace,
     projection: &UsageProjection,
     ui: &UsageUiState,
     prov: Provider,
 ) -> String {
     if let Some(scope) = &ui.profile_filter {
         return scope_label(scope);
+    }
+    if let Some(active) = state.profiles.active_profile_for(prov) {
+        return active.id.clone();
     }
     if let Some(active) = projection.active_profiles.get(&prov) {
         return active.clone();
@@ -1329,27 +1459,56 @@ fn resolve_quota_profile_id(
 }
 
 fn pick_context_fill<'a>(
-    state: &Workspace,
+    state: &'a Workspace,
     projection: &'a UsageProjection,
     ui: &UsageUiState,
     prov: Provider,
 ) -> Option<&'a ContextFill> {
+    let lookup = |lane: &LaneId| {
+        state
+            .projection
+            .signals
+            .contexts
+            .get(lane)
+            .map(|signal| &signal.fill)
+            .or_else(|| projection.contexts.get(lane))
+    };
+    let matches = |session: &SessionKey| {
+        session.provider == prov
+            && ui.profile_filter.as_ref().is_none_or(|profile| {
+                matches!(
+                    (profile, &session.scope),
+                    (RootKind::Observation(_), RootKind::Observation(_))
+                ) || profile == &session.scope
+            })
+            && ui.project_filter.as_ref().is_none_or(|project| {
+                projection
+                    .ledger
+                    .entries
+                    .iter()
+                    .any(|entry| &entry.session == session && &entry.project == project)
+            })
+    };
+    if let Some(session) = &ui.session_filter {
+        return matches(session)
+            .then(|| lookup(&LaneId::root(session.clone())))
+            .flatten();
+    }
     if let Some(selected) = &state.selected
-        && selected.session.provider == prov
-        && let Some(fill) = projection.contexts.get(selected)
+        && matches(&selected.session)
+        && let Some(fill) = lookup(selected)
     {
         return Some(fill);
     }
-    if let Some(session) = &ui.session_filter
-        && session.provider == prov
-        && let Some(fill) = projection.contexts.get(&LaneId::root(session.clone()))
-    {
-        return Some(fill);
-    }
-    projection
+    let scopes = state
+        .projection
+        .signals
         .contexts
-        .values()
-        .filter(|fill| fill.lane.session.provider == prov && fill.lane.agent.is_none())
+        .keys()
+        .chain(projection.contexts.keys());
+    scopes
+        .filter(|lane| lane.agent.is_none() && matches(&lane.session))
+        .filter_map(lookup)
         .max_by_key(|fill| fill.observed_at.unwrap_or(0))
 }
 
@@ -1363,8 +1522,24 @@ fn collect_sessions(entries: &[agent_lens_runtime::usage::ledger::LedgerEntry]) 
     set.into_iter().collect()
 }
 
-fn collect_profiles(entries: &[agent_lens_runtime::usage::ledger::LedgerEntry]) -> Vec<RootKind> {
-    let set: BTreeSet<RootKind> = entries.iter().map(|e| e.session.scope.clone()).collect();
+fn collect_profiles(
+    state: &Workspace,
+    entries: &[agent_lens_runtime::usage::ledger::LedgerEntry],
+) -> Vec<RootKind> {
+    let set: BTreeSet<RootKind> = entries
+        .iter()
+        .map(|e| match &e.session.scope {
+            RootKind::Observation(_) => RootKind::Observation(0),
+            scope => scope.clone(),
+        })
+        .chain(
+            state
+                .profiles
+                .profiles
+                .keys()
+                .map(|id| RootKind::Profile(id.clone())),
+        )
+        .collect();
     set.into_iter().collect()
 }
 

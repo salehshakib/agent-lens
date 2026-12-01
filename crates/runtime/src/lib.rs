@@ -4,6 +4,8 @@
 
 mod client;
 pub mod observation;
+pub mod profiles;
+pub mod signals;
 mod streams;
 mod supervisor;
 pub mod usage;

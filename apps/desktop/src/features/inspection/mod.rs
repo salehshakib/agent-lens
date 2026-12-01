@@ -1,3 +1,4 @@
+pub(crate) mod accounts;
 mod agents;
 mod details;
 mod files;
@@ -26,6 +27,8 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens) -> El {
         Page::Agents => agents::view(state, t),
         Page::Usage => usage::view(state, cx, t),
         Page::Background => agents::background(state, t),
+        Page::Accounts => accounts::accounts_view(state, t),
+        Page::Settings => accounts::settings_view(state, t),
         _ => unreachable!("inspection views are registered with the desktop shell"),
     };
     let viewport = col()

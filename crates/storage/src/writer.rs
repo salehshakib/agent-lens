@@ -1,11 +1,11 @@
 use std::io;
 use std::sync::mpsc::{self, Receiver, SyncSender, TrySendError};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, Weak};
 use std::thread::{self, JoinHandle};
 
 use crate::{
-    CacheSnapshot, QuotaSnapshotRow, RecoveryState, RetainedState, StoragePaths, Store,
-    UsageAggregateRow, UsageRetainedState, Write, WriteOutcome,
+    CacheSnapshot, QuotaSnapshotRow, RecoveryState, RetainedState, ShellRetainedState,
+    StoragePaths, Store, UsageAggregateRow, UsageRetainedState, Write, WriteOutcome,
 };
 
 const CAPACITY: usize = 8;
@@ -39,9 +39,10 @@ pub enum WriterStatus {
 }
 
 enum Request {
-    Write(Write, SyncSender<Completion<WriteOutcome>>),
+    Write(Box<Write>, SyncSender<Completion<WriteOutcome>>),
     Retained(SyncSender<Completion<RetainedState>>),
     UsageRetained(SyncSender<Completion<UsageRetainedState>>),
+    ShellRetained(SyncSender<Completion<ShellRetainedState>>),
     Source(String, SyncSender<Completion<Option<CacheSnapshot>>>),
     UsageAggregates(SyncSender<Completion<Vec<UsageAggregateRow>>>),
     QuotaSnapshots(SyncSender<Completion<Vec<QuotaSnapshotRow>>>),
@@ -49,9 +50,22 @@ enum Request {
 
 /// Owns the single connection thread and bounded queue for one app runtime.
 pub struct StorageWriter {
-    requests: Option<SyncSender<Request>>,
+    requests: Option<Arc<SyncSender<Request>>>,
     thread: Option<JoinHandle<()>>,
     status: Arc<Mutex<WriterStatus>>,
+}
+
+/// Submits writes through the owning runtime's queue without keeping it alive on shutdown.
+#[derive(Clone)]
+pub struct StorageWriteHandle {
+    requests: Weak<SyncSender<Request>>,
+}
+
+impl StorageWriteHandle {
+    pub fn try_write(&self, write: Write) -> Result<PendingWrite, QueueError> {
+        let requests = self.requests.upgrade().ok_or(QueueError::Closed)?;
+        submit(&requests, |reply| Request::Write(Box::new(write), reply))
+    }
 }
 
 impl StorageWriter {
@@ -84,13 +98,16 @@ impl StorageWriter {
                     }
                     match request {
                         Request::Write(write, reply) => {
-                            complete(&mut store, |store| store.apply(write), reply, &publish)
+                            complete(&mut store, |store| store.apply(*write), reply, &publish)
                         }
                         Request::Retained(reply) => {
                             complete(&mut store, |store| store.retained(), reply, &publish)
                         }
                         Request::UsageRetained(reply) => {
                             complete(&mut store, |store| store.usage_retained(), reply, &publish)
+                        }
+                        Request::ShellRetained(reply) => {
+                            complete(&mut store, |store| store.shell_retained(), reply, &publish)
                         }
                         Request::Source(id, reply) => {
                             complete(&mut store, |store| store.source(&id), reply, &publish)
@@ -108,7 +125,7 @@ impl StorageWriter {
                 }
             })?;
         Ok(Self {
-            requests: Some(requests),
+            requests: Some(Arc::new(requests)),
             thread: Some(thread),
             status,
         })
@@ -121,9 +138,18 @@ impl StorageWriter {
         *self.status.lock().expect("storage status lock")
     }
 
+    pub fn handle(&self) -> StorageWriteHandle {
+        StorageWriteHandle {
+            requests: self
+                .requests
+                .as_ref()
+                .map_or_else(Weak::new, Arc::downgrade),
+        }
+    }
+
     /// Accepts a metadata write. The reply is available after its transaction completes.
     pub fn try_write(&self, write: Write) -> Result<PendingWrite, QueueError> {
-        self.submit(|reply| Request::Write(write, reply))
+        self.submit(|reply| Request::Write(Box::new(write), reply))
     }
 
     /// Queues a retained state snapshot on the connection thread.
@@ -143,6 +169,12 @@ impl StorageWriter {
         &self,
     ) -> Result<Receiver<Completion<UsageRetainedState>>, QueueError> {
         self.submit(Request::UsageRetained)
+    }
+
+    pub fn try_shell_retained(
+        &self,
+    ) -> Result<Receiver<Completion<ShellRetainedState>>, QueueError> {
+        self.submit(Request::ShellRetained)
     }
 
     pub fn try_usage_aggregates(
@@ -168,15 +200,7 @@ impl StorageWriter {
         request: impl FnOnce(SyncSender<Completion<T>>) -> Request,
     ) -> Result<Receiver<Completion<T>>, QueueError> {
         let requests = self.requests.as_ref().ok_or(QueueError::Closed)?;
-        // An abandoned caller or an unread result cannot stall the writer.
-        let (reply, pending) = mpsc::sync_channel(1);
-        requests
-            .try_send(request(reply))
-            .map_err(|error| match error {
-                TrySendError::Full(_) => QueueError::Busy,
-                TrySendError::Disconnected(_) => QueueError::Closed,
-            })?;
-        Ok(pending)
+        submit(requests, request)
     }
 
     fn join(&mut self) -> io::Result<()> {
@@ -188,6 +212,21 @@ impl StorageWriter {
         }
         Ok(())
     }
+}
+
+fn submit<T>(
+    requests: &SyncSender<Request>,
+    request: impl FnOnce(SyncSender<Completion<T>>) -> Request,
+) -> Result<Receiver<Completion<T>>, QueueError> {
+    // An abandoned caller or an unread result cannot stall the writer.
+    let (reply, pending) = mpsc::sync_channel(1);
+    requests
+        .try_send(request(reply))
+        .map_err(|error| match error {
+            TrySendError::Full(_) => QueueError::Busy,
+            TrySendError::Disconnected(_) => QueueError::Closed,
+        })?;
+    Ok(pending)
 }
 
 impl Drop for StorageWriter {
