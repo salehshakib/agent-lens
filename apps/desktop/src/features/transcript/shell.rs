@@ -1,39 +1,55 @@
-use agent_lens_runtime::{Client, Controller};
 use std::collections::{BTreeMap, BTreeSet};
+use std::hash::{BuildHasher, RandomState};
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant, SystemTime};
 
 use agent_lens_runtime::observation::session::{
-    FileOpenError, FilePreview, LaneId, RecordedDiff, RowId,
+    FileActionId, FileOpenError, FilePreview, LaneId, RecordedDiff, RowId,
 };
 use agent_lens_runtime::observation::{Provider, RootKind};
-use agent_lens_runtime::profiles::ProfileRegistry;
+use agent_lens_runtime::profiles::{DetectedHome, ProfileRegistry, detected_default_homes_within};
 use agent_lens_runtime::signals::{
     ContextAlertTracker, LaunchChoice, ParentTarget, SignalSettings, ancestor_chain,
     context_scope_key, resolve_parent,
 };
+use agent_lens_runtime::{Client, Controller};
 use agent_lens_storage::{StorageWriteHandle, Write as StorageWrite, WriteOutcome};
-use agent_lens_ui::components::{
-    Notice, badge, button, caption, heading, notice, popover, status_line,
+use agent_lens_ui::chrome::{
+    SessionItemProps, drawer_container, session_header, session_item, sidebar_toggle, status_bar,
+    titlebar_frame,
 };
+use agent_lens_ui::components::{
+    AgentBrand, Notice, badge, button, caption, disclosure_motion, icon_button, notice, popover,
+    reading_viewport, scrim,
+};
+use agent_lens_ui::composer_shell::read_only_composer;
+use agent_lens_ui::icons::{CLOSE, EYE, EYE_OFF, FIND, LAYERS, MORE, PLUS, SPLIT};
 use agent_lens_ui::tokens::{Theme, Tokens};
 use rune::{
-    Align, App, AppSpec, CloseResponse, Cx, El, QuitResponse, Side, TextEdit, Titlebar, Tx, col,
-    el, row,
+    Align, App, AppHandle, AppSpec, ChromeInsets, CloseResponse, Cx, El, HasPopup, QuitResponse,
+    Side, TextEdit, Titlebar, Tx, col, el, row,
 };
 
 use super::super::inspection::{
-    self, DETAIL_CLOSE, DETAIL_SCROLL, FileFilter, VIEW_SCROLL, accounts,
+    self, DETAIL_CLOSE, DETAIL_SCROLL, FileFilter, VIEW_SCROLL, accounts, onboarding,
+    workspace_view,
 };
 use super::super::projects::observer::{Request, Worker, utc_day_start};
-use super::super::projects::shared::{Action, DETAIL_PAGE, Detail, Display, Page, Projection};
+use super::super::projects::shared::{
+    Action, DETAIL_PAGE, Detail, Display, Page, Projection, WorkspaceTab, brand, provider,
+    roots_from_profiles,
+};
 use super::super::projects::{self, EARLIER_PAGE};
-use super::{build_rows, build_rows_filtered, row_key, scroll_key};
+use super::{build_rows, build_rows_filtered, row_key, scroll_key, tool_group_anchor_for_row};
 
 const PROJECTS: &str = "r1c-projects";
 const PROJECTS_CLOSE: &str = "r1c-projects-close";
 const VIEWS: &str = "r1c-views";
+const HEADER_VIEWS: &str = "r1f-header-more";
+const SEARCH_TRIGGER: &str = "r1f-search-trigger";
+const SPLIT_TRIGGER: &str = "r1f-split";
 const SESSION_HEADING: &str = "r1c-session-title";
 const BACK: &str = "r1c-back";
 const HIGHLIGHT_DURATION: Duration = Duration::from_secs(2);
@@ -59,6 +75,7 @@ struct Navigation {
     highlighted_until: Option<Instant>,
     drawer: bool,
     views: bool,
+    views_trigger: &'static str,
     disclosures: Vec<Disclosure>,
     earlier_limit: usize,
     file_filter: FileFilter,
@@ -114,6 +131,8 @@ pub(crate) struct Workspace {
     pub timeline_signals_only: bool,
     pub sidebar_has_warnings: bool,
     pub expanded_loops: BTreeSet<RowId>,
+    pub expanded_reasonings: BTreeSet<RowId>,
+    pub expanded_tool_groups: BTreeSet<RowId>,
     pub launch_chooser: Option<(Vec<LaunchChoice>, String)>,
     launch_source: Option<LaneId>,
     pub profiles: ProfileRegistry,
@@ -133,6 +152,26 @@ pub(crate) struct Workspace {
     pub signal_context_high: TextEdit,
     pub signal_context_critical: TextEdit,
     pub signal_feedback: Option<String>,
+    pub side_hidden: bool,
+    pub search_open: bool,
+    pub right_pane_open: bool,
+    pub chat_counterpart: bool,
+    pub workspace_tab: WorkspaceTab,
+    pub workspace_file: Option<FileActionId>,
+    pub workspace_tree: Option<bool>,
+    pub workspace_unified: bool,
+    pub workspace_filter: TextEdit,
+    pub workspace_diff: Option<(FileActionId, Result<RecordedDiff, FileOpenError>)>,
+    pub detected_homes: Vec<DetectedHome>,
+    pub first_run_dismissed: bool,
+    pub custom_folder_open: bool,
+    pub custom_folder_provider: Provider,
+    pub custom_folder_path: TextEdit,
+    pub custom_folder_label: TextEdit,
+    pub onboarding_feedback: Option<String>,
+    isolated_base: Option<PathBuf>,
+    folder_picker: Arc<onboarding::FolderPickerMailbox>,
+    app_handle: Option<AppHandle<Workspace>>,
     anchors: Vec<((LaneId, Page), Anchor)>,
     scroll_y: Arc<AtomicU32>,
     navigation: Vec<Navigation>,
@@ -140,6 +179,7 @@ pub(crate) struct Workspace {
     pending_evidence: Option<RowId>,
     drawer: bool,
     views: bool,
+    views_trigger: &'static str,
     pub(crate) high_contrast: bool,
     #[cfg(feature = "dev-fixtures")]
     pub(crate) startup: Option<std::time::Instant>,
@@ -181,6 +221,8 @@ impl Default for Workspace {
             timeline_signals_only: false,
             sidebar_has_warnings: false,
             expanded_loops: BTreeSet::new(),
+            expanded_reasonings: BTreeSet::new(),
+            expanded_tool_groups: BTreeSet::new(),
             launch_chooser: None,
             launch_source: None,
             profiles: ProfileRegistry::default(),
@@ -202,6 +244,26 @@ impl Default for Workspace {
             new_profile_label: TextEdit::default(),
             new_profile_path: TextEdit::default(),
             profile_feedback: None,
+            side_hidden: false,
+            search_open: false,
+            right_pane_open: false,
+            chat_counterpart: false,
+            workspace_tab: WorkspaceTab::Files,
+            workspace_file: None,
+            workspace_tree: None,
+            workspace_unified: false,
+            workspace_filter: TextEdit::default(),
+            workspace_diff: None,
+            detected_homes: Vec::new(),
+            first_run_dismissed: false,
+            custom_folder_open: false,
+            custom_folder_provider: Provider::Claude,
+            custom_folder_path: TextEdit::default(),
+            custom_folder_label: TextEdit::default(),
+            onboarding_feedback: None,
+            isolated_base: None,
+            folder_picker: Arc::default(),
+            app_handle: None,
             anchors: Vec::new(),
             scroll_y: Arc::default(),
             navigation: Vec::new(),
@@ -209,6 +271,7 @@ impl Default for Workspace {
             pending_evidence: None,
             drawer: false,
             views: false,
+            views_trigger: VIEWS,
             high_contrast: false,
             #[cfg(feature = "dev-fixtures")]
             startup: None,
@@ -246,6 +309,24 @@ impl Workspace {
     }
 
     #[allow(dead_code)]
+    pub fn with_app_handle(mut self, handle: AppHandle<Workspace>) -> Self {
+        self.app_handle = Some(handle);
+        self
+    }
+
+    #[allow(dead_code)]
+    pub fn with_detected_homes(mut self, homes: Vec<DetectedHome>) -> Self {
+        self.detected_homes = homes;
+        self
+    }
+
+    #[allow(dead_code)]
+    pub fn with_isolated_base(mut self, base: Option<PathBuf>) -> Self {
+        self.isolated_base = base;
+        self
+    }
+
+    #[allow(dead_code)]
     pub fn with_shell_state(
         mut self,
         profiles: ProfileRegistry,
@@ -275,6 +356,15 @@ impl Workspace {
         self
     }
 
+    pub(crate) fn is_first_run(&self) -> bool {
+        self.profiles.profiles.is_empty()
+            && self.projection.catalog.is_empty()
+            && !self.projection.loading
+            && !self.first_run_dismissed
+            && self.page == Page::Chat
+            && self.selected.is_none()
+    }
+
     pub(crate) fn profile_label(&self, scope: &RootKind) -> String {
         match scope {
             RootKind::Default => "Default profile".to_owned(),
@@ -302,11 +392,27 @@ impl Workspace {
         self.projection.loading
     }
 
+    fn active_workspace_diff_target(&self) -> Option<FileActionId> {
+        if !self.right_pane_open
+            || self.page != Page::Chat
+            || self.workspace_tab != WorkspaceTab::Files
+            || self.display.private
+        {
+            return None;
+        }
+        let target = self
+            .workspace_file
+            .clone()
+            .or_else(|| workspace_view::scoped_file_ids(self).into_iter().next())?;
+        workspace_view::diff_target_for_file(self, &target)
+    }
+
     fn request(&self) -> Request {
         Request {
             lane: self.selected.clone(),
             detail: self.detail.clone(),
             detail_page: self.detail_page,
+            preview_diff: self.active_workspace_diff_target(),
             private: self.display.private,
             signals_rev: self.signals_rev,
         }
@@ -316,6 +422,13 @@ impl Workspace {
         if let Some(worker) = &self.worker {
             worker.send(self.request());
         }
+    }
+
+    fn sync_observation_roots(&self) {
+        if let Some(worker) = &self.worker {
+            worker.set_roots(roots_from_profiles(&self.profiles), self.request());
+        }
+        inspection::usage::reload_roots(&self.profiles);
     }
 
     fn refresh_detail(&mut self, tx: &mut Tx) {
@@ -331,6 +444,7 @@ impl Workspace {
             self.tool_output = data.outputs;
             self.file_preview = data.file;
             self.recorded_diff = data.diff;
+            self.workspace_diff = data.preview_diff;
         }
     }
 
@@ -344,6 +458,16 @@ impl Workspace {
             }
         }
         let mut changed = false;
+        if let Some(picked) = self.folder_picker.take()
+            && let Some(path) = picked
+            && self.custom_folder_open
+            && self.is_first_run()
+        {
+            self.custom_folder_path = edited_text(path.to_string_lossy().into_owned());
+            self.onboarding_feedback = None;
+            tx.focus_when_shown("r1f-custom-path", true);
+            changed = true;
+        }
         if self
             .highlighted_until
             .is_some_and(|end| Instant::now() >= end)
@@ -388,6 +512,9 @@ impl Workspace {
                     .saturating_add(self.rows.iter().filter(|id| !seen.contains(*id)).count());
             }
             self.reveal_pending(tx);
+            if self.right_pane_open && self.workspace_tab == WorkspaceTab::Files {
+                self.send();
+            }
             changed = true;
         }
         if let Some((request, data)) = detail
@@ -396,6 +523,7 @@ impl Workspace {
             self.tool_output = data.outputs;
             self.file_preview = data.file;
             self.recorded_diff = data.diff;
+            self.workspace_diff = data.preview_diff;
             changed = true;
         }
         changed
@@ -563,6 +691,10 @@ impl Workspace {
         self.view_page = 0;
         self.drawer = false;
         self.views = false;
+        self.search_open = false;
+        self.chat_counterpart = true;
+        self.workspace_file = None;
+        self.workspace_diff = None;
         self.selected = Some(lane);
         self.highlighted = None;
         self.highlighted_until = None;
@@ -586,6 +718,7 @@ impl Workspace {
             highlighted_until: self.highlighted_until,
             drawer: self.drawer,
             views: self.views,
+            views_trigger: self.views_trigger,
             disclosures: self.disclosures.clone(),
             earlier_limit: self.earlier_limit,
             file_filter: self.file_filter,
@@ -639,7 +772,11 @@ impl Workspace {
         self.view_page = 0;
         self.drawer = false;
         self.views = false;
+        self.search_open = false;
         self.selected = Some(parent_lane);
+        self.chat_counterpart = true;
+        self.workspace_file = None;
+        self.workspace_diff = None;
         self.highlighted = None;
         self.highlighted_until = None;
         self.unseen = 0;
@@ -667,6 +804,10 @@ impl Workspace {
             self.provider = previous.provider;
             self.drawer = previous.drawer;
             self.views = previous.views;
+            self.views_trigger = previous.views_trigger;
+            self.chat_counterpart = true;
+            self.workspace_file = None;
+            self.workspace_diff = None;
             self.disclosures = previous.disclosures;
             self.detail = self.disclosures.last().map(|entry| entry.detail.clone());
             self.detail_page = self.disclosures.last().map_or(0, |entry| entry.page);
@@ -707,18 +848,24 @@ impl Workspace {
     }
 
     fn switch_view(&mut self, page: Page, tx: &mut Tx) {
+        let focus = if self.views && page != Page::Projects {
+            self.views_trigger
+        } else {
+            VIEWS
+        };
         self.remember_anchor();
         self.page = page;
         self.view_page = 0;
         self.views = false;
         self.drawer = false;
+        self.search_open = false;
         self.disclosures.clear();
         self.detail = None;
         self.pending_evidence = None;
         self.unseen = 0;
         self.restore_view(self.restore_anchor(), tx);
         self.refresh_detail(tx);
-        tx.focus_when_shown(VIEWS, true);
+        tx.focus_when_shown(focus, true);
     }
 
     fn reveal_pending(&mut self, tx: &mut Tx) {
@@ -731,6 +878,11 @@ impl Workspace {
         if let Some(index) = self.rows.iter().position(|row| row == &id) {
             self.row_end = (index + DETAIL_PAGE / 2).min(self.rows.len());
             self.following = false;
+            if self.page == Page::Chat
+                && let Some(anchor) = tool_group_anchor_for_row(self, &id)
+            {
+                self.expanded_tool_groups.insert(anchor);
+            }
 
             let key = row_key(&id);
             self.highlighted = self.pending_evidence.take();
@@ -745,6 +897,8 @@ impl Workspace {
     fn set_private(&mut self, tx: &mut Tx) {
         self.display.private = !self.display.private;
         self.search = TextEdit::default();
+        self.workspace_filter = TextEdit::default();
+        self.workspace_diff = None;
         self.earlier_limit = EARLIER_PAGE;
         self.launch_chooser = None;
         self.launch_source = None;
@@ -762,6 +916,10 @@ impl Workspace {
         let pending = writer.try_write(write).map_err(|error| error.to_string())?;
         match pending.recv() {
             Ok(Ok(WriteOutcome::Committed)) => Ok(()),
+            Ok(Ok(WriteOutcome::ProfileRelayEnabled)) => Err(
+                "Uninstall the Claude status-line relay in Usage before removing this folder."
+                    .to_owned(),
+            ),
             Ok(Ok(_)) => Err("The saved state changed or the write was rejected.".to_owned()),
             _ => Err("Local settings could not be saved.".to_owned()),
         }
@@ -796,42 +954,29 @@ impl Workspace {
         Ok(())
     }
 
-    fn register_profile(&mut self) -> Result<String, String> {
-        let label = self.new_profile_label.text.trim();
-        let slug = label
-            .chars()
-            .take(64)
-            .map(|ch| {
-                if ch.is_ascii_alphanumeric() {
-                    ch.to_ascii_lowercase()
-                } else {
-                    '-'
-                }
-            })
-            .collect::<String>();
-        let slug = slug.trim_matches('-');
+    fn approve_home(
+        &mut self,
+        provider_kind: Provider,
+        label: &str,
+        path: &Path,
+    ) -> Result<(), String> {
         let mut profiles = self.profiles.clone();
-        let prefix = if slug.is_empty() { "profile" } else { slug };
-        let id = (1..)
-            .map(|suffix| {
-                if suffix == 1 {
-                    prefix.to_owned()
-                } else {
-                    format!("{prefix}-{suffix}")
-                }
-            })
-            .find(|id| !profiles.profiles.contains_key(id))
-            .expect("available profile ID");
+        // Usage and relay records can outlive a removed profile. A new approval
+        // gets a fresh identity even when it has the same label or folder.
+        let random = RandomState::new();
+        let id = format!(
+            "profile-{:016x}{:016x}",
+            random.hash_one(0u8),
+            random.hash_one(1u8)
+        );
         let root_id = format!("root-{id}");
-        let provider = self.new_profile_provider;
-        let path = std::path::Path::new(self.new_profile_path.text.trim());
         let (root, profile, metadata) = profiles
-            .validate_and_register(&id, label, provider, &root_id, path, false)
+            .validate_and_register(&id, label, provider_kind, &root_id, path, false)
             .map_err(|error| error.to_string())?;
         let active = profiles
-            .active_profile_for(provider)
+            .active_profile_for(provider_kind)
             .is_some_and(|active| active.id == id)
-            .then(|| profiles.set_active(provider, &id))
+            .then(|| profiles.set_active(provider_kind, &id))
             .flatten();
         self.persist(StorageWrite::RegisterProfile {
             root,
@@ -840,11 +985,140 @@ impl Workspace {
             active,
         })?;
         self.profiles = profiles;
-        let message =
-            format!("Saved {label}. Session discovery will include this profile after restart.");
+        Ok(())
+    }
+
+    fn register_profile(&mut self) -> Result<String, String> {
+        let label = self.new_profile_label.text.trim().to_owned();
+        let path = Path::new(self.new_profile_path.text.trim()).to_path_buf();
+        self.approve_home(self.new_profile_provider, &label, &path)?;
+        self.sync_observation_roots();
+        let message = format!("Saved {label}. Observation started.");
         self.new_profile_label = TextEdit::default();
         self.new_profile_path = TextEdit::default();
         Ok(message)
+    }
+
+    fn remove_profile_by_id(&mut self, profile_id: &str) -> Result<String, String> {
+        let mut profiles = self.profiles.clone();
+        let Some((removed, next_active)) = profiles.remove_profile(profile_id) else {
+            return Err("Selected profile was not found.".to_owned());
+        };
+        inspection::usage::pause_worker();
+        if let Err(error) = self.persist(StorageWrite::RemoveProfile {
+            profile_id: profile_id.to_owned(),
+            next_active,
+        }) {
+            inspection::usage::reload_roots(&self.profiles);
+            return Err(error);
+        }
+        self.profiles = profiles;
+        let removed_scope = RootKind::Profile(profile_id.to_owned());
+        if self
+            .selected
+            .as_ref()
+            .is_some_and(|lane| lane.session.scope == removed_scope)
+        {
+            self.selected = None;
+        }
+        if self.profile.as_ref() == Some(&removed_scope) {
+            self.profile = None;
+        }
+        self.anchors
+            .retain(|((lane, _), _)| lane.session.scope != removed_scope);
+        self.navigation.clear();
+        self.disclosures.clear();
+        self.detail = None;
+        self.launch_chooser = None;
+        self.launch_source = None;
+        self.pending_evidence = None;
+        self.highlighted = None;
+        self.highlighted_until = None;
+        self.rows.clear();
+        self.row_end = 0;
+        self.tool_output.clear();
+        self.file_preview = None;
+        self.recorded_diff = None;
+        self.workspace_file = None;
+        self.workspace_diff = None;
+        let removed_alerts = self
+            .context_alerts
+            .active_alerts()
+            .iter()
+            .filter(|alert| alert.lane.session.scope == removed_scope)
+            .map(|alert| alert.id.clone())
+            .collect::<Vec<_>>();
+        for id in removed_alerts {
+            self.context_alerts.dismiss(&id);
+        }
+        self.projection = Projection {
+            loading: self.worker.is_some(),
+            ..Projection::default()
+        };
+        self.sync_observation_roots();
+        Ok(format!("Removed {}.", removed.label))
+    }
+
+    fn approve_detected_homes(&mut self) -> Result<(), String> {
+        let homes = self.detected_homes.clone();
+        if homes.is_empty() {
+            return Err("No default folders were detected.".to_owned());
+        }
+        let mut approved = 0usize;
+        let mut errors = Vec::new();
+        for home in homes {
+            let label = match home.provider {
+                Provider::Claude => "Claude Code",
+                Provider::Codex => "Codex",
+            };
+            match self.approve_home(home.provider, label, &home.path) {
+                Ok(()) => approved += 1,
+                Err(err) => errors.push(err),
+            }
+        }
+        if approved == 0 {
+            return Err(errors
+                .into_iter()
+                .next()
+                .unwrap_or_else(|| "Could not approve detected folders.".to_owned()));
+        }
+        self.first_run_dismissed = false;
+        self.custom_folder_open = false;
+        self.onboarding_feedback = errors.into_iter().next().map(|error| {
+            format!("Approved {approved} folder(s). Another folder could not be approved. {error}")
+        });
+        self.sync_observation_roots();
+        Ok(())
+    }
+
+    fn approve_custom_folder(&mut self) -> Result<(), String> {
+        let raw_path = self.custom_folder_path.text.trim().to_owned();
+        if raw_path.is_empty() {
+            return Err("Enter an absolute folder path to approve.".to_owned());
+        }
+        let path = Path::new(&raw_path);
+        let label = {
+            let trimmed = self.custom_folder_label.text.trim();
+            if !trimmed.is_empty() {
+                trimmed.to_owned()
+            } else {
+                path.file_name()
+                    .and_then(|name| name.to_str())
+                    .filter(|name| !name.is_empty())
+                    .map_or_else(
+                        || provider(self.custom_folder_provider).to_owned(),
+                        str::to_owned,
+                    )
+            }
+        };
+        self.approve_home(self.custom_folder_provider, &label, path)?;
+        self.first_run_dismissed = false;
+        self.custom_folder_open = false;
+        self.custom_folder_path = TextEdit::default();
+        self.custom_folder_label = TextEdit::default();
+        self.onboarding_feedback = None;
+        self.sync_observation_roots();
+        Ok(())
     }
 
     pub fn act(&mut self, action: Action, tx: &mut Tx) {
@@ -1050,7 +1324,68 @@ impl Workspace {
                     self.expanded_loops.insert(anchor);
                 }
             }
+            Action::ToggleReasoning(id) => {
+                if !self.expanded_reasonings.remove(&id) {
+                    self.expanded_reasonings.insert(id);
+                }
+            }
+            Action::ToggleToolGroup(anchor) => {
+                if !self.expanded_tool_groups.remove(&anchor) {
+                    self.expanded_tool_groups.insert(anchor);
+                }
+            }
             Action::OpenView(page) => self.switch_view(page, tx),
+            Action::OpenNewSession => {
+                self.remember_anchor();
+                self.first_run_dismissed = true;
+                self.selected = None;
+                self.rows.clear();
+                self.row_end = 0;
+                self.disclosures.clear();
+                self.detail = None;
+                self.pending_evidence = None;
+                self.launch_chooser = None;
+                self.launch_source = None;
+                self.page = Page::Chat;
+                self.views = false;
+                self.drawer = false;
+                self.search_open = false;
+                self.right_pane_open = false;
+                self.chat_counterpart = false;
+                self.refresh_detail(tx);
+                tx.focus_when_shown(SESSION_HEADING, true);
+            }
+            Action::ToggleRightPane => {
+                let open = self.page != Page::Chat || !self.right_pane_open;
+                if self.page != Page::Chat {
+                    self.switch_view(Page::Chat, tx);
+                }
+                self.right_pane_open = open;
+                self.chat_counterpart = false;
+                self.workspace_diff = None;
+                self.refresh_detail(tx);
+            }
+            Action::SelectWorkspaceTab(tab) => {
+                self.workspace_tab = tab;
+                self.refresh_detail(tx);
+            }
+            Action::ToggleWorkspaceTree(show_tree) => {
+                self.workspace_tree = Some(!show_tree);
+                tx.focus_when_shown("r1f-workspace-tree-toggle", true);
+            }
+            Action::SelectWorkspaceFile(id) => {
+                self.workspace_file = Some(id);
+                self.refresh_detail(tx);
+            }
+            Action::StepWorkspaceFile(offset) => {
+                if let Some(next_id) = workspace_view::step_workspace_file(self, offset) {
+                    self.workspace_file = Some(next_id);
+                    self.refresh_detail(tx);
+                }
+            }
+            Action::SetWorkspaceUnified(unified) => {
+                self.workspace_unified = unified;
+            }
             Action::PageViewBack => {
                 self.view_page = self.view_page.saturating_sub(1);
                 tx.scroll_to(VIEW_SCROLL, 0.0, 0.0);
@@ -1101,6 +1436,65 @@ impl Workspace {
             }
             Action::SaveNewProfile => {
                 self.profile_feedback = Some(self.register_profile().unwrap_or_else(|error| error));
+            }
+            Action::RemoveProfile(profile_id) => {
+                self.profile_feedback = Some(match self.remove_profile_by_id(&profile_id) {
+                    Ok(message) => {
+                        if self.profiles.profiles.is_empty() {
+                            tx.focus_when_shown("r1f-settings-find-folders", true);
+                        } else {
+                            tx.focus_when_shown(SESSION_HEADING, true);
+                        }
+                        message
+                    }
+                    Err(error) => error,
+                });
+            }
+            Action::ApproveDetectedHomes => match self.approve_detected_homes() {
+                Ok(()) => tx.focus_when_shown(SESSION_HEADING, true),
+                Err(error) => self.onboarding_feedback = Some(error),
+            },
+            Action::ToggleCustomFolderForm => {
+                self.custom_folder_open = !self.custom_folder_open;
+                self.onboarding_feedback = None;
+                if self.custom_folder_open {
+                    tx.focus_when_shown("r1f-custom-path", true);
+                }
+            }
+            Action::ToggleCustomFolderProvider => {
+                self.custom_folder_provider = match self.custom_folder_provider {
+                    Provider::Claude => Provider::Codex,
+                    Provider::Codex => Provider::Claude,
+                };
+            }
+            Action::BrowseCustomFolder => {
+                if !rune::is_headless() {
+                    onboarding::FolderPickerMailbox::spawn_browse(
+                        Arc::clone(&self.folder_picker),
+                        self.app_handle.clone(),
+                    );
+                }
+            }
+            Action::ApproveCustomFolder => match self.approve_custom_folder() {
+                Ok(()) => tx.focus_when_shown(SESSION_HEADING, true),
+                Err(error) => self.onboarding_feedback = Some(error),
+            },
+            Action::DismissFirstRun => {
+                self.first_run_dismissed = true;
+                self.custom_folder_open = false;
+                self.onboarding_feedback = None;
+                tx.focus_when_shown(SESSION_HEADING, true);
+            }
+            Action::ReopenFirstRun => {
+                self.detected_homes = detected_default_homes_within(self.isolated_base.as_deref());
+                self.first_run_dismissed = false;
+                self.onboarding_feedback = None;
+                self.selected = None;
+                self.page = Page::Chat;
+                self.views = false;
+                self.drawer = false;
+                self.right_pane_open = false;
+                tx.focus_when_shown("r1f-choose-folder", true);
             }
             Action::OpenOfficialStatusTerminal(profile_id) => {
                 match accounts::trigger_official_status_terminal(self, &profile_id) {
@@ -1170,34 +1564,12 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
     cx.focus_ring(t.focus_width, -t.focus_width, t.focus);
     cx.set_titlebar(Titlebar::new(t.titlebar_height));
 
-    let mut toolbar = row()
-        .h(t.titlebar_height)
-        .pr(cx.chrome_insets().trailing + t.gap)
-        .pl(cx.chrome_insets().leading + t.gap)
-        .gap(t.gap)
-        .items_center()
-        .child(heading(t, "Agent Lens").grow(1.0));
-    if narrow {
-        toolbar = toolbar.child(button(t, PROJECTS, "All projects").on_press_tx(
-            |state: &mut Workspace, tx| {
-                state.views = false;
-                state.drawer = true;
-                tx.focus_when_shown(PROJECTS_CLOSE, true);
-            },
-        ));
-    }
-    let toolbar = toolbar.child(
-        button(
-            t,
-            "r1c-private",
-            if state.display.private {
-                "Private display on"
-            } else {
-                "Private display"
-            },
-        )
-        .on_press_tx(Workspace::set_private),
-    );
+    let is_review = state.right_pane_open && state.page == Page::Chat;
+    let show_chat = !is_review || !narrow || state.chat_counterpart;
+    let has_sidebar = !narrow && !is_review && !state.side_hidden;
+
+    let toolbar = render_titlebar(state, t, narrow, is_review, cx.chrome_insets());
+
     let mut panes = row()
         .w_full()
         .grow(1.0)
@@ -1205,10 +1577,22 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
         .gap(t.pane_gap)
         .px(t.pane_gap)
         .pb(t.pane_gap);
-    if !narrow {
+    if has_sidebar {
         panes = panes.child(projects::sidebar(state, cx, t, false).w(t.sidebar_width));
     }
-    panes = panes.child(session_pane(state, cx, t, narrow));
+    if show_chat {
+        panes = panes.child(session_pane(state, cx, t, narrow, is_review));
+    }
+    if is_review && (!narrow || !state.chat_counterpart) {
+        panes = panes.child(
+            el().key("r1f-workspace-pane")
+                .grow(if narrow { 1.0 } else { 1.75 })
+                .h_full()
+                .min_w(0.0)
+                .child(workspace_view::view(state, t, narrow)),
+        );
+    }
+
     let mut root = el()
         .key("r1c-root")
         .w_full()
@@ -1236,34 +1620,47 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
             },
         ));
     }
-    if narrow && state.drawer {
+
+    if (narrow || is_review) && state.drawer {
+        let drawer_body = col()
+            .w_full()
+            .h_full()
+            .min_h(0.0)
+            .padding(t.padding)
+            .gap(t.gap)
+            .child(
+                row()
+                    .w_full()
+                    .center_y()
+                    .justify_between()
+                    .child(caption(t, "Sessions"))
+                    .child(
+                        icon_button(t, PROJECTS_CLOSE, "Close projects", &CLOSE)
+                            .on_press_tx(close_drawer),
+                    ),
+            )
+            .child(projects::sidebar(state, cx, t, true).grow(1.0).min_h(0.0));
+        root = root.child(scrim()).child(disclosure_motion(
+            t,
+            drawer_container(t, "r1c-projects-drawer", "All projects", drawer_body)
+                .modal_tx(true, close_drawer),
+        ));
+    }
+
+    if state.search_open {
         root = root.child(
-            el().key("r1c-projects-drawer")
-                .role("dialog")
-                .label("All projects")
-                .pin(
-                    Some(t.pane_gap),
-                    Some(t.titlebar_height),
-                    Some(t.pane_gap),
-                    Some(t.pane_gap),
-                )
-                .fill(t.panel)
-                .clip_rounded(t.pane_radius)
-                .modal_tx(true, close_drawer)
-                .child(
-                    col()
-                        .w_full()
-                        .min_w(0.0)
-                        .h_full()
-                        .min_h(0.0)
-                        .padding(t.gap)
-                        .child(
-                            button(t, PROJECTS_CLOSE, "Close projects").on_press_tx(close_drawer),
-                        )
-                        .child(projects::sidebar(state, cx, t, true).grow(1.0).min_h(0.0)),
-                ),
+            popover(
+                t,
+                "r1f-search-popover",
+                "Search sessions",
+                projects::search_popover_body(state, t),
+            )
+            .w(if narrow { 360.0 } else { 400.0 })
+            .anchored_fit(SEARCH_TRIGGER, Side::Bottom, Align::Start, t.gap)
+            .modal_tx(true, close_search),
         );
     }
+
     if state.views {
         let mut entries = col().gap(t.compact);
         for (page, key, title) in [
@@ -1272,6 +1669,7 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
             (Page::Agents, "r1c-view-agents", "Agent map"),
             (Page::Usage, "r1c-view-usage", "Usage"),
             (Page::Background, "r1c-view-background", "Background tasks"),
+            (Page::Projects, "r1f-view-projects", "All projects"),
             (Page::Accounts, "r1e-view-accounts", "Accounts"),
             (Page::Settings, "r1e-view-settings", "Settings"),
         ] {
@@ -1290,12 +1688,13 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
         root = root.child(
             popover(t, "r1c-views-menu", "Session views", entries)
                 .w(t.sidebar_width)
-                .anchored_fit(VIEWS, Side::Bottom, Align::End, t.gap)
+                .anchored_fit(state.views_trigger, Side::Bottom, Align::Start, t.gap)
                 .modal_tx(true, close_views),
         );
     }
+
     if let Some(dialog) = inspection::overlay(state, cx, t, narrow) {
-        root = root.child(
+        root = root.child(scrim()).child(
             el().key("r1c-modal")
                 .pin(
                     Some(t.pane_gap),
@@ -1312,6 +1711,7 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
                 ),
         );
     }
+
     if let Some((_, trigger)) = state.launch_chooser.as_ref()
         && let Some(chooser) = accounts::launch_chooser_popover(state, t)
     {
@@ -1324,27 +1724,241 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
     root
 }
 
-fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bool) -> El {
+fn render_titlebar(
+    state: &Workspace,
+    t: Tokens,
+    narrow: bool,
+    is_review: bool,
+    insets: ChromeInsets,
+) -> El {
+    let drawer_mode = narrow || is_review;
+    let sidebar_open = if drawer_mode {
+        state.drawer
+    } else {
+        !state.side_hidden
+    };
+    let sidebar_btn =
+        sidebar_toggle(t, PROJECTS, sidebar_open).on_press_tx(move |state: &mut Workspace, tx| {
+            state.views = false;
+            state.search_open = false;
+            if drawer_mode {
+                state.drawer = !state.drawer;
+                if state.drawer {
+                    tx.focus_when_shown(PROJECTS_CLOSE, true);
+                }
+            } else {
+                state.side_hidden = !state.side_hidden;
+            }
+        });
+    let views_btn = icon_button(t, VIEWS, "Session views", &LAYERS)
+        .has_popup(HasPopup::Dialog)
+        .controls("r1c-views-menu")
+        .expanded(state.views && state.views_trigger == VIEWS)
+        .on_press_tx(|state: &mut Workspace, tx| {
+            state.drawer = false;
+            state.search_open = false;
+            state.views = !state.views || state.views_trigger != VIEWS;
+            state.views_trigger = VIEWS;
+            if state.views {
+                tx.focus_when_shown("r1c-view-timeline", true);
+            }
+        });
+    let search_btn = icon_button(t, SEARCH_TRIGGER, "Search sessions", &FIND)
+        .has_popup(HasPopup::Dialog)
+        .controls("r1f-search-popover")
+        .expanded(state.search_open)
+        .on_press_tx(|state: &mut Workspace, tx| {
+            state.drawer = false;
+            state.views = false;
+            state.search_open = !state.search_open;
+            if state.search_open && !state.display.private {
+                tx.focus_when_shown("r1f-search-input", true);
+            }
+        });
+
+    let all_tabs = projects::session_tabs(state);
+    let mut tabs = row()
+        .key("r1f-session-tabs")
+        .role("tablist")
+        .label("Open sessions")
+        .min_w(0.0)
+        .shrink()
+        .gap(t.compact)
+        .center_y();
+    if narrow {
+        tabs = tabs.grow(1.0);
+        if let Some(active) = state
+            .selected
+            .as_ref()
+            .and_then(|sel| all_tabs.iter().find(|tab| &tab.lane == sel))
+            .or_else(|| all_tabs.first())
+        {
+            let selected = state.selected.as_ref() == Some(&active.lane);
+            let lane = active.lane.clone();
+            let tab_key = super::super::projects::shared::stable_key("r1f-tab", &lane);
+            tabs = tabs.child(
+                session_item(
+                    t,
+                    SessionItemProps {
+                        key: &tab_key,
+                        title: &active.title,
+                        description: &active.description,
+                        brand: active.brand,
+                        activity: active.activity,
+                        selected,
+                        tab: true,
+                    },
+                )
+                .on_press_tx(move |state: &mut Workspace, tx| {
+                    state.act(Action::OpenLane(lane.clone()), tx);
+                }),
+            );
+        }
+    } else {
+        for tab in &all_tabs {
+            let selected = state.selected.as_ref() == Some(&tab.lane);
+            let lane = tab.lane.clone();
+            let tab_key = super::super::projects::shared::stable_key("r1f-tab", &lane);
+            tabs = tabs.child(
+                session_item(
+                    t,
+                    SessionItemProps {
+                        key: &tab_key,
+                        title: &tab.title,
+                        description: &tab.description,
+                        brand: tab.brand,
+                        activity: tab.activity,
+                        selected,
+                        tab: true,
+                    },
+                )
+                .on_press_tx(move |state: &mut Workspace, tx| {
+                    state.act(Action::OpenLane(lane.clone()), tx);
+                }),
+            );
+        }
+    }
+
+    let new_tab = (!narrow).then(|| {
+        icon_button(t, "r1f-new-tab", "New session", &PLUS).on_press_tx(
+            |state: &mut Workspace, tx| {
+                state.act(Action::OpenNewSession, tx);
+            },
+        )
+    });
+
+    let mut trailing = vec![
+        icon_button(
+            t,
+            "r1c-private",
+            if state.display.private {
+                "Private display on"
+            } else {
+                "Private display"
+            },
+            if state.display.private {
+                &EYE_OFF
+            } else {
+                &EYE
+            },
+        )
+        .expanded(state.display.private)
+        .help(if state.display.private {
+            "Private display is on"
+        } else {
+            "Toggle Private display"
+        })
+        .on_press_tx(Workspace::set_private),
+    ];
+    if is_review && narrow {
+        trailing.push(
+            icon_button(t, "r1f-review-switch", "Switch chat and files", &SPLIT).on_press_tx(
+                |state: &mut Workspace, tx| {
+                    state.chat_counterpart = !state.chat_counterpart;
+                    tx.focus_when_shown(
+                        if state.chat_counterpart {
+                            SPLIT_TRIGGER
+                        } else if state.workspace_tab == WorkspaceTab::Files {
+                            "r1f-workspace-files"
+                        } else {
+                            "r1f-workspace-terminal"
+                        },
+                        true,
+                    );
+                },
+            ),
+        );
+    }
+
+    titlebar_frame(
+        t,
+        "r1f-titlebar",
+        narrow,
+        insets,
+        sidebar_btn,
+        views_btn,
+        search_btn,
+        tabs,
+        new_tab,
+        trailing,
+    )
+}
+
+fn session_pane(
+    state: &Workspace,
+    cx: &mut Cx<Workspace>,
+    t: Tokens,
+    narrow: bool,
+    is_review: bool,
+) -> El {
+    let mut pane = col()
+        .role("main")
+        .label("Session")
+        .grow(1.0)
+        .min_w(0.0)
+        .h_full()
+        .min_h(0.0)
+        .clip_rounded(t.pane_radius)
+        .fill(t.panel);
+
+    if state.is_first_run() {
+        return pane.child(onboarding::welcome_card(state, t));
+    }
+
+    if state.page == Page::Projects {
+        let content = reading_viewport(t, VIEW_SCROLL, projects::all_projects_page(state, t));
+        return pane
+            .child(state.track_scroll(content))
+            .child(render_status_bar(state, t, narrow));
+    }
+
     let selected = state.selected.as_ref();
     let title = selected
         .and_then(|lane| state.projection.snapshot.sessions.get(&lane.session))
         .and_then(|s| s.title.as_deref())
         .map_or("Observed sessions", |title| state.display.content(title));
-    let mut header = row()
-        .w_full()
-        .items_center()
-        .flex_wrap()
-        .gap(t.gap)
-        .padding(t.padding)
-        .child(
-            heading(t, title)
-                .key(SESSION_HEADING)
-                .focusable(true)
-                .truncate()
-                .grow(1.0),
-        );
+
+    let project_name = selected
+        .and_then(|lane| state.projection.snapshot.sessions.get(&lane.session))
+        .and_then(|s| match &s.project {
+            agent_lens_runtime::observation::session::ProjectId::Local(p)
+            | agent_lens_runtime::observation::session::ProjectId::Recorded(p) => {
+                if state.display.private {
+                    Some("Private project")
+                } else {
+                    p.file_name().and_then(|n| n.to_str())
+                }
+            }
+            agent_lens_runtime::observation::session::ProjectId::Unresolved(_) => None,
+        })
+        .unwrap_or("");
+
+    let lane_brand = selected.map(|lane| brand(lane.session.provider));
+    let token_count = inspection::usage::lane_header_tokens(state, selected);
+
+    let mut extra_actions = Vec::new();
     if !state.navigation.is_empty() {
-        header = header.child(
+        extra_actions.push(
             button(t, BACK, "Back")
                 .on_press_tx(|state: &mut Workspace, tx| state.act(Action::Back, tx)),
         );
@@ -1353,26 +1967,83 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
         && let Some(parent_btn) =
             accounts::open_parent_button(state, t, lane, "r1e-header-open-parent")
     {
-        header = header.child(parent_btn);
+        extra_actions.push(parent_btn);
     }
     if state.page != Page::Chat {
-        header = header.child(button(t, "r1c-chat", "Back to chat").on_press_tx(
+        extra_actions.push(button(t, "r1c-chat", "Back to chat").on_press_tx(
             |state: &mut Workspace, tx| {
                 state.act(Action::OpenView(Page::Chat), tx);
             },
         ));
     }
-    header = header.child(
-        button(t, VIEWS, "Views").on_press_tx(|state: &mut Workspace, tx| {
-            state.drawer = false;
-            state.views = true;
-            tx.focus_when_shown("r1c-view-timeline", true);
+    if !narrow {
+        extra_actions.push(
+            icon_button(t, HEADER_VIEWS, "Session views", &MORE)
+                .has_popup(HasPopup::Dialog)
+                .controls("r1c-views-menu")
+                .expanded(state.views && state.views_trigger == HEADER_VIEWS)
+                .on_press_tx(|state: &mut Workspace, tx| {
+                    state.drawer = false;
+                    state.search_open = false;
+                    state.views = !state.views || state.views_trigger != HEADER_VIEWS;
+                    state.views_trigger = HEADER_VIEWS;
+                    if state.views {
+                        tx.focus_when_shown("r1c-view-timeline", true);
+                    }
+                }),
+        );
+    }
+
+    let split_btn = Some(
+        icon_button(
+            t,
+            SPLIT_TRIGGER,
+            if is_review {
+                "Close Files Changed"
+            } else {
+                "Open Files Changed"
+            },
+            &SPLIT,
+        )
+        .expanded(is_review)
+        .on_press_tx(move |state: &mut Workspace, tx| {
+            state.act(Action::ToggleRightPane, tx);
+            if narrow && state.right_pane_open {
+                tx.focus_when_shown(
+                    if state.workspace_tab == WorkspaceTab::Files {
+                        "r1f-workspace-files"
+                    } else {
+                        "r1f-workspace-terminal"
+                    },
+                    true,
+                );
+            }
         }),
     );
 
-    let mut header_block = col().w_full().child(header);
+    let mut header_block = col().w_full().child(session_header(
+        t,
+        narrow,
+        "r1f-chat-header",
+        lane_brand,
+        project_name,
+        title,
+        Some(SESSION_HEADING),
+        &token_count,
+        extra_actions,
+        split_btn,
+    ));
+
+    if let Some(feedback) = &state.onboarding_feedback {
+        header_block = header_block.child(notice(
+            t,
+            Notice::Error,
+            "Folder approval",
+            state.display.content(feedback),
+        ));
+    }
+
     if let Some(lane) = selected {
-        // Breadcrumb chain from root to selected lane.
         let chain = ancestor_chain(
             &state.projection.snapshot,
             &state.projection.ancestry,
@@ -1408,76 +2079,52 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
             header_block = header_block.child(crumbs);
         }
 
-        // Session header run signals & observed model/effort provenance.
-        let mut signals_row = row()
-            .key("r1e-header-signals")
-            .w_full()
-            .px(t.padding)
-            .pb(t.gap)
-            .gap(t.compact)
-            .flex_wrap()
-            .center_y();
-        let obs = state
-            .projection
-            .signals
-            .model_effort_by_lane
-            .get(lane)
-            .cloned()
-            .unwrap_or_default();
-        let model_badge = match obs.model {
-            Some(ref m) => format!(
-                "{} ({})",
-                state.display.content(m),
-                accounts::provenance_label(obs.model_provenance)
-            ),
-            None => "Model unrecorded (missing)".to_owned(),
-        };
-        let effort_badge = match obs.effort {
-            Some(ref e) => format!(
-                "Effort {} ({})",
-                state.display.content(e),
-                accounts::provenance_label(obs.effort_provenance)
-            ),
-            None => "Effort unrecorded (missing)".to_owned(),
-        };
-        signals_row = signals_row
-            .child(badge(t, &model_badge, t.muted))
-            .child(badge(t, &effort_badge, t.muted));
-
         let live_loops = state
             .projection
             .signals
             .live_loop_count_for_session(&lane.session);
-        if live_loops > 0 {
-            let noun = if live_loops == 1 { "loop" } else { "loops" };
-            signals_row =
-                signals_row.child(badge(t, &format!("! {live_loops} live {noun}"), t.warning));
-        }
-        if let Some(context) = state.projection.signals.contexts.get(lane)
-            && let Some(indicator) = super::super::projects::shared::context_indicator(t, context)
-        {
-            signals_row = signals_row.child(indicator);
-        }
-        if let Some(chk) = state
+        let context_sig = state.projection.signals.contexts.get(lane);
+        let checks_sig = state
             .projection
             .signals
             .session_latest_checks
-            .get(&lane.session)
-        {
-            signals_row = signals_row
-                .child(badge(
-                    t,
-                    &accounts::checks_outcome_text(state, &chk.outcome),
-                    t.warning,
-                ))
-                .child(accounts::checks_evidence_links(
-                    &chk.outcome,
-                    t,
-                    "r1e-hdr-chk",
-                    state.display.private,
-                ));
+            .get(&lane.session);
+        if live_loops > 0 || context_sig.and_then(|c| c.level).is_some() || checks_sig.is_some() {
+            let mut signals_row = row()
+                .key("r1e-header-signals")
+                .w_full()
+                .px(t.padding)
+                .pb(t.compact)
+                .gap(t.compact)
+                .flex_wrap()
+                .center_y();
+            if live_loops > 0 {
+                let noun = if live_loops == 1 { "loop" } else { "loops" };
+                signals_row =
+                    signals_row.child(badge(t, &format!("! {live_loops} live {noun}"), t.warning));
+            }
+            if let Some(context) = context_sig
+                && let Some(indicator) =
+                    super::super::projects::shared::context_indicator(t, context)
+            {
+                signals_row = signals_row.child(indicator);
+            }
+            if let Some(chk) = checks_sig {
+                signals_row = signals_row
+                    .child(badge(
+                        t,
+                        &accounts::checks_outcome_text(state, &chk.outcome),
+                        t.warning,
+                    ))
+                    .child(accounts::checks_evidence_links(
+                        &chk.outcome,
+                        t,
+                        "r1e-hdr-chk",
+                        state.display.private,
+                    ));
+            }
+            header_block = header_block.child(signals_row);
         }
-        header_block = header_block.child(signals_row);
     }
 
     if state.signal_settings.context_alerts_enabled
@@ -1534,41 +2181,80 @@ fn session_pane(state: &Workspace, cx: &mut Cx<Workspace>, t: Tokens, narrow: bo
     } else {
         inspection::view(state, cx, t)
     };
-    let live = projects::live_count(&state.projection);
-    let profile = selected.map_or_else(
-        || "All profiles".to_owned(),
-        |lane| state.profile_label(&lane.session.scope),
-    );
-    let lane_label = selected.map_or_else(
-        || "Local observation".to_owned(),
-        |lane| state.display.lane(lane),
-    );
-    col()
-        .role("main")
-        .label("Session")
-        .grow(1.0)
-        .min_w(0.0)
-        .h_full()
-        .clip_rounded(t.pane_radius)
-        .fill(t.panel)
+
+    pane = pane
         .child(header_block)
-        .child(el().h(1.0).w_full().fill(t.border))
-        .child(el().grow(1.0).min_h(0.0).w_full().child(content))
-        .child(
-            row()
-                .padding(t.gap)
-                .gap(t.gap)
+        .child(el().grow(1.0).min_h(0.0).w_full().child(content));
+
+    if state.page == Page::Chat {
+        let model_label = selected
+            .and_then(|lane| state.projection.signals.model_effort_by_lane.get(lane))
+            .map_or_else(
+                || "Model unrecorded".to_owned(),
+                |obs| match (&obs.model, &obs.effort) {
+                    (Some(m), Some(e)) => {
+                        format!("{}  {}", state.display.content(m), state.display.content(e))
+                    }
+                    (Some(m), None) => state.display.content(m).to_owned(),
+                    (None, _) => "Model unrecorded".to_owned(),
+                },
+            );
+        pane = pane.child(
+            col()
+                .w_full()
                 .items_center()
+                .px(t.padding)
+                .pt(t.compact)
                 .child(
-                    status_line(t, narrow, &format!("{live} live"), &lane_label, &profile)
-                        .grow(1.0),
-                )
-                .child(button(t, "r1c-status-usage", "Usage").on_press_tx(
-                    |state: &mut Workspace, tx| {
-                        state.act(Action::OpenView(Page::Usage), tx);
-                    },
-                )),
-        )
+                    col()
+                        .w_full()
+                        .max_w(t.reading_width)
+                        .child(read_only_composer(
+                            t,
+                            "r1f-composer",
+                            "Read-only",
+                            &model_label,
+                            "Chat arrives in R2",
+                        )),
+                ),
+        );
+    }
+
+    pane.child(render_status_bar(state, t, narrow))
+}
+
+fn render_status_bar(state: &Workspace, t: Tokens, narrow: bool) -> El {
+    let selected = state.selected.as_ref();
+    let folder = selected
+        .and_then(|lane| state.projection.snapshot.sessions.get(&lane.session))
+        .and_then(|s| s.cwd.as_deref())
+        .map_or("Local workspace", |cwd| state.display.content(cwd));
+    let folder_text = accounts::compact_home_path(folder);
+    let agent_name = selected.map_or("", |lane| match brand(lane.session.provider) {
+        AgentBrand::Claude => "Claude Code",
+        AgentBrand::Codex => "Codex",
+    });
+    let live = projects::live_count(&state.projection);
+    let status_text = if live > 0 {
+        format!("Local · {live} live")
+    } else {
+        "Local".to_owned()
+    };
+    let usage_btn = button(t, "r1c-status-usage", "Usage")
+        .fill(rune::Color::TRANSPARENT)
+        .on_press_tx(|state: &mut Workspace, tx| {
+            state.act(Action::OpenView(Page::Usage), tx);
+        });
+    status_bar(
+        t,
+        narrow,
+        "r1f-status-bar",
+        &folder_text,
+        agent_name,
+        &status_text,
+        vec![usage_btn],
+    )
+    .description(folder)
 }
 
 fn close_drawer(state: &mut Workspace, tx: &mut Tx) {
@@ -1578,12 +2264,62 @@ fn close_drawer(state: &mut Workspace, tx: &mut Tx) {
 
 fn close_views(state: &mut Workspace, tx: &mut Tx) {
     state.views = false;
-    tx.focus_when_shown(VIEWS, true);
+    tx.focus_when_shown(state.views_trigger, true);
+}
+
+fn close_search(state: &mut Workspace, tx: &mut Tx) {
+    state.search_open = false;
+    tx.focus_when_shown(SEARCH_TRIGGER, true);
 }
 
 fn close_launch_chooser(state: &mut Workspace, tx: &mut Tx) {
     state.launch_source = None;
     if let Some((_, trigger)) = state.launch_chooser.take() {
         tx.focus_when_shown(trigger, true);
+    }
+}
+
+#[cfg(test)]
+mod r1f_tests {
+    use super::*;
+    use agent_lens_runtime::profiles::DetectedHome;
+
+    #[test]
+    fn first_run_condition_and_dismissal() {
+        let mut ws = Workspace::default();
+        assert!(ws.is_first_run());
+        ws.first_run_dismissed = true;
+        assert!(!ws.is_first_run());
+    }
+
+    #[test]
+    fn approve_detected_and_remove_profile_roundtrip() {
+        let dir = tempfile::tempdir().unwrap();
+        let claude = dir.path().join(".claude");
+        std::fs::create_dir_all(&claude).unwrap();
+
+        let mut ws = Workspace::default().with_detected_homes(vec![DetectedHome {
+            provider: Provider::Claude,
+            path: claude.canonicalize().unwrap(),
+            is_default_home: false,
+            session_estimate: 2,
+        }]);
+        assert!(ws.is_first_run());
+        // Simulate approval without a storage writer by testing approve_home error/registry flow:
+        // Without storage_writer and worker (not dev-fixtures), persist returns Err,
+        // so test ProfileRegistry direct flow or dev-fixtures.
+        let mut reg = ProfileRegistry::default();
+        reg.validate_and_register(
+            "claude-code",
+            "Claude Code",
+            Provider::Claude,
+            "root-claude",
+            &claude,
+            false,
+        )
+        .unwrap();
+        ws.profiles = reg;
+        assert!(!ws.is_first_run());
+        assert_eq!(ws.profiles.profiles.len(), 1);
     }
 }

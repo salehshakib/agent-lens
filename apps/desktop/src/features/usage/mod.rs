@@ -1,9 +1,10 @@
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 
 use agent_lens_runtime::observation::session::{LaneId, Snapshot};
 use agent_lens_runtime::observation::{Provider, Root, RootKind, SessionKey};
+use agent_lens_runtime::profiles::ProfileRegistry;
 use agent_lens_runtime::usage::ledger::{
     ContextFill, ContextLevel, ContextProvenance, DayKey, LedgerFilter, MetadataProvenance,
     TokenCounts, UsageLedger, UsageQuerySummary, format_tokens,
@@ -23,7 +24,7 @@ use agent_lens_ui::components::{Notice, badge, button, caption, card, heading, l
 use agent_lens_ui::tokens::Tokens;
 use rune::{Cx, El, col, el, row, text};
 
-use super::super::projects::shared::provider;
+use super::super::projects::shared::{claude_homes_from_profiles, provider, roots_from_profiles};
 use super::super::transcript::Workspace;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -75,6 +76,10 @@ struct UsageHub {
     projection: Option<UsageProjection>,
     ui: UsageUiState,
     local_offset_seconds: i64,
+    storage: Option<StoragePaths>,
+    wake: Option<Arc<dyn Fn() + Send + Sync>>,
+    approved_profiles: BTreeMap<Provider, BTreeSet<String>>,
+    worker_revision: u64,
 }
 
 static HUB: OnceLock<Mutex<UsageHub>> = OnceLock::new();
@@ -88,19 +93,128 @@ pub fn start_worker(
     roots: Vec<Root>,
     claude_homes: Vec<ConfiguredClaudeHome>,
     storage: StoragePaths,
-    wake: impl Fn() + Send + 'static,
+    profiles: &ProfileRegistry,
+    wake: impl Fn() + Send + Sync + 'static,
 ) {
     let offset = local_timezone_offset_seconds();
-    let worker = UsageWorker::start(roots, claude_homes, Some(storage), offset, wake).ok();
+    let wake_fn: Arc<dyn Fn() + Send + Sync> = Arc::new(wake);
+    let wake_cb = Arc::clone(&wake_fn);
+    let worker = UsageWorker::start(
+        roots,
+        claude_homes,
+        Some(storage.clone()),
+        offset,
+        move || {
+            wake_cb();
+        },
+    )
+    .ok();
     let mut guard = hub().lock().expect("usage hub");
     guard.worker = worker;
     guard.local_offset_seconds = offset;
+    guard.storage = Some(storage);
+    guard.wake = Some(wake_fn);
+    guard.approved_profiles = approved_profiles(profiles);
+}
+
+pub fn reload_roots(profiles: &ProfileRegistry) {
+    let (old_worker, storage, wake, offset, revision) = {
+        let mut guard = hub().lock().expect("usage hub");
+        guard.worker_revision = guard.worker_revision.wrapping_add(1);
+        guard.projection = None;
+        guard.approved_profiles = approved_profiles(profiles);
+        if matches!(&guard.ui.profile_filter, Some(RootKind::Profile(id)) if !profiles.profiles.contains_key(id))
+        {
+            guard.ui.profile_filter = None;
+        }
+        if matches!(&guard.ui.session_filter, Some(session) if matches!(&session.scope, RootKind::Profile(id) if !profiles.profiles.contains_key(id)))
+        {
+            guard.ui.session_filter = None;
+        }
+        guard.ui.project_filter = None;
+        (
+            guard.worker.take(),
+            guard.storage.clone(),
+            guard.wake.clone(),
+            guard.local_offset_seconds,
+            guard.worker_revision,
+        )
+    };
+    drop(old_worker);
+    let Some(wake_fn) = wake else {
+        return;
+    };
+    let worker = UsageWorker::start(
+        roots_from_profiles(profiles),
+        claude_homes_from_profiles(profiles),
+        storage,
+        offset,
+        move || wake_fn(),
+    )
+    .ok();
+    let mut guard = hub().lock().expect("usage hub");
+    if guard.worker_revision == revision {
+        guard.worker = worker;
+    }
+}
+
+fn approved_profiles(profiles: &ProfileRegistry) -> BTreeMap<Provider, BTreeSet<String>> {
+    let mut approved = BTreeMap::<_, BTreeSet<_>>::new();
+    for profile in profiles.profiles.values() {
+        approved
+            .entry(profile.provider)
+            .or_default()
+            .insert(profile.id.clone());
+    }
+    approved
+}
+
+pub(crate) fn lane_header_tokens(state: &Workspace, lane: Option<&LaneId>) -> String {
+    let Some(lane) = lane else {
+        return String::new();
+    };
+    if let Some(ctx) = state.projection.signals.contexts.get(lane)
+        && let Some(tokens) = ctx.fill.input_tokens
+    {
+        return format_tokens(tokens);
+    }
+    let guard = hub().lock().expect("usage hub");
+    if let Some(proj) = &guard.projection {
+        if let Some(fill) = proj.contexts.get(lane)
+            && let Some(tokens) = fill.input_tokens
+        {
+            return format_tokens(tokens);
+        }
+        let session_total: u64 = proj
+            .ledger
+            .entries
+            .iter()
+            .filter(|entry| entry.session == lane.session)
+            .fold(0u64, |sum, entry| sum.saturating_add(entry.counts.total));
+        if session_total > 0 {
+            return format_tokens(session_total);
+        }
+    }
+    String::new()
 }
 
 #[allow(dead_code)]
 pub fn stop_worker() {
     let worker = {
         let mut guard = hub().lock().expect("usage hub");
+        guard.worker_revision = guard.worker_revision.wrapping_add(1);
+        guard.projection = None;
+        guard.wake = None;
+        guard.worker.take()
+    };
+    drop(worker);
+}
+
+/// Finishes any in-flight relay mutation before its profile can be removed.
+pub(crate) fn pause_worker() {
+    let worker = {
+        let mut guard = hub().lock().expect("usage hub");
+        guard.worker_revision = guard.worker_revision.wrapping_add(1);
         guard.worker.take()
     };
     drop(worker);
@@ -117,8 +231,28 @@ pub fn set_fixture_projection(projection: UsageProjection, local_offset_seconds:
 
 fn sync_worker_projection(guard: &mut UsageHub) -> bool {
     if let Some(worker) = &guard.worker
-        && let Some(proj) = worker.take_projection()
+        && let Some(mut proj) = worker.take_projection()
     {
+        let approved = |provider, id: &str| {
+            guard
+                .approved_profiles
+                .get(&provider)
+                .is_some_and(|profiles| profiles.contains(id))
+        };
+        // The worker reloads retained quotas and relay metadata for all known profiles.
+        // Keep those records in storage while removing revoked scopes from the UI.
+        proj.quota_samples
+            .retain(|sample| approved(sample.scope.provider, &sample.scope.profile_id));
+        proj.alerts
+            .retain(|alert| approved(alert.scope.provider, &alert.scope.profile_id));
+        proj.relay_records
+            .retain(|id, _| approved(Provider::Claude, id));
+        proj.last_refresh_error
+            .retain(|id, _| approved(Provider::Claude, id));
+        proj.last_refresh_summary
+            .retain(|id, _| approved(Provider::Claude, id));
+        proj.active_profiles
+            .retain(|provider, id| approved(*provider, id));
         guard.projection = Some(proj);
         return true;
     }

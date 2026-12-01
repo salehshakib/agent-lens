@@ -19,7 +19,7 @@ use agent_lens_storage::{
 #[cfg(feature = "dev-fixtures")]
 use serde_json::Value;
 
-use crate::observation::{Provider, RootKind};
+use crate::observation::{Provider, Root, RootKind};
 use crate::usage::refresh::resolve_claude_executable;
 
 /// R1E keeps automatic live account probing gated off; R2J enables verified probes.
@@ -277,6 +277,28 @@ impl ProfileRegistry {
             provider_id: provider_id_str(provider).to_owned(),
             profile_id: profile_id.to_owned(),
         })
+    }
+
+    pub fn remove_profile(
+        &mut self,
+        profile_id: &str,
+    ) -> Option<(SavedProfile, Option<ActiveProfileRecord>)> {
+        let removed = self.profiles.remove(profile_id)?;
+        let next_active = if self
+            .active_profiles
+            .get(&removed.provider)
+            .is_some_and(|id| id == profile_id)
+        {
+            self.active_profiles.remove(&removed.provider);
+            self.profiles
+                .values()
+                .find(|profile| profile.provider == removed.provider)
+                .map(|profile| profile.id.clone())
+                .and_then(|next_id| self.set_active(removed.provider, &next_id))
+        } else {
+            None
+        };
+        Some((removed, next_active))
     }
 
     #[cfg(feature = "dev-fixtures")]
@@ -782,4 +804,151 @@ pub fn validate_profile_id(id: &str) -> bool {
 
 fn valid_local_text(text: &str) -> bool {
     !text.is_empty() && text.len() <= 256 && !text.chars().any(char::is_control)
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DetectedHome {
+    pub provider: Provider,
+    pub path: PathBuf,
+    pub is_default_home: bool,
+    pub session_estimate: usize,
+}
+
+/// Detect existing default homes with the R1A resolver. An isolated launch
+/// only inspects resolver candidates below the supplied disposable base.
+pub fn detected_default_homes_within(base: Option<&Path>) -> Vec<DetectedHome> {
+    let base = base.map(path_compare_key);
+    let candidates: Vec<Root> = [Provider::Claude, Provider::Codex]
+        .into_iter()
+        .filter_map(Root::environment_default)
+        .filter(|root| {
+            base.as_ref().is_none_or(|base| {
+                path_compare_key(root.path())
+                    .strip_prefix(base)
+                    .is_ok_and(|relative| {
+                        !relative.as_os_str().is_empty()
+                            && relative
+                                .components()
+                                .all(|part| matches!(part, std::path::Component::Normal(_)))
+                    })
+            })
+        })
+        .collect();
+    detect_homes_from_roots(&candidates)
+}
+
+pub fn detect_homes_from_roots(roots: &[Root]) -> Vec<DetectedHome> {
+    let mut found = Vec::new();
+    for root in roots {
+        let Ok(canonical) = validate_non_reparse_directory(root.path()) else {
+            continue;
+        };
+        let provider = root.provider();
+        let is_default_home = default_home_matches(provider, &canonical);
+        let session_estimate = root.estimate_sessions();
+        found.push(DetectedHome {
+            provider,
+            path: canonical,
+            is_default_home,
+            session_estimate,
+        });
+    }
+    found
+}
+
+#[cfg(test)]
+mod r1f_tests {
+    use super::*;
+
+    struct TestDir(PathBuf);
+
+    impl TestDir {
+        fn new(name: &str) -> Self {
+            let pid = std::process::id();
+            let raw = std::env::temp_dir().join(format!("agent-lens-r1f-{name}-{pid}"));
+            let _ = fs::remove_dir_all(&raw);
+            fs::create_dir_all(&raw).unwrap();
+            let path = canonical_local_directory(&raw).unwrap_or(raw);
+            Self(path)
+        }
+
+        fn path(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    impl Drop for TestDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn detect_homes_counts_sessions_without_reading_contents() {
+        let temp = TestDir::new("detect-homes");
+        let claude = temp.path().join(".claude");
+        let codex = temp.path().join(".codex");
+        let project = claude.join("projects/demo");
+        let rollouts = codex.join("sessions/2026/01/03");
+        fs::create_dir_all(&project).unwrap();
+        fs::create_dir_all(&rollouts).unwrap();
+        fs::write(
+            project.join("11111111-1111-4111-8111-111111111111.jsonl"),
+            b"",
+        )
+        .unwrap();
+        fs::write(
+            rollouts.join("rollout-2026-01-03T10-00-00-22222222-2222-4222-8222-222222222222.jsonl"),
+            b"",
+        )
+        .unwrap();
+
+        let roots = vec![
+            Root::default_home(Provider::Claude, temp.path(), None),
+            Root::default_home(Provider::Codex, temp.path(), None),
+        ];
+        let detected = detect_homes_from_roots(&roots);
+        assert_eq!(detected.len(), 2);
+        assert_eq!(detected[0].provider, Provider::Claude);
+        assert_eq!(detected[0].session_estimate, 1);
+        assert_eq!(detected[1].provider, Provider::Codex);
+        assert_eq!(detected[1].session_estimate, 1);
+    }
+
+    #[test]
+    fn remove_profile_promotes_fallback_active_profile() {
+        let temp = TestDir::new("remove-profile");
+        let home_a = temp.path().join("claude-a");
+        let home_b = temp.path().join("claude-b");
+        fs::create_dir_all(&home_a).unwrap();
+        fs::create_dir_all(&home_b).unwrap();
+
+        let mut registry = ProfileRegistry::default();
+        registry
+            .validate_and_register("p-a", "A", Provider::Claude, "r-a", &home_a, false)
+            .unwrap();
+        registry
+            .validate_and_register("p-b", "B", Provider::Claude, "r-b", &home_b, false)
+            .unwrap();
+        assert_eq!(
+            registry
+                .active_profile_for(Provider::Claude)
+                .map(|p| p.id.as_str()),
+            Some("p-a")
+        );
+
+        let (removed, next_active) = registry.remove_profile("p-a").expect("removed");
+        assert_eq!(removed.id, "p-a");
+        assert_eq!(
+            next_active.as_ref().map(|a| a.profile_id.as_str()),
+            Some("p-b")
+        );
+        assert_eq!(
+            registry
+                .active_profile_for(Provider::Claude)
+                .map(|p| p.id.as_str()),
+            Some("p-b")
+        );
+        assert!(registry.profiles.get("p-b").is_some_and(|p| p.active));
+    }
 }

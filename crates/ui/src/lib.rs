@@ -1,12 +1,16 @@
 #![forbid(unsafe_code)]
 
+pub mod chrome;
 pub mod components;
 mod composer;
+pub mod composer_shell;
 mod design;
+pub mod icons;
 mod sidebar;
 mod style;
 pub mod tokens;
 mod transcript;
+pub mod workspace_pane;
 
 use agent_lens_runtime::{Client, Controller, Projection, Stage};
 use rune::{

@@ -300,6 +300,21 @@ impl Store {
                     register_profile(&mut self.retained, &root, &profile, &metadata, active.as_ref()),
                 )
             }
+            Write::RemoveProfile {
+                profile_id,
+                next_active,
+            } if valid_id(&profile_id)
+                && next_active.as_ref().is_none_or(|active| {
+                    valid_id(&active.provider_id)
+                        && valid_id(&active.profile_id)
+                        && active.profile_id != profile_id
+                }) =>
+            {
+                write_result(
+                    Database::Retained,
+                    remove_profile(&mut self.retained, &profile_id, next_active.as_ref()),
+                )
+            }
             Write::SaveProfileMetadata(meta) if valid_profile_metadata(&meta) => {
                 retained_write(save_profile_metadata(&self.retained, &meta))
             }
@@ -685,6 +700,63 @@ fn register_profile(
             params![active.provider_id, active.profile_id],
         )?;
         if changed != 1 {
+            return Ok(WriteOutcome::InvalidMetadata);
+        }
+    }
+    tx.commit()?;
+    Ok(WriteOutcome::Committed)
+}
+
+fn remove_profile(
+    connection: &mut Connection,
+    profile_id: &str,
+    next_active: Option<&ActiveProfileRecord>,
+) -> rusqlite::Result<WriteOutcome> {
+    let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let Some((root_id, provider)) = tx
+        .query_row(
+            "SELECT root_id, provider_id FROM profiles WHERE id = ?1",
+            [profile_id],
+            |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)),
+        )
+        .optional()?
+    else {
+        return Ok(WriteOutcome::InvalidMetadata);
+    };
+    let has_relay: bool = tx.query_row(
+        "SELECT EXISTS(SELECT 1 FROM claude_relay_profiles
+         WHERE profile_id = ?1 AND consent = 'enabled')",
+        [profile_id],
+        |row| row.get(0),
+    )?;
+    if has_relay {
+        return Ok(WriteOutcome::ProfileRelayEnabled);
+    }
+    tx.execute("DELETE FROM profiles WHERE id = ?1", [profile_id])?;
+    let remaining: i64 = tx.query_row(
+        "SELECT COUNT(*) FROM profiles WHERE root_id = ?1",
+        [&root_id],
+        |row| row.get(0),
+    )?;
+    if remaining == 0 {
+        tx.execute("DELETE FROM approved_roots WHERE id = ?1", [&root_id])?;
+    }
+    if let Some(active) = next_active {
+        let canonical_provider = if provider == "claude-code" {
+            "claude"
+        } else {
+            &provider
+        };
+        if active.provider_id != canonical_provider {
+            return Ok(WriteOutcome::InvalidMetadata);
+        }
+        let already_selected: bool = tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM active_profiles
+             WHERE provider_id = ?1 OR (?1 = 'claude' AND provider_id = 'claude-code'))",
+            [canonical_provider],
+            |row| row.get(0),
+        )?;
+        if !already_selected && set_active_profile(&tx, active)? != 1 {
             return Ok(WriteOutcome::InvalidMetadata);
         }
     }
@@ -1241,5 +1313,74 @@ mod tests {
         assert_eq!(shell.signal_settings.loop_threshold, 4);
         assert!(shell.signal_settings.context_alerts_enabled);
         assert_eq!(shell.context_alert_watermarks[0].compaction_epoch, 2);
+    }
+
+    #[test]
+    fn remove_profile_cleans_up_unused_root_and_updates_active() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(
+            dir.path().join("config"),
+            dir.path().join("data"),
+            dir.path().join("cache"),
+        );
+        let mut store = Store::open(paths).unwrap();
+        let home_a = dir.path().join("claude-a");
+        let home_b = dir.path().join("claude-b");
+        std::fs::create_dir_all(&home_a).unwrap();
+        std::fs::create_dir_all(&home_b).unwrap();
+
+        for (id, root_id, path, active) in [
+            ("p-a", "r-a", &home_a, true),
+            ("p-b", "r-b", &home_b, false),
+        ] {
+            assert_eq!(
+                store
+                    .apply(Write::RegisterProfile {
+                        root: ApprovedRoot {
+                            id: root_id.into(),
+                            path: path.to_string_lossy().into_owned(),
+                        },
+                        profile: Profile {
+                            id: id.into(),
+                            provider_id: "claude".into(),
+                            root_id: root_id.into(),
+                        },
+                        metadata: ProfileMetadata {
+                            profile_id: id.into(),
+                            label: id.into(),
+                            is_default_home: false,
+                            last_checked_at: None,
+                            account_state: AccountState::Unknown,
+                            unknown_reason: None,
+                        },
+                        active: active.then(|| ActiveProfileRecord {
+                            provider_id: "claude".into(),
+                            profile_id: id.into(),
+                        }),
+                    })
+                    .unwrap(),
+                WriteOutcome::Committed
+            );
+        }
+
+        assert_eq!(
+            store
+                .apply(Write::RemoveProfile {
+                    profile_id: "p-a".into(),
+                    next_active: Some(ActiveProfileRecord {
+                        provider_id: "claude".into(),
+                        profile_id: "p-b".into(),
+                    }),
+                })
+                .unwrap(),
+            WriteOutcome::Committed
+        );
+        let retained = store.retained().unwrap();
+        let shell = store.shell_retained().unwrap();
+        assert_eq!(retained.profiles.len(), 1);
+        assert_eq!(retained.profiles[0].id, "p-b");
+        assert_eq!(retained.roots.len(), 1);
+        assert_eq!(retained.roots[0].id, "r-b");
+        assert_eq!(shell.active_profiles[0].profile_id, "p-b");
     }
 }

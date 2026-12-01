@@ -3,6 +3,7 @@ pub(crate) mod shell;
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use agent_lens_runtime::observation::Kind;
 use agent_lens_runtime::observation::session::RowId;
 use agent_lens_ui::components::{Notice, button, caption, notice};
 use agent_lens_ui::tokens::Tokens;
@@ -10,7 +11,9 @@ use rune::{Cx, El, GrowthSpec, LiveRegion, ScrollSpec, col, row};
 
 use super::inspection::accounts;
 use super::projects::shared::{Action, DETAIL_PAGE, Page, stable_key};
-use super::transcript::rows::{build_rows_with_filter, view_loop_group, view_turn_checks_marker};
+use super::transcript::rows::{
+    build_rows_with_filter, view_chat_tools_group, view_loop_group, view_turn_checks_marker,
+};
 
 pub(crate) use rows::{build_rows, tool_outcome, tool_target};
 pub(crate) use shell::Workspace;
@@ -35,13 +38,54 @@ pub(crate) fn row_key(id: &RowId) -> String {
     stable_key("r1c-row", id)
 }
 
+pub(crate) fn tool_group_anchor_for_row(state: &Workspace, target: &RowId) -> Option<RowId> {
+    let end = state.row_end.min(state.rows.len());
+    let start = end.saturating_sub(DETAIL_PAGE);
+    let visible = &state.rows[start..end];
+    let mut i = 0;
+    while i < visible.len() {
+        let id = &visible[i];
+        let Some(record) = state.projection.snapshot.rows.get(id) else {
+            i += 1;
+            continue;
+        };
+        if !state.projection.signals.row_to_loop.contains_key(id)
+            && matches!(record.record.kind, Kind::ToolCall { .. })
+        {
+            let mut j = i + 1;
+            while j < visible.len() {
+                let next_id = &visible[j];
+                if !state.projection.signals.row_to_loop.contains_key(next_id)
+                    && state
+                        .projection
+                        .snapshot
+                        .rows
+                        .get(next_id)
+                        .is_some_and(|r| matches!(r.record.kind, Kind::ToolCall { .. }))
+                {
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            if j - i >= 2 && visible[i..j].iter().any(|item| item == target) {
+                return Some(id.clone());
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    None
+}
+
 pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El {
     let Some(lane) = &state.selected else {
         return empty(
             t,
             Notice::Empty,
-            "Choose a session",
-            "Open an observed session from All projects.",
+            "New conversation",
+            "Select an observed session from the sidebar, or wait for R2 to start new chats.",
         );
     };
     let end = state.row_end.min(state.rows.len());
@@ -134,8 +178,11 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
     }
     let mut rendered_groups = BTreeSet::new();
     let mut rendered_rows = Vec::new();
-    for id in visible_slice {
+    let mut i = 0;
+    while i < visible_slice.len() {
+        let id = &visible_slice[i];
         let Some(record) = state.projection.snapshot.rows.get(id) else {
+            i += 1;
             continue;
         };
         if let Some(loop_sig) = state.projection.signals.row_to_loop.get(id) {
@@ -145,14 +192,54 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
                         .pb(t.padding),
                 );
             }
+            if let Some(turn_id) = &record.turn
+                && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+                && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page)
+                    == Some(id)
+            {
+                rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+            }
+            i += 1;
+        } else if state.page == Page::Chat && matches!(record.record.kind, Kind::ToolCall { .. }) {
+            let mut batch = vec![record];
+            let mut j = i + 1;
+            while j < visible_slice.len() {
+                let next_id = &visible_slice[j];
+                if !state.projection.signals.row_to_loop.contains_key(next_id)
+                    && let Some(next_rec) = state.projection.snapshot.rows.get(next_id)
+                    && matches!(next_rec.record.kind, Kind::ToolCall { .. })
+                {
+                    batch.push(next_rec);
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            if batch.len() >= 2 {
+                rendered_rows.push(view_chat_tools_group(state, t, &batch, &links).pb(t.padding));
+            } else {
+                rendered_rows.push(rows::view_row(state, t, record, &links).pb(t.padding));
+            }
+            for item in batch {
+                if let Some(turn_id) = &item.turn
+                    && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+                    && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page)
+                        == Some(&item.id)
+                {
+                    rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+                }
+            }
+            i = j;
         } else {
             rendered_rows.push(rows::view_row(state, t, record, &links).pb(t.padding));
-        }
-        if let Some(turn_id) = &record.turn
-            && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
-            && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page) == Some(id)
-        {
-            rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+            if let Some(turn_id) = &record.turn
+                && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+                && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page)
+                    == Some(id)
+            {
+                rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+            }
+            i += 1;
         }
     }
     let mut content = col()

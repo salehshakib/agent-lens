@@ -1,9 +1,21 @@
-use rune::{Color, Current, El, Icon, ScrollSpec, Span, col, el, icon, row, text, text_input};
+use rune::{Color, Current, El, Icon, ScrollSpec, col, el, icon, row, text_input};
 
 use super::Fixture;
 use crate::State;
-use crate::components::{caption, icon_button, rust_spans};
+use crate::components::{caption, icon_button, plain_control as control, separator, ui_label};
+use crate::icons::{
+    CHANGES, FILE, FIND as SEARCH, FOLDER, NEXT, PREVIOUS, SPLIT_DIFF as SPLIT, TERMINAL, TREE,
+    UNIFIED_DIFF as UNIFIED,
+};
 use crate::tokens::Tokens;
+use crate::workspace_pane::{
+    DiffCell, DiffCellKind, diff_row, diff_stats as stats, file_header_bar, terminal_line,
+    workspace_shell, workspace_tab,
+};
+
+fn ui(t: Tokens, value: &str, ink: Color) -> El {
+    ui_label(t, value, 500.0, ink)
+}
 
 const TABS: [(WorkspaceTab, &str, &str, &Icon); 2] = [
     (
@@ -139,14 +151,128 @@ enum Line {
     Added(&'static str),
 }
 
-#[derive(Clone, Copy)]
-enum Change {
-    Context,
-    Removed,
-    Added,
+fn file_header(t: Tokens, file: WorkspaceFile) -> El {
+    let (status, description, ink) = file_status(t, file);
+    let (added, removed) = file.totals();
+    file_header_bar(
+        t,
+        status,
+        description,
+        ink,
+        file.name(),
+        file.directory(),
+        added,
+        removed,
+    )
 }
 
-type DiffCell = (usize, Change, &'static str);
+fn file_status(t: Tokens, file: WorkspaceFile) -> (&'static str, &'static str, Color) {
+    match file {
+        WorkspaceFile::RetryTest => ("A", "Added", t.addition),
+        _ => ("M", "Modified", t.accent),
+    }
+}
+
+fn patch(t: Tokens, file: WorkspaceFile, unified: bool) -> El {
+    let mut patch = col()
+        .key(format!("design-diff-{}", file.name()))
+        .role("group")
+        .label(if unified {
+            "Unified diff"
+        } else {
+            "Side-by-side diff"
+        })
+        .fill(t.panel)
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .scroll(ScrollSpec::default());
+    let mut lines = file.lines().iter().copied().peekable();
+    let (mut old_line, mut new_line) = (0, 0);
+    while let Some(line) = lines.next() {
+        let (old, new) = match line {
+            Line::Context(source) => {
+                old_line += 1;
+                new_line += 1;
+                (
+                    Some(DiffCell {
+                        line: old_line,
+                        kind: DiffCellKind::Context,
+                        source,
+                    }),
+                    Some(DiffCell {
+                        line: new_line,
+                        kind: DiffCellKind::Context,
+                        source,
+                    }),
+                )
+            }
+            Line::Removed(source) => {
+                old_line += 1;
+                let added = if !unified && let Some(Line::Added(added)) = lines.peek().copied() {
+                    lines.next();
+                    new_line += 1;
+                    Some(DiffCell {
+                        line: new_line,
+                        kind: DiffCellKind::Added,
+                        source: added,
+                    })
+                } else {
+                    None
+                };
+                (
+                    Some(DiffCell {
+                        line: old_line,
+                        kind: DiffCellKind::Removed,
+                        source,
+                    }),
+                    added,
+                )
+            }
+            Line::Added(source) => {
+                new_line += 1;
+                (
+                    None,
+                    Some(DiffCell {
+                        line: new_line,
+                        kind: DiffCellKind::Added,
+                        source,
+                    }),
+                )
+            }
+        };
+        patch = patch.child(diff_row(t, old, new, unified, true));
+    }
+    patch
+}
+
+fn terminal(t: Tokens) -> El {
+    let prompt = r"PS D:\Dev\agent-lens> ";
+    let command = format!("{prompt}cargo test --workspace --offline");
+    col()
+        .key("design-terminal-output")
+        .role("log")
+        .label("Terminal output")
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .scroll(ScrollSpec::default())
+        .padding(14.0)
+        .child(terminal_line(t, &command, prompt.len(), t.accent))
+        .child(terminal_line(
+            t,
+            "    Finished test profile in 0.42s",
+            12,
+            t.success,
+        ))
+        .child(terminal_line(
+            t,
+            "test result: ok. 14 passed; 0 failed",
+            16,
+            t.success,
+        ))
+        .child(terminal_line(t, prompt, prompt.len(), t.accent).mt(16.0))
+}
 
 pub(super) fn view(t: Tokens, fixture: &Fixture, narrow: bool) -> El {
     let tabs = row()
@@ -159,59 +285,38 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, narrow: bool) -> El {
         .center_y()
         .children(TABS.map(|(tab, key, title, glyph)| {
             let selected = fixture.workspace_tab == tab;
-            control(t, key, title)
-                .role("tab")
-                .controls("design-workspace-view")
-                .focus_selected(selected)
-                .fill(if selected {
-                    t.selected
-                } else {
-                    Color::TRANSPARENT
-                })
-                .px(t.gap)
-                .gap(t.gap)
-                .child(icon(glyph, 16.0).color(if selected { t.text } else { t.muted }))
-                .child(ui(t, title, if selected { t.text } else { t.muted }))
-                .children(
-                    (tab == WorkspaceTab::Files)
-                        .then(|| caption(t, WorkspaceFile::ALL.len().to_string())),
-                )
-                .on_press(move |state: &mut State| {
-                    if let Some(fixture) = &mut state.design {
-                        fixture.workspace_tab = tab;
-                    }
-                })
+            workspace_tab(
+                t,
+                key,
+                title,
+                glyph,
+                (tab == WorkspaceTab::Files).then_some(WorkspaceFile::ALL.len()),
+                selected,
+                "design-workspace-view",
+            )
+            .on_press(move |state: &mut State| {
+                if let Some(fixture) = &mut state.design {
+                    fixture.workspace_tab = tab;
+                }
+            })
         }));
-    col()
-        .key("design-workspace")
-        .role("region")
-        .label("Workspace")
-        .w_full()
-        .h_full()
-        .min_w(0.0)
-        .min_h(0.0)
-        .fill(t.panel)
-        .radius(t.pane_radius)
-        .clip_rounded(t.pane_radius)
-        .child(tabs)
-        .child(separator(t))
-        .child(
-            col()
-                .key("design-workspace-view")
-                .role("tabpanel")
-                .labelled_by(if fixture.workspace_tab == WorkspaceTab::Files {
-                    "design-workspace-files"
-                } else {
-                    "design-workspace-terminal"
-                })
-                .grow(1.0)
-                .min_w(0.0)
-                .min_h(0.0)
-                .child(match fixture.workspace_tab {
-                    WorkspaceTab::Files => files(t, fixture, narrow),
-                    WorkspaceTab::Terminal => terminal(t),
-                }),
-        )
+    let body = match fixture.workspace_tab {
+        WorkspaceTab::Files => files(t, fixture, narrow),
+        WorkspaceTab::Terminal => terminal(t),
+    };
+    let labelled_by = if fixture.workspace_tab == WorkspaceTab::Files {
+        "design-workspace-files"
+    } else {
+        "design-workspace-terminal"
+    };
+    workspace_shell(
+        t,
+        "design-workspace",
+        tabs,
+        "design-workspace-view",
+        labelled_by,
+        body,
+    )
 }
 
 fn files(t: Tokens, fixture: &Fixture, narrow: bool) -> El {
@@ -371,7 +476,7 @@ fn file_tree(t: Tokens, fixture: &Fixture, narrow: bool, toggle: Option<El>) -> 
                 .children(toggle)
                 .child(ui(t, "Git changes", t.text))
                 .child(el().grow(1.0))
-                .child(stats(t, totals)),
+                .child(stats(t, totals.0, totals.1)),
         )
         .child(
             row()
@@ -457,264 +562,3 @@ fn mode(
             }
         })
 }
-
-fn file_header(t: Tokens, file: WorkspaceFile) -> El {
-    let (status, description, ink) = file_status(t, file);
-    row()
-        .w_full()
-        .h(36.0)
-        .px(t.padding)
-        .gap(t.gap)
-        .center_y()
-        .child(caption(t, status).color(ink).label(description))
-        .child(icon(&FILE, 14.0).color(t.muted))
-        .child(
-            text(file.name())
-                .font(t.ui_font(t.body, 600.0))
-                .color(t.text)
-                .truncate()
-                .min_w(0.0),
-        )
-        .child(caption(t, file.directory()).truncate().min_w(0.0))
-        .child(el().grow(1.0))
-        .child(stats(t, file.totals()))
-}
-
-fn file_status(t: Tokens, file: WorkspaceFile) -> (&'static str, &'static str, Color) {
-    match file {
-        WorkspaceFile::RetryTest => ("A", "Added", t.addition),
-        _ => ("M", "Modified", t.accent),
-    }
-}
-
-fn stats(t: Tokens, (added, removed): (usize, usize)) -> El {
-    row()
-        .gap(t.gap)
-        .child(caption(t, format!("+{added}")).color(t.addition))
-        .child(caption(t, format!("−{removed}")).color(t.removal))
-}
-
-fn patch(t: Tokens, file: WorkspaceFile, unified: bool) -> El {
-    let mut patch = col()
-        .key(format!("design-diff-{}", file.name()))
-        .role("group")
-        .label(if unified {
-            "Unified diff"
-        } else {
-            "Side-by-side diff"
-        })
-        .fill(t.panel)
-        .w_full()
-        .grow(1.0)
-        .min_h(0.0)
-        .scroll(ScrollSpec::default());
-    let mut lines = file.lines().iter().copied().peekable();
-    let (mut old_line, mut new_line) = (0, 0);
-    while let Some(line) = lines.next() {
-        let (old, new) = match line {
-            Line::Context(code) => {
-                old_line += 1;
-                new_line += 1;
-                (
-                    Some((old_line, Change::Context, code)),
-                    Some((new_line, Change::Context, code)),
-                )
-            }
-            Line::Removed(code) => {
-                old_line += 1;
-                let added = if !unified && let Some(Line::Added(code)) = lines.peek().copied() {
-                    lines.next();
-                    new_line += 1;
-                    Some((new_line, Change::Added, code))
-                } else {
-                    None
-                };
-                (Some((old_line, Change::Removed, code)), added)
-            }
-            Line::Added(code) => {
-                new_line += 1;
-                (None, Some((new_line, Change::Added, code)))
-            }
-        };
-        patch = patch.child(if unified {
-            row().w_full().child(diff_cell(t, new.or(old), true))
-        } else {
-            row()
-                .w_full()
-                .items_stretch()
-                .child(diff_cell(t, old, false))
-                .child(el().w(1.0).fill(t.border))
-                .child(diff_cell(t, new, false))
-        });
-    }
-    patch
-}
-
-fn diff_cell(t: Tokens, cell: Option<DiffCell>, unified: bool) -> El {
-    let cell_layout = row()
-        .grow(1.0)
-        .min_w(0.0)
-        .min_h(24.0)
-        .items_start()
-        .py(2.0)
-        .pl(t.gap)
-        .pr(t.compact)
-        .gap(t.gap);
-    let Some((number, change, source)) = cell else {
-        return cell_layout.fill(t.surface);
-    };
-    let (fill, ink, sign) = match change {
-        Change::Context => (t.panel, t.muted, " "),
-        Change::Removed => (t.removed_row, t.removal, "−"),
-        Change::Added => (t.added_row, t.addition, "+"),
-    };
-    let gutter = if unified {
-        format!("{number:>3} {sign}")
-    } else {
-        format!("{number:>2} {sign}")
-    };
-    cell_layout
-        .fill(fill)
-        .child(
-            text(gutter)
-                .font(t.mono_font(t.caption))
-                .color(ink)
-                .w(if unified { 38.0 } else { 32.0 }),
-        )
-        .child(
-            text(source)
-                .font(t.mono_font(13.0))
-                .color(t.text)
-                .spans(rust_spans(t, source))
-                .wrap_anywhere()
-                .selectable(true)
-                .grow(1.0)
-                .min_w(0.0),
-        )
-}
-
-fn terminal(t: Tokens) -> El {
-    let prompt = r"PS D:\Dev\agent-lens> ";
-    let command = format!("{prompt}cargo test --workspace --offline");
-    col()
-        .key("design-terminal-output")
-        .role("log")
-        .label("Terminal output")
-        .w_full()
-        .grow(1.0)
-        .min_h(0.0)
-        .scroll(ScrollSpec::default())
-        .padding(14.0)
-        .child(terminal_line(t, &command, prompt.len(), t.accent))
-        .child(terminal_line(
-            t,
-            "    Finished test profile in 0.42s",
-            12,
-            t.success,
-        ))
-        .child(terminal_line(
-            t,
-            "test result: ok. 14 passed; 0 failed",
-            16,
-            t.success,
-        ))
-        .child(terminal_line(t, prompt, prompt.len(), t.accent).mt(16.0))
-}
-
-fn terminal_line(t: Tokens, content: &str, tint_end: usize, tint: Color) -> El {
-    text(content)
-        .font(t.mono_font(14.0))
-        .color(t.text)
-        .spans(vec![Span::new(0, tint_end).color(tint)])
-        .wrap_anywhere()
-        .selectable(true)
-        .w_full()
-        .min_w(0.0)
-}
-
-fn control(t: Tokens, key: &str, title: &str) -> El {
-    row()
-        .key(key)
-        .role("button")
-        .label(title)
-        .focusable(true)
-        .press_on_return()
-        .focus_ring(t.focus_width, -t.focus_width, t.focus)
-        .focus_ring_radius(t.radius)
-        .h(t.control_height)
-        .center_y()
-        .radius(t.radius)
-        .hover_fill(t.selected)
-}
-
-fn separator(t: Tokens) -> El {
-    el().w_full().h(1.0).fill(t.border)
-}
-
-fn ui(t: Tokens, value: &str, ink: Color) -> El {
-    text(value)
-        .font(t.ui_font(t.body, 500.0))
-        .color(ink)
-        .min_w(0.0)
-        .truncate()
-}
-
-static CHANGES: Icon = Icon {
-    name: "lens-changed-files",
-    view: 16.0,
-    body: r#"<path d="M3.5 4.5h5m-2.5-2.5v5m2 5h5m-9.5 0h.5m6.5-7.5h1" fill="none" stroke="currentColor" stroke-linecap="round"/>"#,
-};
-
-static TERMINAL: Icon = Icon {
-    name: "lens-terminal",
-    view: 16.0,
-    body: r#"<rect x="1.8" y="2.5" width="12.4" height="11" rx="1.3" fill="none" stroke="currentColor"/><path d="m4.5 5.5 2.3 2.3-2.3 2.3m4.1.1h2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>"#,
-};
-
-static TREE: Icon = Icon {
-    name: "lens-files-tree",
-    view: 16.0,
-    body: r#"<path d="M3.25 2.25v10.5m0-8h4m-4 6.25h4m1-7.75h4.5v3h-4.5zm0 6.25h4.5v3h-4.5z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>"#,
-};
-
-static SEARCH: Icon = Icon {
-    name: "lens-file-search",
-    view: 16.0,
-    body: r#"<circle cx="6.8" cy="6.8" r="4.1" fill="none" stroke="currentColor"/><path d="m9.7 9.7 3.6 3.6" fill="none" stroke="currentColor" stroke-linecap="round"/>"#,
-};
-
-static FOLDER: Icon = Icon {
-    name: "lens-file-folder",
-    view: 16.0,
-    body: r#"<path d="M2 4h4.2l1.5 1.5H14v6.7H2z" fill="none" stroke="currentColor" stroke-linejoin="round"/>"#,
-};
-
-static FILE: Icon = Icon {
-    name: "lens-tree-file",
-    view: 16.0,
-    body: r#"<path d="M4 2.25h5l3 3v8.5H4zm5 0v3h3M6.2 8h3.6m-3.6 2h3.6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"/>"#,
-};
-
-static PREVIOUS: Icon = Icon {
-    name: "lens-previous-file",
-    view: 16.0,
-    body: r#"<path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>"#,
-};
-
-static NEXT: Icon = Icon {
-    name: "lens-next-file",
-    view: 16.0,
-    body: r#"<path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>"#,
-};
-
-static SPLIT: Icon = Icon {
-    name: "lens-split-diff",
-    view: 16.0,
-    body: r#"<rect x="2.25" y="3" width="11.5" height="10" rx="0.8" fill="none" stroke="currentColor"/><path d="M8 3v10" fill="none" stroke="currentColor"/>"#,
-};
-
-static UNIFIED: Icon = Icon {
-    name: "lens-unified-diff",
-    view: 16.0,
-    body: r#"<rect x="2.25" y="3" width="11.5" height="10" rx="0.8" fill="none" stroke="currentColor"/><path d="M2.5 8h11" fill="none" stroke="currentColor"/>"#,
-};

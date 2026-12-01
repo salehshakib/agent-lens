@@ -1,0 +1,871 @@
+R1F verification on Windows NT 10.0.26300.0, branch r1/phase-f
+Base cb059e68635c3acd060d202e5c00b1607ee3a7c8
+Cargo used the shared target, incremental compilation off and two build jobs. TEMP and TMP pointed to a disposable directory under the shared target.
+Final run uses the existing dev-fixtures executable for the R1F verifier before the workspace gate refreshes the non-fixture executable.
+
+> powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1f/verify-headless.ps1 -Mode Replay
+PASS seeded disposable regular-executable state with two approved profiles
+rune: 1 frames at 60 fps, gpu init 365.7 ms, first frame 276.08 ms, frame cpu mean 276.082 ms p50 276.082 p95 276.082 max 276.082, 789 instances
+rune: frame cpu p99 276.082 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 170, glyphs 733
+TREE catalog exit 0 (2236 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+rune: 1 frames at 60 fps, gpu init 257.1 ms, first frame 170.37 ms, frame cpu mean 170.374 ms p50 170.374 p95 170.374 max 170.374, 528 instances
+rune: frame cpu p99 170.374 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 90, glyphs 489
+TREE first-run exit 0 (770 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS first run estimates both fixture catalogs before observing their sessions
+rune: 1 frames at 60 fps, gpu init 258.8 ms, first frame 121.48 ms, frame cpu mean 121.481 ms p50 121.481 p95 121.481 max 121.481, 499 instances
+rune: frame cpu p99 121.481 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 74, glyphs 466
+TREE isolated-default-resolver exit 0 (730 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS an isolated launch ignores override homes outside its own storage base
+rune: 52 frames at 60 fps, gpu init 215.8 ms, first frame 125.41 ms, frame cpu mean 6.257 ms p50 5.293 p95 8.417 max 125.412, 426 instances
+rune: frame cpu p99 38.603 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 6.487 p95 8.417 ms), at-rest frames 16 (the window draws none; forced cpu p50 4.171 p95 4.942 ms), layout nodes 98, glyphs 376
+TREE not-now exit 0 (993 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Not now dismisses the welcome without starting observation
+rune: 1 frames at 60 fps, gpu init 225.7 ms, first frame 125.36 ms, frame cpu mean 125.361 ms p50 125.361 p95 125.361 max 125.361, 528 instances
+rune: frame cpu p99 125.361 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 90, glyphs 489
+TREE not-now-restart exit 0 (662 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Not now leaves both folders unapproved after restart
+rune: `on_press` on "r1c-root/#0/#1/#1/r1f-welcome-shell/#0/r1f-welcome-card/#1/#1/r1f-approve-detected" blocked 28 ms (CPU 1 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: 52 frames at 60 fps, gpu init 228.0 ms, first frame 132.25 ms, frame cpu mean 9.578 ms p50 7.746 p95 11.794 max 132.250, 819 instances
+rune: frame cpu p99 77.352 ms, over budget 2 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 9.058 p95 11.794 ms), at-rest frames 16 (the window draws none; forced cpu p50 4.706 p95 5.576 ms), layout nodes 164, glyphs 756
+TREE approve-detected exit 0 (1168 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Show my sessions starts both approved catalogs in the same launch
+rune: 1 frames at 60 fps, gpu init 216.9 ms, first frame 171.53 ms, frame cpu mean 171.534 ms p50 171.534 p95 171.534 max 171.534, 808 instances
+rune: frame cpu p99 171.534 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 162, glyphs 756
+TREE approve-restart exit 0 (707 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS both retained approvals reopen their catalogs after restart
+rune: 52 frames at 60 fps, gpu init 238.7 ms, first frame 116.45 ms, frame cpu mean 5.820 ms p50 5.228 p95 9.734 max 116.449, 594 instances
+rune: frame cpu p99 26.729 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 5.858 p95 9.734 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.593 p95 4.694 ms), layout nodes 86, glyphs 501
+TREE choose-folder exit 0 (1026 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Choose another folder focuses the editable path with no default source available
+rune: 100 frames at 60 fps, gpu init 214.5 ms, first frame 116.11 ms, frame cpu mean 6.980 ms p50 5.884 p95 12.425 max 116.113, 643 instances
+rune: frame cpu p99 47.738 ms, over budget 3 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 78 (cpu p50 6.082 p95 12.425 ms), at-rest frames 21 (the window draws none; forced cpu p50 3.756 p95 5.276 ms), layout nodes 130, glyphs 586
+TREE approve-custom exit 0 (1352 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS a custom approval observes only its selected provider history
+rune: 52 frames at 60 fps, gpu init 249.2 ms, first frame 167.77 ms, frame cpu mean 9.221 ms p50 8.563 p95 11.601 max 167.772, 1023 instances
+rune: frame cpu p99 68.958 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 9.617 p95 11.601 ms), at-rest frames 16 (the window draws none; forced cpu p50 4.813 p95 6.446 ms), layout nodes 171, glyphs 961
+TREE custom-settings exit 0 (1205 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Settings lists the retained custom approval after restart
+rune: `on_press` on "r1c-root/#0/#1/#1/#1/r1c-inspection-scroll/#0/r1e-settings/r1f-settings-approved-folders/#1/r1f-approved-folder-c3241dd5de08b4fe/r1f-remove-folder-c3241dd5de08b4fe" blocked 14 ms (CPU 1 ms) on the main thread: move IO off it with `rune::Latest` or a thread. (debug builds only; RUNE_PERF_WARN=0 silences)
+rune: 88 frames at 60 fps, gpu init 224.7 ms, first frame 157.53 ms, frame cpu mean 9.474 ms p50 7.881 p95 17.837 max 157.527, 845 instances
+rune: frame cpu p99 66.391 ms, over budget 4 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 71 (cpu p50 8.280 p95 17.837 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.362 p95 6.151 ms), layout nodes 134, glyphs 792
+TREE remove-folder exit 0 (1553 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Remove clears the approval and stops observation in the same launch
+rune: 1 frames at 60 fps, gpu init 215.2 ms, first frame 115.61 ms, frame cpu mean 115.605 ms p50 115.605 p95 115.605 max 115.605, 499 instances
+rune: frame cpu p99 115.605 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 74, glyphs 466
+TREE remove-restart exit 0 (639 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS removal remains effective after restart
+PASS sidebar rows and title-bar tabs render from the saved catalog
+rune: 52 frames at 60 fps, gpu init 246.4 ms, first frame 192.30 ms, frame cpu mean 11.320 ms p50 10.717 p95 20.265 max 192.303, 1016 instances
+rune: frame cpu p99 64.660 ms, over budget 3 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 11.270 p95 20.265 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.809 p95 7.526 ms), layout nodes 245, glyphs 928
+TREE session-open exit 0 (1342 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS opening a session renders its transcript and read-only composer
+rune: 88 frames at 60 fps, gpu init 224.9 ms, first frame 170.96 ms, frame cpu mean 12.177 ms p50 11.368 p95 21.259 max 170.962, 719 instances
+rune: frame cpu p99 62.641 ms, over budget 7 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 71 (cpu p50 11.923 p95 21.259 ms), at-rest frames 16 (the window draws none; forced cpu p50 6.044 p95 8.119 ms), layout nodes 197, glyphs 646
+TREE tab-switch exit 0 (1782 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS a title-bar tab switches to the exact second transcript
+rune: 88 frames at 60 fps, gpu init 231.5 ms, first frame 183.21 ms, frame cpu mean 11.569 ms p50 10.848 p95 20.093 max 183.207, 559 instances
+rune: frame cpu p99 62.654 ms, over budget 11 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 71 (cpu p50 11.359 p95 20.093 ms), at-rest frames 16 (the window draws none; forced cpu p50 6.109 p95 7.670 ms), layout nodes 144, glyphs 498
+TREE sidebar-collapsed exit 0 (1737 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS wide sidebar collapse preserves tabs and selected transcript
+rune: 82 frames at 60 fps, gpu init 224.1 ms, first frame 109.23 ms, frame cpu mean 4.985 ms p50 5.176 p95 8.952 max 109.225, 543 instances
+rune: frame cpu p99 58.927 ms, over budget 1 of 81 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 40 (cpu p50 5.776 p95 9.318 ms), at-rest frames 41 (the window draws none; forced cpu p50 2.238 p95 3.614 ms), layout nodes 153, glyphs 490
+TREE keyboard-drawer exit 0 (1080 ms) --r1c-launch <disposable> --size 420x760 --theme dark
+PASS keyboard activation opens the narrow drawer with visible focus
+rune: 118 frames at 60 fps, gpu init 232.6 ms, first frame 115.19 ms, frame cpu mean 4.452 ms p50 3.398 p95 7.151 max 115.188, 200 instances
+rune: frame cpu p99 59.507 ms, over budget 1 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 5.682 p95 7.342 ms), at-rest frames 64 (the window draws none; forced cpu p50 2.799 p95 4.070 ms), layout nodes 58, glyphs 179
+TREE keyboard-drawer-close exit 0 (1185 ms) --r1c-launch <disposable> --size 420x760 --theme dark
+PASS Escape closes the narrow drawer and restores focus to its trigger
+rune: 88 frames at 60 fps, gpu init 227.9 ms, first frame 173.65 ms, frame cpu mean 12.998 ms p50 11.018 p95 25.228 max 173.652, 714 instances
+rune: frame cpu p99 62.764 ms, over budget 22 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 71 (cpu p50 11.636 p95 25.228 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.459 p95 8.425 ms), layout nodes 207, glyphs 627
+TREE files-changed exit 0 (1861 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS right pane identifies the observed edit and explains the separate project approval required for its diff
+rune: 88 frames at 60 fps, gpu init 235.8 ms, first frame 174.23 ms, frame cpu mean 13.160 ms p50 10.926 p95 24.810 max 174.234, 740 instances
+rune: frame cpu p99 63.065 ms, over budget 20 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 71 (cpu p50 11.270 p95 24.810 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.627 p95 8.075 ms), layout nodes 213, glyphs 642
+TREE files-approved-project exit 0 (1875 ms) --r1c-launch <disposable> --r1f-fixture-project --size 1440x900 --theme dark
+PASS the approved disposable project shows the original and added recorded hunk in the regular app
+rune: 118 frames at 60 fps, gpu init 231.8 ms, first frame 174.23 ms, frame cpu mean 12.021 ms p50 10.474 p95 21.555 max 174.230, 737 instances
+rune: frame cpu p99 62.092 ms, over budget 21 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 101 (cpu p50 10.558 p95 21.555 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.742 p95 7.833 ms), layout nodes 175, glyphs 680
+TREE terminal exit 0 (2133 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS Terminal projects recorded shell calls and provides bounded evidence actions
+rune: 118 frames at 60 fps, gpu init 225.6 ms, first frame 174.08 ms, frame cpu mean 13.741 ms p50 11.259 p95 23.680 max 174.075, 1010 instances
+rune: frame cpu p99 61.782 ms, over budget 37 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 101 (cpu p50 11.554 p95 23.680 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.488 p95 7.927 ms), layout nodes 245, glyphs 928
+TREE files-close exit 0 (2375 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+PASS closing the right pane preserves the selected transcript
+rune: 118 frames at 60 fps, gpu init 252.0 ms, first frame 112.39 ms, frame cpu mean 7.757 ms p50 6.690 p95 16.008 max 112.393, 139 instances
+rune: frame cpu p99 73.511 ms, over budget 5 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 101 (cpu p50 6.879 p95 16.008 ms), at-rest frames 16 (the window draws none; forced cpu p50 2.982 p95 4.780 ms), layout nodes 61, glyphs 114
+TREE files-narrow exit 0 (1574 ms) --r1c-launch <disposable> --size 420x760 --theme dark
+PASS narrow Files opens as a dedicated pane and focuses its tab
+rune: 148 frames at 60 fps, gpu init 248.4 ms, first frame 111.73 ms, frame cpu mean 7.635 ms p50 6.750 p95 14.537 max 111.728, 485 instances
+rune: frame cpu p99 73.603 ms, over budget 4 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 131 (cpu p50 6.968 p95 14.537 ms), at-rest frames 16 (the window draws none; forced cpu p50 2.788 p95 3.450 ms), layout nodes 121, glyphs 442
+TREE files-narrow-return exit 0 (1794 ms) --r1c-launch <disposable> --size 420x760 --theme dark
+PASS narrow pane switch returns to the selected chat with focus restored
+PASS R1F regular executable fixture replay
+exit 0
+
+> powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-rust.ps1
+Workspace dependency directions passed.
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.26s
+cargo build --workspace --offline --locked
+   Compiling agent-lens v0.1.0 (<worktree>\apps\desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.31s
+exit 0
+
+> cargo test --workspace --offline -j 2
+   Compiling agent-lens v0.1.0 (<worktree>\apps\desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.78s
+     Running unittests src\main.rs (<target>\debug\deps\agent_lens-64afb6464b72b991.exe)
+
+running 2 tests
+test transcript::shell::r1f_tests::first_run_condition_and_dismissal ... ok
+test transcript::shell::r1f_tests::approve_detected_and_remove_profile_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_platform-1bf8775c2e7b6760.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_runtime-b567f3b91885282b.exe)
+
+running 5 tests
+test usage::tests::quota_alert_jump_stale_and_reset ... ok
+test profiles::r1f_tests::remove_profile_promotes_fallback_active_profile ... ok
+test usage::tests::claude_dedup_and_timezone_rollover ... ok
+test profiles::r1f_tests::detect_homes_counts_sessions_without_reading_contents ... ok
+test usage::tests::refresh_decoder_and_relay_roundtrip ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_storage-7bd9988b2b664c7b.exe)
+
+running 3 tests
+test database::tests::usage_retained_and_cache_roundtrip ... ok
+test database::tests::remove_profile_cleans_up_unused_root_and_updates_active ... ok
+test database::tests::shell_retained_roundtrip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src\lib.rs (<target>\debug\deps\agent_lens_ui-9054fcda578e412c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agent_lens_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
+
+Prior completed verification and captures reused from the 11:xx run
+The original Windows TEMP run hit filesystem access limits (exit 101). The disposable shared-target TEMP run completed all tests.
+The stock R1C/R1D headless scripts retain older expectations superseded by merged R1D/R1E. The R1F compatibility scripts update those assertions in disposable copies.
+The first R1E offline replay correctly rejected the inherited home override. The isolated retry clears the overrides for its command-builder assertion.
+
+[03-fixture-build]
+cargo build --offline --locked --features dev-fixtures -p agent-lens -p agent-lens-runtime --bin agent-lens --example r1c-verify --example r1d-desktop-verify --example r1d-verify --example r1e-desktop-verify --example r1e-verify -j 2
+   Compiling agent-lens v0.1.0 (<worktree>\apps\desktop)
+   Compiling agent-lens-runtime v0.1.0 (<worktree>\crates\runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 19s
+exit 0
+
+[04-r1c-replay]
+& "$env:CARGO_TARGET_DIR/debug/examples/r1c-verify.exe" --r1c-replay
+PASS presence-only session gives a concrete missing transcript reason
+PASS fixture catalog: 34 Earlier sessions, exact nested lane, ordered eligible output and private suppression
+PASS fixture file actions: approved current preview and independent recorded patch
+exit 0
+
+[05-r1c-launch]
+& "$env:CARGO_TARGET_DIR/debug/examples/r1c-verify.exe" --r1c-launch-check "$env:CARGO_TARGET_DIR/debug/agent-lens.exe"
+PASS regular executable joined the observation worker, runtime and storage
+rune: 121 frames at 60 fps, gpu init 411.7 ms, first frame 322.34 ms, frame cpu mean 17.899 ms p50 16.856 p95 27.023 max 322.336, 1196 instances
+rune: frame cpu p99 60.305 ms, over budget 61 of 120 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 87 (cpu p50 17.995 p95 27.472 ms), at-rest frames 33 (the window draws none; forced cpu p50 14.348 p95 18.657 ms), layout nodes 406, glyphs 1120
+PASS regular executable opened the retained approved session and Timeline with the ambient home excluded
+exit 0
+
+[06-r1c-original]
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1c/verify-headless.ps1 -Exe "$env:CARGO_TARGET_DIR/debug/examples/r1c-verify.exe"
+rune: 1 frames at 60 fps, gpu init 273.4 ms, first frame 299.23 ms, frame cpu mean 299.231 ms p50 299.231 p95 299.231 max 299.231, 555 instances
+rune: frame cpu p99 299.231 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 352, glyphs 499
+TREE catalog host_elapsed_ms=825 
+PASS catalog has Live, Today, Earlier and caps the first Earlier page
+PASS catalog has accessible paging action and source coverage
+PASS presence-only session shows a concrete unavailable reason
+rune: 40 frames at 60 fps, gpu init 291.4 ms, first frame 294.85 ms, frame cpu mean 14.714 ms p50 14.852 p95 23.180 max 294.850, 516 instances
+rune: frame cpu p99 294.850 ms, over budget 13 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 17.115 p95 23.180 ms), at-rest frames 16 (the window draws none; forced cpu p50 12.902 p95 14.852 ms), layout nodes 112, glyphs 471
+TREE profile-filter host_elapsed_ms=1428 
+PASS profile filter isolates the alternate Codex scope
+rune: 40 frames at 60 fps, gpu init 331.6 ms, first frame 299.07 ms, frame cpu mean 15.430 ms p50 14.224 p95 26.166 max 299.073, 567 instances
+rune: frame cpu p99 299.073 ms, over budget 11 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 16.338 p95 26.166 ms), at-rest frames 16 (the window draws none; forced cpu p50 12.914 p95 15.102 ms), layout nodes 340, glyphs 507
+TREE provider-filter host_elapsed_ms=1503 
+PASS provider filter keeps the selected Claude scope
+rune: 40 frames at 60 fps, gpu init 320.1 ms, first frame 265.81 ms, frame cpu mean 10.526 ms p50 8.493 p95 26.467 max 265.813, 793 instances
+rune: frame cpu p99 265.813 ms, over budget 2 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 2 (cpu p50 31.502 p95 31.502 ms), at-rest frames 37 (the window draws none; forced cpu p50 8.405 p95 14.762 ms), layout nodes 415, glyphs 744
+TREE paged host_elapsed_ms=1250 
+PASS scrolling Earlier loads the next bounded catalog page
+rune: 40 frames at 60 fps, gpu init 271.7 ms, first frame 279.45 ms, frame cpu mean 16.153 ms p50 14.489 p95 25.398 max 279.453, 629 instances
+rune: frame cpu p99 279.453 ms, over budget 14 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 17.898 p95 25.398 ms), at-rest frames 16 (the window draws none; forced cpu p50 12.617 p95 14.152 ms), layout nodes 378, glyphs 552
+TREE child host_elapsed_ms=1418 
+PASS exact child transcript opens with its own tool call
+rune: 70 frames at 60 fps, gpu init 263.9 ms, first frame 268.01 ms, frame cpu mean 16.602 ms p50 17.072 p95 25.508 max 268.009, 709 instances
+rune: frame cpu p99 57.892 ms, over budget 35 of 69 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 18.440 p95 23.271 ms), at-rest frames 16 (the window draws none; forced cpu p50 10.896 p95 12.921 ms), layout nodes 400, glyphs 631
+TREE evidence host_elapsed_ms=1921 
+PASS evidence overlay has a visible scroll viewport
+PASS eligible tool evidence opens and focuses the modal
+rune: 106 frames at 60 fps, gpu init 263.1 ms, first frame 294.22 ms, frame cpu mean 15.965 ms p50 15.065 p95 22.309 max 294.220, 619 instances
+rune: frame cpu p99 73.396 ms, over budget 35 of 105 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 78 (cpu p50 16.026 p95 22.309 ms), at-rest frames 27 (the window draws none; forced cpu p50 11.188 p95 14.570 ms), layout nodes 378, glyphs 552
+TREE restored host_elapsed_ms=2484 
+PASS Escape restores visible focus to the tool trigger
+rune: 166 frames at 60 fps, gpu init 295.7 ms, first frame 276.25 ms, frame cpu mean 18.593 ms p50 17.343 p95 30.144 max 276.245, 756 instances
+rune: frame cpu p99 68.987 ms, over budget 101 of 165 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 136 (cpu p50 17.898 p95 30.144 ms), at-rest frames 29 (the window draws none; forced cpu p50 13.345 p95 16.328 ms), layout nodes 384, glyphs 694
+TREE private host_elapsed_ms=3923 
+PASS private display suppresses payloads, paths, and lane identifiers in the accessibility tree
+rune: 100 frames at 60 fps, gpu init 344.3 ms, first frame 313.77 ms, frame cpu mean 16.666 ms p50 16.048 p95 24.486 max 313.770, 1084 instances
+rune: frame cpu p99 64.911 ms, over budget 44 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 66 (cpu p50 17.687 p95 25.475 ms), at-rest frames 33 (the window draws none; forced cpu p50 10.956 p95 15.286 ms), layout nodes 398, glyphs 1014
+TREE timeline host_elapsed_ms=2595 
+PASS Timeline includes verified child evidence
+rune: 130 frames at 60 fps, gpu init 296.2 ms, first frame 329.79 ms, frame cpu mean 16.060 ms p50 15.386 p95 22.944 max 329.794, 973 instances
+rune: frame cpu p99 60.983 ms, over budget 41 of 129 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 96 (cpu p50 15.870 p95 22.944 ms), at-rest frames 33 (the window draws none; forced cpu p50 12.385 p95 17.465 ms), layout nodes 379, glyphs 904
+TREE agent host_elapsed_ms=2966 
+PASS Agent detail exposes transcript and a reason for read-only Stop
+rune: 160 frames at 60 fps, gpu init 312.5 ms, first frame 278.35 ms, frame cpu mean 17.244 ms p50 15.845 p95 25.955 max 278.351, 637 instances
+rune: frame cpu p99 56.425 ms, over budget 68 of 159 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 126 (cpu p50 16.667 p95 26.173 ms), at-rest frames 33 (the window draws none; forced cpu p50 13.909 p95 17.278 ms), layout nodes 380, glyphs 556
+TREE agent-child host_elapsed_ms=3614 
+PASS Open transcript reaches the exact agent lane and preserves Back
+rune: 100 frames at 60 fps, gpu init 321.7 ms, first frame 337.51 ms, frame cpu mean 17.232 ms p50 16.179 p95 25.387 max 337.506, 619 instances
+rune: frame cpu p99 67.408 ms, over budget 44 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 66 (cpu p50 17.628 p95 33.614 ms), at-rest frames 33 (the window draws none; forced cpu p50 13.487 p95 16.179 ms), layout nodes 344, glyphs 559
+TREE background host_elapsed_ms=2630 
+PASS Background tasks displays the observed background call
+rune: 100 frames at 60 fps, gpu init 261.9 ms, first frame 310.52 ms, frame cpu mean 18.087 ms p50 15.793 p95 27.405 max 310.519, 1345 instances
+rune: frame cpu p99 96.922 ms, over budget 44 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 66 (cpu p50 18.149 p95 29.492 ms), at-rest frames 33 (the window draws none; forced cpu p50 13.478 p95 19.308 ms), layout nodes 425, glyphs 1271
+TREE usage host_elapsed_ms=2644 
+FAIL Usage entry exposes its current availability
+At <worktree>\docs\evidence\r1c\verify-headless.ps1:47 char:19
++     if (!$Pass) { throw "FAIL $Message" }
++                   ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (FAIL Usage entr...nt availability:String) [], RuntimeException
+    + FullyQualifiedErrorId : FAIL Usage entry exposes its current availability
+ 
+exit 1
+
+[07-r1c-compat]
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1f/verify-r1c-headless.ps1
+R1C compatibility replay substitutes only the Usage key and unavailable message replaced by R1D.
+rune: 1 frames at 60 fps, gpu init 308.1 ms, first frame 316.16 ms, frame cpu mean 316.161 ms p50 316.161 p95 316.161 max 316.161, 555 instances
+rune: frame cpu p99 316.161 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 352, glyphs 499
+TREE catalog host_elapsed_ms=877 
+PASS catalog has Live, Today, Earlier and caps the first Earlier page
+PASS catalog has accessible paging action and source coverage
+PASS presence-only session shows a concrete unavailable reason
+rune: 40 frames at 60 fps, gpu init 384.0 ms, first frame 397.46 ms, frame cpu mean 15.677 ms p50 14.355 p95 28.263 max 397.459, 516 instances
+rune: frame cpu p99 397.459 ms, over budget 17 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 18.820 p95 28.263 ms), at-rest frames 16 (the window draws none; forced cpu p50 12.338 p95 14.355 ms), layout nodes 112, glyphs 471
+TREE profile-filter host_elapsed_ms=1664 
+PASS profile filter isolates the alternate Codex scope
+rune: 40 frames at 60 fps, gpu init 343.4 ms, first frame 327.07 ms, frame cpu mean 16.999 ms p50 15.756 p95 34.177 max 327.074, 567 instances
+rune: frame cpu p99 327.074 ms, over budget 15 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 16.451 p95 27.425 ms), at-rest frames 16 (the window draws none; forced cpu p50 13.360 p95 27.054 ms), layout nodes 340, glyphs 507
+TREE provider-filter host_elapsed_ms=1628 
+PASS provider filter keeps the selected Claude scope
+rune: 40 frames at 60 fps, gpu init 346.7 ms, first frame 333.49 ms, frame cpu mean 14.654 ms p50 13.941 p95 30.924 max 333.487, 793 instances
+rune: frame cpu p99 333.487 ms, over budget 3 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 2 (cpu p50 36.087 p95 36.087 ms), at-rest frames 37 (the window draws none; forced cpu p50 13.784 p95 16.270 ms), layout nodes 415, glyphs 744
+TREE paged host_elapsed_ms=1534 
+PASS scrolling Earlier loads the next bounded catalog page
+rune: 40 frames at 60 fps, gpu init 323.4 ms, first frame 294.53 ms, frame cpu mean 18.597 ms p50 18.936 p95 28.556 max 294.529, 629 instances
+rune: frame cpu p99 294.529 ms, over budget 21 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 20.732 p95 28.556 ms), at-rest frames 16 (the window draws none; forced cpu p50 12.340 p95 13.804 ms), layout nodes 378, glyphs 552
+TREE child host_elapsed_ms=1671 
+PASS exact child transcript opens with its own tool call
+rune: 70 frames at 60 fps, gpu init 402.9 ms, first frame 451.42 ms, frame cpu mean 24.299 ms p50 21.051 p95 79.099 max 451.424, 709 instances
+rune: frame cpu p99 89.341 ms, over budget 58 of 69 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 22.010 p95 53.008 ms), at-rest frames 16 (the window draws none; forced cpu p50 16.582 p95 19.615 ms), layout nodes 400, glyphs 631
+TREE evidence host_elapsed_ms=2865 
+PASS evidence overlay has a visible scroll viewport
+PASS eligible tool evidence opens and focuses the modal
+rune: 106 frames at 60 fps, gpu init 312.6 ms, first frame 313.42 ms, frame cpu mean 18.266 ms p50 17.921 p95 23.896 max 313.417, 619 instances
+rune: frame cpu p99 98.535 ms, over budget 61 of 105 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 78 (cpu p50 18.254 p95 23.896 ms), at-rest frames 27 (the window draws none; forced cpu p50 14.510 p95 20.540 ms), layout nodes 378, glyphs 552
+TREE restored host_elapsed_ms=2873 
+PASS Escape restores visible focus to the tool trigger
+rune: 166 frames at 60 fps, gpu init 298.2 ms, first frame 293.11 ms, frame cpu mean 19.645 ms p50 18.933 p95 29.755 max 293.109, 756 instances
+rune: frame cpu p99 82.837 ms, over budget 109 of 165 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 136 (cpu p50 19.360 p95 29.755 ms), at-rest frames 29 (the window draws none; forced cpu p50 13.930 p95 20.205 ms), layout nodes 384, glyphs 694
+TREE private host_elapsed_ms=4174 
+PASS private display suppresses payloads, paths, and lane identifiers in the accessibility tree
+rune: 100 frames at 60 fps, gpu init 402.8 ms, first frame 315.58 ms, frame cpu mean 16.157 ms p50 14.958 p95 32.574 max 315.577, 1084 instances
+rune: frame cpu p99 67.119 ms, over budget 29 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 66 (cpu p50 15.727 p95 35.239 ms), at-rest frames 33 (the window draws none; forced cpu p50 13.430 p95 17.272 ms), layout nodes 398, glyphs 1014
+TREE timeline host_elapsed_ms=2639 
+PASS Timeline includes verified child evidence
+rune: 130 frames at 60 fps, gpu init 326.8 ms, first frame 326.49 ms, frame cpu mean 17.898 ms p50 16.341 p95 27.164 max 326.495, 973 instances
+rune: frame cpu p99 63.353 ms, over budget 60 of 129 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 96 (cpu p50 17.273 p95 25.757 ms), at-rest frames 33 (the window draws none; forced cpu p50 13.793 p95 21.808 ms), layout nodes 379, glyphs 904
+TREE agent host_elapsed_ms=3212 
+PASS Agent detail exposes transcript and a reason for read-only Stop
+rune: 160 frames at 60 fps, gpu init 251.8 ms, first frame 289.69 ms, frame cpu mean 14.509 ms p50 13.127 p95 21.519 max 289.685, 637 instances
+rune: frame cpu p99 47.841 ms, over budget 36 of 159 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 126 (cpu p50 14.364 p95 24.301 ms), at-rest frames 33 (the window draws none; forced cpu p50 10.372 p95 14.686 ms), layout nodes 380, glyphs 556
+TREE agent-child host_elapsed_ms=3103 
+PASS Open transcript reaches the exact agent lane and preserves Back
+rune: 100 frames at 60 fps, gpu init 242.3 ms, first frame 262.27 ms, frame cpu mean 15.173 ms p50 14.403 p95 21.630 max 262.265, 619 instances
+rune: frame cpu p99 49.476 ms, over budget 31 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 66 (cpu p50 15.565 p95 28.925 ms), at-rest frames 33 (the window draws none; forced cpu p50 11.009 p95 16.742 ms), layout nodes 344, glyphs 559
+TREE background host_elapsed_ms=2263 
+PASS Background tasks displays the observed background call
+rune: 100 frames at 60 fps, gpu init 346.8 ms, first frame 323.61 ms, frame cpu mean 15.243 ms p50 13.660 p95 27.621 max 323.608, 1345 instances
+rune: frame cpu p99 78.504 ms, over budget 27 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 66 (cpu p50 14.787 p95 28.686 ms), at-rest frames 33 (the window draws none; forced cpu p50 10.118 p95 16.237 ms), layout nodes 425, glyphs 1271
+TREE usage host_elapsed_ms=2448 
+PASS Usage entry exposes its current availability
+rune: 130 frames at 60 fps, gpu init 261.5 ms, first frame 303.11 ms, frame cpu mean 14.096 ms p50 13.492 p95 19.504 max 303.108, 709 instances
+rune: frame cpu p99 56.234 ms, over budget 28 of 129 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 96 (cpu p50 14.514 p95 19.504 ms), at-rest frames 33 (the window draws none; forced cpu p50 9.330 p95 13.956 ms), layout nodes 365, glyphs 646
+TREE files host_elapsed_ms=2595 
+PASS Files renders file and recorded diff actions for the applied edit
+rune: 160 frames at 60 fps, gpu init 301.5 ms, first frame 303.14 ms, frame cpu mean 17.892 ms p50 16.762 p95 26.372 max 303.145, 888 instances
+rune: frame cpu p99 73.485 ms, over budget 80 of 159 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 126 (cpu p50 17.411 p95 26.503 ms), at-rest frames 33 (the window draws none; forced cpu p50 14.660 p95 22.142 ms), layout nodes 379, glyphs 814
+TREE current-file host_elapsed_ms=3725 
+PASS native file preview route reads the approved current file in the headless host
+rune: 160 frames at 60 fps, gpu init 328.6 ms, first frame 297.83 ms, frame cpu mean 16.188 ms p50 16.002 p95 20.970 max 297.834, 965 instances
+rune: frame cpu p99 53.450 ms, over budget 70 of 159 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 126 (cpu p50 16.956 p95 21.135 ms), at-rest frames 33 (the window draws none; forced cpu p50 12.765 p95 14.923 ms), layout nodes 383, glyphs 890
+TREE diff host_elapsed_ms=3469 
+PASS native diff preview route renders the historical patch in the headless host
+rune: 1 frames at 60 fps, gpu init 287.6 ms, first frame 244.96 ms, frame cpu mean 244.963 ms p50 244.963 p95 244.963 max 244.963, 555 instances
+rune: frame cpu p99 244.963 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 352, glyphs 499
+TREE wide-light-r1c host_elapsed_ms=777 
+rune: 70 frames at 60 fps, gpu init 248.0 ms, first frame 147.89 ms, frame cpu mean 7.208 ms p50 3.328 p95 12.577 max 147.893, 477 instances
+rune: frame cpu p99 106.647 ms, over budget 1 of 69 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 28 (cpu p50 10.542 p95 14.120 ms), at-rest frames 41 (the window draws none; forced cpu p50 2.902 p95 3.418 ms), layout nodes 333, glyphs 423
+TREE drawer-light-r1c host_elapsed_ms=1133 
+rune: 106 frames at 60 fps, gpu init 324.3 ms, first frame 147.13 ms, frame cpu mean 7.377 ms p50 3.864 p95 13.914 max 147.127, 207 instances
+rune: frame cpu p99 122.093 ms, over budget 2 of 105 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 9.450 p95 14.188 ms), at-rest frames 52 (the window draws none; forced cpu p50 2.673 p95 4.387 ms), layout nodes 58, glyphs 186
+TREE drawer-restored-light-r1c host_elapsed_ms=1464 
+PASS light/r1c r1c-projects-close fits inside the drawer
+PASS light/r1c r1c-project-search fits inside the drawer
+PASS light/r1c r1c-next-provider fits inside the drawer
+PASS light/r1c r1c-project-tasks fits inside the drawer
+PASS light/r1c wide and narrow drawer keyboard focus
+rune: 1 frames at 60 fps, gpu init 240.1 ms, first frame 247.68 ms, frame cpu mean 247.678 ms p50 247.678 p95 247.678 max 247.678, 555 instances
+rune: frame cpu p99 247.678 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 352, glyphs 499
+TREE wide-dark-r1c host_elapsed_ms=691 
+rune: 70 frames at 60 fps, gpu init 294.5 ms, first frame 182.45 ms, frame cpu mean 7.154 ms p50 4.422 p95 12.231 max 182.450, 477 instances
+rune: frame cpu p99 94.822 ms, over budget 1 of 69 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 28 (cpu p50 8.040 p95 13.285 ms), at-rest frames 41 (the window draws none; forced cpu p50 3.766 p95 4.828 ms), layout nodes 333, glyphs 423
+TREE drawer-dark-r1c host_elapsed_ms=1186 
+rune: 106 frames at 60 fps, gpu init 270.8 ms, first frame 190.24 ms, frame cpu mean 7.005 ms p50 3.780 p95 14.468 max 190.244, 207 instances
+rune: frame cpu p99 118.205 ms, over budget 2 of 105 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 8.211 p95 14.511 ms), at-rest frames 52 (the window draws none; forced cpu p50 2.197 p95 3.947 ms), layout nodes 58, glyphs 186
+TREE drawer-restored-dark-r1c host_elapsed_ms=1378 
+PASS dark/r1c r1c-projects-close fits inside the drawer
+PASS dark/r1c r1c-project-search fits inside the drawer
+PASS dark/r1c r1c-next-provider fits inside the drawer
+PASS dark/r1c r1c-project-tasks fits inside the drawer
+PASS dark/r1c wide and narrow drawer keyboard focus
+rune: 1 frames at 60 fps, gpu init 236.8 ms, first frame 239.76 ms, frame cpu mean 239.763 ms p50 239.763 p95 239.763 max 239.763, 555 instances
+rune: frame cpu p99 239.763 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 352, glyphs 499
+TREE wide-dark-r1c-hc host_elapsed_ms=681 
+rune: 70 frames at 60 fps, gpu init 260.7 ms, first frame 168.66 ms, frame cpu mean 8.370 ms p50 4.144 p95 17.716 max 168.664, 477 instances
+rune: frame cpu p99 102.946 ms, over budget 3 of 69 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 28 (cpu p50 12.611 p95 21.007 ms), at-rest frames 41 (the window draws none; forced cpu p50 3.550 p95 4.182 ms), layout nodes 333, glyphs 423
+TREE drawer-dark-r1c-hc host_elapsed_ms=1230 
+rune: 106 frames at 60 fps, gpu init 278.8 ms, first frame 189.86 ms, frame cpu mean 6.781 ms p50 4.331 p95 13.850 max 189.864, 207 instances
+rune: frame cpu p99 105.774 ms, over budget 1 of 105 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 53 (cpu p50 7.885 p95 13.930 ms), at-rest frames 52 (the window draws none; forced cpu p50 3.583 p95 4.518 ms), layout nodes 58, glyphs 186
+TREE drawer-restored-dark-r1c-hc host_elapsed_ms=1416 
+PASS dark/r1c-hc r1c-projects-close fits inside the drawer
+PASS dark/r1c-hc r1c-project-search fits inside the drawer
+PASS dark/r1c-hc r1c-next-provider fits inside the drawer
+PASS dark/r1c-hc r1c-project-tasks fits inside the drawer
+PASS dark/r1c-hc wide and narrow drawer keyboard focus
+rune: 136 frames at 60 fps, gpu init 259.9 ms, first frame 266.71 ms, frame cpu mean 21.300 ms p50 18.044 p95 42.497 max 266.712, 1783 instances
+rune: frame cpu p99 105.739 ms, over budget 78 of 135 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 86 (cpu p50 22.687 p95 47.674 ms), at-rest frames 49 (the window draws none; forced cpu p50 13.565 p95 18.052 ms), layout nodes 385, glyphs 1725
+TREE long-scroll host_elapsed_ms=4392 FIXTURE scroll: transcript_bytes=1276849
+PASS scrolling away from the end pauses follow on the 1.2 MiB Timeline
+rune: 178 frames at 60 fps, gpu init 267.9 ms, first frame 260.46 ms, frame cpu mean 19.089 ms p50 16.784 p95 36.240 max 260.455, 1705 instances
+rune: frame cpu p99 81.925 ms, over budget 89 of 177 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 110 (cpu p50 18.599 p95 37.995 ms), at-rest frames 67 (the window draws none; forced cpu p50 14.495 p95 20.768 ms), layout nodes 417, glyphs 1648
+TREE long-older host_elapsed_ms=4934 FIXTURE scroll: transcript_bytes=1276849
+PASS older Timeline events remain paged with an explicit return
+rune: 214 frames at 60 fps, gpu init 211.4 ms, first frame 279.13 ms, frame cpu mean 18.996 ms p50 16.151 p95 35.634 max 279.133, 1774 instances
+rune: frame cpu p99 79.764 ms, over budget 98 of 213 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 146 (cpu p50 18.179 p95 42.666 ms), at-rest frames 67 (the window draws none; forced cpu p50 14.118 p95 17.665 ms), layout nodes 397, glyphs 1705
+TREE long-latest host_elapsed_ms=5473 FIXTURE scroll: transcript_bytes=1276849
+PASS Jump to latest resumes following
+exit 0
+
+[08-r1d-replay]
+& "$env:CARGO_TARGET_DIR/debug/examples/r1d-verify.exe"
+PASS ledger & backfill: Claude/Codex hand-counted tokens, deduplication, cross-lane collapse, +06:00 date rollover, legacy reset/unknown day, generation rewrite replay, and bounded backfill verified
+PASS quota alerts: opt-in gating, stale suppression, single alert on jump across both thresholds, dedup within reset, and new alert after reset verified
+PASS Claude /usage refresh worker: literal argv, structured + text fallback decoding, zero-turn check, route gating, and prior-sample preservation on failure verified
+PASS Claude status-line relay: consent persistence, atomic install/chaining, allowlisted snapshot, two-home isolation, precedence & concurrent-edit protection, and reversible uninstall verified
+PASS R1D runtime verification suite
+exit 0
+
+[09-r1d-headless]
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1d/verify-headless.ps1 -Exe "$env:CARGO_TARGET_DIR/debug/examples/r1d-desktop-verify.exe"
+rune: 1 frames at 60 fps, gpu init 308.9 ms, first frame 378.70 ms, frame cpu mean 378.702 ms p50 378.702 p95 378.702 max 378.702, 1224 instances
+rune: frame cpu p99 378.702 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 229, glyphs 1157
+TREE usage-initial 
+PASS Usage surface renders summary, daily chart, and model/effort table
+PASS Claude and Codex scoped token totals render
+PASS Independent 5h and 7d quota gauges render
+PASS Context fill High and Critical warning levels carry text labels
+PASS Opt-in quota notification links to its exact Usage scope
+PASS No cost or currency fields appear in Usage
+rune: 64 frames at 60 fps, gpu init 217.1 ms, first frame 303.96 ms, frame cpu mean 11.666 ms p50 10.110 p95 22.960 max 303.963, 1094 instances
+rune: frame cpu p99 23.420 ms, over budget 9 of 63 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 11.802 p95 22.858 ms), at-rest frames 40 (the window draws none; forced cpu p50 9.900 p95 22.196 ms), layout nodes 240, glyphs 1034
+TREE usage-table 
+PASS Accessible daily token data table toggles open
+rune: 40 frames at 60 fps, gpu init 257.2 ms, first frame 298.01 ms, frame cpu mean 11.869 ms p50 11.283 p95 25.830 max 298.008, 916 instances
+rune: frame cpu p99 298.008 ms, over budget 8 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 11.965 p95 25.830 ms), at-rest frames 16 (the window draws none; forced cpu p50 7.046 p95 11.426 ms), layout nodes 192, glyphs 852
+TREE usage-alert-scope 
+PASS Open usage notification focuses the exact Claude profile scope
+rune: 1 frames at 60 fps, gpu init 267.4 ms, first frame 280.30 ms, frame cpu mean 280.298 ms p50 280.298 p95 280.298 max 280.298, 1247 instances
+rune: frame cpu p99 280.298 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 227, glyphs 1196
+TREE usage-private 
+FAIL Private display masks model and project labels
+At <worktree>\docs\evidence\r1d\verify-headless.ps1:31 char:19
++     if (!$Pass) { throw "FAIL $Message" }
++                   ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (FAIL Private di... project labels:String) [], RuntimeException
+    + FullyQualifiedErrorId : FAIL Private display masks model and project labels
+ 
+exit 1
+
+[10-r1e-replay]
+& "$env:CARGO_TARGET_DIR/debug/examples/r1e-verify.exe"
+PASS loop threshold, reset, and polling progress vs unchanged output
+PASS all three Done without checks outcomes, ignored docs, cross-lane checks, and failed turn exclusion
+PASS context thresholds, compaction reset, and single alert per epoch
+PASS generation-safe RunStats without double counting
+PASS exact parent navigation across Claude child, Codex child, multi-launch Codex, and unresolved states
+PASS observed model and effort provenance with explicit Missing state
+Error: HomeOverride("The provider home override points to a different saved home.")
+exit 1
+
+[11-r1e-headless]
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1e/verify-headless.ps1
+rune: 100 frames at 60 fps, gpu init 291.3 ms, first frame 376.41 ms, frame cpu mean 18.008 ms p50 15.954 p95 31.693 max 376.410, 1290 instances
+rune: frame cpu p99 93.606 ms, over budget 46 of 99 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 17.230 p95 31.693 ms), at-rest frames 16 (the window draws none; forced cpu p50 11.655 p95 15.141 ms), layout nodes 223, glyphs 1210
+TREE timeline-signals host_elapsed_ms=2739
+PASS Signals and Has warnings filters show the loop group and checks evidence links
+rune: 124 frames at 60 fps, gpu init 236.3 ms, first frame 291.10 ms, frame cpu mean 18.017 ms p50 16.725 p95 31.928 max 291.096, 1682 instances
+rune: frame cpu p99 72.060 ms, over budget 61 of 123 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 107 (cpu p50 17.344 p95 31.928 ms), at-rest frames 16 (the window draws none; forced cpu p50 11.067 p95 13.611 ms), layout nodes 266, glyphs 1600
+TREE timeline-loop-expanded host_elapsed_ms=2951
+PASS Repeated calls expand in the Timeline group
+rune: 196 frames at 60 fps, gpu init 281.9 ms, first frame 337.79 ms, frame cpu mean 16.966 ms p50 15.169 p95 26.559 max 337.788, 1015 instances
+rune: frame cpu p99 80.998 ms, over budget 74 of 195 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 170 (cpu p50 15.811 p95 26.873 ms), at-rest frames 25 (the window draws none; forced cpu p50 9.984 p95 15.863 ms), layout nodes 179, glyphs 949
+TREE parent-chooser host_elapsed_ms=4161
+PASS Resumed Codex shows both verified launches and focuses the newest choice
+rune: 220 frames at 60 fps, gpu init 243.2 ms, first frame 333.95 ms, frame cpu mean 18.602 ms p50 16.828 p95 29.565 max 333.950, 1324 instances
+rune: frame cpu p99 80.591 ms, over budget 110 of 219 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 193 (cpu p50 17.329 p95 29.565 ms), at-rest frames 26 (the window draws none; forced cpu p50 11.254 p95 14.091 ms), layout nodes 257, glyphs 1229
+TREE linked-parent host_elapsed_ms=4883
+PASS Session header Open parent focuses the exact linked Bash launch
+rune: 244 frames at 60 fps, gpu init 341.2 ms, first frame 368.65 ms, frame cpu mean 18.949 ms p50 16.979 p95 28.398 max 368.649, 870 instances
+rune: frame cpu p99 69.666 ms, over budget 128 of 243 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 217 (cpu p50 18.434 p95 28.398 ms), at-rest frames 26 (the window draws none; forced cpu p50 11.811 p95 15.361 ms), layout nodes 166, glyphs 798
+TREE linked-back host_elapsed_ms=5592
+PASS Back restores linked session, Timeline, both filters and the original focus
+rune: 88 frames at 60 fps, gpu init 306.7 ms, first frame 269.74 ms, frame cpu mean 17.286 ms p50 16.395 p95 23.735 max 269.743, 1545 instances
+rune: frame cpu p99 69.621 ms, over budget 40 of 87 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 57 (cpu p50 17.938 p95 23.735 ms), at-rest frames 30 (the window draws none; forced cpu p50 13.789 p95 17.407 ms), layout nodes 257, glyphs 1460
+TREE agent-detail host_elapsed_ms=2391
+PASS Agent map detail has the parent action, stable profile and missing effort
+rune: 112 frames at 60 fps, gpu init 424.6 ms, first frame 383.78 ms, frame cpu mean 17.973 ms p50 15.907 p95 28.716 max 383.778, 1122 instances
+rune: frame cpu p99 71.186 ms, over budget 53 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 81 (cpu p50 18.470 p95 30.489 ms), at-rest frames 30 (the window draws none; forced cpu p50 12.669 p95 14.979 ms), layout nodes 263, glyphs 1032
+TREE claude-subagent-parent host_elapsed_ms=3056
+PASS Agent map Open parent focuses the exact Claude Agent call
+rune: 136 frames at 60 fps, gpu init 249.7 ms, first frame 282.51 ms, frame cpu mean 16.653 ms p50 16.111 p95 24.318 max 282.511, 1549 instances
+rune: frame cpu p99 49.543 ms, over budget 59 of 135 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 105 (cpu p50 17.851 p95 24.665 ms), at-rest frames 30 (the window draws none; forced cpu p50 11.476 p95 13.648 ms), layout nodes 257, glyphs 1460
+TREE claude-subagent-back host_elapsed_ms=3025
+PASS Back restores the Agent map detail and parent-action focus
+rune: 112 frames at 60 fps, gpu init 246.1 ms, first frame 281.04 ms, frame cpu mean 13.602 ms p50 13.019 p95 21.103 max 281.041, 748 instances
+rune: frame cpu p99 45.492 ms, over budget 23 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 90 (cpu p50 14.152 p95 21.153 ms), at-rest frames 21 (the window draws none; forced cpu p50 8.195 p95 13.765 ms), layout nodes 202, glyphs 670
+TREE codex-child-parent host_elapsed_ms=2255
+PASS Timeline lane Open parent focuses the recorded Codex child spawn
+rune: 40 frames at 60 fps, gpu init 213.7 ms, first frame 262.00 ms, frame cpu mean 16.054 ms p50 12.644 p95 28.350 max 262.002, 764 instances
+rune: frame cpu p99 262.002 ms, over budget 17 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 19.033 p95 28.350 ms), at-rest frames 16 (the window draws none; forced cpu p50 10.125 p95 11.400 ms), layout nodes 205, glyphs 682
+TREE sidebar-parent host_elapsed_ms=1292
+PASS Sidebar Open parent focuses the same exact Codex spawn
+rune: 40 frames at 60 fps, gpu init 248.5 ms, first frame 283.44 ms, frame cpu mean 14.129 ms p50 11.608 p95 21.136 max 283.437, 1321 instances
+rune: frame cpu p99 283.437 ms, over budget 9 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 14.985 p95 21.136 ms), at-rest frames 16 (the window draws none; forced cpu p50 8.533 p95 11.608 ms), layout nodes 243, glyphs 1230
+TREE accounts host_elapsed_ms=1303
+PASS Accounts projects simulated signed-out, unverified Unknown, Unassigned and the terminal action
+rune: 40 frames at 60 fps, gpu init 231.1 ms, first frame 276.91 ms, frame cpu mean 17.859 ms p50 14.040 p95 27.163 max 276.906, 1193 instances
+rune: frame cpu p99 276.906 ms, over budget 12 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 20.285 p95 27.163 ms), at-rest frames 16 (the window draws none; forced cpu p50 12.730 p95 14.049 ms), layout nodes 254, glyphs 1106
+TREE settings host_elapsed_ms=1385
+PASS Settings exposes signal controls with context alerts off and generation-safe counts
+rune: 40 frames at 60 fps, gpu init 210.2 ms, first frame 250.11 ms, frame cpu mean 21.248 ms p50 20.596 p95 30.647 max 250.106, 1768 instances
+rune: frame cpu p99 250.106 ms, over budget 23 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 24.213 p95 30.647 ms), at-rest frames 16 (the window draws none; forced cpu p50 10.821 p95 14.101 ms), layout nodes 301, glyphs 1680
+TREE usage host_elapsed_ms=1492
+PASS Usage projects stable profile labels, Unassigned and missing model provenance
+rune: 1 frames at 60 fps, gpu init 236.8 ms, first frame 312.52 ms, frame cpu mean 312.524 ms p50 312.524 p95 312.524 max 312.524, 1314 instances
+rune: frame cpu p99 312.524 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 243, glyphs 1230
+TREE accounts-light host_elapsed_ms=743
+rune: 1 frames at 60 fps, gpu init 232.4 ms, first frame 230.42 ms, frame cpu mean 230.416 ms p50 230.416 p95 230.416 max 230.416, 594 instances
+rune: frame cpu p99 230.416 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 119, glyphs 563
+TREE accounts-narrow host_elapsed_ms=665
+PASS Accounts renders in light and narrow dark appearances
+exit 0
+
+[13-r1f-captures]
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1f/verify-headless.ps1 -Mode Capture
+PASS seeded disposable regular-executable state with two approved profiles
+rune: 1 frames at 60 fps, gpu init 344.4 ms, first frame 282.95 ms, frame cpu mean 282.953 ms p50 282.953 p95 282.953 max 282.953, 809 instances
+rune: frame cpu p99 282.953 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 164, glyphs 755
+TREE catalog exit 0 (1031 ms) --r1c-launch <disposable> --size 1440x900 --theme dark
+rune: 1 frames at 60 fps, gpu init 418.9 ms, first frame 243.20 ms, frame cpu mean 243.202 ms p50 243.202 p95 243.202 max 243.202, 528 instances
+rune: frame cpu p99 243.202 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 90, glyphs 489
+TREE welcome-dark-wide exit 0 (2167 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/welcome-dark-wide.png
+PASS capture welcome-dark-wide has r1f-welcome-card
+rune: 52 frames at 60 fps, gpu init 355.9 ms, first frame 238.89 ms, frame cpu mean 16.780 ms p50 14.827 p95 27.675 max 238.888, 1016 instances
+rune: frame cpu p99 103.865 ms, over budget 20 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 18.139 p95 27.675 ms), at-rest frames 16 (the window draws none; forced cpu p50 8.733 p95 10.963 ms), layout nodes 245, glyphs 928
+TREE sidebar-open-dark-wide exit 0 (2896 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/sidebar-open-dark-wide.png
+PASS capture sidebar-open-dark-wide has r1c-project-sidebar
+rune: 112 frames at 60 fps, gpu init 272.0 ms, first frame 242.61 ms, frame cpu mean 18.249 ms p50 16.779 p95 33.622 max 242.606, 559 instances
+rune: frame cpu p99 72.202 ms, over budget 55 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 18.497 p95 35.233 ms), at-rest frames 28 (the window draws none; forced cpu p50 10.437 p95 16.621 ms), layout nodes 144, glyphs 498
+TREE sidebar-collapsed-dark-wide exit 0 (3717 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/sidebar-collapsed-dark-wide.png
+PASS capture sidebar-collapsed-dark-wide has r1c-chat-scroll
+rune: 52 frames at 60 fps, gpu init 295.2 ms, first frame 245.63 ms, frame cpu mean 13.864 ms p50 11.811 p95 25.706 max 245.627, 1016 instances
+rune: frame cpu p99 88.903 ms, over budget 10 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 13.326 p95 25.706 ms), at-rest frames 16 (the window draws none; forced cpu p50 6.373 p95 10.363 ms), layout nodes 245, glyphs 928
+TREE chat-dark-wide exit 0 (2638 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap docs\evidence\r1f\app-dark.png
+PASS capture chat-dark-wide has r1c-chat-scroll
+rune: 118 frames at 60 fps, gpu init 270.3 ms, first frame 249.09 ms, frame cpu mean 18.990 ms p50 17.030 p95 35.198 max 249.087, 740 instances
+rune: frame cpu p99 88.527 ms, over budget 62 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 18.494 p95 35.392 ms), at-rest frames 34 (the window draws none; forced cpu p50 12.528 p95 15.861 ms), layout nodes 213, glyphs 642
+TREE files-changed-dark-wide exit 0 (3878 ms) --r1c-launch <disposable> --r1f-fixture-project --size 1440x900 --theme dark --snap <disposable>/files-changed-dark-wide.png
+PASS capture files-changed-dark-wide has r1f-workspace-view
+rune: 148 frames at 60 fps, gpu init 273.8 ms, first frame 201.46 ms, frame cpu mean 13.375 ms p50 11.559 p95 23.721 max 201.460, 1248 instances
+rune: frame cpu p99 69.663 ms, over budget 20 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 93 (cpu p50 13.662 p95 24.374 ms), at-rest frames 54 (the window draws none; forced cpu p50 9.073 p95 15.306 ms), layout nodes 217, glyphs 1175
+TREE agent-map-dark-wide exit 0 (3590 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/agent-map-dark-wide.png
+PASS capture agent-map-dark-wide has r1c-agent-map
+rune: 214 frames at 60 fps, gpu init 284.5 ms, first frame 267.96 ms, frame cpu mean 15.914 ms p50 13.975 p95 28.597 max 267.959, 1759 instances
+rune: frame cpu p99 69.881 ms, over budget 74 of 213 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 159 (cpu p50 16.246 p95 29.910 ms), at-rest frames 54 (the window draws none; forced cpu p50 10.507 p95 14.982 ms), layout nodes 310, glyphs 1671
+TREE usage-dark-wide exit 0 (5232 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/usage-dark-wide.png
+PASS capture usage-dark-wide has r1d-usage
+rune: 1 frames at 60 fps, gpu init 248.9 ms, first frame 210.31 ms, frame cpu mean 210.315 ms p50 210.315 p95 210.315 max 210.315, 528 instances
+rune: frame cpu p99 210.315 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 90, glyphs 489
+TREE welcome-light-wide exit 0 (1485 ms) --r1c-launch <disposable> --size 1440x900 --theme light --snap <disposable>/welcome-light-wide.png
+PASS capture welcome-light-wide has r1f-welcome-card
+rune: 52 frames at 60 fps, gpu init 307.3 ms, first frame 265.41 ms, frame cpu mean 17.183 ms p50 17.090 p95 27.798 max 265.414, 1011 instances
+rune: frame cpu p99 89.556 ms, over budget 26 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 18.500 p95 27.798 ms), at-rest frames 16 (the window draws none; forced cpu p50 9.665 p95 10.812 ms), layout nodes 243, glyphs 924
+TREE sidebar-open-light-wide exit 0 (2852 ms) --r1c-launch <disposable> --size 1440x900 --theme light --snap <disposable>/sidebar-open-light-wide.png
+PASS capture sidebar-open-light-wide has r1c-project-sidebar
+rune: 52 frames at 60 fps, gpu init 308.8 ms, first frame 311.43 ms, frame cpu mean 11.486 ms p50 10.749 p95 18.158 max 311.428, 968 instances
+rune: frame cpu p99 22.740 ms, over budget 4 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 11.516 p95 18.158 ms), at-rest frames 16 (the window draws none; forced cpu p50 9.556 p95 12.093 ms), layout nodes 130, glyphs 883
+PASS R1U scene reference for sidebar-collapsed-light-wide
+rune: 112 frames at 60 fps, gpu init 271.3 ms, first frame 201.18 ms, frame cpu mean 14.671 ms p50 13.474 p95 26.057 max 201.176, 553 instances
+rune: frame cpu p99 76.176 ms, over budget 35 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 15.292 p95 26.209 ms), at-rest frames 28 (the window draws none; forced cpu p50 8.532 p95 15.317 ms), layout nodes 144, glyphs 492
+TREE sidebar-collapsed-light-wide exit 0 (3063 ms) --r1c-launch <disposable> --size 1440x900 --theme light --snap <disposable>/sidebar-collapsed-light-wide.png
+PASS capture sidebar-collapsed-light-wide has r1c-chat-scroll
+rune: 52 frames at 60 fps, gpu init 293.5 ms, first frame 212.80 ms, frame cpu mean 14.978 ms p50 12.987 p95 26.237 max 212.796, 1011 instances
+rune: frame cpu p99 81.462 ms, over budget 17 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 14.569 p95 26.237 ms), at-rest frames 16 (the window draws none; forced cpu p50 8.952 p95 12.111 ms), layout nodes 243, glyphs 924
+TREE chat-light-wide exit 0 (2507 ms) --r1c-launch <disposable> --size 1440x900 --theme light --snap <disposable>/chat-light-wide.png
+PASS capture chat-light-wide has r1c-chat-scroll
+rune: 118 frames at 60 fps, gpu init 254.7 ms, first frame 200.09 ms, frame cpu mean 15.604 ms p50 14.731 p95 30.489 max 200.094, 734 instances
+rune: frame cpu p99 76.721 ms, over budget 35 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 16.053 p95 33.329 ms), at-rest frames 34 (the window draws none; forced cpu p50 8.260 p95 14.982 ms), layout nodes 213, glyphs 636
+TREE files-changed-light-wide exit 0 (3301 ms) --r1c-launch <disposable> --r1f-fixture-project --size 1440x900 --theme light --snap <disposable>/files-changed-light-wide.png
+PASS capture files-changed-light-wide has r1f-workspace-view
+rune: 148 frames at 60 fps, gpu init 234.0 ms, first frame 252.68 ms, frame cpu mean 15.209 ms p50 13.793 p95 25.056 max 252.680, 1244 instances
+rune: frame cpu p99 123.336 ms, over budget 36 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 93 (cpu p50 15.387 p95 25.056 ms), at-rest frames 54 (the window draws none; forced cpu p50 9.242 p95 14.209 ms), layout nodes 215, glyphs 1171
+TREE agent-map-light-wide exit 0 (3864 ms) --r1c-launch <disposable> --size 1440x900 --theme light --snap <disposable>/agent-map-light-wide.png
+PASS capture agent-map-light-wide has r1c-agent-map
+rune: 214 frames at 60 fps, gpu init 285.8 ms, first frame 222.94 ms, frame cpu mean 15.953 ms p50 14.376 p95 25.398 max 222.937, 1755 instances
+rune: frame cpu p99 73.944 ms, over budget 73 of 213 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 159 (cpu p50 15.805 p95 27.361 ms), at-rest frames 54 (the window draws none; forced cpu p50 10.367 p95 16.866 ms), layout nodes 308, glyphs 1667
+TREE usage-light-wide exit 0 (5206 ms) --r1c-launch <disposable> --size 1440x900 --theme light --snap <disposable>/usage-light-wide.png
+PASS capture usage-light-wide has r1d-usage
+rune: 1 frames at 60 fps, gpu init 245.5 ms, first frame 165.20 ms, frame cpu mean 165.200 ms p50 165.200 p95 165.200 max 165.200, 528 instances
+rune: frame cpu p99 165.200 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 90, glyphs 489
+TREE welcome-high-contrast-wide exit 0 (1483 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/welcome-high-contrast-wide.png
+PASS capture welcome-high-contrast-wide has r1f-welcome-card
+rune: 52 frames at 60 fps, gpu init 271.8 ms, first frame 222.84 ms, frame cpu mean 14.640 ms p50 13.147 p95 24.981 max 222.842, 1011 instances
+rune: frame cpu p99 89.763 ms, over budget 9 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 14.153 p95 24.981 ms), at-rest frames 16 (the window draws none; forced cpu p50 9.198 p95 15.580 ms), layout nodes 243, glyphs 924
+TREE sidebar-open-high-contrast-wide exit 0 (2435 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/sidebar-open-high-contrast-wide.png
+PASS capture sidebar-open-high-contrast-wide has r1c-project-sidebar
+rune: 52 frames at 60 fps, gpu init 271.8 ms, first frame 292.21 ms, frame cpu mean 9.924 ms p50 9.215 p95 16.827 max 292.211, 968 instances
+rune: frame cpu p99 19.686 ms, over budget 3 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 10.018 p95 16.827 ms), at-rest frames 16 (the window draws none; forced cpu p50 6.618 p95 11.251 ms), layout nodes 130, glyphs 883
+PASS R1U scene reference for sidebar-collapsed-high-contrast-wide
+rune: 112 frames at 60 fps, gpu init 303.6 ms, first frame 242.05 ms, frame cpu mean 15.944 ms p50 14.715 p95 23.792 max 242.055, 553 instances
+rune: frame cpu p99 90.989 ms, over budget 45 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 16.986 p95 24.660 ms), at-rest frames 28 (the window draws none; forced cpu p50 10.271 p95 14.715 ms), layout nodes 144, glyphs 492
+TREE sidebar-collapsed-high-contrast-wide exit 0 (3405 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/sidebar-collapsed-high-contrast-wide.png
+PASS capture sidebar-collapsed-high-contrast-wide has r1c-chat-scroll
+rune: 52 frames at 60 fps, gpu init 308.8 ms, first frame 238.63 ms, frame cpu mean 16.847 ms p50 16.829 p95 28.668 max 238.628, 1011 instances
+rune: frame cpu p99 95.060 ms, over budget 26 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 17.365 p95 28.668 ms), at-rest frames 16 (the window draws none; forced cpu p50 9.298 p95 11.533 ms), layout nodes 243, glyphs 924
+TREE chat-high-contrast-wide exit 0 (2701 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/chat-high-contrast-wide.png
+PASS capture chat-high-contrast-wide has r1c-chat-scroll
+rune: 118 frames at 60 fps, gpu init 269.2 ms, first frame 211.93 ms, frame cpu mean 15.869 ms p50 13.390 p95 31.579 max 211.933, 734 instances
+rune: frame cpu p99 88.575 ms, over budget 37 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 83 (cpu p50 15.455 p95 31.846 ms), at-rest frames 34 (the window draws none; forced cpu p50 8.766 p95 15.046 ms), layout nodes 213, glyphs 636
+TREE files-changed-high-contrast-wide exit 0 (3417 ms) --r1c-launch <disposable> --r1f-fixture-project --size 1440x900 --theme dark --snap <disposable>/files-changed-high-contrast-wide.png
+PASS capture files-changed-high-contrast-wide has r1f-workspace-view
+rune: 148 frames at 60 fps, gpu init 261.9 ms, first frame 217.09 ms, frame cpu mean 14.168 ms p50 13.339 p95 19.726 max 217.092, 1244 instances
+rune: frame cpu p99 81.344 ms, over budget 25 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 93 (cpu p50 14.519 p95 20.781 ms), at-rest frames 54 (the window draws none; forced cpu p50 10.660 p95 15.452 ms), layout nodes 215, glyphs 1171
+TREE agent-map-high-contrast-wide exit 0 (3684 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/agent-map-high-contrast-wide.png
+PASS capture agent-map-high-contrast-wide has r1c-agent-map
+rune: 214 frames at 60 fps, gpu init 248.7 ms, first frame 233.27 ms, frame cpu mean 17.453 ms p50 16.564 p95 29.088 max 233.272, 1755 instances
+rune: frame cpu p99 69.010 ms, over budget 103 of 213 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 159 (cpu p50 18.191 p95 29.739 ms), at-rest frames 54 (the window draws none; forced cpu p50 11.388 p95 15.558 ms), layout nodes 308, glyphs 1667
+TREE usage-high-contrast-wide exit 0 (5488 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/usage-high-contrast-wide.png
+PASS capture usage-high-contrast-wide has r1d-usage
+rune: 1 frames at 60 fps, gpu init 257.2 ms, first frame 129.80 ms, frame cpu mean 129.798 ms p50 129.798 p95 129.798 max 129.798, 298 instances
+rune: frame cpu p99 129.798 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 46, glyphs 281
+TREE welcome-dark-narrow exit 0 (905 ms) --r1c-launch <disposable> --size 420x760 --theme dark --snap <disposable>/welcome-dark-narrow.png
+PASS capture welcome-dark-narrow has r1f-welcome-card
+rune: 52 frames at 60 fps, gpu init 252.7 ms, first frame 193.09 ms, frame cpu mean 9.560 ms p50 9.238 p95 12.648 max 193.087, 906 instances
+rune: frame cpu p99 71.627 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 10.456 p95 12.648 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.676 p95 6.205 ms), layout nodes 165, glyphs 824
+PASS R1U scene reference for sidebar-open-dark-narrow
+rune: 112 frames at 60 fps, gpu init 261.4 ms, first frame 118.35 ms, frame cpu mean 14.606 ms p50 13.420 p95 30.014 max 118.351, 760 instances
+rune: frame cpu p99 92.731 ms, over budget 25 of 111 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 95 (cpu p50 14.115 p95 30.014 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.786 p95 5.533 ms), layout nodes 225, glyphs 685
+TREE sidebar-open-dark-narrow exit 0 (2589 ms) --r1c-launch <disposable> --size 420x760 --theme dark --snap <disposable>/sidebar-open-dark-narrow.png
+PASS capture sidebar-open-dark-narrow has r1c-projects-drawer
+rune: 82 frames at 60 fps, gpu init 270.7 ms, first frame 132.39 ms, frame cpu mean 12.668 ms p50 10.654 p95 26.159 max 132.386, 491 instances
+rune: frame cpu p99 93.783 ms, over budget 11 of 81 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 65 (cpu p50 11.253 p95 26.159 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.199 p95 4.599 ms), layout nodes 119, glyphs 442
+TREE sidebar-collapsed-dark-narrow exit 0 (2138 ms) --r1c-launch <disposable> --size 420x760 --theme dark --snap <disposable>/sidebar-collapsed-dark-narrow.png
+PASS capture sidebar-collapsed-dark-narrow has r1c-chat-scroll
+rune: 82 frames at 60 fps, gpu init 367.8 ms, first frame 146.68 ms, frame cpu mean 11.808 ms p50 10.960 p95 21.269 max 146.677, 491 instances
+rune: frame cpu p99 97.284 ms, over budget 9 of 81 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 65 (cpu p50 11.617 p95 21.269 ms), at-rest frames 16 (the window draws none; forced cpu p50 4.026 p95 5.437 ms), layout nodes 119, glyphs 442
+TREE chat-dark-narrow exit 0 (2104 ms) --r1c-launch <disposable> --size 420x760 --theme dark --snap <disposable>/chat-dark-narrow.png
+PASS capture chat-dark-narrow has r1c-chat-scroll
+rune: 118 frames at 60 fps, gpu init 300.3 ms, first frame 152.46 ms, frame cpu mean 12.035 ms p50 11.112 p95 22.355 max 152.461, 166 instances
+rune: frame cpu p99 109.027 ms, over budget 12 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 101 (cpu p50 11.477 p95 22.355 ms), at-rest frames 16 (the window draws none; forced cpu p50 3.566 p95 5.788 ms), layout nodes 67, glyphs 129
+TREE files-changed-dark-narrow exit 0 (2394 ms) --r1c-launch <disposable> --r1f-fixture-project --size 420x760 --theme dark --snap <disposable>/files-changed-dark-narrow.png
+PASS capture files-changed-dark-narrow has r1f-workspace-view
+rune: 148 frames at 60 fps, gpu init 369.9 ms, first frame 130.94 ms, frame cpu mean 12.300 ms p50 10.130 p95 19.957 max 130.944, 721 instances
+rune: frame cpu p99 107.674 ms, over budget 16 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 111 (cpu p50 11.232 p95 22.483 ms), at-rest frames 36 (the window draws none; forced cpu p50 7.519 p95 9.567 ms), layout nodes 91, glyphs 688
+TREE agent-map-dark-narrow exit 0 (3090 ms) --r1c-launch <disposable> --size 420x760 --theme dark --snap <disposable>/agent-map-dark-narrow.png
+PASS capture agent-map-dark-narrow has r1c-agent-map
+rune: 214 frames at 60 fps, gpu init 280.2 ms, first frame 160.48 ms, frame cpu mean 10.821 ms p50 9.394 p95 19.600 max 160.481, 680 instances
+rune: frame cpu p99 90.497 ms, over budget 18 of 213 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 177 (cpu p50 9.989 p95 19.757 ms), at-rest frames 36 (the window draws none; forced cpu p50 5.971 p95 9.973 ms), layout nodes 172, glyphs 648
+TREE usage-dark-narrow exit 0 (3411 ms) --r1c-launch <disposable> --size 420x760 --theme dark --snap <disposable>/usage-dark-narrow.png
+PASS capture usage-dark-narrow has r1d-usage
+rune: 52 frames at 60 fps, gpu init 229.6 ms, first frame 325.39 ms, frame cpu mean 14.723 ms p50 15.975 p95 25.812 max 325.385, 724 instances
+rune: frame cpu p99 27.477 ms, over budget 18 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 8.378 p95 25.168 ms), at-rest frames 16 (the window draws none; forced cpu p50 19.898 p95 25.763 ms), layout nodes 127, glyphs 642
+PASS R1U scene reference for terminal-dark-wide
+rune: 118 frames at 60 fps, gpu init 214.0 ms, first frame 209.32 ms, frame cpu mean 15.471 ms p50 13.423 p95 30.189 max 209.325, 731 instances
+rune: frame cpu p99 84.971 ms, over budget 38 of 117 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 101 (cpu p50 13.971 p95 30.189 ms), at-rest frames 16 (the window draws none; forced cpu p50 7.766 p95 10.261 ms), layout nodes 175, glyphs 674
+TREE terminal-dark-wide exit 0 (3220 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/terminal-dark-wide.png
+PASS capture terminal-dark-wide has r1f-terminal-output
+rune: 52 frames at 60 fps, gpu init 251.8 ms, first frame 218.01 ms, frame cpu mean 9.068 ms p50 8.551 p95 13.583 max 218.011, 691 instances
+rune: frame cpu p99 33.803 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 8.898 p95 13.299 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.991 p95 9.653 ms), layout nodes 155, glyphs 636
+TREE projects-dark-wide exit 0 (1929 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/projects-dark-wide.png
+PASS capture projects-dark-wide has r1f-all-projects
+rune: 52 frames at 60 fps, gpu init 223.1 ms, first frame 288.91 ms, frame cpu mean 12.130 ms p50 13.138 p95 16.871 max 288.911, 1434 instances
+rune: frame cpu p99 36.896 ms, over budget 3 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 15.466 p95 36.896 ms), at-rest frames 41 (the window draws none; forced cpu p50 11.077 p95 14.033 ms), layout nodes 240, glyphs 1293
+PASS R1U scene reference for search-dark-wide
+rune: 52 frames at 60 fps, gpu init 248.2 ms, first frame 244.49 ms, frame cpu mean 9.559 ms p50 8.914 p95 13.878 max 244.487, 904 instances
+rune: frame cpu p99 25.932 ms, over budget 2 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 10 (cpu p50 8.438 p95 25.932 ms), at-rest frames 41 (the window draws none; forced cpu p50 8.914 p95 12.974 ms), layout nodes 199, glyphs 805
+TREE search-dark-wide exit 0 (2132 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/search-dark-wide.png
+PASS capture search-dark-wide has r1f-search-popover
+rune: 52 frames at 60 fps, gpu init 252.2 ms, first frame 237.49 ms, frame cpu mean 11.153 ms p50 9.168 p95 18.370 max 237.489, 1146 instances
+rune: frame cpu p99 93.400 ms, over budget 5 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 10.152 p95 18.370 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.529 p95 7.872 ms), layout nodes 220, glyphs 1074
+TREE settings-dark-wide exit 0 (2072 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/settings-dark-wide.png
+PASS capture settings-dark-wide has r1f-settings-approved-folders
+rune: 52 frames at 60 fps, gpu init 235.6 ms, first frame 170.43 ms, frame cpu mean 9.988 ms p50 10.059 p95 14.549 max 170.426, 1292 instances
+rune: frame cpu p99 58.264 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 10.264 p95 14.549 ms), at-rest frames 16 (the window draws none; forced cpu p50 5.354 p95 7.106 ms), layout nodes 209, glyphs 1211
+TREE accounts-dark-wide exit 0 (1936 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/accounts-dark-wide.png
+PASS capture accounts-dark-wide has r1e-accounts
+rune: 52 frames at 60 fps, gpu init 233.4 ms, first frame 143.00 ms, frame cpu mean 5.291 ms p50 4.816 p95 9.490 max 143.005, 623 instances
+rune: frame cpu p99 25.813 ms, over budget 1 of 51 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 35 (cpu p50 4.890 p95 9.490 ms), at-rest frames 16 (the window draws none; forced cpu p50 4.054 p95 4.981 ms), layout nodes 102, glyphs 524
+TREE custom-folder-dark-wide exit 0 (1568 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/custom-folder-dark-wide.png
+PASS capture custom-folder-dark-wide has r1f-custom-folder-form
+rune: 148 frames at 60 fps, gpu init 224.5 ms, first frame 171.33 ms, frame cpu mean 13.269 ms p50 11.549 p95 25.069 max 171.331, 1184 instances
+rune: frame cpu p99 61.678 ms, over budget 32 of 147 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 111 (cpu p50 12.058 p95 25.629 ms), at-rest frames 36 (the window draws none; forced cpu p50 8.161 p95 13.328 ms), layout nodes 242, glyphs 1101
+TREE timeline-dark-wide exit 0 (3276 ms) --r1c-launch <disposable> --size 1440x900 --theme dark --snap <disposable>/timeline-dark-wide.png
+PASS capture timeline-dark-wide has r1c-timeline-scroll
+PASS R1F regular executable comparison captures
+exit 0
+
+[14-r1d-compat]
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/evidence/r1f/verify-r1d-headless.ps1
+R1D compatibility replay substitutes only the Private display label replaced by R1E.
+rune: 1 frames at 60 fps, gpu init 197.6 ms, first frame 237.45 ms, frame cpu mean 237.447 ms p50 237.447 p95 237.447 max 237.447, 1224 instances
+rune: frame cpu p99 237.447 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 229, glyphs 1157
+TREE usage-initial 
+PASS Usage surface renders summary, daily chart, and model/effort table
+PASS Claude and Codex scoped token totals render
+PASS Independent 5h and 7d quota gauges render
+PASS Context fill High and Critical warning levels carry text labels
+PASS Opt-in quota notification links to its exact Usage scope
+PASS No cost or currency fields appear in Usage
+rune: 64 frames at 60 fps, gpu init 189.8 ms, first frame 234.05 ms, frame cpu mean 8.257 ms p50 7.226 p95 15.769 max 234.045, 1094 instances
+rune: frame cpu p99 21.931 ms, over budget 2 of 63 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 7.990 p95 19.074 ms), at-rest frames 40 (the window draws none; forced cpu p50 6.378 p95 12.649 ms), layout nodes 240, glyphs 1034
+TREE usage-table 
+PASS Accessible daily token data table toggles open
+rune: 40 frames at 60 fps, gpu init 183.0 ms, first frame 259.12 ms, frame cpu mean 8.464 ms p50 8.466 p95 15.721 max 259.122, 918 instances
+rune: frame cpu p99 259.122 ms, over budget 1 of 39 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 23 (cpu p50 8.822 p95 15.721 ms), at-rest frames 16 (the window draws none; forced cpu p50 6.334 p95 8.894 ms), layout nodes 192, glyphs 854
+TREE usage-alert-scope 
+PASS Open usage notification focuses the exact Claude profile scope
+rune: 1 frames at 60 fps, gpu init 244.6 ms, first frame 281.23 ms, frame cpu mean 281.232 ms p50 281.232 p95 281.232 max 281.232, 1249 instances
+rune: frame cpu p99 281.232 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 227, glyphs 1198
+TREE usage-private 
+PASS Private display masks model and project labels
+rune: 1 frames at 60 fps, gpu init 236.8 ms, first frame 294.51 ms, frame cpu mean 294.510 ms p50 294.510 p95 294.510 max 294.510, 1224 instances
+rune: frame cpu p99 294.510 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 229, glyphs 1157
+TREE wide-light-r1d-usage 
+rune: 1 frames at 60 fps, gpu init 227.6 ms, first frame 234.08 ms, frame cpu mean 234.080 ms p50 234.080 p95 234.080 max 234.080, 564 instances
+rune: frame cpu p99 234.080 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 170, glyphs 530
+TREE narrow-light-r1d-usage 
+PASS Appearance light/r1d-usage renders wide and narrow layouts
+rune: 1 frames at 60 fps, gpu init 247.4 ms, first frame 239.42 ms, frame cpu mean 239.423 ms p50 239.423 p95 239.423 max 239.423, 1226 instances
+rune: frame cpu p99 239.423 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 229, glyphs 1159
+TREE wide-dark-r1d-usage 
+rune: 1 frames at 60 fps, gpu init 193.0 ms, first frame 227.81 ms, frame cpu mean 227.814 ms p50 227.814 p95 227.814 max 227.814, 564 instances
+rune: frame cpu p99 227.814 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 170, glyphs 530
+TREE narrow-dark-r1d-usage 
+PASS Appearance dark/r1d-usage renders wide and narrow layouts
+rune: 1 frames at 60 fps, gpu init 190.3 ms, first frame 247.42 ms, frame cpu mean 247.422 ms p50 247.422 p95 247.422 max 247.422, 1226 instances
+rune: frame cpu p99 247.422 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 229, glyphs 1159
+TREE wide-dark-r1d-usage-hc 
+rune: 1 frames at 60 fps, gpu init 186.7 ms, first frame 245.63 ms, frame cpu mean 245.628 ms p50 245.628 p95 245.628 max 245.628, 564 instances
+rune: frame cpu p99 245.628 ms, over budget 0 of 0 frames after the first (16.67 ms a frame at 60 fps)
+rune: animating frames 0 (cpu p50 0.000 p95 0.000 ms), at-rest frames 0 (the window draws none; forced cpu p50 0.000 p95 0.000 ms), layout nodes 170, glyphs 530
+TREE narrow-dark-r1d-usage-hc 
+PASS Appearance dark/r1d-usage-hc renders wide and narrow layouts
+exit 0
+
+[15-r1e-replay-clean]
+& "$env:CARGO_TARGET_DIR/debug/examples/r1e-verify.exe" (provider-home overrides cleared)
+PASS loop threshold, reset, and polling progress vs unchanged output
+PASS all three Done without checks outcomes, ignored docs, cross-lane checks, and failed turn exclusion
+PASS context thresholds, compaction reset, and single alert per epoch
+PASS generation-safe RunStats without double counting
+PASS exact parent navigation across Claude child, Codex child, multi-launch Codex, and unresolved states
+PASS observed model and effort provenance with explicit Missing state
+PASS profile validation, unassigned scope, status decoders, and scoped terminal launch spec
+exit 0

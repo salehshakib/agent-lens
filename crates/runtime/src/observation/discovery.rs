@@ -131,6 +131,45 @@ impl Root {
             layout: Layout::Tasks,
         }
     }
+
+    pub fn provider(&self) -> Provider {
+        self.provider
+    }
+
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    /// Estimate distinct sessions using names and file attributes only.
+    pub fn estimate_sessions(&self) -> usize {
+        let Ok(base) = Directory::root(&self.path) else {
+            return 0;
+        };
+        let mut scan = Scan::new(&base, self, |_| {}, None);
+        match self.provider {
+            Provider::Claude => {
+                if let Some(projects) = scan.directory(&base, "projects", SourceClass::ClaudeMain) {
+                    scan.claude_projects(&projects, false);
+                }
+            }
+            Provider::Codex => {
+                if let Some(sessions) = scan.directory(&base, "sessions", SourceClass::CodexRollout)
+                {
+                    scan.codex_rollouts(&sessions);
+                }
+                if let Some(archive) =
+                    scan.directory(&base, "archived_sessions", SourceClass::CodexArchive)
+                {
+                    scan.rollout_leaves(&archive, SourceClass::CodexArchive);
+                }
+            }
+        }
+        scan.sources
+            .into_iter()
+            .filter_map(|candidate| candidate.session)
+            .collect::<BTreeSet<_>>()
+            .len()
+    }
 }
 
 #[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -218,6 +257,17 @@ pub(super) struct Scan<'a, F> {
 }
 
 impl<'a, F: FnMut(&Directory)> Scan<'a, F> {
+    fn new(base: &'a Arc<Directory>, root: &'a Root, watch: F, denied: Option<&'a Path>) -> Self {
+        Self {
+            base,
+            root,
+            watch,
+            denied,
+            sources: Vec::new(),
+            coverage: Vec::new(),
+        }
+    }
+
     pub fn run(
         base: &'a Arc<Directory>,
         root: &'a Root,
@@ -225,14 +275,7 @@ impl<'a, F: FnMut(&Directory)> Scan<'a, F> {
         denied: Option<&'a Path>,
         tasks: &BTreeSet<TaskLink>,
     ) -> Self {
-        let mut scan = Self {
-            base,
-            root,
-            watch,
-            denied,
-            sources: Vec::new(),
-            coverage: Vec::new(),
-        };
+        let mut scan = Self::new(base, root, watch, denied);
         if scan.denied_directory(base) {
             scan.report(None, SourceState::Denied);
             return scan;
@@ -242,14 +285,14 @@ impl<'a, F: FnMut(&Directory)> Scan<'a, F> {
         match (root.provider, root.layout) {
             (Provider::Claude, Layout::Home) => {
                 if let Some(projects) = scan.directory(base, "projects", SourceClass::ClaudeMain) {
-                    scan.claude_projects(&projects);
+                    scan.claude_projects(&projects, true);
                 }
                 if let Some(markers) = scan.directory(base, "sessions", SourceClass::ClaudePresence)
                 {
                     scan.claude_presence(&markers);
                 }
             }
-            (Provider::Claude, Layout::History) => scan.claude_projects(base),
+            (Provider::Claude, Layout::History) => scan.claude_projects(base, true),
             (Provider::Claude, Layout::Tasks) => scan.claude_tasks(base, tasks),
             (Provider::Codex, Layout::Home) => {
                 if let Some(sessions) = scan.directory(base, "sessions", SourceClass::CodexRollout)
@@ -374,7 +417,7 @@ impl<'a, F: FnMut(&Directory)> Scan<'a, F> {
         }
     }
 
-    fn claude_projects(&mut self, projects: &Arc<Directory>) {
+    fn claude_projects(&mut self, projects: &Arc<Directory>, include_children: bool) {
         for name in self
             .names(projects, SourceClass::ClaudeMain)
             .into_iter()
@@ -392,7 +435,7 @@ impl<'a, F: FnMut(&Directory)> Scan<'a, F> {
                         Some(session),
                         None,
                     );
-                } else if let Some(session) = uuid(&name) {
+                } else if include_children && let Some(session) = uuid(&name) {
                     self.claude_children(&bucket, &name, &session);
                 }
             }
