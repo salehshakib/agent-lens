@@ -17,15 +17,18 @@ use agent_lens_runtime::signals::{
 use agent_lens_runtime::{Client, Controller};
 use agent_lens_storage::{StorageWriteHandle, Write as StorageWrite, WriteOutcome};
 use agent_lens_ui::chrome::{
-    SessionItemProps, drawer_container, session_header, session_item, sidebar_toggle, status_bar,
-    titlebar_frame,
+    SessionItemProps, drawer_container, session_header, session_item, sidebar_nav, sidebar_toggle,
+    status_bar, titlebar_frame,
 };
 use agent_lens_ui::components::{
     AgentBrand, Notice, badge, button, caption, disclosure_motion, icon_button, notice, popover,
     reading_viewport, scrim,
 };
 use agent_lens_ui::composer_shell::read_only_composer;
-use agent_lens_ui::icons::{CLOSE, EYE, EYE_OFF, FIND, LAYERS, MORE, PLUS, SPLIT};
+use agent_lens_ui::icons::{
+    ACCOUNTS, ATTENTION, CLOSE, EYE, EYE_OFF, FIND, LAYERS, MORE, PLUS, SETTINGS, SPLIT, TASKS,
+    USAGE,
+};
 use agent_lens_ui::tokens::{Theme, Tokens};
 use rune::{
     Align, App, AppHandle, AppSpec, ChromeInsets, CloseResponse, Cx, El, HasPopup, QuitResponse,
@@ -98,6 +101,15 @@ struct RuntimeView {
     shutdown_complete: bool,
 }
 
+struct ChildTranscript {
+    lane: LaneId,
+    trigger: String,
+    end: Option<usize>,
+}
+
+const CHILD_HEADING: &str = "r1f-child-heading";
+const CHILD_SCROLL: &str = "r1f-child-scroll";
+
 pub(crate) struct Workspace {
     runtime: Option<RuntimeView>,
     worker: Option<Worker>,
@@ -130,6 +142,8 @@ pub(crate) struct Workspace {
     highlighted_until: Option<Instant>,
     pub timeline_signals_only: bool,
     pub sidebar_has_warnings: bool,
+    pub settings_popup: bool,
+    child_transcripts: Vec<ChildTranscript>,
     pub expanded_loops: BTreeSet<RowId>,
     pub expanded_reasonings: BTreeSet<RowId>,
     pub expanded_tool_groups: BTreeSet<RowId>,
@@ -220,6 +234,8 @@ impl Default for Workspace {
             highlighted_until: None,
             timeline_signals_only: false,
             sidebar_has_warnings: false,
+            settings_popup: false,
+            child_transcripts: Vec::new(),
             expanded_loops: BTreeSet::new(),
             expanded_reasonings: BTreeSet::new(),
             expanded_tool_groups: BTreeSet::new(),
@@ -409,7 +425,12 @@ impl Workspace {
 
     fn request(&self) -> Request {
         Request {
-            lane: self.selected.clone(),
+            lane: self
+                .child_transcripts
+                .last()
+                .map(|frame| &frame.lane)
+                .or(self.selected.as_ref())
+                .cloned(),
             detail: self.detail.clone(),
             detail_page: self.detail_page,
             preview_diff: self.active_workspace_diff_target(),
@@ -673,6 +694,8 @@ impl Workspace {
     }
 
     fn navigate(&mut self, lane: LaneId, tx: &mut Tx) {
+        self.settings_popup = false;
+        self.child_transcripts.clear();
         self.remember_anchor();
         let from_disclosure = self.disclosures.first().map(|entry| entry.trigger.clone());
         if self.selected.as_ref() != Some(&lane) && self.selected.is_some() {
@@ -848,6 +871,11 @@ impl Workspace {
     }
 
     fn switch_view(&mut self, page: Page, tx: &mut Tx) {
+        self.settings_popup = false;
+        if !self.child_transcripts.is_empty() {
+            self.child_transcripts.clear();
+            self.send();
+        }
         let focus = if self.views && page != Page::Projects {
             self.views_trigger
         } else {
@@ -896,6 +924,7 @@ impl Workspace {
 
     fn set_private(&mut self, tx: &mut Tx) {
         self.display.private = !self.display.private;
+        self.child_transcripts.clear();
         self.search = TextEdit::default();
         self.workspace_filter = TextEdit::default();
         self.workspace_diff = None;
@@ -1121,6 +1150,22 @@ impl Workspace {
         Ok(())
     }
 
+    fn return_to_child_depth(&mut self, depth: usize, tx: &mut Tx) {
+        let Some(frame) = self.child_transcripts.get(depth) else {
+            return;
+        };
+        let trigger = frame.trigger.clone();
+        self.child_transcripts.truncate(depth);
+        self.send();
+        let scroll = if depth == 0 {
+            scroll_key(Page::Chat)
+        } else {
+            CHILD_SCROLL
+        };
+        tx.scroll_into_view_in(scroll, trigger.clone());
+        tx.focus_when_shown(trigger, true);
+    }
+
     pub fn act(&mut self, action: Action, tx: &mut Tx) {
         match action {
             Action::OpenLane(lane) => self.navigate(lane, tx),
@@ -1335,6 +1380,51 @@ impl Workspace {
                 }
             }
             Action::OpenView(page) => self.switch_view(page, tx),
+            Action::ToggleSettingsPopup => {
+                if self.settings_popup {
+                    close_settings_popup(self, tx);
+                } else {
+                    self.settings_popup = true;
+                    tx.focus_when_shown("r1c-project-usage", true);
+                }
+            }
+            Action::OpenChildTranscript(lane, trigger) => {
+                if !self.display.private
+                    && self.page == Page::Chat
+                    && self.selected.as_ref() != Some(&lane)
+                    && !self
+                        .child_transcripts
+                        .iter()
+                        .any(|frame| frame.lane == lane)
+                {
+                    self.child_transcripts.push(ChildTranscript {
+                        lane,
+                        trigger,
+                        end: None,
+                    });
+                    self.send();
+                    tx.scroll_to_instant(CHILD_SCROLL, 0.0, 0.0);
+                    tx.focus_when_shown(CHILD_HEADING, true);
+                }
+            }
+            Action::ReturnToChildAncestor(depth) => self.return_to_child_depth(depth, tx),
+            Action::OpenChildAsSession => {
+                if let Some(frame) = self.child_transcripts.last() {
+                    self.navigate(frame.lane.clone(), tx);
+                }
+            }
+            Action::OlderChildRows(end) => {
+                if let Some(frame) = self.child_transcripts.last_mut() {
+                    frame.end = Some(end);
+                    tx.scroll_to_instant(CHILD_SCROLL, 0.0, 0.0);
+                    tx.focus_when_shown(CHILD_HEADING, true);
+                }
+            }
+            Action::OpenSources => {
+                self.switch_view(Page::Settings, tx);
+                tx.scroll_into_view_in(VIEW_SCROLL, projects::SOURCES_HEADING);
+                tx.focus_when_shown(projects::SOURCES_HEADING, true);
+            }
             Action::OpenNewSession => {
                 self.remember_anchor();
                 self.first_run_dismissed = true;
@@ -1647,6 +1737,24 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
         ));
     }
 
+    if state.settings_popup {
+        root = root.child(settings_popup(t));
+    }
+
+    if let Some(dialog) = child_transcript_dialog(state, t) {
+        root = root.child(scrim()).child(
+            el().key("r1f-child-layer")
+                .pin(
+                    Some(t.pane_gap),
+                    Some(t.titlebar_height),
+                    Some(t.pane_gap),
+                    Some(t.pane_gap),
+                )
+                .center()
+                .child(dialog.modal_tx(true, close_child_level)),
+        );
+    }
+
     if state.search_open {
         root = root.child(
             popover(
@@ -1722,6 +1830,126 @@ pub(crate) fn view(state: &Workspace, cx: &mut Cx<Workspace>) -> El {
         );
     }
     root
+}
+
+fn settings_popup(t: Tokens) -> El {
+    let mut entries = col().w_full().gap(t.compact);
+    for (page, key, title, icon) in [
+        (Page::Usage, "r1c-project-usage", "Usage", &USAGE),
+        (Page::Background, "r1c-project-tasks", "Tasks", &TASKS),
+        (
+            Page::Accounts,
+            "r1e-project-accounts",
+            "Accounts",
+            &ACCOUNTS,
+        ),
+        (Page::Settings, "r1f-popup-settings", "Settings", &SETTINGS),
+    ] {
+        entries =
+            entries.child(sidebar_nav(t, key, title, icon).on_press_tx(
+                move |state: &mut Workspace, tx| state.act(Action::OpenView(page), tx),
+            ));
+    }
+    entries = entries.child(
+        sidebar_nav(t, "r1f-popup-sources", "Sources", &ATTENTION)
+            .on_press_tx(|state: &mut Workspace, tx| state.act(Action::OpenSources, tx)),
+    );
+    popover(t, "r1f-settings-popup", "Settings menu", entries)
+        .w(t.sidebar_width)
+        .anchored_fit(projects::SETTINGS_TRIGGER, Side::Top, Align::Start, t.gap)
+        .modal_tx(true, close_settings_popup)
+}
+
+fn child_transcript_dialog(state: &Workspace, t: Tokens) -> Option<El> {
+    let current = state.child_transcripts.last()?;
+    let title = projects::lane_title(state, &current.lane);
+    let mut crumbs = row()
+        .w_full()
+        .gap(t.compact)
+        .center_y()
+        .flex_wrap()
+        .role("navigation")
+        .label("Session ancestry");
+    for (depth, lane) in state
+        .selected
+        .iter()
+        .chain(state.child_transcripts.iter().map(|frame| &frame.lane))
+        .take(state.child_transcripts.len())
+        .enumerate()
+    {
+        crumbs = crumbs
+            .child(
+                button(
+                    t,
+                    &format!("r1f-child-ancestor-{depth}"),
+                    &projects::lane_title(state, lane),
+                )
+                .fill(rune::Color::TRANSPARENT)
+                .on_press_tx(move |state: &mut Workspace, tx| {
+                    state.act(Action::ReturnToChildAncestor(depth), tx)
+                }),
+            )
+            .child(caption(t, "/").a11y_hidden());
+    }
+    crumbs = crumbs.child(caption(t, &title));
+    let header = col()
+        .w_full()
+        .gap(t.gap)
+        .child(
+            row()
+                .w_full()
+                .gap(t.gap)
+                .center_y()
+                .flex_wrap()
+                .child(button(t, "r1f-child-back", "Back").on_press_tx(close_child_level))
+                .child(
+                    agent_lens_ui::components::heading(t, &title)
+                        .key(CHILD_HEADING)
+                        .focusable(true)
+                        .truncate()
+                        .grow(1.0)
+                        .min_w(0.0),
+                )
+                .child(
+                    button(t, "r1f-child-full", "Open as full session").on_press_tx(
+                        |state: &mut Workspace, tx| state.act(Action::OpenChildAsSession, tx),
+                    ),
+                ),
+        )
+        .child(crumbs);
+    Some(
+        col()
+            .key("r1f-child-modal")
+            .role("dialog")
+            .label(&title)
+            .w_full()
+            .max_w(t.reading_width)
+            .h_full()
+            .max_h(t.reading_width)
+            .min_h(0.0)
+            .gap(t.gap)
+            .padding(t.space_lg)
+            .fill(t.surface)
+            .clip_rounded(t.pane_radius)
+            .shadow(t.compact, t.shadow_blur, t.shadow)
+            .child(header)
+            .child(super::child_history(
+                state,
+                t,
+                &current.lane,
+                current.end,
+                CHILD_SCROLL,
+            )),
+    )
+}
+
+fn close_child_level(state: &mut Workspace, tx: &mut Tx) {
+    state.return_to_child_depth(state.child_transcripts.len().saturating_sub(1), tx);
+}
+
+fn close_settings_popup(state: &mut Workspace, tx: &mut Tx) {
+    state.settings_popup = false;
+    tx.focus_when_shown(projects::SETTINGS_TRIGGER, true);
 }
 
 fn render_titlebar(
@@ -1963,12 +2191,6 @@ fn session_pane(
                 .on_press_tx(|state: &mut Workspace, tx| state.act(Action::Back, tx)),
         );
     }
-    if let Some(lane) = selected
-        && let Some(parent_btn) =
-            accounts::open_parent_button(state, t, lane, "r1e-header-open-parent")
-    {
-        extra_actions.push(parent_btn);
-    }
     if state.page != Page::Chat {
         extra_actions.push(button(t, "r1c-chat", "Back to chat").on_press_tx(
             |state: &mut Workspace, tx| {
@@ -2050,33 +2272,49 @@ fn session_pane(
             &state.projection.unavailable,
             lane,
         );
-        if chain.len() > 1 {
+        let parent = chain.iter().rev().nth(1);
+        if let Some(parent_crumb) = accounts::parent_crumb(
+            state,
+            t,
+            lane,
+            parent.map_or("Parent session", |segment| {
+                state.display.content(&segment.label)
+            }),
+        ) {
             let mut crumbs = row()
                 .key("r1e-header-breadcrumbs")
+                .role("navigation")
+                .label("Session ancestry")
                 .w_full()
                 .px(t.padding)
                 .pb(t.compact)
                 .gap(t.compact)
                 .flex_wrap()
                 .center_y();
-            for (idx, seg) in chain.iter().enumerate() {
-                if idx > 0 {
-                    crumbs = crumbs.child(caption(t, "›"));
-                }
-                let seg_label = state.display.content(&seg.label);
-                if idx + 1 == chain.len() {
-                    crumbs = crumbs.child(caption(t, seg_label));
-                } else {
-                    let target_lane = seg.lane.clone();
-                    let seg_key = format!("r1e-crumb-{idx}");
-                    crumbs = crumbs.child(button(t, &seg_key, seg_label).on_press_tx(
-                        move |state: &mut Workspace, tx| {
-                            state.act(Action::OpenLane(target_lane.clone()), tx);
-                        },
-                    ));
-                }
+            for (idx, segment) in chain.iter().take(chain.len().saturating_sub(2)).enumerate() {
+                let target = segment.lane.clone();
+                let key = format!("r1e-crumb-{idx}");
+                crumbs = crumbs
+                    .child(
+                        button(t, &key, state.display.content(&segment.label))
+                            .fill(rune::Color::TRANSPARENT)
+                            .on_press_tx(move |state: &mut Workspace, tx| {
+                                state.act(Action::OpenLane(target.clone()), tx);
+                            }),
+                    )
+                    .child(caption(t, "/").a11y_hidden());
             }
-            header_block = header_block.child(crumbs);
+            header_block = header_block.child(
+                crumbs
+                    .child(parent_crumb)
+                    .child(caption(t, "/").a11y_hidden())
+                    .child(caption(
+                        t,
+                        state
+                            .display
+                            .content(&chain.last().expect("selected lane").label),
+                    )),
+            );
         }
 
         let live_loops = state
@@ -2297,10 +2535,12 @@ mod r1f_tests {
         let dir = tempfile::tempdir().unwrap();
         let claude = dir.path().join(".claude");
         std::fs::create_dir_all(&claude).unwrap();
+        // CI temp dirs can be 8.3 short paths (RUNNER~1); profiles only accept canonical roots.
+        let claude = claude.canonicalize().unwrap();
 
         let mut ws = Workspace::default().with_detected_homes(vec![DetectedHome {
             provider: Provider::Claude,
-            path: claude.canonicalize().unwrap(),
+            path: claude.clone(),
             is_default_home: false,
             session_estimate: 2,
         }]);

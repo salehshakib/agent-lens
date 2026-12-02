@@ -20,7 +20,11 @@ use agent_lens_ui::components::{
 use agent_lens_ui::tokens::Tokens;
 use rune::{El, TextEdit, col, row, text_input};
 
-use super::super::projects::shared::{Action, Page, brand, provider, stable_key};
+use super::super::projects::{
+    SOURCES_HEADING,
+    shared::{Action, Page, brand, provider, stable_key},
+    source_coverage,
+};
 use super::super::transcript::Workspace;
 use super::{action, disabled};
 
@@ -516,6 +520,19 @@ pub(crate) fn settings_view(state: &Workspace, t: Tokens) -> El {
         .gap(t.padding)
         .child(heading(t, "Settings"))
         .child(approved_folders_card(state, t))
+        .child(
+            col()
+                .key("r1f-settings-sources")
+                .role("region")
+                .label("Sources")
+                .w_full()
+                .gap(t.gap)
+                .padding(t.padding)
+                .radius(t.radius)
+                .fill(t.surface)
+                .child(heading(t, "Sources").key(SOURCES_HEADING).focusable(true))
+                .child(source_coverage(state, t)),
+        )
         .child(card(t, "r1e-settings-signals", "Signals", "", rules))
         .child(stats_card(state, t))
 }
@@ -758,6 +775,21 @@ pub(crate) fn open_parent_button(
     lane: &LaneId,
     key: &str,
 ) -> Option<El> {
+    parent_control(state, t, lane, key, "Open parent")
+}
+
+pub(crate) fn parent_crumb(state: &Workspace, t: Tokens, lane: &LaneId, title: &str) -> Option<El> {
+    parent_control(state, t, lane, "r1e-header-open-parent", title)
+        .map(|control| control.fill(rune::Color::TRANSPARENT))
+}
+
+fn parent_control(
+    state: &Workspace,
+    t: Tokens,
+    lane: &LaneId,
+    key: &str,
+    label: &str,
+) -> Option<El> {
     let target = resolve_parent(
         &state.projection.snapshot,
         &state.projection.ancestry,
@@ -766,12 +798,12 @@ pub(crate) fn open_parent_button(
     );
     match target {
         ParentTarget::Hidden => None,
-        ParentTarget::Unavailable { reason } => Some(disabled(t, key, "Open parent", reason)),
+        ParentTarget::Unavailable { reason } => Some(disabled(t, key, label, reason)),
         ParentTarget::Single { .. } | ParentTarget::Multiple { .. } => {
             let lane = lane.clone();
             let trigger = key.to_owned();
             Some(
-                button(t, key, "Open parent")
+                button(t, key, label)
                     .description("Navigate to the parent session or spawning call.")
                     .on_press_tx(move |state: &mut Workspace, tx| {
                         state.act(Action::OpenParent(lane.clone(), trigger.clone()), tx);

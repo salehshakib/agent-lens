@@ -9,6 +9,42 @@ Branch `r1/phase-f` at base `cb059e68635c3acd060d202e5c00b1607ee3a7c8`.
 - [x] First-run source approval: when no Claude Code or Codex source is approved, show a centered welcome card in the R1U style instead of an empty list. Detect the default homes (`%USERPROFILE%\.claude`, `%USERPROFILE%\.codex`, or `CLAUDE_CONFIG_DIR` / `CODEX_HOME` when set) through the R1A resolver, show each found home with its agent badge and session count estimate, and offer one primary action "Show my sessions" that approves the found homes, plus "Choose another folder" for custom homes and "Not now". Persist approvals in retained storage (R1E profile settings model when merged; otherwise the existing retained state) and start observation immediately without a restart. Never read credential or token files; approval covers history files only. Settings keeps a list of approved folders with Remove.
 - [x] Visual gate: capture the regular executable (not a design scene) with an isolated storage dir and a sanitized fixture catalog via `--r1c-launch <dir> --snap`, at 1440x900 dark, light, high contrast and 420 px narrow, for: first run (welcome card), sidebar open and collapsed with sessions, a chat transcript, Files changed, Agent map and Usage. Put each next to the matching R1U capture in `docs/evidence/r1f/compare-*.png` and list every remaining visual difference with a reason. The phase is not done while the regular app and the R1U captures differ in layout, spacing, colors, typography or iconography without a recorded reason.
 
+## Sidebar follow-up
+
+- [x] Keep one Settings button in the footer. Its anchored popup offers Usage, Tasks, Accounts, Settings and Sources.
+- [x] Show only top-level sessions in flat rows, grouped under Live, Today and Earlier.
+- [x] Open the complete chat when a top-level session is selected.
+- [x] Show child links at their spawning calls and open a read-only, drillable transcript modal with a breadcrumb, Back, Escape and Open as full session.
+- [x] Preserve the clickable parent breadcrumb for children opened as full sessions and update the R1E and R1F replays.
+- [x] Apply the archived M2 drill-down interaction using the R1U floating pane and transcript renderer.
+
+The sidebar uses the existing catalog and hides a session once observation verifies its parent. During initial observation, a Codex run can appear provisionally until its launching transcript has been read. The title bar keeps its existing session tabs. Sources stays available from the popup without a separate footer warning. The modal shows the recorded child lane and only offers further drill-down where a spawning link is verified.
+
+The regular executable passed the updated R1E and R1F replays. The R1F replay covers Settings keyboard navigation and dismissal, popup-to-Sources focus, the unified child modal, nested Escape and focus restoration, and opening a child as a full session. [Check output](checks.txt)
+
+[Settings popup](settings-popup-dark.png) · [Child modal](child-modal-dark.png) · [Nested child modal](child-modal-nested-dark.png)
+
+### Refactoring UI check
+
+| Diagnostic | Result | Reason |
+| --- | --- | --- |
+| Blur test | Pass | A blurred dark capture still distinguishes the selected row, period groups, and footer. |
+| Grayscale | Pass | The selected fill and marker, group captions, and breadcrumb hierarchy remain distinct in the grayscale review. |
+| White space | Pass | The 16 px group gap and 24 px section gap distinguish groups from the 4 px row rhythm. |
+| Labels vs values | Pass | Muted uppercase captions and the neutral Settings icon sit below regular-weight primary titles in the visual hierarchy. |
+| Spacing scale | Pass | The list and modal use the shared 4, 8, 16, and 24 px spacing tokens, with the existing 38 px R1U row height and 28 px controls. |
+| Text width | Pass | Session titles share one line with the badge and status, and overflow truncates with an ellipsis. |
+| Contrast | Pass | Muted text meets 4.5:1 on wide canvas, narrow drawer, and elevated surface in all three themes. |
+| Depth | Pass | Rows stay flat, selection uses one fill, and only the popup and modal use an elevated surface. |
+
+Score **10/10** (8/8 × 10).
+
+| Muted text contrast | Wide sidebar canvas | Narrow drawer panel | Elevated surface |
+| --- | --- | --- | --- |
+| Dark | 7.94:1 | 7.19:1 | 6.38:1 |
+| Light | 5.78:1 | 6.09:1 | 5.53:1 |
+| High contrast | 15.46:1 | 14.49:1 | 13.32:1 |
+
 ## Result by item
 
 | Item | Result | Review and verification |
@@ -39,14 +75,14 @@ The left side is the approved R1U capture or the equivalent R1U scene state. The
 | Agent map | [PNG](compare-agent-map-dark-wide.png) | [PNG](compare-agent-map-light-wide.png) | [PNG](compare-agent-map-high-contrast-wide.png) | [PNG](compare-agent-map-dark-narrow.png) |
 | Usage | [PNG](compare-usage-dark-wide.png) | [PNG](compare-usage-light-wide.png) | [PNG](compare-usage-high-contrast-wide.png) | [PNG](compare-usage-dark-narrow.png) |
 
-- **Shared shell and sidebar.** Both sides use the R1U 44 pt title bar, 242 pt wide sidebar, pane spacing, rounded surfaces, agent glyphs, and theme typography. R1F adds the Private display eye and the Usage action in the status bar. Actual catalog data changes tab counts, truncation, selection, badges and activity glyphs. Profile, provider and warning filters, Live/Today/Earlier headings, nested rows, Open parent controls, source coverage and footer routes make the regular sidebar denser. The narrow drawer shows those same controls in its scrollable body. Recorded paths are abbreviated in visible status and folder labels.
+- **Shared shell and sidebar.** Both sides use the R1U 44 pt title bar, 242 pt wide sidebar, pane spacing, rounded surfaces, agent glyphs, and theme typography. R1F adds the Private display eye and the Usage action in the status bar. Actual catalog data changes tab counts, truncation, selection, badges and activity glyphs. R1F adds profile, provider and warning filters, Live/Today/Earlier captions, and a single Settings icon. The list shows top-level sessions and the transcript exposes linked child sessions. The narrow drawer keeps the same list and footer. Recorded paths are abbreviated in visible status and folder labels.
 - **Chat.** The real run has a shorter prompt and reply, recorded tool groups and a failed check. R1U shows a scripted reasoning duration, a longer Markdown explanation and a Rust code block. Those different records change content height and whitespace. R1E context and check evidence adds a header row that wraps on narrow windows. Navigation focuses the session heading and draws the visible focus ring. The composer’s read-only label, observed model and disabled actions replace the design scene’s fictional editable prompt, mode and model.
 - **Files Changed and Terminal.** Both use the R1U split-pane chrome, tab icons, file header and line treatment. R1F renders one recorded edit with a hunk header, recorded change counts and an evidence action. The reference has three files, longer context and complete source lines. Narrow R1F opens the file pane directly and focuses its tab. Terminal renders recorded commands and opens eligible output on demand, so the reference’s longer illustrative output and status content have different height and color. [Terminal comparison](compare-terminal-dark-wide.png)
 - **Agent map.** The R1U scene shows a compact popover over chat. R1F retains the R1C navigable view on the shared pane and card, with room for recorded parentage, profiles, models, provenance and warning text. This moves the map to the reading column and replaces the fixture’s Close action with Back to chat. Its observed rows and evidence states change list height and status colors.
 - **Usage.** The reference has one profile, three sample meters and a full-width Back action. R1F retains the R1D scope controls, both provider summaries, daily chart, available data table and model breakdown. Missing eligible quota samples show unavailable reasons. The Codex context warning uses its semantic color and text, and the provider summaries stack on narrow windows.
-- **Welcome and custom folder.** A centered R1U card fills the empty main pane before approval. Source badges, estimates, the approval accent, alternative actions and path inputs occupy space that the reference uses for transcript, composer and status. The empty sidebar shows source availability. [Custom folder comparison](compare-custom-folder-dark-wide.png)
-- **All projects and search.** Both use the R1U card or popover width and shared session rows. One recorded project and a shorter result list leave more whitespace. Search has a filled entry field and opens before a session is selected in this replay. The All projects sidebar includes the real scope and evidence controls above and below the rows. [All projects comparison](compare-projects-dark-wide.png) · [Search comparison](compare-search-dark-wide.png)
-- **R1E reference views.** The new chrome carries over Accounts and Timeline behavior and replaces the earlier wide text toolbar controls. Settings inserts Approved folders above Signals, so fewer signal fields fit in its first viewport. Accounts abbreviates saved folder paths while retaining the scoped account actions. Timeline adds the R1U breadcrumb and status chrome around the same evidence and signal filters. The breadcrumb omits the old model and effort chips. The regular app shows observed model and effort in the Chat composer and keeps provenance in Agent map and Usage. [Settings](compare-settings-dark-wide.png) · [Accounts](compare-accounts-dark-wide.png) · [Timeline](compare-timeline-dark-wide.png)
+- **Welcome and custom folder.** A centered R1U card fills the empty main pane before approval. Source badges, estimates, the approval accent, alternative actions and path inputs occupy space that the reference uses for transcript, composer and status. The empty sidebar shows its session state. Source coverage is available from the Settings popup. [Custom folder comparison](compare-custom-folder-dark-wide.png)
+- **All projects and search.** Both use the R1U card or popover width and shared session rows. One recorded project and a shorter result list leave more whitespace. Search has a filled entry field and opens before a session is selected in this replay. The All projects sidebar includes scope filters above the rows and the Settings icon below. [All projects comparison](compare-projects-dark-wide.png) · [Search comparison](compare-search-dark-wide.png)
+- **R1E reference views.** The new chrome carries over Accounts and Timeline behavior and replaces the earlier wide text toolbar controls. Settings shows Approved folders and Sources above Signals, so fewer signal fields fit in its first viewport. Accounts abbreviates saved folder paths while retaining the scoped account actions. Timeline adds the R1U breadcrumb and status chrome around the same evidence and signal filters. The breadcrumb omits the old model and effort chips. The regular app shows observed model and effort in the Chat composer and keeps provenance in Agent map and Usage. [Settings](compare-settings-dark-wide.png) · [Accounts](compare-accounts-dark-wide.png) · [Timeline](compare-timeline-dark-wide.png)
 
 ## Verification
 

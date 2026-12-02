@@ -6,15 +6,19 @@ use agent_lens_runtime::observation::session::{
 };
 use agent_lens_runtime::observation::{Kind, Lifecycle, Role, SourceKey, ToolDetails};
 use agent_lens_runtime::signals::{ChecksOutcome, ChecksSignal, LoopSignal, LoopState};
+use agent_lens_ui::chrome::{SessionItemProps, sidebar_session_item};
 use agent_lens_ui::components::{
-    agent_row, assistant_row, badge, button, caption, disclosure_row, label, list_row, tool_row,
-    user_row,
+    AgentState, SessionActivity, agent_row, assistant_row, badge, button, caption, disclosure_row,
+    label, list_row, tool_row, user_row,
 };
 use agent_lens_ui::tokens::Tokens;
 use rune::{El, Tx, col, el, row};
 
 use super::super::inspection::{self, accounts};
-use super::super::projects::shared::{Action, Detail, Page, Projection, stable_key};
+use super::super::projects::{
+    lane_title,
+    shared::{Action, Detail, Page, Projection, brand, stable_key},
+};
 use super::{Workspace, row_key};
 
 const MESSAGE_BYTES: usize = 8192;
@@ -328,6 +332,12 @@ pub(super) struct AgentLinks<'a> {
     pending: BTreeSet<&'a RowId>,
 }
 
+impl AgentLinks<'_> {
+    pub(super) fn at_spawn(&self, id: &RowId) -> bool {
+        self.verified.contains_key(id) || self.pending.contains(id)
+    }
+}
+
 pub(super) fn agent_links<'a>(projection: &'a Projection, visible: &[RowId]) -> AgentLinks<'a> {
     let mut links = AgentLinks::default();
     let visible = visible.iter().collect::<BTreeSet<_>>();
@@ -455,23 +465,56 @@ pub(super) fn view_row(state: &Workspace, t: Tokens, row: &Row, links: &AgentLin
                 matches!(state.detail.as_ref(), Some(Detail::Agent(lane)) if lane == child);
             let trigger = stable_key("r1c-linked-agent", &(&row.id, child));
             let (label, chip) = inspection::lane_status(&state.projection.snapshot, child);
-            let link = match chip {
-                Some(status) => agent_row(t, &trigger, &display, "Verified launch", status),
-                None => list_row(
+            let chat = state.page == Page::Chat;
+            let link = if chat {
+                let title = lane_title(state, child);
+                sidebar_session_item(
                     t,
-                    &trigger,
-                    &display,
-                    &format!("Verified launch · {label}"),
-                    false,
-                ),
-            }
-            .expanded(expanded);
+                    SessionItemProps {
+                        key: &trigger,
+                        title: &title,
+                        description: label,
+                        brand: brand(child.session.provider),
+                        activity: match chip {
+                            Some(AgentState::Working) => SessionActivity::Running,
+                            Some(AgentState::Waiting) => SessionActivity::Waiting,
+                            _ if label == "Failed" => SessionActivity::Waiting,
+                            Some(AgentState::Done | AgentState::Stopped) => {
+                                SessionActivity::Finished
+                            }
+                            _ => SessionActivity::Idle,
+                        },
+                        selected: false,
+                        tab: false,
+                    },
+                    true,
+                )
+                .has_popup(rune::HasPopup::Dialog)
+                .help(format!("Open {title} transcript"))
+            } else {
+                match chip {
+                    Some(status) => agent_row(t, &trigger, &display, "Verified launch", status),
+                    None => list_row(
+                        t,
+                        &trigger,
+                        &display,
+                        &format!("Verified launch · {label}"),
+                        false,
+                    ),
+                }
+                .expanded(expanded)
+            };
             item = item.child(if state.display.private {
                 link.disabled(true)
                     .description("Private display hides transcript links.")
             } else {
                 link.on_press_tx(move |state: &mut Workspace, tx| {
-                    state.act(Action::OpenAgent(id.clone(), trigger.clone()), tx);
+                    let action = if chat {
+                        Action::OpenChildTranscript(id.clone(), trigger.clone())
+                    } else {
+                        Action::OpenAgent(id.clone(), trigger.clone())
+                    };
+                    state.act(action, tx);
                 })
             });
         }

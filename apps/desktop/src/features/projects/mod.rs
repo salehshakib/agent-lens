@@ -8,14 +8,16 @@ use std::path::Path;
 use std::time::SystemTime;
 
 use agent_lens_runtime::observation::session::{AncestryIssue, LaneId};
-use agent_lens_runtime::observation::{Coverage, RootKind, SessionKey, SourceClass, SourceState};
-use agent_lens_ui::chrome::{SessionItemProps, session_item, sidebar_nav, sidebar_section_heading};
-use agent_lens_ui::components::{
-    AgentBrand, AgentState, Notice, SessionActivity, button, caption, heading, notice,
+use agent_lens_runtime::observation::{Coverage, SessionKey, SourceClass, SourceState};
+use agent_lens_ui::chrome::{
+    SessionItemProps, session_item, sidebar_nav, sidebar_section_heading, sidebar_session_item,
 };
-use agent_lens_ui::icons::{FIND, HOME, NEW};
+use agent_lens_ui::components::{
+    AgentBrand, AgentState, Notice, SessionActivity, button, caption, heading, icon_button, notice,
+};
+use agent_lens_ui::icons::{FIND, HOME, NEW, SETTINGS};
 use agent_lens_ui::tokens::Tokens;
-use rune::{Color, Cx, El, ScrollSpec, col, row, text, text_input};
+use rune::{Color, Cx, El, HasPopup, ScrollSpec, col, row, text, text_input};
 
 use self::shared::{
     Action, Display, Page, Projection, brand, provider, stable_key, transcript_source,
@@ -29,6 +31,8 @@ use sidebar_catalog::{
 
 pub(crate) const EARLIER_PAGE: usize = 25;
 pub(crate) const SCROLL: &str = "r1c-project-scroll";
+pub(crate) const SETTINGS_TRIGGER: &str = "r1e-project-settings";
+pub(crate) const SOURCES_HEADING: &str = "r1f-settings-sources-heading";
 pub(crate) const LOAD_OLDER: &str = "r1c-project-load-older";
 
 pub(crate) fn lane_parents(projection: &Projection) -> BTreeMap<LaneId, LaneId> {
@@ -128,7 +132,7 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
         .iter()
         .filter_map(|entry| {
             let lane = LaneId::root(entry.key.clone());
-            (visible.contains(&entry.key) && !tree.root_is_nested(&lane, &visible))
+            (visible.contains(&entry.key) && !tree.parents.contains_key(&lane))
                 .then_some((entry, lane))
         })
         .collect::<Vec<_>>();
@@ -151,6 +155,7 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
     }
     let has_more = earlier > state.earlier_limit;
 
+    let list_inset = t.gap;
     let mut scroll = col()
         .key(SCROLL)
         .grow(1.0)
@@ -158,30 +163,44 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
         .w_full()
         .scroll(ScrollSpec::default())
         .scroll_anchor()
-        .gap(t.gap)
-        .child(sidebar_section_heading(t, "SESSIONS"));
+        .gap(t.space_lg);
 
     if periods.is_empty() {
-        let (status, title, reason) = if projection.loading {
+        let (role, title, reason) = if projection.loading {
             (
-                Notice::Loading,
+                "status",
                 "Looking for sessions",
                 "Scanning the configured observation sources.",
             )
         } else if state.profiles.profiles.is_empty() {
             (
-                Notice::Empty,
+                "group",
                 "No approved sources",
                 "Approve Claude Code or Codex history folders to view sessions.",
             )
         } else {
             (
-                Notice::Empty,
+                "group",
                 "No sessions found",
-                "Change the filters or check source coverage.",
+                "Change the filters or check Sources in Settings.",
             )
         };
-        scroll = scroll.child(notice(t, status, title, reason));
+        scroll = scroll.child(
+            col()
+                .w_full()
+                .px(list_inset)
+                .gap(t.compact)
+                .role(role)
+                .label(title)
+                .description(reason)
+                .child(
+                    text(title)
+                        .font(t.ui_font(t.body, 400.0))
+                        .color(t.text)
+                        .truncate(),
+                )
+                .child(caption(t, reason).truncate().help(reason)),
+        );
     }
 
     let rows = SessionRows {
@@ -189,7 +208,6 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
         tokens: t,
         tree: &tree,
         directly_live: &live,
-        visible: &visible,
     };
 
     for period in Period::ALL {
@@ -201,47 +219,61 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
                 .key(period.label())
                 .role("list")
                 .label(period.label())
-                .gap(3.0)
+                .gap(t.compact)
                 .w_full()
                 .child(
-                    text(period.label())
-                        .font(t.ui_font(11.0, 500.0))
-                        .color(t.muted)
-                        .role("heading")
-                        .level(3)
-                        .px(t.padding),
+                    sidebar_section_heading(t, &period.label().to_uppercase())
+                        .px(list_inset)
+                        .pb(0.0)
+                        .level(3),
                 )
-                .children(lanes.iter().map(|lane| rows.subtree(lane))),
+                .children(
+                    lanes
+                        .iter()
+                        .map(|lane| rows.one_line_row(lane, lane, 0, "r1c-project-session")),
+                ),
         );
     }
 
-    if has_more {
-        scroll = scroll
-            .child(
-                button(t, LOAD_OLDER, "Load older")
-                    .description(format!(
-                        "{} earlier sessions remaining",
-                        earlier - state.earlier_limit
-                    ))
-                    .on_press_tx(|state: &mut Workspace, tx| {
-                        state.act(Action::LoadOlderSessions, tx)
-                    }),
-            )
-            .on_at_bottom_if(move |state: &mut Workspace, bottom| {
-                if bottom && state.earlier_limit < earlier {
-                    state.earlier_limit = state.earlier_limit.saturating_add(EARLIER_PAGE);
-                    return true;
-                }
-                false
-            });
-    } else if earlier > EARLIER_PAGE {
-        scroll = scroll.child(
-            button(t, LOAD_OLDER, "Load older")
-                .aria_disabled(true)
-                .description("All earlier sessions are shown"),
-        );
+    if has_more || earlier > EARLIER_PAGE {
+        let load_older = caption(t, "Load older")
+            .key(LOAD_OLDER)
+            .role("button")
+            .label("Load older")
+            .w_full()
+            .h(t.control_height)
+            .px(list_inset)
+            .truncate();
+        if has_more {
+            scroll = scroll
+                .child(
+                    load_older
+                        .focusable(true)
+                        .press_on_return()
+                        .focus_ring(t.focus_width, -t.focus_width, t.focus)
+                        .description(format!(
+                            "{} earlier sessions remaining",
+                            earlier - state.earlier_limit
+                        ))
+                        .on_press_tx(|state: &mut Workspace, tx| {
+                            state.act(Action::LoadOlderSessions, tx)
+                        }),
+                )
+                .on_at_bottom_if(move |state: &mut Workspace, bottom| {
+                    if bottom && state.earlier_limit < earlier {
+                        state.earlier_limit = state.earlier_limit.saturating_add(EARLIER_PAGE);
+                        return true;
+                    }
+                    false
+                });
+        } else {
+            scroll = scroll.child(
+                load_older
+                    .aria_disabled(true)
+                    .description("All earlier sessions are shown"),
+            );
+        }
     }
-    scroll = scroll.child(coverage(state, t));
 
     let nav_links = col()
         .w_full()
@@ -280,10 +312,15 @@ pub(crate) fn sidebar(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens, nar
         .h_full()
         .min_h(0.0)
         .min_w(0.0)
-        .gap(t.gap)
+        .gap(t.section)
         .pt(t.compact)
-        .child(nav_links)
-        .child(filters(state, t))
+        .child(
+            col()
+                .w_full()
+                .gap(t.gap)
+                .child(nav_links)
+                .child(filters(state, t)),
+        )
         .child(scroll)
         .child(footer_nav(state, t))
 }
@@ -366,7 +403,6 @@ pub(crate) fn all_projects_page(state: &Workspace, t: Tokens) -> El {
         tokens: t,
         tree: &tree,
         directly_live: &live,
-        visible: &visible,
     };
     for (path, lanes) in projects {
         let title = project_title(state.display, path);
@@ -444,7 +480,6 @@ pub(crate) fn search_popover_body(state: &Workspace, t: Tokens) -> El {
         tokens: t,
         tree: &tree,
         directly_live: &live,
-        visible: &visible,
     };
 
     let mut matches: Vec<_> = projection
@@ -574,66 +609,16 @@ fn filters(state: &Workspace, t: Tokens) -> El {
 }
 
 fn footer_nav(state: &Workspace, t: Tokens) -> El {
-    col()
-        .w_full()
-        .gap(2.0)
-        .px(t.compact)
-        .pb(t.compact)
-        .child(
-            row()
-                .w_full()
-                .gap(2.0)
-                .child(
-                    rail_action(
-                        t,
-                        "r1c-project-usage",
-                        "Usage",
-                        state.page == Page::Usage,
-                        Action::OpenView(Page::Usage),
-                    )
-                    .grow(1.0)
-                    .min_w(0.0),
-                )
-                .child(
-                    rail_action(
-                        t,
-                        "r1c-project-tasks",
-                        "Tasks",
-                        state.page == Page::Background,
-                        Action::OpenView(Page::Background),
-                    )
-                    .description("Background tasks")
-                    .grow(1.0)
-                    .min_w(0.0),
-                ),
-        )
-        .child(
-            row()
-                .w_full()
-                .gap(2.0)
-                .child(
-                    rail_action(
-                        t,
-                        "r1e-project-accounts",
-                        "Accounts",
-                        state.page == Page::Accounts,
-                        Action::OpenView(Page::Accounts),
-                    )
-                    .grow(1.0)
-                    .min_w(0.0),
-                )
-                .child(
-                    rail_action(
-                        t,
-                        "r1e-project-settings",
-                        "Settings",
-                        state.page == Page::Settings,
-                        Action::OpenView(Page::Settings),
-                    )
-                    .grow(1.0)
-                    .min_w(0.0),
-                ),
-        )
+    row().w_full().px(t.gap).pb(t.compact).child(
+        icon_button(t, SETTINGS_TRIGGER, "Settings", &SETTINGS)
+            .help("Settings")
+            .has_popup(HasPopup::Dialog)
+            .controls("r1f-settings-popup")
+            .expanded(state.settings_popup)
+            .on_press_tx(|state: &mut Workspace, tx| {
+                state.act(Action::ToggleSettingsPopup, tx);
+            }),
+    )
 }
 
 fn project_title(display: Display, project: Option<&Path>) -> &str {
@@ -644,6 +629,15 @@ fn project_title(display: Display, project: Option<&Path>) -> &str {
         .map(|path| path.file_name().unwrap_or(path.as_os_str()))
         .and_then(|name| name.to_str())
         .unwrap_or("Project unrecorded")
+}
+
+pub(crate) fn lane_title(state: &Workspace, lane: &LaneId) -> String {
+    let entry = state
+        .projection
+        .catalog
+        .iter()
+        .find(|entry| entry.key == lane.session);
+    lane_display_title(state, lane, entry)
 }
 
 fn lane_display_title(
@@ -696,48 +690,9 @@ struct SessionRows<'a> {
     tokens: Tokens,
     tree: &'a LaneTree<'a>,
     directly_live: &'a BTreeSet<LaneId>,
-    visible: &'a BTreeSet<&'a agent_lens_runtime::observation::SessionKey>,
 }
 
 impl SessionRows<'_> {
-    fn subtree(&self, root: &LaneId) -> El {
-        let t = self.tokens;
-        let mut block = col().w_full().gap(2.0);
-        let mut visited = BTreeSet::new();
-        let mut stack = vec![(root, 0usize)];
-        while let Some((lane, depth)) = stack.pop() {
-            if !visited.insert(lane) {
-                continue;
-            }
-            if depth != 0 && !self.visible.contains(&lane.session) {
-                continue;
-            }
-            let indent = depth.min(3) as f32 * t.gap;
-            block = block.child(
-                col()
-                    .w_full()
-                    .pl(indent)
-                    .child(self.item(lane, root, depth)),
-            );
-            if let Some(pending) = self.tree.pending.get(lane) {
-                block = block.children(pending.iter().map(|spawn| {
-                    caption(t, "Child transcript unavailable · Source not found")
-                        .key(stable_key("r1c-project-pending", *spawn))
-                        .pl(indent + t.gap)
-                }));
-            }
-            if lane.agent.is_none()
-                && let Some(unresolved) = self.tree.unresolved.get(&lane.session)
-            {
-                stack.extend(unresolved.iter().rev().map(|lane| (lane, depth + 1)));
-            }
-            if let Some(children) = self.tree.children.get(lane) {
-                stack.extend(children.iter().rev().map(|lane| (lane, depth + 1)));
-            }
-        }
-        block
-    }
-
     fn describe(
         &self,
         lane: &LaneId,
@@ -818,18 +773,20 @@ impl SessionRows<'_> {
         if display.private {
             description.push_str(" · Transcript links are hidden in Private display");
         }
-        let row_item = session_item(
-            t,
-            SessionItemProps {
-                key: &key,
-                title: &title,
-                description: &description,
-                brand: brand(lane.session.provider),
-                activity,
-                selected,
-                tab: false,
-            },
-        );
+        let props = SessionItemProps {
+            key: &key,
+            title: &title,
+            description: &description,
+            brand: brand(lane.session.provider),
+            activity,
+            selected,
+            tab: false,
+        };
+        let row_item = if key_prefix == "r1c-project-session" {
+            sidebar_session_item(t, props, depth > 0)
+        } else {
+            session_item(t, props)
+        };
         if display.private {
             row_item.disabled(true)
         } else {
@@ -838,24 +795,6 @@ impl SessionRows<'_> {
                 state.act(Action::OpenLane(lane.clone()), tx);
             })
         }
-    }
-
-    fn item(&self, lane: &LaneId, root: &LaneId, depth: usize) -> El {
-        let t = self.tokens;
-        let row_item = self.one_line_row(lane, root, depth, "r1c-project-session");
-        let parent_key = stable_key("r1e-sidebar-open-parent", lane);
-        let parent_action = (!self.state.display.private)
-            .then(|| accounts::open_parent_button(self.state, t, lane, &parent_key))
-            .flatten()
-            .map(|control| control.fill(Color::TRANSPARENT));
-        let Some(parent_btn) = parent_action else {
-            return row_item;
-        };
-        col()
-            .w_full()
-            .gap(2.0)
-            .child(row_item)
-            .child(row().w_full().pl(t.padding).child(parent_btn))
     }
 }
 
@@ -881,37 +820,13 @@ fn ancestry_reason(issue: AncestryIssue) -> &'static str {
     }
 }
 
-fn coverage(state: &Workspace, t: Tokens) -> El {
-    let mut block = col()
-        .key("r1c-project-coverage")
-        .role("group")
-        .label("Source coverage")
-        .w_full()
-        .px(t.gap)
-        .gap(2.0)
-        .child(caption(t, "Source coverage").role("heading").level(3));
-    let sources = state
-        .projection
-        .coverage
-        .iter()
-        .filter(|item| {
-            state
-                .profile
-                .as_ref()
-                .is_none_or(|profile| match (profile, &item.scope) {
-                    (RootKind::Observation(_), RootKind::Observation(_)) => true,
-                    _ => profile == &item.scope,
-                })
-                && state
-                    .provider
-                    .is_none_or(|provider| provider == item.provider)
-        })
-        .collect::<Vec<_>>();
-    if sources.is_empty() {
-        return block.child(caption(t, "No source coverage for these filters"));
+pub(crate) fn source_coverage(state: &Workspace, t: Tokens) -> El {
+    let mut block = col().w_full().gap(t.compact);
+    if state.projection.coverage.is_empty() {
+        return block.child(caption(t, "No source coverage recorded"));
     }
     let mut occurrences = BTreeMap::new();
-    for item in sources {
+    for item in &state.projection.coverage {
         let scope = (item.provider, &item.scope, item.class);
         let occurrence = occurrences.entry(scope).or_insert(0u32);
         let key = stable_key("r1c-project-coverage", &(scope, *occurrence));

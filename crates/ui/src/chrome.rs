@@ -19,6 +19,37 @@ pub struct SessionItemProps<'a> {
 }
 
 pub fn session_item(t: Tokens, props: SessionItemProps<'_>) -> El {
+    render_session_item(t, props, None)
+}
+
+pub fn sidebar_session_item(t: Tokens, props: SessionItemProps<'_>, child: bool) -> El {
+    render_session_item(t, props, Some(child))
+}
+
+fn render_session_item(t: Tokens, props: SessionItemProps<'_>, sidebar_child: Option<bool>) -> El {
+    let fill = if props.selected {
+        t.surface
+    } else {
+        Color::TRANSPARENT
+    };
+    let (weight, title_color, hover_fill, activity_tokens) = match sidebar_child {
+        Some(child) => (
+            400.0,
+            if child { t.muted } else { t.text },
+            fill,
+            Tokens {
+                working: t.muted,
+                text: t.muted,
+                ..t
+            },
+        ),
+        None => (
+            if props.selected { 600.0 } else { 450.0 },
+            if props.selected { t.text } else { t.muted },
+            t.selected,
+            t,
+        ),
+    };
     let mut item = row()
         .key(props.key)
         .role(if props.tab { "tab" } else { "button" })
@@ -34,22 +65,18 @@ pub fn session_item(t: Tokens, props: SessionItemProps<'_>) -> El {
         .py(t.compact)
         .min_w(0.0)
         .radius(t.radius)
-        .hover_fill(t.selected)
-        .fill(if props.selected {
-            t.surface
-        } else {
-            Color::TRANSPARENT
-        })
+        .hover_fill(hover_fill)
+        .fill(fill)
         .child(agent_badge(t, props.brand))
         .child(
             text(props.title)
-                .font(t.ui_font(t.body, if props.selected { 600.0 } else { 450.0 }))
-                .color(if props.selected { t.text } else { t.muted })
+                .font(t.ui_font(t.body, weight))
+                .color(title_color)
                 .grow(1.0)
                 .min_w(0.0)
                 .truncate(),
         )
-        .child(activity_icon(t, props.activity))
+        .child(activity_icon(activity_tokens, props.activity))
         .children((props.selected && !props.tab).then(|| {
             el().key("selected-session-marker")
                 .pin(Some(0.0), Some(8.0), None, Some(8.0))
@@ -64,7 +91,14 @@ pub fn session_item(t: Tokens, props: SessionItemProps<'_>) -> El {
     if props.tab {
         item.w(164.0).min_h(t.control_height).shrink()
     } else {
-        item.w_full().h(38.0).px(t.padding).radius(9.0)
+        item.w_full()
+            .h(t.session_row_height)
+            .px(if sidebar_child.is_some() {
+                t.gap
+            } else {
+                t.padding
+            })
+            .radius(9.0)
     }
 }
 

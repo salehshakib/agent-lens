@@ -3,7 +3,7 @@ param(
     [ValidateSet('Replay', 'Capture')]
     [string]$Mode = 'Replay',
     [string]$OutDir = 'docs/evidence/r1f',
-    [string]$Filter = '*'
+    [string[]]$Filter = @('*')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -106,6 +106,23 @@ $chatTab = ReadKey $initial 'r1f-tab-*' 'Fix export flow'
 $chat = @((Tap 0.2 $session))
 $narrowChat = @((Tap 0.2 'r1c-projects'), (Tap 0.7 $session))
 
+$menu = @((Tap 0.2 'r1e-project-settings'))
+$sources = $menu + (Tap 0.65 'r1f-popup-sources')
+
+function Child-Path {
+    $main = View 'main-child-link' $catalog $chat
+    $subLink = ReadKey $main 'r1c-linked-agent-*' 'sub-1'
+    $childEvents = $chat + (Tap 0.85 $subLink)
+    $childView = View 'first-child-link' $catalog $childEvents
+    $nestedLink = ReadKey $childView 'r1c-linked-agent-*' 'sub-2'
+    return @{
+        Child = $childEvents
+        Nested = ($childEvents + (Tap 1.45 $nestedLink))
+        SubLink = $subLink
+        NestedLink = $nestedLink
+    }
+}
+
 if ($Mode -eq 'Replay') {
     $first = View 'first-run' $welcome
     Check ((Has $first 'r1f-welcome-card') -and (HasText $first 'Claude Code About 2 sessions') -and
@@ -152,7 +169,7 @@ if ($Mode -eq 'Replay') {
     Check ((HasText $customAdded 'Fix export flow') -and !(HasText $customAdded 'Codex session') -and
         !(Has $customAdded 'r1f-welcome-card')) 'a custom approval observes only its selected provider history'
 
-    $settings = @((Tap 0.2 'r1e-project-settings'))
+    $settings = @((Tap 0.2 'r1e-project-settings'), (Tap 0.55 'r1f-popup-settings'))
     $customSettings = View 'custom-settings' $custom $settings
     $remove = ReadKey $customSettings 'r1f-remove-folder-*' 'Remove'
     Check ((Has $customSettings 'r1f-settings-approved-folders') -and (HasText $customSettings 'Fix export flow')) (
@@ -214,6 +231,32 @@ if ($Mode -eq 'Replay') {
     $backToChat = View 'files-narrow-return' $catalog ($narrowFiles + (Tap 1.8 'r1f-review-switch')) '420x760'
     Check ((Has $backToChat 'r1c-chat-scroll') -and !(Has $backToChat 'r1f-workspace-view') -and
         (Focused $backToChat 'r1f-split')) 'narrow pane switch returns to the selected chat with focus restored'
+    $links = @($transcript.elements | Where-Object { $_.key -like 'r1c-project-session-*' })
+    Check ($links.Count -eq 2 -and !(@($links.label) -contains 'Codex session')) 'sidebar shows only the two top-level sessions after the approved transcripts are projected'
+    $popup = View 'footer-settings-popup' $catalog $menu
+    Check ((Has $popup 'r1f-settings-popup') -and (Focused $popup 'r1c-project-usage') -and
+        (Has $popup 'r1c-project-tasks') -and (Has $popup 'r1e-project-accounts') -and
+        (Has $popup 'r1f-popup-settings') -and (Has $popup 'r1f-popup-sources')) 'Settings popup lists all five routes and focuses its first item'
+    $keyboardMenu = View 'footer-settings-keyboard' $catalog ($menu + (Key 0.65 'Tab'))
+    Check (Focused $keyboardMenu 'r1c-project-tasks') 'Tab moves to the next Settings popup route'
+    $dismiss = View 'footer-settings-escape' $catalog ($menu + (Key 0.65 'Escape'))
+    Check (!(Has $dismiss 'r1f-settings-popup') -and (Focused $dismiss 'r1e-project-settings')) 'Escape dismisses the Settings popup and restores button focus'
+    $outside = View 'footer-settings-outside' $catalog ($menu + @{ t = 0.65; type = 'click'; x = 1100; y = 540 })
+    Check (!(Has $outside 'r1f-settings-popup') -and (Focused $outside 'r1e-project-settings')) 'clicking outside the Settings popup restores button focus'
+    $sourceView = View 'footer-sources' $catalog $sources
+    Check ((Focused $sourceView 'r1f-settings-sources-heading') -and (HasText $sourceView 'Presence*Missing')) 'Sources opens the existing coverage section'
+    $path = Child-Path
+    $preview = View 'child-transcript' $catalog $path.Child
+    Check ((Has $preview 'r1f-child-modal') -and (Has $preview 'r1c-chat-scroll') -and (HasText $preview 'Inspect exports')) 'child link opens the recorded transcript over the main chat'
+    $deep = View 'nested-child-transcript' $catalog $path.Nested
+    Check ((Has $deep 'r1f-child-ancestor-1') -and (HasText $deep 'The retry preserves the attachment.')) 'nested child opens in the same modal with its breadcrumb and transcript'
+    $childBack = View 'child-modal-escape' $catalog ($path.Nested + (Key 2.05 'Escape'))
+    Check ((Has $childBack 'r1f-child-modal') -and (Focused $childBack $path.NestedLink)) 'Escape steps back one modal level and restores the nested link focus'
+    $childClosed = View 'child-modal-close' $catalog ($path.Nested + (Key 2.05 'Escape') + (Key 2.55 'Escape'))
+    Check (!(Has $childClosed 'r1f-child-modal') -and (Focused $childClosed $path.SubLink)) 'Escape closes the first level and restores the spawning link focus'
+    $childFull = View 'child-full-session' $catalog ($path.Nested + (Tap 2.05 'r1f-child-full'))
+    Check (!(Has $childFull 'r1f-child-modal') -and (Has $childFull 'r1e-header-open-parent') -and
+        (HasText $childFull 'The retry preserves the attachment.')) 'Open as full session promotes the current child with parent navigation'
     Write-Host 'PASS R1F regular executable fixture replay'
     exit 0
 }
@@ -271,12 +314,19 @@ function DesignReference(
     return $path
 }
 
+function Matches-Capture([string]$Name) {
+    foreach ($pattern in $Filter) {
+        if ($Name -like $pattern) { return $true }
+    }
+    return $false
+}
+
 function Capture(
     [string]$Name, [string]$Storage, [array]$Events, [string]$Size, [string]$Appearance,
     [string]$ExpectedKey, [string]$Reference, [string]$ReferenceLabel = 'R1U',
     [switch]$ApproveFixtureProject
 ) {
-    if ($Name -notlike $Filter) { return }
+    if (!(Matches-Capture $Name)) { return }
     $snap = if ($Name -eq 'chat-dark-wide') { Join-Path $OutDir 'app-dark.png' } else { Join-Path $work "$Name.png" }
     $tree = View $Name $Storage $Events $Size $Appearance $snap -ApproveFixtureProject:$ApproveFixtureProject
     Check ((Has $tree $ExpectedKey) -and (Test-Path -LiteralPath $snap -PathType Leaf)) "capture $Name has $ExpectedKey"
@@ -311,7 +361,7 @@ foreach ($frame in $matrix) {
 
     Capture "welcome-$suffix" $welcome @() $size $appearance 'r1f-welcome-card' $chatReference 'R1U chat shell'
     $openReference = $chatReference
-    if ($layout -eq 'narrow' -and "sidebar-open-$suffix" -like $Filter) {
+    if ($layout -eq 'narrow' -and (Matches-Capture "sidebar-open-$suffix")) {
         $openReference = DesignReference "sidebar-open-$suffix" 'rune-chat' $size $appearance @(
             (Tap 0.2 'design-projects-trigger')
         ) 'design-projects-drawer'
@@ -319,7 +369,7 @@ foreach ($frame in $matrix) {
     Capture "sidebar-open-$suffix" $catalog $sidebarOpen $size $appearance $sidebarKey $openReference
     $collapsedReference = if ($suffix -eq 'dark-wide') {
         Join-Path $references 'preview-chat-dark-wide-collapsed.png'
-    } elseif ($layout -eq 'wide' -and "sidebar-collapsed-$suffix" -like $Filter) {
+    } elseif ($layout -eq 'wide' -and (Matches-Capture "sidebar-collapsed-$suffix")) {
         DesignReference "sidebar-collapsed-$suffix" 'rune-chat' $size $appearance @(
             (Tap 0.2 'design-projects-trigger')
         ) 'design-sidebar' -ExpectAbsent
@@ -331,7 +381,7 @@ foreach ($frame in $matrix) {
     Capture "usage-$suffix" $catalog $usage $size $appearance 'r1d-usage' (Join-Path $references "rune-usage-$suffix.png")
 }
 
-if ('terminal-dark-wide' -like $Filter) {
+if (Matches-Capture 'terminal-dark-wide') {
     $terminalReference = DesignReference 'terminal-dark-wide' 'rune-changes' '1440x900' 'dark' @(
         (Tap 0.2 'design-workspace-terminal')
     ) 'design-terminal-output'
@@ -340,16 +390,29 @@ if ('terminal-dark-wide' -like $Filter) {
     )) '1440x900' 'dark' 'r1f-terminal-output' $terminalReference
 }
 Capture 'projects-dark-wide' $catalog @((Tap 0.2 'r1f-nav-home')) '1440x900' 'dark' 'r1f-all-projects' (Join-Path $references 'rune-projects-dark-wide.png')
-if ('search-dark-wide' -like $Filter) {
+if (Matches-Capture 'search-dark-wide') {
     $searchReference = DesignReference 'search-dark-wide' 'rune-chat' '1440x900' 'dark' @(
         (Tap 0.2 'design-search-trigger')
     ) 'design-session-search'
     Capture 'search-dark-wide' $catalog @((Tap 0.2 'r1f-search-trigger')) '1440x900' 'dark' 'r1f-search-popover' $searchReference
 }
-Capture 'settings-dark-wide' $catalog @((Tap 0.2 'r1e-project-settings')) '1440x900' 'dark' 'r1f-settings-approved-folders' 'docs/evidence/r1e/settings-dark.png' 'R1E Settings'
-Capture 'accounts-dark-wide' $catalog @((Tap 0.2 'r1e-project-accounts')) '1440x900' 'dark' 'r1e-accounts' 'docs/evidence/r1e/accounts-dark.png' 'R1E Accounts'
+Capture 'settings-dark-wide' $catalog $sources '1440x900' 'dark' 'r1f-settings-sources-heading' 'docs/evidence/r1e/settings-dark.png' 'R1E Settings'
+Capture 'accounts-dark-wide' $catalog ($menu + (Tap 0.65 'r1e-project-accounts')) '1440x900' 'dark' 'r1e-accounts' 'docs/evidence/r1e/accounts-dark.png' 'R1E Accounts'
 Capture 'custom-folder-dark-wide' $welcome @((Tap 0.2 'r1f-choose-folder')) '1440x900' 'dark' 'r1f-custom-folder-form' (Join-Path $references 'rune-chat-dark-wide.png') 'R1U chat shell'
 Capture 'timeline-dark-wide' $catalog ($chat + @(
     (Tap 0.8 'r1c-views'), (Tap 1.3 'r1c-view-timeline'), (Tap 1.8 'r1e-timeline-signals')
 )) '1440x900' 'dark' 'r1c-timeline-scroll' 'docs/evidence/r1e/timeline-signals-dark.png' 'R1E Timeline'
+function Capture-Standalone([string]$Name, [array]$Events, [string]$ExpectedKey) {
+    if (!(Matches-Capture $Name)) { return }
+    $snap = Join-Path $OutDir "$Name.png"
+    $tree = View $Name $catalog $Events '1440x900' 'dark' $snap
+    Check ((Has $tree $ExpectedKey) -and (Test-Path -LiteralPath $snap -PathType Leaf)) "capture $Name has $ExpectedKey"
+}
+
+Capture-Standalone 'settings-popup-dark' $menu 'r1f-settings-popup'
+if ((Matches-Capture 'child-modal-dark') -or (Matches-Capture 'child-modal-nested-dark')) {
+    $path = Child-Path
+    Capture-Standalone 'child-modal-dark' $path.Child 'r1f-child-modal'
+    Capture-Standalone 'child-modal-nested-dark' $path.Nested 'r1f-child-ancestor-1'
+}
 Write-Host 'PASS R1F regular executable comparison captures'

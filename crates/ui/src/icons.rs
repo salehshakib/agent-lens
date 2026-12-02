@@ -125,6 +125,23 @@ glyph!(
     r#"<path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>"#
 );
 
+glyph!(
+    USAGE,
+    r#"<path d="M2.5 2.5v11h11m-8-3v-3m3 3v-6m3 6V3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>"#
+);
+glyph!(
+    TASKS,
+    r#"<path d="m2 4 1 1 2-2m-3 5 1 1 2-2m-3 5 1 1 2-2m2-7h7M7 8h7m-7 4h7" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>"#
+);
+glyph!(
+    ACCOUNTS,
+    r#"<circle cx="8" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M2.5 13.5v-1a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v1z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>"#
+);
+glyph!(
+    SETTINGS,
+    r#"<path d="m6.5 2-.4 1.8-1 .6-1.8-.5-1.4 2.4 1.4 1.3v1l-1.4 1.2 1.4 2.4 1.8-.5 1 .6.4 1.7h3l.4-1.7 1-.6 1.8.5 1.4-2.4-1.4-1.2v-1l1.4-1.3-1.4-2.4-1.8.5-1-.6L9.5 2z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.25"/>"#
+);
+
 pub static LENS: Icon = Icon::svg(
     "agent-lens-mark",
     include_str!("../../../media/activity.svg"),
