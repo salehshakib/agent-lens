@@ -15,12 +15,16 @@ use agent_lens_runtime::usage::ledger::{ContextLevel, MetadataProvenance};
 use agent_lens_runtime::usage::refresh::now_unix_seconds;
 use agent_lens_storage::AccountState;
 use agent_lens_ui::components::{
-    Notice, badge, button, caption, card, heading, label, list_row, notice,
+    Notice, agent_badge, badge, button, caption, card, heading, label, list_row, notice, ui_label,
 };
 use agent_lens_ui::tokens::Tokens;
 use rune::{El, TextEdit, col, row, text_input};
 
-use super::super::projects::shared::{Action, Page, provider, stable_key};
+use super::super::projects::{
+    SOURCES_HEADING,
+    shared::{Action, Page, brand, provider, stable_key},
+    source_coverage,
+};
 use super::super::transcript::Workspace;
 use super::{action, disabled};
 
@@ -85,7 +89,7 @@ pub(crate) fn accounts_view(state: &Workspace, t: Tokens) -> El {
                 let home_text = if state.display.private {
                     "Hidden in Private display".to_owned()
                 } else {
-                    let short_home = compact_home_path(Path::new(full_home), full_home);
+                    let short_home = compact_home_path(full_home);
                     if profile.is_default_home {
                         format!("{short_home} · Default home")
                     } else {
@@ -233,10 +237,11 @@ pub(crate) fn accounts_view(state: &Workspace, t: Tokens) -> El {
         .child(body)
 }
 
-fn compact_home_path(path: &Path, full: &str) -> String {
-    if full.chars().count() <= 72 {
+pub(crate) fn compact_home_path(full: &str) -> String {
+    if full.chars().count() <= 48 {
         return full.to_owned();
     }
+    let path = Path::new(full);
     match (path.parent().and_then(Path::file_name), path.file_name()) {
         (Some(parent), Some(home)) => Path::new("…").join(parent).join(home).display().to_string(),
         _ => full.to_owned(),
@@ -306,8 +311,107 @@ fn add_profile_card(state: &Workspace, t: Tokens) -> El {
         t,
         "r1e-add-profile",
         "Add local profile",
-        "Approve an existing local provider home. Its sessions will appear after restarting Agent Lens.",
+        "Approve an existing local provider home. Its sessions begin observing immediately.",
         form,
+    )
+}
+
+fn approved_folders_card(state: &Workspace, t: Tokens) -> El {
+    let mut body = col().w_full().gap(t.gap);
+    if let Some(feedback) = &state.profile_feedback {
+        body = body.child(caption(t, state.display.content(feedback)).role("status"));
+    }
+    if state.profiles.profiles.is_empty() {
+        body = body
+            .child(notice(
+                t,
+                Notice::Empty,
+                "No approved folders",
+                "Approve a Claude Code or Codex history folder to observe local sessions.",
+            ))
+            .child(
+                action(
+                    t,
+                    "r1f-settings-find-folders",
+                    "Set up session folders",
+                    Action::ReopenFirstRun,
+                )
+                .self_start(),
+            );
+    } else {
+        for profile in state.profiles.profiles.values() {
+            let full_home = profile.home_path.to_string_lossy();
+            let full_home = full_home.strip_prefix(r"\\?\").unwrap_or(&full_home);
+            let path_text = if state.display.private {
+                "Hidden in Private display".to_owned()
+            } else {
+                compact_home_path(full_home)
+            };
+            let title_text = if state.display.private {
+                format!("{} folder", provider(profile.provider))
+            } else {
+                profile.label.clone()
+            };
+            let remove_key = stable_key("r1f-remove-folder", &profile.id);
+            let remove_id = profile.id.clone();
+            let row_key = stable_key("r1f-approved-folder", &profile.id);
+
+            body = body.child(
+                row()
+                    .key(&row_key)
+                    .role("group")
+                    .label(&title_text)
+                    .description(if state.display.private { "" } else { full_home })
+                    .w_full()
+                    .padding(t.gap)
+                    .gap(t.gap)
+                    .center_y()
+                    .radius(t.radius)
+                    .fill(t.panel)
+                    .child(agent_badge(t, brand(profile.provider)))
+                    .child(
+                        col()
+                            .grow(1.0)
+                            .min_w(0.0)
+                            .gap(2.0)
+                            .child(
+                                row()
+                                    .gap(t.compact)
+                                    .center_y()
+                                    .child(ui_label(t, title_text, 600.0, t.text))
+                                    .children(
+                                        profile
+                                            .is_default_home
+                                            .then(|| badge(t, "Default", t.muted)),
+                                    ),
+                            )
+                            .child(caption(t, path_text).truncate()),
+                    )
+                    .child(
+                        action(t, &remove_key, "Remove", Action::RemoveProfile(remove_id))
+                            .description(
+                                "Stop observing this folder and remove it from retained storage.",
+                            ),
+                    ),
+            );
+        }
+        body = body.child(
+            action(
+                t,
+                "r1f-settings-find-folders",
+                "Manage in Accounts or add another folder",
+                Action::OpenView(Page::Accounts),
+            )
+            .self_start(),
+        );
+    }
+
+    card(
+        t,
+        "r1f-settings-approved-folders",
+        "Approved folders",
+        "History folders approved for local observation. Credentials and tokens are never read.",
+        body,
     )
 }
 
@@ -415,6 +519,20 @@ pub(crate) fn settings_view(state: &Workspace, t: Tokens) -> El {
         .w_full()
         .gap(t.padding)
         .child(heading(t, "Settings"))
+        .child(approved_folders_card(state, t))
+        .child(
+            col()
+                .key("r1f-settings-sources")
+                .role("region")
+                .label("Sources")
+                .w_full()
+                .gap(t.gap)
+                .padding(t.padding)
+                .radius(t.radius)
+                .fill(t.surface)
+                .child(heading(t, "Sources").key(SOURCES_HEADING).focusable(true))
+                .child(source_coverage(state, t)),
+        )
         .child(card(t, "r1e-settings-signals", "Signals", "", rules))
         .child(stats_card(state, t))
 }
@@ -657,6 +775,21 @@ pub(crate) fn open_parent_button(
     lane: &LaneId,
     key: &str,
 ) -> Option<El> {
+    parent_control(state, t, lane, key, "Open parent")
+}
+
+pub(crate) fn parent_crumb(state: &Workspace, t: Tokens, lane: &LaneId, title: &str) -> Option<El> {
+    parent_control(state, t, lane, "r1e-header-open-parent", title)
+        .map(|control| control.fill(rune::Color::TRANSPARENT))
+}
+
+fn parent_control(
+    state: &Workspace,
+    t: Tokens,
+    lane: &LaneId,
+    key: &str,
+    label: &str,
+) -> Option<El> {
     let target = resolve_parent(
         &state.projection.snapshot,
         &state.projection.ancestry,
@@ -665,12 +798,12 @@ pub(crate) fn open_parent_button(
     );
     match target {
         ParentTarget::Hidden => None,
-        ParentTarget::Unavailable { reason } => Some(disabled(t, key, "Open parent", reason)),
+        ParentTarget::Unavailable { reason } => Some(disabled(t, key, label, reason)),
         ParentTarget::Single { .. } | ParentTarget::Multiple { .. } => {
             let lane = lane.clone();
             let trigger = key.to_owned();
             Some(
-                button(t, key, "Open parent")
+                button(t, key, label)
                     .description("Navigate to the parent session or spawning call.")
                     .on_press_tx(move |state: &mut Workspace, tx| {
                         state.act(Action::OpenParent(lane.clone(), trigger.clone()), tx);

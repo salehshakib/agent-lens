@@ -1,10 +1,9 @@
-use rune::{
-    El, HasPopup, Icon, Key, KeyEvent, Mods, TextEdit, Tx, auto_grow, col, el, icon, row, text,
-    text_input,
-};
+use rune::{El, HasPopup, Key, KeyEvent, Mods, TextEdit, Tx, auto_grow, col, el, row, text_input};
 
 use crate::State;
 use crate::components::{caption, icon_button, label, popover};
+use crate::composer_shell::{composer_panel, picker_chip, send_button};
+use crate::icons::{COMPOSE_PLUS as PLUS, MIC};
 use crate::tokens::Tokens;
 
 use super::{Fixture, Screen};
@@ -14,27 +13,6 @@ pub(super) use pickers::{Effort, Mode, Model, Picker};
 
 const EDITOR: &str = "design-composer";
 const COMMANDS: &str = "design-commands-menu";
-
-static PLUS: Icon = Icon {
-    name: "agent-lens-compose-add",
-    view: 16.0,
-    body: r#"<path d="M3 8h10M8 3v10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>"#,
-};
-static MIC: Icon = Icon {
-    name: "agent-lens-compose-mic",
-    view: 16.0,
-    body: r#"<rect x="6" y="2" width="4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M4 8a4 4 0 0 0 8 0M8 12v2" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>"#,
-};
-static SEND: Icon = Icon {
-    name: "agent-lens-compose-send",
-    view: 16.0,
-    body: r#"<path d="M8 12.5v-9m-4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>"#,
-};
-static CHEVRON: Icon = Icon {
-    name: "agent-lens-compose-chevron",
-    view: 16.0,
-    body: r#"<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>"#,
-};
 
 #[derive(Clone, Copy)]
 pub(super) enum Command {
@@ -118,28 +96,11 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, showcase: bool) -> El {
         });
     let can_send =
         !query(fixture).is_empty() && (!fixture.commands || options.clone().next().is_some());
-    let send = el()
-        .key("design-send")
-        .role("button")
-        .label("Send")
-        .focusable(true)
-        .press_on_return()
-        .size(t.control_height, t.control_height)
-        .center()
-        .radius(t.control_height / 2.0)
-        .fill(if can_send { t.text } else { t.selected })
-        .focus_ring(t.focus_width, -t.focus_width, t.focus)
-        .focus_ring_radius(t.control_height / 2.0)
-        .child(
-            icon(&SEND, 16.0)
-                .color(if can_send { t.inverse } else { t.muted })
-                .a11y_hidden(),
-        );
+    let send = send_button(t, "design-send", can_send, "Enter a message to continue.");
     let send = if can_send {
         send.on_press_tx(submit)
     } else {
-        send.disabled(true)
-            .description("Enter a message to continue.")
+        send
     };
 
     col()
@@ -161,33 +122,26 @@ pub(super) fn view(t: Tokens, fixture: &Fixture, showcase: bool) -> El {
             false
         })
         .children((fixture.commands || showcase).then(|| menu(t, options)))
-        .child(
-            col()
-                .key("design-composer-panel")
+        .child(composer_panel(
+            t,
+            "design-composer-panel",
+            auto_grow(field, 2, 5),
+            row()
                 .w_full()
-                .padding(t.padding)
+                .min_w(0.0)
                 .gap(t.compact)
-                .fill(t.surface)
-                .radius(t.pane_radius)
-                .child(auto_grow(field, 2, 5))
+                .center_y()
+                .child(commands)
+                .child(picker_button(t, fixture, Picker::Mode))
+                .child(picker_button(t, fixture, Picker::Model).shrink().min_w(0.0))
+                .child(el().grow(1.0).min_w(0.0))
                 .child(
-                    row()
-                        .w_full()
-                        .min_w(0.0)
-                        .gap(t.compact)
-                        .center_y()
-                        .child(commands)
-                        .child(picker_button(t, fixture, Picker::Mode))
-                        .child(picker_button(t, fixture, Picker::Model).shrink().min_w(0.0))
-                        .child(el().grow(1.0).min_w(0.0))
-                        .child(
-                            icon_button(t, "design-dictation", "Dictate", &MIC)
-                                .disabled(true)
-                                .description("Dictation is unavailable in the fixture."),
-                        )
-                        .child(send),
-                ),
-        )
+                    icon_button(t, "design-dictation", "Dictate", &MIC)
+                        .disabled(true)
+                        .description("Dictation is unavailable in the fixture."),
+                )
+                .child(send),
+        ))
         .children(
             fixture
                 .composer_picker
@@ -204,33 +158,15 @@ fn picker_button(t: Tokens, fixture: &Fixture, picker: Picker) -> El {
             fixture.composer_effort.title()
         ),
     };
-    row()
-        .key(picker.key())
-        .role("button")
-        .label(format!("{}: {title}", picker.heading(fixture.agent())))
-        .has_popup(HasPopup::Dialog)
-        .controls(pickers::PANEL)
-        .expanded(fixture.composer_picker == Some(picker))
-        .focusable(true)
-        .press_on_return()
-        .h(t.control_height)
-        .px(t.compact)
-        .gap(t.compact)
-        .center_y()
-        .radius(t.radius)
-        .hover_fill(t.selected)
-        .focus_ring(t.focus_width, -t.focus_width, t.focus)
-        .focus_ring_radius(t.radius)
-        .child(
-            text(title)
-                .font(t.ui_font(13.0, 500.0))
-                .color(t.muted)
-                .shrink()
-                .min_w(0.0)
-                .truncate(),
-        )
-        .child(icon(&CHEVRON, 11.0).color(t.muted).a11y_hidden())
-        .on_press_tx(move |state: &mut State, tx| picker.open(state, tx))
+    picker_chip(
+        t,
+        picker.key(),
+        &format!("{}: {title}", picker.heading(fixture.agent())),
+        &title,
+        fixture.composer_picker == Some(picker),
+        pickers::PANEL,
+    )
+    .on_press_tx(move |state: &mut State, tx| picker.open(state, tx))
 }
 
 fn menu(t: Tokens, options: impl Iterator<Item = Command>) -> El {

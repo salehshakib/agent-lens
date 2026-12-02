@@ -2,8 +2,10 @@ pub(crate) mod accounts;
 mod agents;
 mod details;
 mod files;
+pub(crate) mod onboarding;
 #[path = "../usage/mod.rs"]
 pub(crate) mod usage;
+pub(crate) mod workspace_view;
 
 use std::ops::Range;
 

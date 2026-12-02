@@ -1,10 +1,50 @@
 //! Shared presentation for chat and inspection surfaces.
 
 use rune::{
-    Anim, Color, Current, Curve, Easing, El, Icon, Span, Transition, col, el, icon, row, text,
+    Anim, Color, Current, Curve, Easing, El, Icon, ScrollSpec, Span, Transition, col, el, icon,
+    row, text,
 };
 
+use crate::icons::{ATTENTION, RING};
 use crate::tokens::Tokens;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AgentBrand {
+    #[default]
+    Claude,
+    Codex,
+}
+
+impl AgentBrand {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Claude => "Claude Code",
+            Self::Codex => "Codex",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SessionActivity {
+    Running,
+    Waiting,
+    Finished,
+    Unread,
+    #[default]
+    Idle,
+}
+
+impl SessionActivity {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Running => "Running",
+            Self::Waiting => "Needs attention",
+            Self::Finished => "Finished",
+            Self::Unread => "Unread",
+            Self::Idle => "Idle",
+        }
+    }
+}
 
 pub fn label(t: Tokens, value: impl Into<String>) -> El {
     ink(t, value, t.body, 400.0, t.text).font(t.ui_font(t.body, 400.0).lh(22.0))
@@ -18,6 +58,133 @@ pub fn heading(t: Tokens, value: impl Into<String>) -> El {
     ink(t, value, t.heading, 600.0, t.text)
         .role("heading")
         .level(2)
+}
+
+pub fn ui_label(t: Tokens, value: impl Into<String>, weight: f32, color: Color) -> El {
+    text(value.into())
+        .font(t.ui_font(t.body, weight))
+        .color(color)
+        .min_w(0.0)
+        .truncate()
+}
+
+pub fn separator(t: Tokens) -> El {
+    el().w_full().h(1.0).fill(t.border)
+}
+
+pub fn scrim() -> El {
+    el().absolute(0.0, 0.0)
+        .w_full()
+        .h_full()
+        .fill(Color::BLACK.alpha(0.45))
+}
+
+pub fn disclosure_motion(t: Tokens, content: El) -> El {
+    let motion = if t.disclosure_seconds == 0.0 {
+        Anim::INSTANT
+    } else {
+        Curve::tween(t.disclosure_seconds, Easing::EASE_OUT).into()
+    };
+    content
+        .transition(Transition::opacity())
+        .transition_motion(motion, motion)
+}
+
+pub fn reading_viewport(t: Tokens, key: &'static str, content: El) -> El {
+    col()
+        .key(key)
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .scroll(ScrollSpec::default())
+        .items_center()
+        .child(
+            col()
+                .w_full()
+                .max_w(t.reading_width + 2.0 * t.padding)
+                .px(t.padding)
+                .py(t.section)
+                .child(content),
+        )
+}
+
+pub fn agent_badge(t: Tokens, brand: AgentBrand) -> El {
+    let claude = brand == AgentBrand::Claude;
+    el().size(19.0, 19.0)
+        .center()
+        .radius(5.0)
+        .fill(if claude {
+            t.claude_badge
+        } else {
+            t.codex_badge
+        })
+        .child(
+            text(if claude { "C" } else { "X" })
+                .font(t.ui_font(11.0, 700.0))
+                .color(Color::WHITE)
+                .a11y_hidden(),
+        )
+}
+
+pub fn activity_icon(t: Tokens, status: SessionActivity) -> El {
+    let indicator = match status {
+        SessionActivity::Running => Some(icon(&RING, 15.0).color(t.working)),
+        SessionActivity::Waiting => Some(icon(&ATTENTION, 14.0).color(t.warning)),
+        SessionActivity::Finished | SessionActivity::Unread => {
+            Some(el().size(6.0, 6.0).radius(3.0).fill(t.text))
+        }
+        SessionActivity::Idle => None,
+    };
+    el().key("session-activity")
+        .size(18.0, 18.0)
+        .center()
+        .a11y_hidden()
+        .children(indicator)
+}
+
+pub fn disclosure_row(t: Tokens, key: &str, title: &str, open: bool) -> El {
+    let indicator = if open { "⌄" } else { "›" };
+    row()
+        .key(key)
+        .role("button")
+        .label(title)
+        .expanded(open)
+        .focusable(true)
+        .press_on_return()
+        .focus_ring(t.focus_width, -t.focus_width, t.focus)
+        .focus_ring_radius(t.radius)
+        .self_start()
+        .h(t.control_height)
+        .gap(t.gap)
+        .center_y()
+        .px(t.compact)
+        .radius(t.radius)
+        .hover_fill(t.surface)
+        .child(caption(t, title))
+        .child(caption(t, indicator).a11y_hidden())
+}
+
+pub fn usage_meter(t: Tokens, title: &str, value: &str, fill: f32, detail: &str) -> El {
+    let fill = fill.clamp(0.0, 1.0);
+    col()
+        .w_full()
+        .gap(t.compact)
+        .child(label(t, title))
+        .child(
+            row()
+                .key(title)
+                .role("progressbar")
+                .label(title)
+                .description(value)
+                .w_full()
+                .h(7.0)
+                .fill(t.selected)
+                .radius(t.radius)
+                .child(el().grow(fill).h_full().fill(t.accent).radius(t.radius))
+                .child(el().grow(1.0 - fill)),
+        )
+        .child(caption(t, value))
+        .child(caption(t, detail))
 }
 
 fn ink(t: Tokens, value: impl Into<String>, size: f32, weight: f32, color: Color) -> El {
@@ -34,6 +201,20 @@ fn focusable(t: Tokens, element: El) -> El {
         .press_on_return()
         .focus_ring(t.focus_width, -t.focus_width, t.focus)
         .focus_ring_radius(t.radius)
+}
+
+pub fn plain_control(t: Tokens, key: &str, title: &str) -> El {
+    focusable(
+        t,
+        row()
+            .key(key)
+            .role("button")
+            .label(title)
+            .h(t.control_height)
+            .center_y()
+            .radius(t.radius)
+            .hover_fill(t.selected),
+    )
 }
 
 pub fn button(t: Tokens, key: &str, title: &str) -> El {
@@ -54,7 +235,25 @@ pub fn button(t: Tokens, key: &str, title: &str) -> El {
     )
 }
 
-pub(crate) fn icon_button(t: Tokens, key: &str, title: &str, glyph: &'static Icon) -> El {
+pub fn primary_button(t: Tokens, key: &str, title: &str) -> El {
+    focusable(
+        t,
+        row()
+            .key(key)
+            .role("button")
+            .label(title)
+            .min_h(t.control_height + 4.0)
+            .px(t.padding)
+            .py(t.compact)
+            .center()
+            .radius(t.radius)
+            .fill(t.accent)
+            .hover_fill(t.working)
+            .child(ink(t, title, t.caption, 600.0, t.inverse)),
+    )
+}
+
+pub fn icon_button(t: Tokens, key: &str, title: &str, glyph: &'static Icon) -> El {
     focusable(
         t,
         el().key(key)
@@ -359,7 +558,7 @@ pub(crate) fn syntax_code(t: Tokens, source: &str) -> El {
 }
 
 /// Colors the Rust tokens used by the synthetic code and diff fixtures.
-pub(crate) fn rust_spans(t: Tokens, source: &str) -> Vec<Span> {
+pub fn rust_spans(t: Tokens, source: &str) -> Vec<Span> {
     let mut spans = Vec::new();
     let mut chars = source.char_indices().peekable();
     while let Some((start, first)) = chars.next() {

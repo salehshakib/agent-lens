@@ -295,6 +295,10 @@ pub enum Write {
         metadata: ProfileMetadata,
         active: Option<ActiveProfileRecord>,
     },
+    RemoveProfile {
+        profile_id: String,
+        next_active: Option<ActiveProfileRecord>,
+    },
     SaveProfileMetadata(ProfileMetadata),
     SetActiveProfile(ActiveProfileRecord),
     SaveSignalSettings(SignalSettingsRecord),
@@ -308,4 +312,5 @@ pub enum WriteOutcome {
     Committed,
     StaleSource,
     InvalidMetadata,
+    ProfileRelayEnabled,
 }

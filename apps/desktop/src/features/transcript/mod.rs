@@ -3,14 +3,17 @@ pub(crate) mod shell;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use agent_lens_runtime::observation::session::RowId;
+use agent_lens_runtime::observation::Kind;
+use agent_lens_runtime::observation::session::{LaneId, Row, RowId};
 use agent_lens_ui::components::{Notice, button, caption, notice};
 use agent_lens_ui::tokens::Tokens;
 use rune::{Cx, El, GrowthSpec, LiveRegion, ScrollSpec, col, row};
 
 use super::inspection::accounts;
 use super::projects::shared::{Action, DETAIL_PAGE, Page, stable_key};
-use super::transcript::rows::{build_rows_with_filter, view_loop_group, view_turn_checks_marker};
+use super::transcript::rows::{
+    build_rows_with_filter, view_chat_tools_group, view_loop_group, view_turn_checks_marker,
+};
 
 pub(crate) use rows::{build_rows, tool_outcome, tool_target};
 pub(crate) use shell::Workspace;
@@ -35,13 +38,52 @@ pub(crate) fn row_key(id: &RowId) -> String {
     stable_key("r1c-row", id)
 }
 
+pub(crate) fn tool_group_anchor_for_row(state: &Workspace, target: &RowId) -> Option<RowId> {
+    let end = state.row_end.min(state.rows.len());
+    let start = end.saturating_sub(DETAIL_PAGE);
+    let visible = &state.rows[start..end];
+    let links = rows::agent_links(&state.projection, visible);
+    let mut i = 0;
+    while i < visible.len() {
+        let id = &visible[i];
+        let Some(record) = state.projection.snapshot.rows.get(id) else {
+            i += 1;
+            continue;
+        };
+        if chat_tool_in_group(state, &links, record) {
+            let mut j = i + 1;
+            while j < visible.len() {
+                let next_id = &visible[j];
+                if state
+                    .projection
+                    .snapshot
+                    .rows
+                    .get(next_id)
+                    .is_some_and(|next| chat_tool_in_group(state, &links, next))
+                {
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            if j - i >= 2 && visible[i..j].iter().any(|item| item == target) {
+                return Some(id.clone());
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    None
+}
+
 pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El {
     let Some(lane) = &state.selected else {
         return empty(
             t,
             Notice::Empty,
-            "Choose a session",
-            "Open an observed session from All projects.",
+            "New conversation",
+            "Select an observed session from the sidebar, or wait for R2 to start new chats.",
         );
     };
     let end = state.row_end.min(state.rows.len());
@@ -125,36 +167,7 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
 
     let start = end.saturating_sub(DETAIL_PAGE);
     let visible_slice = &state.rows[start..end];
-    let links = rows::agent_links(&state.projection, visible_slice);
-    let mut groups: BTreeMap<&RowId, Vec<&RowId>> = BTreeMap::new();
-    for id in visible_slice {
-        if let Some(signal) = state.projection.signals.row_to_loop.get(id) {
-            groups.entry(&signal.anchor).or_default().push(id);
-        }
-    }
-    let mut rendered_groups = BTreeSet::new();
-    let mut rendered_rows = Vec::new();
-    for id in visible_slice {
-        let Some(record) = state.projection.snapshot.rows.get(id) else {
-            continue;
-        };
-        if let Some(loop_sig) = state.projection.signals.row_to_loop.get(id) {
-            if rendered_groups.insert(&loop_sig.anchor) {
-                rendered_rows.push(
-                    view_loop_group(state, t, loop_sig, &groups[&loop_sig.anchor], &links)
-                        .pb(t.padding),
-                );
-            }
-        } else {
-            rendered_rows.push(rows::view_row(state, t, record, &links).pb(t.padding));
-        }
-        if let Some(turn_id) = &record.turn
-            && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
-            && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page) == Some(id)
-        {
-            rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
-        }
-    }
+    let rendered_rows = render_history(state, t, visible_slice);
     let mut content = col()
         .key("r1c-transcript-page")
         .w_full()
@@ -247,6 +260,157 @@ pub(crate) fn view(state: &Workspace, _cx: &mut Cx<Workspace>, t: Tokens) -> El 
     }
 
     view
+}
+
+fn chat_tool_in_group(state: &Workspace, links: &rows::AgentLinks<'_>, record: &Row) -> bool {
+    matches!(record.record.kind, Kind::ToolCall { .. })
+        && !state
+            .projection
+            .signals
+            .row_to_loop
+            .contains_key(&record.id)
+        && !links.at_spawn(&record.id)
+}
+
+pub(super) fn child_history(
+    state: &Workspace,
+    t: Tokens,
+    lane: &LaneId,
+    end: Option<usize>,
+    key: &str,
+) -> El {
+    let rows = build_rows(&state.projection, lane, Page::Chat);
+    let end = end.unwrap_or(rows.len()).min(rows.len());
+    let start = end.saturating_sub(DETAIL_PAGE);
+    let mut content = col().w_full().gap(t.gap).px(t.gap);
+    if let Some(reason) = state.projection.unavailable.get(&lane.session) {
+        content = content.child(notice(
+            t,
+            Notice::Unavailable,
+            "Transcript unavailable",
+            reason,
+        ));
+    } else if end == 0 {
+        content = content.child(if state.lane_loading() {
+            notice(
+                t,
+                Notice::Loading,
+                "Loading transcript",
+                "Reading the approved source.",
+            )
+        } else {
+            notice(
+                t,
+                Notice::Empty,
+                "No transcript events",
+                "No events are available for this child session.",
+            )
+        });
+    }
+    if start > 0 {
+        content = content.child(
+            button(t, "r1f-child-older", "Load older events").on_press_tx(
+                move |state: &mut Workspace, tx| state.act(Action::OlderChildRows(start), tx),
+            ),
+        );
+    }
+    if end < rows.len() {
+        let latest = rows.len();
+        content = content.child(button(t, "r1f-child-latest", "Jump to latest").on_press_tx(
+            move |state: &mut Workspace, tx| state.act(Action::OlderChildRows(latest), tx),
+        ));
+    }
+    col()
+        .key(key)
+        .role("region")
+        .label("Child transcript")
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .scroll(ScrollSpec::default())
+        .scroll_anchor()
+        .child(content.children(render_history(state, t, &rows[start..end])))
+}
+
+fn render_history(state: &Workspace, t: Tokens, visible_slice: &[RowId]) -> Vec<El> {
+    let links = rows::agent_links(&state.projection, visible_slice);
+    let mut groups: BTreeMap<&RowId, Vec<&RowId>> = BTreeMap::new();
+    for id in visible_slice {
+        if let Some(signal) = state.projection.signals.row_to_loop.get(id)
+            && !(state.page == Page::Chat && links.at_spawn(id))
+        {
+            groups.entry(&signal.anchor).or_default().push(id);
+        }
+    }
+    let mut rendered_groups = BTreeSet::new();
+    let mut rendered_rows = Vec::new();
+    let mut i = 0;
+    while i < visible_slice.len() {
+        let id = &visible_slice[i];
+        let Some(record) = state.projection.snapshot.rows.get(id) else {
+            i += 1;
+            continue;
+        };
+        if let Some(loop_sig) = state.projection.signals.row_to_loop.get(id)
+            && groups.contains_key(&loop_sig.anchor)
+            && !(state.page == Page::Chat && links.at_spawn(id))
+        {
+            if rendered_groups.insert(&loop_sig.anchor) {
+                rendered_rows.push(
+                    view_loop_group(state, t, loop_sig, &groups[&loop_sig.anchor], &links)
+                        .pb(t.padding),
+                );
+            }
+            if let Some(turn_id) = &record.turn
+                && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+                && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page)
+                    == Some(id)
+            {
+                rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+            }
+            i += 1;
+        } else if state.page == Page::Chat && chat_tool_in_group(state, &links, record) {
+            let mut batch = vec![record];
+            let mut j = i + 1;
+            while j < visible_slice.len() {
+                let next_id = &visible_slice[j];
+                if let Some(next_rec) = state.projection.snapshot.rows.get(next_id)
+                    && chat_tool_in_group(state, &links, next_rec)
+                {
+                    batch.push(next_rec);
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            if batch.len() >= 2 {
+                rendered_rows.push(view_chat_tools_group(state, t, &batch, &links).pb(t.padding));
+            } else {
+                rendered_rows.push(rows::view_row(state, t, record, &links).pb(t.padding));
+            }
+            for item in batch {
+                if let Some(turn_id) = &item.turn
+                    && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+                    && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page)
+                        == Some(&item.id)
+                {
+                    rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+                }
+            }
+            i = j;
+        } else {
+            rendered_rows.push(rows::view_row(state, t, record, &links).pb(t.padding));
+            if let Some(turn_id) = &record.turn
+                && let Some(checks_sig) = state.projection.signals.checks_by_turn.get(turn_id)
+                && rows::turn_marker_row(&state.projection.snapshot, turn_id, state.page)
+                    == Some(id)
+            {
+                rendered_rows.push(view_turn_checks_marker(state, t, checks_sig).pb(t.padding));
+            }
+            i += 1;
+        }
+    }
+    rendered_rows
 }
 
 fn empty(t: Tokens, status: Notice, title: &str, detail: &str) -> El {

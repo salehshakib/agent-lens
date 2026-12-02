@@ -2,18 +2,23 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap};
 
 use agent_lens_runtime::observation::session::{
-    EvidenceState, LaneId, Row, RowId, Snapshot, TurnId,
+    DiffCompleteness, EvidenceState, LaneId, ProjectId, Row, RowId, Snapshot, TurnId,
 };
 use agent_lens_runtime::observation::{Kind, Lifecycle, Role, SourceKey, ToolDetails};
 use agent_lens_runtime::signals::{ChecksOutcome, ChecksSignal, LoopSignal, LoopState};
+use agent_lens_ui::chrome::{SessionItemProps, sidebar_session_item};
 use agent_lens_ui::components::{
-    agent_row, assistant_row, badge, button, caption, label, list_row, tool_row, user_row,
+    AgentState, SessionActivity, agent_row, assistant_row, badge, button, caption, disclosure_row,
+    label, list_row, tool_row, user_row,
 };
 use agent_lens_ui::tokens::Tokens;
-use rune::{El, Tx, col, row};
+use rune::{El, Tx, col, el, row};
 
 use super::super::inspection::{self, accounts};
-use super::super::projects::shared::{Action, Detail, Page, Projection, stable_key};
+use super::super::projects::{
+    lane_title,
+    shared::{Action, Detail, Page, Projection, brand, stable_key},
+};
 use super::{Workspace, row_key};
 
 const MESSAGE_BYTES: usize = 8192;
@@ -327,6 +332,12 @@ pub(super) struct AgentLinks<'a> {
     pending: BTreeSet<&'a RowId>,
 }
 
+impl AgentLinks<'_> {
+    pub(super) fn at_spawn(&self, id: &RowId) -> bool {
+        self.verified.contains_key(id) || self.pending.contains(id)
+    }
+}
+
 pub(super) fn agent_links<'a>(projection: &'a Projection, visible: &[RowId]) -> AgentLinks<'a> {
     let mut links = AgentLinks::default();
     let visible = visible.iter().collect::<BTreeSet<_>>();
@@ -454,23 +465,56 @@ pub(super) fn view_row(state: &Workspace, t: Tokens, row: &Row, links: &AgentLin
                 matches!(state.detail.as_ref(), Some(Detail::Agent(lane)) if lane == child);
             let trigger = stable_key("r1c-linked-agent", &(&row.id, child));
             let (label, chip) = inspection::lane_status(&state.projection.snapshot, child);
-            let link = match chip {
-                Some(status) => agent_row(t, &trigger, &display, "Verified launch", status),
-                None => list_row(
+            let chat = state.page == Page::Chat;
+            let link = if chat {
+                let title = lane_title(state, child);
+                sidebar_session_item(
                     t,
-                    &trigger,
-                    &display,
-                    &format!("Verified launch · {label}"),
-                    false,
-                ),
-            }
-            .expanded(expanded);
+                    SessionItemProps {
+                        key: &trigger,
+                        title: &title,
+                        description: label,
+                        brand: brand(child.session.provider),
+                        activity: match chip {
+                            Some(AgentState::Working) => SessionActivity::Running,
+                            Some(AgentState::Waiting) => SessionActivity::Waiting,
+                            _ if label == "Failed" => SessionActivity::Waiting,
+                            Some(AgentState::Done | AgentState::Stopped) => {
+                                SessionActivity::Finished
+                            }
+                            _ => SessionActivity::Idle,
+                        },
+                        selected: false,
+                        tab: false,
+                    },
+                    true,
+                )
+                .has_popup(rune::HasPopup::Dialog)
+                .help(format!("Open {title} transcript"))
+            } else {
+                match chip {
+                    Some(status) => agent_row(t, &trigger, &display, "Verified launch", status),
+                    None => list_row(
+                        t,
+                        &trigger,
+                        &display,
+                        &format!("Verified launch · {label}"),
+                        false,
+                    ),
+                }
+                .expanded(expanded)
+            };
             item = item.child(if state.display.private {
                 link.disabled(true)
                     .description("Private display hides transcript links.")
             } else {
                 link.on_press_tx(move |state: &mut Workspace, tx| {
-                    state.act(Action::OpenAgent(id.clone(), trigger.clone()), tx);
+                    let action = if chat {
+                        Action::OpenChildTranscript(id.clone(), trigger.clone())
+                    } else {
+                        Action::OpenAgent(id.clone(), trigger.clone())
+                    };
+                    state.act(action, tx);
                 })
             });
         }
@@ -568,24 +612,73 @@ fn row_content(state: &Workspace, t: Tokens, row: &Row, key: &str) -> El {
             summary,
             duration_ms,
         } => {
-            let recorded = if summary.is_some() {
-                "Recorded summary"
+            if state.page == Page::Chat {
+                let title = duration_ms.map_or_else(
+                    || "Thought".to_owned(),
+                    |ms| {
+                        let secs = ms / 1000;
+                        if secs == 0 {
+                            "Thought for <1s".to_owned()
+                        } else {
+                            format!("Thought for {secs}s")
+                        }
+                    },
+                );
+                let is_open = state.expanded_reasonings.contains(&row.id);
+                let row_id = row.id.clone();
+                let body = is_open.then(|| {
+                    if state.display.private {
+                        return caption(t, "Hidden in Private display");
+                    }
+                    let Some(summary) = summary else {
+                        return caption(t, "Summary unavailable");
+                    };
+                    let end = summary.floor_char_boundary(summary.len().min(MESSAGE_BYTES));
+                    let preview = caption(t, &summary[..end]);
+                    if end == summary.len() {
+                        preview
+                    } else {
+                        let summary_key = format!("{detail_key}-summary");
+                        let id = row.id.clone();
+                        col().gap(t.compact).child(preview).child(
+                            button(t, &summary_key, "Read full summary")
+                                .self_start()
+                                .on_press_tx(move |state: &mut Workspace, tx| {
+                                    state
+                                        .act(Action::OpenTool(id.clone(), summary_key.clone()), tx);
+                                }),
+                        )
+                    }
+                });
+                col()
+                    .w_full()
+                    .gap(t.compact)
+                    .child(disclosure_row(t, &detail_key, &title, is_open).on_press_tx(
+                        move |state: &mut Workspace, tx| {
+                            state.act(Action::ToggleReasoning(row_id.clone()), tx);
+                        },
+                    ))
+                    .children(body)
             } else {
-                "Summary unavailable"
-            };
-            let description = duration_ms.map_or_else(
-                || recorded.to_owned(),
-                |elapsed| format!("{recorded} · {elapsed} ms"),
-            );
-            tool_row(
-                t,
-                &detail_key,
-                "Reasoning summary",
-                "",
-                &description,
-                expanded,
-            )
-            .on_press_tx(open)
+                let recorded = if summary.is_some() {
+                    "Recorded summary"
+                } else {
+                    "Summary unavailable"
+                };
+                let description = duration_ms.map_or_else(
+                    || recorded.to_owned(),
+                    |elapsed| format!("{recorded} · {elapsed} ms"),
+                );
+                tool_row(
+                    t,
+                    &detail_key,
+                    "Reasoning summary",
+                    "",
+                    &description,
+                    expanded,
+                )
+                .on_press_tx(open)
+            }
         }
         Kind::Lifecycle(lifecycle) => label(t, lifecycle_label(lifecycle, state)),
         Kind::Agent { status, .. } => caption(
@@ -703,26 +796,93 @@ pub(super) fn view_loop_group(
     group
 }
 
+pub(super) fn view_chat_tools_group(
+    state: &Workspace,
+    t: Tokens,
+    records: &[&Row],
+    links: &AgentLinks<'_>,
+) -> El {
+    let first = &records[0].id;
+    let key = stable_key("r1f-tools-group", first);
+    let expanded = state.expanded_tool_groups.contains(first);
+    let title = format!("Used {} tools", records.len());
+    let anchor = first.clone();
+
+    let mut group = col().key(&key).w_full().gap(t.compact).child(
+        disclosure_row(t, &format!("{key}-toggle"), &title, expanded).on_press_tx(
+            move |state: &mut Workspace, tx| {
+                state.act(Action::ToggleToolGroup(anchor.clone()), tx);
+            },
+        ),
+    );
+    if expanded {
+        let mut children = col().w_full().pl(t.padding).gap(t.compact);
+        let mut diffs = BTreeMap::new();
+        if !state.display.private {
+            let calls = records.iter().map(|row| &row.id).collect::<BTreeSet<_>>();
+            for action in state.projection.files.actions() {
+                if action.completeness != DiffCompleteness::Unavailable
+                    && let Some(call) = action.tool.as_ref().filter(|call| calls.contains(call))
+                {
+                    diffs.entry(call).or_insert(action);
+                }
+            }
+        }
+        for record in records {
+            let mut item = view_row(state, t, record, links);
+            if let Some(action) = diffs.get(&record.id) {
+                let key = stable_key("r1f-inline-diff", &action.id);
+                let link = button(t, &key, "View recorded diff").self_start();
+                let link = if matches!(action.project, ProjectId::Local(_)) {
+                    let id = action.id.clone();
+                    link.on_press_tx(move |state: &mut Workspace, tx| {
+                        state.act(Action::OpenDiff(id.clone(), key.clone()), tx);
+                    })
+                } else {
+                    link.disabled(true)
+                        .description("The recorded path has no current project approval.")
+                };
+                item = item.child(link);
+            }
+            children = children.child(item);
+        }
+        group = group.child(children);
+    }
+    group
+}
+
 pub(super) fn view_turn_checks_marker(state: &Workspace, t: Tokens, checks: &ChecksSignal) -> El {
     let key = stable_key("r1e-checks-marker", &checks.root_turn);
     let prefix = key.clone();
     let label_text = accounts::checks_outcome_text(state, &checks.outcome);
+    let dot_color = match checks.outcome {
+        ChecksOutcome::LastCheckFailed { .. } => t.error,
+        ChecksOutcome::NoChecksAfterEdits { .. } | ChecksOutcome::CheckResultUnknown { .. } => {
+            t.warning
+        }
+    };
     col()
         .key(key)
         .role("group")
         .label(label_text.clone())
         .w_full()
-        .gap(t.compact)
-        .padding(t.gap)
-        .radius(t.radius)
+        .gap(t.gap)
+        .padding(t.padding)
+        .radius(t.pane_radius)
         .fill(t.surface)
+        .child(caption(t, "Checks").role("heading").level(3))
         .child(
             row()
                 .w_full()
                 .gap(t.gap)
                 .center_y()
                 .flex_wrap()
-                .child(badge(t, "Checks", t.warning))
+                .child(
+                    el().size(7.0, 7.0)
+                        .radius(2.0)
+                        .fill(dot_color)
+                        .a11y_hidden(),
+                )
                 .child(label(t, label_text).grow(1.0)),
         )
         .child(accounts::checks_evidence_links(

@@ -1,15 +1,13 @@
 use std::collections::HashMap;
 
-use rune::{
-    Align, Anim, Color, Curve, Cx, Easing, El, ScrollSpec, Side, TextEdit, Titlebar, Transition,
-    Tx, col, el, row, text,
-};
+use rune::{Align, Cx, El, Side, TextEdit, Titlebar, Tx, col, el, row, text};
 
 use crate::State;
 use crate::components::{
     AgentState, Notice, agent_row, assistant_row, badge, button, caption, card, code_block,
-    diff_block, heading, label, list_row, notice, overlay, popover, state_chip, status_line,
-    tool_row, user_row,
+    diff_block, disclosure_motion, disclosure_row, heading, label, list_row, notice, overlay,
+    popover, reading_viewport as viewport, scrim, state_chip, status_line, tool_row, usage_meter,
+    user_row,
 };
 use crate::tokens::{Theme, Tokens};
 
@@ -326,22 +324,15 @@ pub(super) fn view(state: &Fixture, cx: &mut Cx<State>) -> El {
 
     match state.layer {
         Layer::Projects => {
-            root = root.child(scrim()).child(disclosure(
+            root = root.child(scrim()).child(disclosure_motion(
                 t,
-                el().key("design-projects-drawer")
-                    .role("dialog")
-                    .label("Sessions")
-                    .w(t.sidebar_width + t.section)
-                    .pin(
-                        Some(t.pane_gap),
-                        Some(t.titlebar_height),
-                        None,
-                        Some(t.pane_gap),
-                    )
-                    .fill(t.panel)
-                    .clip_rounded(t.pane_radius)
-                    .modal_tx(true, close_projects)
-                    .child(chrome::drawer(t, state)),
+                crate::chrome::drawer_container(
+                    t,
+                    "design-projects-drawer",
+                    "Sessions",
+                    chrome::drawer(t, state),
+                )
+                .modal_tx(true, close_projects),
             ));
         }
         Layer::Search => {
@@ -476,17 +467,6 @@ fn toggle_review(state: &mut State, tx: &mut Tx, narrow: bool) {
         );
     }
 }
-fn disclosure(t: Tokens, content: El) -> El {
-    let motion = if t.disclosure_seconds == 0.0 {
-        Anim::INSTANT
-    } else {
-        Curve::tween(t.disclosure_seconds, Easing::EASE_OUT).into()
-    };
-    content
-        .transition(Transition::opacity())
-        .transition_motion(motion, motion)
-}
-
 fn show_screen(state: &mut State, tx: &mut Tx, screen: Screen) {
     if let Some(fixture) = &mut state.design {
         fixture.screen = screen;
@@ -531,31 +511,6 @@ fn close_layer(state: &mut State, tx: &mut Tx, key: &str) {
         fixture.layer = Layer::None;
         tx.focus(key, true);
     }
-}
-
-fn scrim() -> El {
-    el().absolute(0.0, 0.0)
-        .w_full()
-        .h_full()
-        .fill(Color::BLACK.alpha(0.45))
-}
-
-fn viewport(t: Tokens, key: &'static str, content: El) -> El {
-    col()
-        .key(key)
-        .w_full()
-        .grow(1.0)
-        .min_h(0.0)
-        .scroll(ScrollSpec::default())
-        .items_center()
-        .child(
-            col()
-                .w_full()
-                .max_w(t.reading_width + 2.0 * t.padding)
-                .px(t.padding)
-                .py(t.section)
-                .child(content),
-        )
 }
 
 fn projects_page(t: Tokens, fixture: &Fixture) -> El {
@@ -641,28 +596,6 @@ fn transcript(t: Tokens, state: &Fixture, review: bool) -> El {
         });
     }
     messages
-}
-
-fn disclosure_row(t: Tokens, key: &str, title: &str, open: bool) -> El {
-    let indicator = if open { "⌄" } else { "›" };
-    row()
-        .key(key)
-        .role("button")
-        .label(title)
-        .expanded(open)
-        .focusable(true)
-        .press_on_return()
-        .focus_ring(t.focus_width, -t.focus_width, t.focus)
-        .focus_ring_radius(t.radius)
-        .self_start()
-        .h(t.control_height)
-        .gap(t.gap)
-        .center_y()
-        .px(t.compact)
-        .radius(t.radius)
-        .hover_fill(t.surface)
-        .child(caption(t, title))
-        .child(caption(t, indicator).a11y_hidden())
 }
 
 fn export_code(t: Tokens) -> El {
@@ -854,28 +787,6 @@ fn usage_summary(t: Tokens) -> El {
             ))
             .child(caption(t, "Limit source: Claude Code status sample")),
     )
-}
-
-fn usage_meter(t: Tokens, title: &str, value: &str, fill: f32, detail: &str) -> El {
-    col()
-        .w_full()
-        .gap(t.compact)
-        .child(label(t, title))
-        .child(
-            row()
-                .key(title)
-                .role("progressbar")
-                .label(title)
-                .description(value)
-                .w_full()
-                .h(7.0)
-                .fill(t.selected)
-                .radius(t.radius)
-                .child(el().grow(fill).h_full().fill(t.accent).radius(t.radius))
-                .child(el().grow(1.0 - fill)),
-        )
-        .child(caption(t, value))
-        .child(caption(t, detail))
 }
 
 fn gallery(t: Tokens, state: &Fixture, narrow: bool) -> El {

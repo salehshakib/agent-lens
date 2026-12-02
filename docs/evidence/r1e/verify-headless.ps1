@@ -15,7 +15,7 @@ $keys = @{}
 foreach ($line in (& $exe --print-keys)) {
     if ($line -match '^([a-z_]+)=(r1[ce]-[a-z0-9-]+)$') { $keys[$Matches[1]] = $Matches[2] }
 }
-if ($LASTEXITCODE -ne 0 -or $keys.Count -ne 10) { throw 'Fixture keys unavailable.' }
+if ($LASTEXITCODE -ne 0 -or $keys.Count -ne 9) { throw 'Fixture keys unavailable.' }
 
 function Tap([double]$Time, [string]$Key) {
     @{ t = $Time; type = 'tap'; key = $Key; wait_s = 5 }
@@ -64,14 +64,15 @@ Confirm ((Shows $signals 'Possible loop') -and (Shows $signals 'Last check faile
 $expanded = Tree 'timeline-loop-expanded' ($timeline + (Tap 1.6 $keys.loop_toggle))
 Confirm (Shows $expanded 'Hide calls') 'Repeated calls expand in the Timeline group'
 
-$chooserEvents = $timeline + (Tap 1.6 $keys.codex) + (Tap 2.0 'r1c-views') +
-    (Tap 2.4 'r1c-view-timeline') + (Tap 2.8 'r1e-header-open-parent')
+$chooserEvents = $timeline + (Tap 1.6 $keys.claude) + (Tap 2.0 $keys.codex) +
+    (Tap 2.4 'r1f-child-full') + (Tap 2.8 'r1c-views') +
+    (Tap 3.2 'r1c-view-timeline') + (Tap 3.6 'r1e-header-open-parent')
 $chooser = Tree 'parent-chooser' $chooserEvents
 Confirm ((Has $chooser 'r1e-launch-choice-1') -and (Focused $chooser 'r1e-launch-choice-0')) 'Resumed Codex shows both verified launches and focuses the newest choice'
-$linked = $chooserEvents + (Tap 3.2 'r1e-launch-choice-0')
+$linked = $chooserEvents + (Tap 4.0 'r1e-launch-choice-0')
 $parent = Tree 'linked-parent' $linked
-Confirm (Focused $parent $keys.launch_spawn) 'Session header Open parent focuses the exact linked Bash launch'
-$back = Tree 'linked-back' ($linked + (Tap 3.6 'r1c-back'))
+Confirm (Focused $parent $keys.launch_spawn) 'Session breadcrumb focuses the exact linked Bash launch'
+$back = Tree 'linked-back' ($linked + (Tap 4.4 'r1c-back'))
 Confirm ((Focused $back 'r1e-header-open-parent') -and (Shows $back 'Has warnings: On') -and
     (Shows $back 'Signals: On')) 'Back restores linked session, Timeline, both filters and the original focus'
 
@@ -85,19 +86,20 @@ Confirm (Focused $subParent $keys.sub_spawn) 'Agent map Open parent focuses the 
 $agentBack = Tree 'claude-subagent-back' ($agentParent + (Tap 1.8 'r1c-back'))
 Confirm (Focused $agentBack 'r1e-agent-open-parent') 'Back restores the Agent map detail and parent-action focus'
 
-$child = @((Tap 0.2 $keys.codex_child), (Tap 0.6 'r1c-views'), (Tap 1.0 'r1c-view-timeline'))
-$childParent = Tree 'codex-child-parent' ($child + (Tap 1.4 'r1e-timeline-open-parent'))
+$fullChild = @((Tap 0.2 $keys.claude), (Tap 0.6 $keys.codex), (Tap 1.0 $keys.codex_child), (Tap 1.4 'r1f-child-full'))
+$child = $fullChild + @((Tap 1.8 'r1c-views'), (Tap 2.2 'r1c-view-timeline'))
+$childParent = Tree 'codex-child-parent' ($child + (Tap 2.6 'r1e-timeline-open-parent'))
 Confirm (Focused $childParent $keys.child_spawn) 'Timeline lane Open parent focuses the recorded Codex child spawn'
-$sidebarParent = Tree 'sidebar-parent' @((Tap 0.2 $keys.sidebar_child_parent))
-Confirm (Focused $sidebarParent $keys.child_spawn) 'Sidebar Open parent focuses the same exact Codex spawn'
+$breadcrumbParent = Tree 'breadcrumb-parent' ($fullChild + (Tap 1.8 'r1e-header-open-parent'))
+Confirm (Focused $breadcrumbParent $keys.child_spawn) 'Opening a Codex child as a full session from the modal and activating its parent breadcrumb focuses the same exact spawn'
 
-$accounts = Tree 'accounts' @((Tap 0.2 'r1e-project-accounts'))
+$accounts = Tree 'accounts' @((Tap 0.2 'r1e-project-settings'), (Tap 0.6 'r1e-project-accounts'))
 Confirm ((Shows $accounts 'Work Claude') -and (Shows $accounts 'Unknown') -and
     (Shows $accounts 'Signed out') -and (Shows $accounts 'Unassigned') -and
     (Shows $accounts 'Official status in terminal')) 'Accounts projects simulated signed-out, unverified Unknown, Unassigned and the terminal action'
-$settings = Tree 'settings' @((Tap 0.2 'r1e-project-settings'))
+$settings = Tree 'settings' @((Tap 0.2 'r1e-project-settings'), (Tap 0.6 'r1f-popup-settings'))
 Confirm ((Shows $settings 'Context alerts: Off') -and (Shows $settings 'Run statistics')) 'Settings exposes signal controls with context alerts off and generation-safe counts'
-$usage = Tree 'usage' @((Tap 0.2 'r1c-project-usage'))
+$usage = Tree 'usage' @((Tap 0.2 'r1e-project-settings'), (Tap 0.6 'r1c-project-usage'))
 Confirm ((Shows $usage 'Work Claude') -and (Shows $usage 'Unassigned') -and
     (Shows $usage 'Model unrecorded')) 'Usage projects stable profile labels, Unassigned and missing model provenance'
 

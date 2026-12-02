@@ -174,6 +174,26 @@ fn run_desktop_fixture() -> Result<(), Box<dyn std::error::Error>> {
             json!({"type":"user","uuid":"sr2","parentUuid":"sa2","cwd":repo,"sessionId":claude_id,"agentId":"sub-1","timestamp":"2026-01-03T10:00:12Z","sourceToolUseID":"sc2","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"sc2","is_error":false,"content":"ok"}]}}),
             json!({"type":"assistant","uuid":"sa3","parentUuid":"sr2","cwd":repo,"sessionId":claude_id,"agentId":"sub-1","timestamp":"2026-01-03T10:00:13Z","message":{"role":"assistant","model":"claude-sonnet-4-5","content":[{"type":"tool_use","id":"sc3","name":"Read","input":{"file_path":"src/export.rs"}}]}}),
             json!({"type":"user","uuid":"sr3","parentUuid":"sa3","cwd":repo,"sessionId":claude_id,"agentId":"sub-1","timestamp":"2026-01-03T10:00:13Z","sourceToolUseID":"sc3","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"sc3","is_error":false,"content":"ok"}]}}),
+            json!({"type":"assistant","uuid":"sa-nested","parentUuid":"sr3","cwd":repo,"sessionId":claude_id,"agentId":"sub-1","timestamp":"2026-01-03T10:00:14Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"sc-nested","name":"Agent","input":{"description":"Verify the retry case"}}]}}),
+            json!({"type":"user","uuid":"sr-nested","parentUuid":"sa-nested","cwd":repo,"sessionId":claude_id,"agentId":"sub-1","timestamp":"2026-01-03T10:00:15Z","sourceToolUseID":"sc-nested","toolUseResult":{"agentId":"sub-2","isAsync":true},"message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"sc-nested","is_error":false,"content":"ok"}]}}),
+        ],
+    )?;
+
+    fs::write(
+        claude_home.join(format!(
+            "projects/repo/{claude_id}/subagents/agent-sub-2.meta.json"
+        )),
+        serde_json::to_string(
+            &json!({"agentId":"sub-2","toolUseId":"sc-nested","agentType":"Verifier","model":"claude-sonnet-4-5","spawnDepth":2,"finished":true}),
+        )?,
+    )?;
+    write_jsonl(
+        &claude_home.join(format!(
+            "projects/repo/{claude_id}/subagents/agent-sub-2.jsonl"
+        )),
+        &[
+            json!({"type":"user","uuid":"nested-u","cwd":repo,"sessionId":claude_id,"agentId":"sub-2","timestamp":"2026-01-03T10:00:15Z","message":{"role":"user","content":"Verify the retry case"}}),
+            json!({"type":"assistant","uuid":"nested-a","parentUuid":"nested-u","cwd":repo,"sessionId":claude_id,"agentId":"sub-2","timestamp":"2026-01-03T10:00:18Z","message":{"role":"assistant","stop_reason":"end_turn","content":[{"type":"text","text":"The retry preserves the attachment."}]}}),
         ],
     )?;
 
@@ -324,13 +344,7 @@ fn run_desktop_fixture() -> Result<(), Box<dyn std::error::Error>> {
     if print_keys {
         println!("claude={}", session_key(&claude_lane));
         println!("sub={}", session_key(&sub_lane));
-        println!("codex={}", session_key(&codex_lane));
-        println!("codex_child={}", session_key(&codex_child_lane));
         println!("agent_sub={}", stable_key("r1c-agent", &sub_lane));
-        println!(
-            "sidebar_child_parent={}",
-            stable_key("r1e-sidebar-open-parent", &codex_child_lane)
-        );
         let loop_signal = projection
             .signals
             .row_to_loop
@@ -349,12 +363,22 @@ fn run_desktop_fixture() -> Result<(), Box<dyn std::error::Error>> {
                 .ok_or("Fixture parent unavailable")?;
             let spawn = edge.spawn.as_ref().ok_or("Fixture spawn row unavailable")?;
             println!("{name}={}", crate::transcript::row_key(spawn));
+            if name == "child_spawn" {
+                println!(
+                    "codex_child={}",
+                    stable_key("r1c-linked-agent", &(spawn, lane))
+                );
+            }
         }
         let launches = projection.ancestry.launches_for_session(&codex_key);
         if launches.len() != 2 {
             return Err("Expected two exact launch edges".into());
         }
         println!("launch_spawn={}", crate::transcript::row_key(launches[0].0));
+        println!(
+            "codex={}",
+            stable_key("r1c-linked-agent", &(launches[0].0, &codex_lane))
+        );
         return Ok(());
     }
 

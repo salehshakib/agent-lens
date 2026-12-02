@@ -2,9 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use agent_lens_runtime::observation::session::{
-    EvidenceState, LaneId, LaunchRole, ProjectId, RowId,
-};
+use agent_lens_runtime::observation::session::{EvidenceState, LaneId, LaunchRole, ProjectId};
 use agent_lens_runtime::observation::{
     CatalogEntry, Kind, Provider, RootKind, SessionKey, SourceClass,
 };
@@ -38,9 +36,6 @@ impl Period {
 pub(super) struct LaneTree<'a> {
     pub entries: BTreeMap<&'a SessionKey, &'a CatalogEntry>,
     pub parents: BTreeMap<LaneId, LaneId>,
-    pub children: BTreeMap<LaneId, Vec<LaneId>>,
-    pub unresolved: BTreeMap<&'a SessionKey, Vec<LaneId>>,
-    pub pending: BTreeMap<LaneId, Vec<&'a RowId>>,
 }
 
 impl<'a> LaneTree<'a> {
@@ -80,26 +75,6 @@ impl<'a> LaneTree<'a> {
             {
                 tree.parents.entry(child).or_insert(parent);
             }
-        }
-        for (child, parent) in &tree.parents {
-            tree.children
-                .entry(parent.clone())
-                .or_default()
-                .push(child.clone());
-        }
-        for lane in projection.snapshot.lanes.keys() {
-            if lane.agent.is_some() && !tree.parents.contains_key(lane) {
-                tree.unresolved
-                    .entry(&lane.session)
-                    .or_default()
-                    .push(lane.clone());
-            }
-        }
-        for child in &projection.ancestry.pending {
-            tree.pending
-                .entry(child.spawn.lane.clone())
-                .or_default()
-                .push(&child.spawn);
         }
         tree
     }

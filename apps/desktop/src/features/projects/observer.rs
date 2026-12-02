@@ -6,8 +6,8 @@ use std::thread::{self, JoinHandle};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use agent_lens_runtime::observation::session::{
-    ApprovedProjects, EvidenceState, FileOpenError, FilePreview, LaneId, OutputRef, RecordedDiff,
-    RowId, SessionModel,
+    ApprovedProjects, EvidenceState, FileActionId, FileOpenError, FilePreview, LaneId, OutputRef,
+    RecordedDiff, RowId, SessionModel,
 };
 use agent_lens_runtime::observation::{
     CatalogEntry, Change, Kind, Observer, ObserverError, Root, SessionKey, SourceClass, SourceKey,
@@ -27,6 +27,7 @@ pub(crate) struct Request {
     pub lane: Option<LaneId>,
     pub detail: Option<Detail>,
     pub detail_page: usize,
+    pub preview_diff: Option<FileActionId>,
     pub private: bool,
     pub signals_rev: u64,
 }
@@ -36,11 +37,14 @@ pub(crate) struct DetailData {
     pub outputs: BTreeMap<RowId, String>,
     pub file: Option<Result<FilePreview, FileOpenError>>,
     pub diff: Option<Result<RecordedDiff, FileOpenError>>,
+    pub preview_diff: Option<(FileActionId, Result<RecordedDiff, FileOpenError>)>,
 }
 
 #[derive(Default)]
 struct Mailbox {
     request: Request,
+    new_roots: Option<Vec<Root>>,
+    roots_revision: u64,
     signal_settings: Option<SignalSettings>,
     usage_contexts: Option<BTreeMap<LaneId, ContextFill>>,
     quit: bool,
@@ -59,43 +63,72 @@ impl Worker {
         projects: Vec<PathBuf>,
         wake: impl Fn() + Send + 'static,
     ) -> io::Result<Self> {
-        let mailbox = Arc::new(Mutex::new(Mailbox::default()));
+        let mailbox = Arc::new(Mutex::new(Mailbox {
+            new_roots: Some(roots),
+            ..Mailbox::default()
+        }));
         let shared = Arc::clone(&mailbox);
         let thread = thread::Builder::new()
             .name("agent-lens-observation".into())
             .spawn(move || {
-                let mut engine = match Engine::new(roots, projects, WatchMode::Native) {
-                    Ok(engine) => engine,
-                    Err(_) => {
-                        shared.lock().expect("observation mailbox").change = Some(Projection {
-                            startup_error: Some("The configured observation profiles are invalid."),
-                            ..Projection::default()
-                        });
-                        wake();
-                        return;
-                    }
-                };
+                let mut engine = None;
+                let mut signal_settings = SignalSettings::default();
                 let mut last_request = Request::default();
                 let mut last_detail = None;
                 let mut first = true;
                 let mut day = None;
                 let mut next_day_check = SystemTime::now();
                 loop {
-                    let (request, new_settings, new_contexts) = {
+                    let (request, roots_revision, new_roots, new_settings, new_contexts) = {
                         let mut mailbox = shared.lock().expect("observation mailbox");
                         if mailbox.quit {
                             break;
                         }
                         (
                             mailbox.request.clone(),
+                            mailbox.roots_revision,
+                            mailbox.new_roots.take(),
                             mailbox.signal_settings.take(),
                             mailbox.usage_contexts.take(),
                         )
                     };
-                    let mut config_changed = false;
+                    let mut config_changed = new_settings.is_some();
                     if let Some(settings) = new_settings {
-                        engine.set_signal_settings(settings);
+                        signal_settings = settings;
+                    }
+                    if let Some(roots) = new_roots {
+                        // Drop the old observer before opening any newly configured sources.
+                        drop(engine.take());
+                        engine = Engine::new(roots, projects.clone(), WatchMode::Native).ok();
+                        if engine.is_none() {
+                            let published = {
+                                let mut mailbox = shared.lock().expect("observation mailbox");
+                                if mailbox.roots_revision == roots_revision {
+                                    mailbox.change = Some(Projection {
+                                        startup_error: Some(
+                                            "The configured observation profiles are invalid.",
+                                        ),
+                                        ..Projection::default()
+                                    });
+                                    true
+                                } else {
+                                    false
+                                }
+                            };
+                            if published {
+                                wake();
+                            }
+                        }
+                        last_detail = None;
+                        first = true;
                         config_changed = true;
+                    }
+                    let Some(engine) = &mut engine else {
+                        thread::park_timeout(BATCH);
+                        continue;
+                    };
+                    if config_changed {
+                        engine.set_signal_settings(signal_settings.clone());
                     }
                     if let Some(contexts) = new_contexts {
                         config_changed |= engine.set_usage_contexts(contexts);
@@ -111,28 +144,47 @@ impl Worker {
                         false
                     };
                     let changed = engine.advance(request.lane.as_ref(), false);
-                    if changed
+                    let projection = (changed
                         || config_changed
                         || first
                         || day_changed
                         || request.lane != last_request.lane
-                        || request.signals_rev != last_request.signals_rev
-                    {
-                        let mut projection = engine.project(request.lane.as_ref());
-                        projection.local_day = day;
-                        shared.lock().expect("observation mailbox").change = Some(projection);
-                        wake();
-                    }
-                    if request.detail.is_some()
-                        && (changed || last_detail.as_ref() != Some(&request))
-                    {
-                        let data = engine.detail(&request);
-                        shared.lock().expect("observation mailbox").detail =
-                            Some((request.clone(), data));
-                        wake();
-                        last_detail = Some(request.clone());
-                    } else if request.detail.is_none() {
-                        last_detail = None;
+                        || request.signals_rev != last_request.signals_rev)
+                        .then(|| {
+                            let mut projection = engine.project(request.lane.as_ref());
+                            projection.local_day = day;
+                            projection
+                        });
+                    let wants_detail = request.detail.is_some() || request.preview_diff.is_some();
+                    let detail =
+                        if wants_detail && (changed || last_detail.as_ref() != Some(&request)) {
+                            let data = engine.detail(&request);
+                            last_detail = Some(request.clone());
+                            Some((request.clone(), data))
+                        } else {
+                            if !wants_detail {
+                                last_detail = None;
+                            }
+                            None
+                        };
+                    if projection.is_some() || detail.is_some() {
+                        let published = {
+                            let mut mailbox = shared.lock().expect("observation mailbox");
+                            if mailbox.roots_revision == roots_revision {
+                                if let Some(projection) = projection {
+                                    mailbox.change = Some(projection);
+                                }
+                                if let Some(detail) = detail {
+                                    mailbox.detail = Some(detail);
+                                }
+                                true
+                            } else {
+                                false
+                            }
+                        };
+                        if published {
+                            wake();
+                        }
                     }
                     first = false;
                     last_request = request;
@@ -147,6 +199,21 @@ impl Worker {
 
     pub fn send(&self, request: Request) {
         self.mailbox.lock().expect("observation mailbox").request = request;
+        if let Some(thread) = &self.thread {
+            thread.thread().unpark();
+        }
+    }
+
+    pub fn set_roots(&self, roots: Vec<Root>, request: Request) {
+        {
+            let mut mailbox = self.mailbox.lock().expect("observation mailbox");
+            mailbox.roots_revision = mailbox.roots_revision.wrapping_add(1);
+            mailbox.new_roots = Some(roots);
+            mailbox.request = request;
+            mailbox.change = None;
+            mailbox.detail = None;
+            mailbox.usage_contexts = None;
+        }
         if let Some(thread) = &self.thread {
             thread.thread().unpark();
         }
@@ -488,6 +555,12 @@ impl Engine {
                 data.diff = Some(self.model.open_recorded_diff(&self.approved, id))
             }
             _ => {}
+        }
+        if let Some(id) = &request.preview_diff {
+            data.preview_diff = Some((
+                id.clone(),
+                self.model.open_recorded_diff(&self.approved, id),
+            ));
         }
         data
     }

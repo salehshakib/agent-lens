@@ -12,14 +12,13 @@ use std::io::{self, Read, Write};
 use std::path::PathBuf;
 
 use agent_lens_runtime::Runtime;
-use agent_lens_runtime::observation::{Provider, Root};
-use agent_lens_runtime::profiles::ProfileRegistry;
+use agent_lens_runtime::profiles::{ProfileRegistry, detected_default_homes_within};
 use agent_lens_runtime::signals::SignalSettings;
-use agent_lens_runtime::usage::ConfiguredClaudeHome;
 use agent_lens_runtime::usage::refresh::now_unix_seconds;
 use agent_lens_runtime::usage::relay::process_relay_stdin;
-use agent_lens_storage::{RetainedState, StoragePaths};
+use agent_lens_storage::StoragePaths;
 use projects::observer::Worker;
+use projects::shared::{claude_homes_from_profiles, roots_from_profiles};
 use transcript::Workspace;
 
 fn main() {
@@ -41,17 +40,31 @@ fn launch() -> Result<(), Box<dyn Error>> {
                 rune::text::set_system_fonts(false);
             }
             if _first == "--r1c-launch" {
-                let base = std::path::PathBuf::from(
+                let base = std::path::absolute(
                     args.next()
                         .ok_or("Expected an isolated app storage directory")?,
-                );
+                )?;
+                let mut args = args.peekable();
+                let mut projects = Vec::new();
+                if args
+                    .peek()
+                    .is_some_and(|arg| arg == "--r1f-fixture-project")
+                {
+                    args.next();
+                    let expected = base.canonicalize()?.join("repo");
+                    let project = base.join("repo").canonicalize()?;
+                    if project != expected || !project.is_dir() {
+                        return Err("Expected a fixture project directory inside the isolated launch directory".into());
+                    }
+                    projects.push(project);
+                }
                 let args = args
                     .map(std::ffi::OsString::into_string)
                     .collect::<Result<Vec<_>, _>>()
                     .map_err(|_| "Invalid Rune argument")?;
                 let storage =
                     StoragePaths::new(base.join("config"), base.join("data"), base.join("cache"));
-                run_observation(storage, args)?;
+                run_observation(storage, args, Some(base), projects)?;
                 println!(
                     "PASS regular executable joined the observation worker, runtime and storage"
                 );
@@ -67,10 +80,15 @@ fn launch() -> Result<(), Box<dyn Error>> {
         }
     }
 
-    run_observation(StoragePaths::local()?, Vec::new())
+    run_observation(StoragePaths::local()?, Vec::new(), None, Vec::new())
 }
 
-fn run_observation(storage: StoragePaths, args: Vec<String>) -> Result<(), Box<dyn Error>> {
+fn run_observation(
+    storage: StoragePaths,
+    args: Vec<String>,
+    isolated_base: Option<PathBuf>,
+    projects: Vec<PathBuf>,
+) -> Result<(), Box<dyn Error>> {
     let app = transcript::shell::native_app().args(args);
     let handle = app.handle();
     let runtime_handle = handle.clone();
@@ -84,35 +102,38 @@ fn run_observation(storage: StoragePaths, args: Vec<String>) -> Result<(), Box<d
         let shell_retained = shell_retained.unwrap_or_default();
         // Storage recovery is reported by the runtime. Leave observation unconfigured
         // until the persisted approvals can be read successfully.
-        let (roots, usage_roots, claude_homes, private, profiles) = retained.map_or_else(
-            |_| {
-                (
-                    Vec::new(),
-                    Vec::new(),
-                    Vec::new(),
-                    true,
-                    ProfileRegistry::default(),
-                )
-            },
+        let (private, profiles) = retained.map_or_else(
+            |_| (true, ProfileRegistry::default()),
             |state| {
-                let profiles = ProfileRegistry::from_storage(&state, &shell_retained);
                 (
-                    approved_sources(&state),
-                    approved_sources(&state),
-                    configured_claude_homes(&state),
                     state.preferences.private_display,
-                    profiles,
+                    ProfileRegistry::from_storage(&state, &shell_retained),
                 )
             },
         );
         let signal_settings = SignalSettings::from_storage_record(&shell_retained.signal_settings);
+        let detected_homes = if profiles.profiles.is_empty() {
+            detected_default_homes_within(isolated_base.as_deref())
+        } else {
+            Vec::new()
+        };
+        let app_handle = handle.clone();
         let usage_wake = handle.clone();
-        let worker = Worker::start(roots, Vec::new(), move || handle.wake())?;
-        inspection::usage::start_worker(usage_roots, claude_homes, storage, move || {
-            usage_wake.wake()
-        });
+        let worker = Worker::start(roots_from_profiles(&profiles), projects, move || {
+            handle.wake()
+        })?;
+        inspection::usage::start_worker(
+            roots_from_profiles(&profiles),
+            claude_homes_from_profiles(&profiles),
+            storage,
+            &profiles,
+            move || usage_wake.wake(),
+        );
         let state = Workspace::new(worker, private)
             .with_runtime(controller, client)
+            .with_app_handle(app_handle)
+            .with_detected_homes(detected_homes)
+            .with_isolated_base(isolated_base)
             .with_shell_state(
                 profiles,
                 signal_settings,
@@ -128,44 +149,6 @@ fn run_observation(storage: StoragePaths, args: Vec<String>) -> Result<(), Box<d
         return Err(io::Error::other("Runtime did not complete shutdown").into());
     }
     window
-}
-
-fn approved_sources(state: &RetainedState) -> Vec<Root> {
-    let mut sources = Vec::new();
-    for profile in &state.profiles {
-        let provider = match profile.provider_id.as_str() {
-            "claude" | "claude-code" => Provider::Claude,
-            "codex" => Provider::Codex,
-            _ => continue,
-        };
-        let Some(root) = state.roots.iter().find(|root| root.id == profile.root_id) else {
-            continue;
-        };
-        sources.push(Root::profile(provider, &profile.id, &root.path));
-        if provider == Provider::Codex {
-            sources.push(Root::archive(&profile.id, &root.path));
-        }
-    }
-    sources
-}
-
-fn configured_claude_homes(state: &RetainedState) -> Vec<ConfiguredClaudeHome> {
-    let mut homes = Vec::new();
-    for profile in &state.profiles {
-        if !matches!(profile.provider_id.as_str(), "claude" | "claude-code") {
-            continue;
-        }
-        let Some(root) = state.roots.iter().find(|r| r.id == profile.root_id) else {
-            continue;
-        };
-        homes.push(ConfiguredClaudeHome {
-            profile_id: profile.id.clone(),
-            path: PathBuf::from(&root.path),
-            use_default_home: false,
-            account_generation: "local".to_owned(),
-        });
-    }
-    homes
 }
 
 fn run_claude_relay(
