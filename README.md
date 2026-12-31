@@ -2,9 +2,34 @@
 
 Agent Lens is a desktop app for people who use Claude Code or Codex to write code. It's being built so you can follow what they do across your projects and chat with them from one window. You can try the design today with sample data.
 
-## Setup on Windows
+## VS Code extension: usage limits
 
-Use Windows 11 on a 64-bit Intel or AMD PC. There is no installer for Agent Lens yet, so you'll build it from the source code. macOS and Linux support is planned.
+The extension shows your Claude, Codex and Gemini limits in the sidebar. It works on Linux, Windows and macOS, in VS Code 1.101 or newer and in editors built on it, such as Cursor.
+
+1. Download the `.vsix` file from the [latest release](https://github.com/salehshakib/agent-lens/releases/latest).
+2. Open the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS), run **Extensions: Install from VSIX...** and pick the file.
+3. Run **Developer: Reload Window**, then open **Agent Lens** in the activity bar.
+
+It reads the tools you are already signed in to, so there is nothing to configure. You only need the ones you use:
+
+| Limits | Needs one of these, signed in |
+| --- | --- |
+| Claude | Claude Code CLI, or the Claude Code extension |
+| Codex | Codex CLI, or the ChatGPT extension |
+| Gemini | Antigravity CLI (`agy`) |
+
+If your tools are installed inside WSL, a container or an SSH server, install the extension there instead of on your own computer.
+
+To build the `.vsix` yourself, use Node.js 22:
+
+```sh
+npm ci
+npx vsce package --no-dependencies
+```
+
+## Desktop app: setup on Windows
+
+Use Windows 11 on a 64-bit Intel or AMD PC. There is no installer for the desktop app yet, so you'll build it from the source code. macOS and Linux support is planned.
 
 1. Install [Visual Studio 2022 Build Tools](https://aka.ms/vs/17/release/vs_BuildTools.exe) and select **Desktop development with C++**, including the Windows SDK. Install [Git for Windows](https://git-scm.com/download/win) and [Rustup](https://rustup.rs/), then open a new PowerShell window and check Git.
 

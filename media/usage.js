@@ -1,6 +1,6 @@
 // @ts-check
 const root = /** @type {HTMLElement} */ (document.querySelector('main'));
-/** @type {{ name: string, at?: number, error?: string, account?: string, limits?: { label: string, usedPercent: number, resetsAt?: number }[] }[]} */
+/** @type {{ name: string, at?: number, error?: string, missing?: boolean, account?: string, limits?: { label: string, usedPercent: number, resetsAt?: number }[] }[]} */
 let sources = [];
 
 /** @param {number} at */
@@ -49,7 +49,7 @@ function draw() {
         el('div', 'row', el('span', '', label), el('span', 'percent', `${usedPercent}% used`)),
         bar, el('div', 'note', resetText(resetsAt))));
     }
-    if (source.error) section.append(el('p', 'error', source.error));
+    if (source.error) section.append(el('p', source.missing ? 'note' : 'error', source.error));
     if (source.at) section.append(el('p', 'note', `${source.error ? 'Last updated' : 'Updated'} ${clock(source.at)}`));
     else if (!source.error) section.append(el('p', 'note', 'Checking limits…'));
     return section;
