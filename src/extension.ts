@@ -1,16 +1,19 @@
+import { mkdirSync } from 'node:fs';
 import * as vscode from 'vscode';
-import { readClaude, readCodex, readGemini, type Usage } from './limits';
+import { NotInstalled, readClaude, readCodex, readGemini, type Usage } from './limits';
 
 const refreshMs = 60_000;
 
 interface Source {
   name: string;
-  read: () => Promise<Usage>;
+  read: (cwd: string) => Promise<Usage>;
   usage?: Usage;
   /** When `usage` was read. */
   at?: number;
   /** Set when the last read failed. Older `usage` stays on screen with its time. */
   error?: string;
+  /** The CLI is not on this computer, so `error` is only a note. */
+  missing?: boolean;
 }
 
 export function activate(context: vscode.ExtensionContext): void {
@@ -19,19 +22,24 @@ export function activate(context: vscode.ExtensionContext): void {
     { name: 'Codex', read: readCodex },
     { name: 'Gemini', read: readGemini },
   ];
+  // Not the temp folder: on Linux it is shared, so another user could plant CLI settings there.
+  const cwd = context.globalStorageUri.fsPath;
+  mkdirSync(cwd, { recursive: true });
   let view: vscode.WebviewView | undefined;
   let running: Promise<unknown> | undefined;
 
   const post = () => void view?.webview.postMessage(
-    sources.map(({ name, usage, at, error }) => ({ name, ...usage, at, error })));
+    sources.map(({ name, usage, at, error, missing }) => ({ name, ...usage, at, error, missing })));
 
   const refresh = () => running ??= Promise.all(sources.map(async source => {
     try {
-      source.usage = await source.read();
+      source.usage = await source.read(cwd);
       source.at = Date.now();
       source.error = undefined;
+      source.missing = false;
     } catch (error) {
       source.error = error instanceof Error ? error.message : String(error);
+      source.missing = error instanceof NotInstalled;
     }
     post();
   })).finally(() => { running = undefined; });

@@ -1,6 +1,6 @@
 import { execFile, spawn } from 'node:child_process';
 import { globSync, statSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { homedir } from 'node:os';
 import { delimiter, join } from 'node:path';
 
 export interface Limit {
@@ -128,40 +128,55 @@ function searchPath(): string[] {
   return [...(process.env.PATH ?? '').split(delimiter).filter(Boolean), join(homedir(), '.local', 'bin')];
 }
 
-function findClaude(): string {
+/** Thrown when a CLI is not on this computer, which is normal for people who use only some of them. */
+export class NotInstalled extends Error {}
+
+/** Files matching a pattern, newest first. */
+function matches(folder: string, pattern: string): string[] {
+  return globSync(pattern, { cwd: folder })
+    .map(path => join(folder, path))
+    .filter(isFile)
+    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+}
+
+// `.*` covers VS Code, Insiders, VSCodium, Cursor and the remote servers, which each use their own folder.
+const inEditors = (pattern: string) => matches(homedir(), '.*/extensions/' + pattern);
+
+export function findClaude(): string {
+  // npm on Windows puts only a .cmd file on PATH, which cannot be started without a shell.
   const npm = join('node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe');
-  const candidates = searchPath().flatMap(folder =>
-    windows ? [join(folder, 'claude.exe'), join(folder, npm)] : [join(folder, 'claude')]);
-  const found = candidates.find(isFile);
-  if (!found) throw new Error('Claude Code is not installed.');
+  const found = searchPath().flatMap(folder =>
+    windows ? [join(folder, 'claude.exe'), join(folder, npm)] : [join(folder, 'claude')]).find(isFile)
+    ?? inEditors(`anthropic.claude-code-*/resources/native-binary/${exe('claude')}`)[0];
+  if (!found) throw new NotInstalled('Claude Code is not installed.');
   return found;
 }
 
 /** Codex ships inside the ChatGPT extension and Codex's own package folder, and is often not on PATH. */
-function findCodex(): string {
-  const installed = (pattern: string) => globSync(pattern, { cwd: homedir() })
-    .map(path => join(homedir(), path))
-    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
-  const found = [
-    ...installed(`.vscode*/extensions/openai.chatgpt-*/bin/*/${exe('codex')}`),
-    ...searchPath().map(folder => join(folder, exe('codex'))),
-    ...installed(`.codex/packages/*/releases/*/bin/${exe('codex')}`),
-  ].find(isFile);
-  if (!found) throw new Error('Codex was not found. Install the ChatGPT extension or the Codex CLI.');
+export function findCodex(): string {
+  const npm = 'node_modules/@openai/codex/node_modules/@openai/codex-win32-*/vendor/*/bin/codex.exe';
+  const found = inEditors(`openai.chatgpt-*/bin/*/${exe('codex')}`)[0]
+    ?? searchPath().map(folder => join(folder, exe('codex'))).find(isFile)
+    ?? (windows ? searchPath().flatMap(folder => matches(folder, npm))[0] : undefined)
+    ?? matches(homedir(), `.codex/packages/*/releases/*/bin/${exe('codex')}`)[0];
+  if (!found) throw new NotInstalled('Codex is not installed. It comes with the ChatGPT extension or the Codex CLI.');
   return found;
 }
 
 /** Antigravity's installer puts `agy` in ~/.gemini/bin without adding it to PATH. */
-function findAgy(): string {
+export function findAgy(): string {
   const found = [join(homedir(), '.gemini', 'bin'), ...searchPath()].map(folder => join(folder, exe('agy'))).find(isFile);
-  if (!found) throw new Error('Gemini was not found. Install the Antigravity CLI (agy).');
+  if (!found) throw new NotInstalled('Gemini is not installed. It comes with the Antigravity CLI (agy).');
   return found;
 }
 
-/** Run a CLI, send `input`, and stop it as soon as `parse` returns a value. */
-function read<T>(name: string, command: string, args: string[], input: string, parse: (line: string) => T | undefined): Promise<T> {
+/**
+ * Run a CLI, send `input`, and stop it as soon as `parse` returns a value.
+ * `cwd` must be private to this user: the CLIs load settings, including hooks, from the folder they start in.
+ */
+function read<T>(name: string, command: string, cwd: string, args: string[], input: string, parse: (line: string) => T | undefined): Promise<T> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { cwd: tmpdir(), windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
+    const child = spawn(command, args, { cwd, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
     const finish = (settle: () => void) => {
       clearTimeout(timer);
       settle();
@@ -183,7 +198,7 @@ function read<T>(name: string, command: string, args: string[], input: string, p
       }
     });
     child.on('error', () => finish(() => reject(new Error(name + ' could not be started.'))));
-    child.on('close', () => finish(() => reject(new Error(name + ' did not return its limits.'))));
+    child.on('close', () => finish(() => reject(new Error(name + ' did not return its limits. Check that you are signed in and that it is up to date.'))));
     child.stdin.on('error', () => undefined);
     child.stdin.write(input);
     // Codex app-server exits when stdin closes, so only Claude's is closed here.
@@ -192,33 +207,33 @@ function read<T>(name: string, command: string, args: string[], input: string, p
 }
 
 /** The limits still show when the account cannot be read. */
-function readClaudeAccount(command: string): Promise<string | undefined> {
+function readClaudeAccount(command: string, cwd: string): Promise<string | undefined> {
   return new Promise(resolve => execFile(command, ['auth', 'status', '--json'],
-    { cwd: tmpdir(), windowsHide: true, timeout: timeoutMs }, (_error, stdout) => resolve(parseClaudeAccount(stdout))));
+    { cwd, windowsHide: true, timeout: timeoutMs }, (_error, stdout) => resolve(parseClaudeAccount(stdout))));
 }
 
 /** `/usage` is a local command: it makes no model call and uses no tokens. */
-export async function readClaude(): Promise<Usage> {
+export async function readClaude(cwd: string): Promise<Usage> {
   const command = findClaude();
-  const [limits, account] = await Promise.all([read('Claude Code', command, [
+  const [limits, account] = await Promise.all([read('Claude Code', command, cwd, [
     '-p', '/usage', '--output-format', 'stream-json', '--verbose',
     '--tools', '', '--no-session-persistence', '--setting-sources', 'project', '--strict-mcp-config',
-  ], '', parseClaude), readClaudeAccount(command)]);
+  ], '', parseClaude), readClaudeAccount(command, cwd)]);
   return { limits, account };
 }
 
-export async function readCodex(): Promise<Usage> {
+export async function readCodex(cwd: string): Promise<Usage> {
   const requests = [
     { id: 1, method: 'initialize', params: { clientInfo: { name: 'agent-lens', title: 'Agent Lens', version: '1' } } },
     { method: 'initialized' },
     { id: 2, method: 'account/rateLimits/read' },
     { id: 3, method: 'account/read', params: { refreshToken: false } },
   ];
-  return read('Codex', findCodex(), ['app-server'],
+  return read('Codex', findCodex(), cwd, ['app-server'],
     requests.map(request => JSON.stringify(request) + '\n').join(''), codexParser());
 }
 
 /** `usage` makes no model call. `--no-server` keeps it from leaving a background server running. */
-export async function readGemini(): Promise<Usage> {
-  return { limits: await read('Gemini', findAgy(), ['--no-server', 'usage', '--json'], '', parseGemini) };
+export async function readGemini(cwd: string): Promise<Usage> {
+  return { limits: await read('Gemini', findAgy(), cwd, ['--no-server', 'usage', '--json'], '', parseGemini) };
 }
