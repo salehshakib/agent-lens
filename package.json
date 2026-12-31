@@ -4,7 +4,7 @@
   "description": "Claude and Codex 5-hour and weekly limits in the VS Code sidebar.",
   "license": "MIT",
   "icon": "media/icon.png",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "publisher": "salehshakib",
   "private": true,
   "repository": {
@@ -21,7 +21,9 @@
     "ui"
   ],
   "main": "./dist/extension.js",
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": true

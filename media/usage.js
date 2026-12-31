@@ -1,6 +1,6 @@
 // @ts-check
 const root = /** @type {HTMLElement} */ (document.querySelector('main'));
-/** @type {{ name: string, at?: number, error?: string, limits?: { label: string, usedPercent: number, resetsAt?: number }[] }[]} */
+/** @type {{ name: string, at?: number, error?: string, account?: string, limits?: { label: string, usedPercent: number, resetsAt?: number }[] }[]} */
 let sources = [];
 
 /** @param {number} at */
@@ -38,6 +38,7 @@ function el(tag, cls, ...children) {
 function draw() {
   root.replaceChildren(...sources.map(source => {
     const section = el('section', '', el('h2', '', source.name));
+    if (source.account) section.append(el('p', 'note account', source.account));
     for (const { label, usedPercent, resetsAt } of source.limits ?? []) {
       const bar = document.createElement('progress');
       bar.max = 100;

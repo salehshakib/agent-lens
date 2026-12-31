@@ -1,32 +1,32 @@
 import * as vscode from 'vscode';
-import { readClaude, readCodex, type Limit } from './limits';
+import { readClaude, readCodex, type Usage } from './limits';
 
 const refreshMs = 60_000;
 
 interface Source {
   name: string;
-  read: () => Promise<Limit[]>;
-  limits?: Limit[];
-  /** When `limits` was read. */
+  read: () => Promise<Usage>;
+  usage?: Usage;
+  /** When `usage` was read. */
   at?: number;
-  /** Set when the last read failed. Older `limits` stay on screen with their time. */
+  /** Set when the last read failed. Older `usage` stays on screen with its time. */
   error?: string;
 }
 
 export function activate(context: vscode.ExtensionContext): void {
   const sources: Source[] = [
     { name: 'Claude', read: readClaude },
-    { name: 'Codex', read: () => readCodex(vscode.extensions.getExtension('openai.chatgpt')?.extensionPath) },
+    { name: 'Codex', read: readCodex },
   ];
   let view: vscode.WebviewView | undefined;
   let running: Promise<unknown> | undefined;
 
   const post = () => void view?.webview.postMessage(
-    sources.map(({ name, limits, at, error }) => ({ name, limits, at, error })));
+    sources.map(({ name, usage, at, error }) => ({ name, ...usage, at, error })));
 
   const refresh = () => running ??= Promise.all(sources.map(async source => {
     try {
-      source.limits = await source.read();
+      source.usage = await source.read();
       source.at = Date.now();
       source.error = undefined;
     } catch (error) {
@@ -37,6 +37,8 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const refreshIfVisible = () => { if (view?.visible) void refresh(); };
   const timer = setInterval(refreshIfVisible, refreshMs);
+  // Read once at startup so the view has numbers the first time it opens.
+  void refresh();
 
   context.subscriptions.push(
     { dispose: () => clearInterval(timer) },

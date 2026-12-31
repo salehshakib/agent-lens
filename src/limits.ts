@@ -1,5 +1,5 @@
-import { spawn } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
+import { execFile, spawn } from 'node:child_process';
+import { globSync, statSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 
@@ -8,6 +8,12 @@ export interface Limit {
   usedPercent: number;
   /** Epoch milliseconds. */
   resetsAt?: number;
+}
+
+export interface Usage {
+  limits: Limit[];
+  /** Signed-in email and plan. Undefined when the CLI does not report them. */
+  account?: string;
 }
 
 const timeoutMs = 45_000;
@@ -70,6 +76,34 @@ export function parseCodex(line: string): Limit[] | undefined {
   return found;
 }
 
+function accountText(email: unknown, plan: unknown): string | undefined {
+  const parts = [email, typeof plan === 'string' ? plan.charAt(0).toUpperCase() + plan.slice(1) : undefined];
+  return parts.filter(part => typeof part === 'string' && part).join(' · ') || undefined;
+}
+
+/** Output of `claude auth status --json`. */
+export function parseClaudeAccount(output: string): string | undefined {
+  const status = parseLine(output);
+  return status?.loggedIn === true ? accountText(status.email, status.subscriptionType) : undefined;
+}
+
+/** Collects the limits (id 2) and account (id 3) replies, which can arrive in either order. */
+export function codexParser(): (line: string) => Usage | undefined {
+  let limits: Limit[] | undefined;
+  let account: string | undefined;
+  let accountDone = false;
+  return line => {
+    limits ??= parseCodex(line);
+    const message = parseLine(line);
+    if (message?.id === 3) {
+      const row = object(object(message.result)?.account);
+      account = accountText(row?.email, row?.planType);
+      accountDone = true;
+    }
+    return limits && accountDone ? { limits, account } : undefined;
+  };
+}
+
 const isFile = (path: string) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
 
 // VS Code started from a shortcut often lacks ~/.local/bin on PATH.
@@ -86,22 +120,22 @@ function findClaude(): string {
   return found;
 }
 
-/** `chatgptExtension` is the folder of the official ChatGPT extension, which bundles a current Codex. */
-function findCodex(chatgptExtension?: string): string {
-  const bin = chatgptExtension && join(chatgptExtension, 'bin');
-  let bundled: string[] = [];
-  try {
-    if (bin) bundled = readdirSync(bin).map(folder => join(bin, folder, exe('codex')));
-  } catch {
-    // This version of the ChatGPT extension has no bin folder.
-  }
-  const found = [...bundled, ...searchPath().map(folder => join(folder, exe('codex')))].find(isFile);
-  if (!found) throw new Error('Codex is not installed.');
+/** Codex ships inside the ChatGPT extension and Codex's own package folder, and is often not on PATH. */
+function findCodex(): string {
+  const installed = (pattern: string) => globSync(pattern, { cwd: homedir() })
+    .map(path => join(homedir(), path))
+    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+  const found = [
+    ...installed(`.vscode*/extensions/openai.chatgpt-*/bin/*/${exe('codex')}`),
+    ...searchPath().map(folder => join(folder, exe('codex'))),
+    ...installed(`.codex/packages/*/releases/*/bin/${exe('codex')}`),
+  ].find(isFile);
+  if (!found) throw new Error('Codex was not found. Install the ChatGPT extension or the Codex CLI.');
   return found;
 }
 
-/** Run a CLI, send `input`, and stop it as soon as `parse` returns limits. */
-function read(name: string, command: string, args: string[], input: string, parse: (line: string) => Limit[] | undefined): Promise<Limit[]> {
+/** Run a CLI, send `input`, and stop it as soon as `parse` returns a value. */
+function read<T>(name: string, command: string, args: string[], input: string, parse: (line: string) => T | undefined): Promise<T> {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd: tmpdir(), windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
     const finish = (settle: () => void) => {
@@ -117,8 +151,8 @@ function read(name: string, command: string, args: string[], input: string, pars
       buffer = lines.pop() ?? '';
       try {
         for (const line of lines) {
-          const limits = parse(line);
-          if (limits) return finish(() => resolve(limits));
+          const value = parse(line);
+          if (value) return finish(() => resolve(value));
         }
       } catch (error) {
         finish(() => reject(error as Error));
@@ -133,20 +167,29 @@ function read(name: string, command: string, args: string[], input: string, pars
   });
 }
 
-/** `/usage` is a local command: it makes no model call and uses no tokens. */
-export async function readClaude(): Promise<Limit[]> {
-  return read('Claude Code', findClaude(), [
-    '-p', '/usage', '--output-format', 'stream-json', '--verbose',
-    '--tools', '', '--no-session-persistence', '--setting-sources', 'project', '--strict-mcp-config',
-  ], '', parseClaude);
+/** The limits still show when the account cannot be read. */
+function readClaudeAccount(command: string): Promise<string | undefined> {
+  return new Promise(resolve => execFile(command, ['auth', 'status', '--json'],
+    { cwd: tmpdir(), windowsHide: true, timeout: timeoutMs }, (_error, stdout) => resolve(parseClaudeAccount(stdout))));
 }
 
-export async function readCodex(chatgptExtension?: string): Promise<Limit[]> {
+/** `/usage` is a local command: it makes no model call and uses no tokens. */
+export async function readClaude(): Promise<Usage> {
+  const command = findClaude();
+  const [limits, account] = await Promise.all([read('Claude Code', command, [
+    '-p', '/usage', '--output-format', 'stream-json', '--verbose',
+    '--tools', '', '--no-session-persistence', '--setting-sources', 'project', '--strict-mcp-config',
+  ], '', parseClaude), readClaudeAccount(command)]);
+  return { limits, account };
+}
+
+export async function readCodex(): Promise<Usage> {
   const requests = [
     { id: 1, method: 'initialize', params: { clientInfo: { name: 'agent-lens', title: 'Agent Lens', version: '1' } } },
     { method: 'initialized' },
     { id: 2, method: 'account/rateLimits/read' },
+    { id: 3, method: 'account/read', params: { refreshToken: false } },
   ];
-  return read('Codex', findCodex(chatgptExtension), ['app-server'],
-    requests.map(request => JSON.stringify(request) + '\n').join(''), parseCodex);
+  return read('Codex', findCodex(), ['app-server'],
+    requests.map(request => JSON.stringify(request) + '\n').join(''), codexParser());
 }
