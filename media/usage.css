@@ -25,7 +25,7 @@ progress {
   height: 6px;
   margin: 6px 0;
   border: 0;
-  --fill: var(--vscode-progressBar-background);
+  --fill: var(--vscode-charts-blue);
 }
 
 progress.high { --fill: var(--vscode-editorWarning-foreground); }

@@ -4,7 +4,7 @@
   "description": "Claude and Codex 5-hour and weekly limits in the VS Code sidebar.",
   "license": "MIT",
   "icon": "media/icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "salehshakib",
   "private": true,
   "repository": {
@@ -31,14 +31,14 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "agentLens.activity",
+          "id": "agentLens",
           "title": "Agent Lens",
           "icon": "media/activity.svg"
         }
       ]
     },
     "views": {
-      "agentLens.activity": [
+      "agentLens": [
         {
           "id": "agentLens.usage",
           "name": "Usage",
