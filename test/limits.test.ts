@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseClaude, parseCodex } from '../src/limits';
+import { codexParser, parseClaude, parseClaudeAccount, parseCodex } from '../src/limits';
 
 test('Claude usage report gives both windows, also across a year change', () => {
   assert.deepEqual(parseClaude(JSON.stringify({
@@ -27,4 +27,18 @@ test('Codex windows are matched by length, not position', () => {
   assert.deepEqual(parseCodex(reply({ primary: week, secondary: null }))?.map(limit => limit.label), ['Weekly']);
   assert.equal(parseCodex('{"id":1,"result":{}}'), undefined);
   assert.throws(() => parseCodex('{"id":2,"error":{"message":"login required"}}'), /login required/);
+});
+
+test('Accounts show email and plan, and a missing one does not hide the limits', () => {
+  assert.equal(parseClaudeAccount('{\n"loggedIn":true,"email":"a@example.com","subscriptionType":"team"}'), 'a@example.com · Team');
+  assert.equal(parseClaudeAccount('{"loggedIn":false}'), undefined);
+  assert.equal(parseClaudeAccount(''), undefined);
+
+  const limits = '{"id":2,"result":{"rateLimits":{"primary":{"usedPercent":4,"windowDurationMins":300}}}}';
+  const inOrder = codexParser();
+  assert.equal(inOrder(limits), undefined);
+  assert.equal(inOrder('{"id":3,"result":{"account":{"email":"b@example.com","planType":"plus"}}}')?.account, 'b@example.com · Plus');
+  const reversed = codexParser();
+  assert.equal(reversed('{"id":3,"error":{"message":"unknown method"}}'), undefined);
+  assert.deepEqual(reversed(limits), { limits: [{ label: '5-hour', usedPercent: 4, resetsAt: undefined }], account: undefined });
 });
