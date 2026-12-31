@@ -1,14 +1,9 @@
 **
 !package.json
 !README.md
-!dist/host/extension.js
-!dist/relay/relay.js
-!dist/webview/sidebar.js
-!dist/webview/panel.js
 !LICENSE
+!dist/extension.js
 !media/icon.png
 !media/activity.svg
-!media/lens.css
-!media/sidebar.css
-!media/panel.css
-!media/chat.css
+!media/usage.css
+!media/usage.js
