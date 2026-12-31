@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { readClaude, readCodex, type Usage } from './limits';
+import { readClaude, readCodex, readGemini, type Usage } from './limits';
 
 const refreshMs = 60_000;
 
@@ -17,6 +17,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const sources: Source[] = [
     { name: 'Claude', read: readClaude },
     { name: 'Codex', read: readCodex },
+    { name: 'Gemini', read: readGemini },
   ];
   let view: vscode.WebviewView | undefined;
   let running: Promise<unknown> | undefined;

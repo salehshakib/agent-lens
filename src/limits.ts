@@ -76,6 +76,23 @@ export function parseCodex(line: string): Limit[] | undefined {
   return found;
 }
 
+/** Output line of `agy usage --json`. Google reports what is left, and only a weekly window. */
+export function parseGemini(line: string): Limit[] | undefined {
+  const message = parseLine(line);
+  if (!message) return undefined;
+  const groups = object(object(message.command)?.data)?.groups;
+  const bucket = (Array.isArray(groups) ? groups : [])
+    .flatMap(group => object(group)?.buckets ?? [])
+    .map(object)
+    .find(row => row?.id === 'gemini-weekly');
+  const left = bucket?.remaining_fraction;
+  // An unused week has not started: its reset time is always seven days from now.
+  const resetsAt = left === 1 ? NaN : Date.parse(String(bucket?.reset_time));
+  const week = limit('Weekly', typeof left === 'number' ? (1 - left) * 100 : undefined, resetsAt);
+  if (!week) throw new Error('Gemini returned no limits. Check that you are signed in to Antigravity.');
+  return [week];
+}
+
 function accountText(email: unknown, plan: unknown): string | undefined {
   const parts = [email, typeof plan === 'string' ? plan.charAt(0).toUpperCase() + plan.slice(1) : undefined];
   return parts.filter(part => typeof part === 'string' && part).join(' · ') || undefined;
@@ -131,6 +148,13 @@ function findCodex(): string {
     ...installed(`.codex/packages/*/releases/*/bin/${exe('codex')}`),
   ].find(isFile);
   if (!found) throw new Error('Codex was not found. Install the ChatGPT extension or the Codex CLI.');
+  return found;
+}
+
+/** Antigravity's installer puts `agy` in ~/.gemini/bin without adding it to PATH. */
+function findAgy(): string {
+  const found = [join(homedir(), '.gemini', 'bin'), ...searchPath()].map(folder => join(folder, exe('agy'))).find(isFile);
+  if (!found) throw new Error('Gemini was not found. Install the Antigravity CLI (agy).');
   return found;
 }
 
@@ -192,4 +216,9 @@ export async function readCodex(): Promise<Usage> {
   ];
   return read('Codex', findCodex(), ['app-server'],
     requests.map(request => JSON.stringify(request) + '\n').join(''), codexParser());
+}
+
+/** `usage` makes no model call. `--no-server` keeps it from leaving a background server running. */
+export async function readGemini(): Promise<Usage> {
+  return { limits: await read('Gemini', findAgy(), ['--no-server', 'usage', '--json'], '', parseGemini) };
 }

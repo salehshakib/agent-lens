@@ -1,10 +1,10 @@
 {
   "name": "agent-lens",
   "displayName": "Agent Lens",
-  "description": "Claude and Codex 5-hour and weekly limits in the VS Code sidebar.",
+  "description": "Claude, Codex and Gemini usage limits in the VS Code sidebar.",
   "license": "MIT",
   "icon": "media/icon.png",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "publisher": "salehshakib",
   "private": true,
   "repository": {

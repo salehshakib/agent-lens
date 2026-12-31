@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { codexParser, parseClaude, parseClaudeAccount, parseCodex } from '../src/limits';
+import { codexParser, parseClaude, parseClaudeAccount, parseCodex, parseGemini } from '../src/limits';
 
 test('Claude usage report gives both windows, also across a year change', () => {
   assert.deepEqual(parseClaude(JSON.stringify({
@@ -41,4 +41,17 @@ test('Accounts show email and plan, and a missing one does not hide the limits',
   const reversed = codexParser();
   assert.equal(reversed('{"id":3,"error":{"message":"unknown method"}}'), undefined);
   assert.deepEqual(reversed(limits), { limits: [{ label: '5-hour', usedPercent: 4, resetsAt: undefined }], account: undefined });
+});
+
+test('Gemini reports what is left, shown as used', () => {
+  const reply = (buckets: unknown) => JSON.stringify({ status: 'SUCCESS', command: { name: 'usage', data: { groups: [{ name: 'Gemini Models', buckets }] } } });
+  assert.deepEqual(parseGemini(reply([{ id: 'gemini-weekly', window: 'weekly', remaining_fraction: 0.73, reset_time: '2027-01-07T05:33:57Z' }])), [
+    { label: 'Weekly', usedPercent: 27, resetsAt: Date.UTC(2027, 0, 7, 5, 33, 57) },
+  ]);
+  assert.deepEqual(parseGemini(reply([{ id: 'gemini-weekly', remaining_fraction: 1, reset_time: '2027-01-07T05:33:57Z' }])), [
+    { label: 'Weekly', usedPercent: 0, resetsAt: undefined },
+  ]);
+  assert.equal(parseGemini('not json'), undefined);
+  assert.throws(() => parseGemini(reply([])), /signed in/);
+  assert.throws(() => parseGemini('{"status":"ERROR"}'), /signed in/);
 });
