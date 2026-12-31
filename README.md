@@ -80,7 +80,7 @@ Chat in the light theme.
 - The Windows desktop foundation is complete (R0). You can build and open the app.
 - The design preview lets you explore sample chats, file changes, the Agent map, and usage.
 - Work on reading Claude Code and Codex history has started (R1). The code can read approved local records, and the desktop views for real sessions are still in progress.
-- A small VS Code extension (`src/`) shows your Claude and Codex 5-hour and weekly limits in the sidebar. The earlier, larger extension is archived at the `extension-final` tag.
+- A small VS Code extension (`src/`) shows your Claude and Codex 5-hour and weekly limits, and your Gemini weekly limit (from the Antigravity CLI), in the sidebar. The earlier, larger extension is archived at the `extension-final` tag.
 
 ## Coming next
 
