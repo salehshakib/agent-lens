@@ -16,7 +16,7 @@ interface Source {
 export function activate(context: vscode.ExtensionContext): void {
   const sources: Source[] = [
     { name: 'Claude', read: readClaude },
-    { name: 'Codex', read: () => readCodex(vscode.extensions.getExtension('openai.chatgpt')?.extensionPath) },
+    { name: 'Codex', read: readCodex },
   ];
   let view: vscode.WebviewView | undefined;
   let running: Promise<unknown> | undefined;
@@ -37,6 +37,8 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const refreshIfVisible = () => { if (view?.visible) void refresh(); };
   const timer = setInterval(refreshIfVisible, refreshMs);
+  // Read once at startup so the view has numbers the first time it opens.
+  void refresh();
 
   context.subscriptions.push(
     { dispose: () => clearInterval(timer) },

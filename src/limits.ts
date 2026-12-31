@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
+import { globSync, statSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 
@@ -86,17 +86,17 @@ function findClaude(): string {
   return found;
 }
 
-/** `chatgptExtension` is the folder of the official ChatGPT extension, which bundles a current Codex. */
-function findCodex(chatgptExtension?: string): string {
-  const bin = chatgptExtension && join(chatgptExtension, 'bin');
-  let bundled: string[] = [];
-  try {
-    if (bin) bundled = readdirSync(bin).map(folder => join(bin, folder, exe('codex')));
-  } catch {
-    // This version of the ChatGPT extension has no bin folder.
-  }
-  const found = [...bundled, ...searchPath().map(folder => join(folder, exe('codex')))].find(isFile);
-  if (!found) throw new Error('Codex is not installed.');
+/** Codex ships inside the ChatGPT extension and Codex's own package folder, and is often not on PATH. */
+function findCodex(): string {
+  const installed = (pattern: string) => globSync(pattern, { cwd: homedir() })
+    .map(path => join(homedir(), path))
+    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+  const found = [
+    ...installed(`.vscode*/extensions/openai.chatgpt-*/bin/*/${exe('codex')}`),
+    ...searchPath().map(folder => join(folder, exe('codex'))),
+    ...installed(`.codex/packages/*/releases/*/bin/${exe('codex')}`),
+  ].find(isFile);
+  if (!found) throw new Error('Codex was not found. Install the ChatGPT extension or the Codex CLI.');
   return found;
 }
 
@@ -141,12 +141,12 @@ export async function readClaude(): Promise<Limit[]> {
   ], '', parseClaude);
 }
 
-export async function readCodex(chatgptExtension?: string): Promise<Limit[]> {
+export async function readCodex(): Promise<Limit[]> {
   const requests = [
     { id: 1, method: 'initialize', params: { clientInfo: { name: 'agent-lens', title: 'Agent Lens', version: '1' } } },
     { method: 'initialized' },
     { id: 2, method: 'account/rateLimits/read' },
   ];
-  return read('Codex', findCodex(chatgptExtension), ['app-server'],
+  return read('Codex', findCodex(), ['app-server'],
     requests.map(request => JSON.stringify(request) + '\n').join(''), parseCodex);
 }
